@@ -3,7 +3,7 @@
 Testing integration of LLMs into
 [DataHarmonizer](https://github.com/cidgoh/DataHarmonizer) use cases.
 
-![Tests][badge]
+![CI][badge]
 
-[badge]: https://github.com/ivansg44/dh-llm/actions/workflows/test.yml/badge.svg
+[badge]: https://github.com/ivansg44/dh-llm/actions/workflows/ci.yml/badge.svg
 
