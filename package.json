@@ -1,0 +1,23 @@
+{
+  "name": "dh-llm",
+  "version": "0.1.0",
+  "description": "Testing integration of LLMs into DataHarmonizer use cases",
+  "main": "scripts/runExperiment.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ivansg44/dh-llm.git"
+  },
+  "keywords": [
+    "llm",
+    "dataharmonizer"
+  ],
+  "author": "Ivan Gill <ivan_gill@sfu.ca>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/ivansg44/dh-llm/issues"
+  },
+  "homepage": "https://github.com/ivansg44/dh-llm#readme"
+}
