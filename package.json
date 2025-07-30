@@ -5,6 +5,8 @@
   "type": "module",
   "main": "src/index.js",
   "scripts": {
+    "format": "prettier --check .",
+    "lint": "eslint src",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "jest": {
@@ -33,6 +35,10 @@
   },
   "homepage": "https://github.com/ivansg44/dh-llm#readme",
   "devDependencies": {
-    "jest": "^30.0.5"
+    "eslint": "^8.57.1",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-config-prettier": "^10.1.8",
+    "jest": "^30.0.5",
+    "prettier": "^3.6.2"
   }
 }
