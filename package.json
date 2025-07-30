@@ -9,7 +9,14 @@
     "format:write": "prettier --write .",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
+    "prepare": "husky",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "lint-staged": {
+    "*.js": [
+      "eslint",
+      "prettier --check"
+    ]
   },
   "jest": {
     "collectCoverage": true,
@@ -40,7 +47,9 @@
     "eslint": "^8.57.1",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
     "jest": "^30.0.5",
+    "lint-staged": "^16.1.2",
     "prettier": "^3.6.2"
   }
 }
