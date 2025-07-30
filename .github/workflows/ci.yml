@@ -12,11 +12,11 @@ jobs:
 
       - run: npm ci
 
-      - name: Lint
-        run: npm run lint
-
       - name: Prettier Check
         run: npm run format
+
+      - name: Lint
+        run: npm run lint
 
       - name: Run Tests
         run: npm test
