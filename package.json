@@ -45,7 +45,7 @@
   "homepage": "https://github.com/ivansg44/dh-llm#readme",
   "devDependencies": {
     "eslint": "^8.57.1",
-    "eslint-config-airbnb": "^19.0.4",
+    "eslint-config-airbnb-base": "^15.0.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",
     "husky": "^9.1.7",
