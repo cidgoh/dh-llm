@@ -6,4 +6,3 @@ Testing integration of LLMs into
 ![CI][badge]
 
 [badge]: https://github.com/ivansg44/dh-llm/actions/workflows/ci.yml/badge.svg
-

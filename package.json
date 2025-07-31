@@ -7,15 +7,15 @@
   "scripts": {
     "format": "prettier --check .",
     "format:write": "prettier --write .",
-    "lint": "eslint src",
-    "lint:fix": "eslint src --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
     "prepare": "husky",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "lint-staged": {
     "*.js": [
-      "eslint",
-      "prettier --check"
+      "prettier --check",
+      "eslint"
     ]
   },
   "jest": {

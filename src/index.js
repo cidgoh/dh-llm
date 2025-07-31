@@ -3,7 +3,6 @@
  * @param {string} name
  * @returns {string}
  */
-export function helloWorld(name = 'World') {
+export default function helloWorld(name = 'World') {
   return `Hello, ${name}!`;
 }
-
