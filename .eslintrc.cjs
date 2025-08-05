@@ -4,7 +4,7 @@ module.exports = {
     es2022: true,
     jest: true,
   },
-  extends: ['airbnb-base', 'prettier'],
+  extends: ['airbnb-base', 'prettier', 'plugin:jsdoc/recommended'],
   parserOptions: {
     ecmaVersion: 'latest',
     sourceType: 'module',
