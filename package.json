@@ -7,7 +7,7 @@
   "scripts": {
     "format": "prettier --check .",
     "format:write": "prettier --write .",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint --fix .",
     "prepare": "husky",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
