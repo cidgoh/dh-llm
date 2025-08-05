@@ -15,7 +15,7 @@
   "lint-staged": {
     "*.js": [
       "prettier --check",
-      "eslint"
+      "eslint --max-warnings=0"
     ]
   },
   "jest": {
