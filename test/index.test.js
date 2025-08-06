@@ -13,3 +13,7 @@ test('fast-check is working and integrated', () => {
     })
   );
 });
+
+test('helloWorld output matches snapshot', () => {
+  expect(helloWorld('Ivan')).toMatchSnapshot();
+});
