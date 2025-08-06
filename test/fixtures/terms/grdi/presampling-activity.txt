@@ -1,0 +1,3 @@
+# slot: presampling_activity
+# enums-len: 21
+TODO
