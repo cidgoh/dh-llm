@@ -1,3 +1,58 @@
 # slot: environmental_site
 # enums-len: 73
-TODO
+# Canonical
+Hospital [ENVO:00002173]
+Laboratory facility [ENVO:01001406]
+Abattoir [ENVO:01000925]
+Retail environment [ENVO:01001448]
+Broiler barn [ENVO:03501386]
+Zoo [ENVO:00010625]
+# Variant spellings / case / spacing
+hospital [envo:00002173]
+Hospital[ENVO:00002173]
+ laboratory facility [ENVO:01001406]
+abattoir
+Zoo[ ENVO:00010625]
+# Synonyms / abbreviations
+slaughterhouse
+wet market
+livestock barn
+research lab
+city hospital
+grocery store
+# Human errors / typos / phonetics
+Hospitel
+Laboratary facilty
+Abatoir
+Broler barn
+Z0o
+Retale enviroment
+# Semantically related
+Place where animals are killed
+Building used for scientific experiments
+Healthcare facility
+Store selling meat
+Place with live animals for public viewing
+Scientific testing location
+# Null-like values
+Not Applicable
+Missing
+Not Collected
+Not Provided
+Restricted Access
+""
+N/A
+null
+-
+unknown
+# Invalid / unrelated / junk
+Dog
+123
+asdf
+<location>
+apple
+dungeon
+time travel portal
+XYZ123
+NaCl
+Minecraft base
