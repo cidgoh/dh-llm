@@ -1,0 +1,53 @@
+slot: prior_sarscov2_antiviral_treatment
+enums-len: 2
+terms:
+  canonical:
+    - Prior infection
+    - No prior infection
+  variant spellings, case, spacing:
+    - prior infection
+    - NoPriorInfection
+    - no prior Infection
+    - prior-infection
+    - No_prior_infection
+    - PRIOR INFECTION
+    - noPriorInfection
+  synonyms and abbreviations:
+    - Previously infected
+    - Recovered from COVID
+    - Had COVID before
+    - Past SARS-CoV-2 infection
+    - Tested positive before
+    - COVID survivor
+    - History of SARS-CoV-2
+    - COVID-positive in past
+  human errors, typos, and phonetics:
+    - Prior infecton
+    - No prior infectoin
+    - No prior infectoin reported
+    - Previous covid infection
+    - Prev. infection
+    - Prioor infection
+  semantically related:
+    - Tested positive previously
+    - History of COVID-19
+    - Evidence of past infection
+    - COVID antibodies present
+    - Confirmed previous case
+  null-like values:
+    - Not Applicable
+    - Missing
+    - Not Collected
+    - Not Provided
+    - Restricted Access
+  invalid, unrelated, and junk:
+    - banana
+    - unknown status
+    - '42'
+    - maybe
+    - n/a
+    - '???'
+    - '--'
+    - none of your business
+    - x
+    - prior flu

@@ -1,0 +1,69 @@
+slot: purpose_of_sampling
+enums-len: 8
+terms:
+  canonical:
+    - Cluster/Outbreak investigation [GENEPIO:0100001]
+    - Diagnostic testing [GENEPIO:0100002]
+    - Environmental testing [GENEPIO:0100548]
+    - Research [GENEPIO:0100003]
+    - Clinical trial [GENEPIO:0100549]
+    - Field experiment [GENEPIO:0100550]
+    - Survey study [GENEPIO:0100582]
+    - Surveillance [GENEPIO:0100004]
+  variant spellings, case, spacing:
+    - cluster/outbreak investigation
+    - diagnostic Testing
+    - environmental-testing
+    - RESEARCH
+    - clinical trial [genepio:0100549]
+    - Field  experiment
+    - survey study
+    - surveillance [GENEPIO:0100004]
+  synonyms and abbreviations:
+    - outbreak response
+    - diagnosis
+    - env monitoring
+    - scientific study
+    - RCT
+    - pilot experiment
+    - sample survey
+    - monitoring program
+  human errors, typos, and phonetics:
+    - Cluser/outbreak investgation
+    - Dianostic testng
+    - environmnetal tesing
+    - Reserch
+    - Clinical trail
+    - Filed experiment
+    - survay study
+    - survelance
+  semantically related:
+    - Testing for disease
+    - Environmental sampling
+    - Scientific analysis
+    - Epidemiological study
+    - Public health monitoring
+    - Medical research purpose
+    - Trial recruitment
+  null-like values:
+    - Not Applicable
+    - Missing
+    - Not Collected
+    - Not Provided
+    - Restricted Access
+    - ''
+    - n/a
+    - unknown
+    - null
+    - '–'
+  invalid, unrelated, and junk:
+    - tree
+    - '9999'
+    - '???'
+    - sampled for fun
+    - why not
+    - testing mic
+    - abcd123
+    - covid LOL
+    - none of ur business
+    - XXX
