@@ -8,7 +8,7 @@ const arbTermsFixture = fc
   .chain(({ canonicalTerms }) =>
     fc.record({
       slots: fc.string(),
-      enumsLen: fc.nat({ max: canonicalTerms.length }),
+      'enums-len': fc.nat({ max: canonicalTerms.length }),
       terms: fc.record({
         canonical: fc.constant(canonicalTerms),
         'variant spellings, case, spacing': fc.array(fc.string()),
@@ -25,6 +25,20 @@ test('Valid TermsFixture data', () => {
   fc.assert(
     fc.property(arbTermsFixture, (fixture) => {
       expect(() => TermsFixtureSchema.parse(fixture)).not.toThrow();
+    }),
+    { verbose: 1 }
+  );
+});
+
+test('enums-len smaller than canonical', () => {
+  fc.assert(
+    fc.property(arbTermsFixture, (fixture) => {
+      // eslint-disable-next-line no-param-reassign
+      fixture['enums-len'] = '1';
+      // eslint-disable-next-line no-param-reassign
+      fixture.terms.canonical = ['foo', 'bar'];
+
+      expect(() => TermsFixtureSchema.parse(fixture)).toThrow();
     }),
     { verbose: 1 }
   );
