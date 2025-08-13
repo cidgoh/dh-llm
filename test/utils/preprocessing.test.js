@@ -1,7 +1,6 @@
 import fc from 'fast-check';
 import * as preprocessing from '../../src/utils/preprocessing';
 
-// TODO arbitrary fc vals for each condition, and also combined
 const somePunctuationsArr = [
   '!',
   '"',
@@ -63,7 +62,44 @@ const arbStopWordsStr = fc.string({
   unit: fc.constantFrom(...someStopWordsSet),
 });
 
-// TODO other tests
+test('Normalize whitespace', () => {
+  const arbStr = fc
+    .array(fc.oneof(fc.string(), arbExtraWhitespacesStr))
+    .map((arr) => arr.join(''));
+  fc.assert(
+    fc.property(arbStr, (str) => {
+      const normalizedStr = str.trim().replace(/\s+/g, ' ');
+      expect(preprocessing.normalizeWhitespace(str)).toBe(normalizedStr);
+    })
+  );
+});
+
+test('Remove punctuations', () => {
+  const arbStr = fc
+    .array(fc.oneof(fc.string(), arbPunctuationsStr))
+    .map((arr) => arr.join(''));
+  fc.assert(
+    fc.property(arbStr, (str) => {
+      const normalizedStr = str.replace(/\p{P}/gu, '');
+      expect(preprocessing.removePunctuation(str)).toBe(normalizedStr);
+    })
+  );
+});
+
+test('Remove stop words', () => {
+  const arbStr = fc
+    .array(fc.oneof(fc.string(), arbStopWordsStr))
+    .map((arr) => arr.join(''));
+  fc.assert(
+    fc.property(arbStr, (str) => {
+      const normalizedStr = str
+        .split(/\s+/)
+        .filter((word) => !someStopWordsSet.has(word))
+        .join(' ');
+      expect(preprocessing.removeStopWords(str)).toBe(normalizedStr);
+    })
+  );
+});
 
 test('Combined normalizations', () => {
   const arbStr = fc
