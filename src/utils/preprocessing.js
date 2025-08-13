@@ -8,6 +8,7 @@
  * @returns {string} Preprocessed {@link str}
  */
 export default function preprocessStr(str) {
+  // TODO call built-in js lowercase fn
   // TODO call to fns
   return str;
 }
