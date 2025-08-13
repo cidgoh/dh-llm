@@ -2,7 +2,7 @@ import fc from 'fast-check';
 import preprocessStr from '../../src/utils/preprocessing';
 
 // TODO arbitrary fc vals for each condition, and also combined
-const somePunctuations = [
+const somePunctuationsArr = [
   '!',
   '"',
   '#',
@@ -37,24 +37,52 @@ const somePunctuations = [
   '~',
 ];
 
+const someStopWordsSet = new Set([
+  'a',
+  'an',
+  'the',
+  'and',
+  'or',
+  'but',
+  'if',
+  'then',
+  'on',
+  'in',
+  'with',
+  'at',
+  'by',
+]);
+
 const arbExtraWhiteSpacesStr = fc.string({
   unit: fc.constantFrom(' ', '\t', '\n'),
 });
 const arbPunctuationsStr = fc.string({
-  unit: fc.constantFrom(...somePunctuations),
+  unit: fc.constantFrom(...somePunctuationsArr),
+});
+const arbStopWordsStr = fc.string({
+  unit: fc.constantFrom(...someStopWordsSet),
 });
 
-test('Stub preprocessStr test', () => {
+test('Combined normalizations', () => {
   const arbStr = fc
-    .array(fc.oneof(fc.string(), arbExtraWhiteSpacesStr, arbPunctuationsStr))
+    .array(
+      fc.oneof(
+        fc.string(),
+        arbExtraWhiteSpacesStr,
+        arbPunctuationsStr,
+        arbStopWordsStr
+      )
+    )
     .map((arr) => arr.join(''));
   fc.assert(
     fc.property(arbStr, (str) => {
       const preprocessedStr = str
         .toLowerCase()
-        .replace(/\s+/g, ' ')
+        .trim()
+        .split(/\s+/)
+        .filter((word) => !someStopWordsSet.has(word))
+        .join(' ')
         .replace(/\p{P}/gu, '');
-      // TODO other preprocessing
       expect(preprocessStr(str)).toBe(preprocessedStr);
     }),
     { verbose: 1 }
