@@ -1,5 +1,5 @@
 import fc from 'fast-check';
-import preprocessStr from '../../src/utils/preprocessing';
+import * as preprocessing from '../../src/utils/preprocessing';
 
 // TODO arbitrary fc vals for each condition, and also combined
 const somePunctuationsArr = [
@@ -53,7 +53,7 @@ const someStopWordsSet = new Set([
   'by',
 ]);
 
-const arbExtraWhiteSpacesStr = fc.string({
+const arbExtraWhitespacesStr = fc.string({
   unit: fc.constantFrom(' ', '\t', '\n'),
 });
 const arbPunctuationsStr = fc.string({
@@ -63,12 +63,14 @@ const arbStopWordsStr = fc.string({
   unit: fc.constantFrom(...someStopWordsSet),
 });
 
+// TODO other tests
+
 test('Combined normalizations', () => {
   const arbStr = fc
     .array(
       fc.oneof(
         fc.string(),
-        arbExtraWhiteSpacesStr,
+        arbExtraWhitespacesStr,
         arbPunctuationsStr,
         arbStopWordsStr
       )
@@ -83,7 +85,7 @@ test('Combined normalizations', () => {
         .filter((word) => !someStopWordsSet.has(word))
         .join(' ')
         .replace(/\p{P}/gu, '');
-      expect(preprocessStr(str)).toBe(preprocessedStr);
+      expect(preprocessing.preprocessStr(str)).toBe(preprocessedStr);
     }),
     { verbose: 1 }
   );
