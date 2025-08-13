@@ -11,7 +11,10 @@ const arbExtraWhitespaceStr = fc
 test('Stub preprocessStr test', () => {
   fc.assert(
     fc.property(arbExtraWhitespaceStr, (str) => {
-      const preprocessedStr = str.toLowerCase().replace(/\s+/g, ' ');
+      const preprocessedStr = str
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .replace(/\p{P}/gu, '');
       // TODO other preprocessing
       expect(preprocessStr(str)).toBe(preprocessedStr);
     }),
