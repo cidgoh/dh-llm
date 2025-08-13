@@ -53,28 +53,23 @@ const someStopWordsSet = new Set([
   'by',
 ]);
 
-const arbExtraWhitespacesStr = fc.string({
-  unit: fc.constantFrom(' ', '\t', '\n'),
-});
-const arbPunctuationsStr = fc.string({
-  unit: fc.constantFrom(...somePunctuationsArr),
-});
-const arbStopWordsStr = fc.string({
-  unit: fc.constantFrom(...someStopWordsSet),
-});
+const arbNormalizedStrsObj = {
+  arbExtraWhitespacesStr: fc.string({
+    unit: fc.constantFrom(' ', '\t', '\n'),
+  }),
+  arbPunctuationsStr: fc.string({
+    unit: fc.constantFrom(...somePunctuationsArr),
+  }),
+  arbStopWordsStr: fc.string({
+    unit: fc.constantFrom(...someStopWordsSet),
+  }),
+};
 
 // TODO other tests
 
 test('Combined normalizations', () => {
   const arbStr = fc
-    .array(
-      fc.oneof(
-        fc.string(),
-        arbExtraWhitespacesStr,
-        arbPunctuationsStr,
-        arbStopWordsStr
-      )
-    )
+    .array(fc.oneof(fc.string(), ...Object.values(arbNormalizedStrsObj)))
     .map((arr) => arr.join(''));
   fc.assert(
     fc.property(arbStr, (str) => {
