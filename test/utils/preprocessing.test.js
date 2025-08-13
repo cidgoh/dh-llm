@@ -2,15 +2,54 @@ import fc from 'fast-check';
 import preprocessStr from '../../src/utils/preprocessing';
 
 // TODO arbitrary fc vals for each condition, and also combined
-const arbExtraWhitespaceStr = fc
-  .array(
-    fc.oneof(fc.string(), fc.string({ unit: fc.constantFrom(' ', '\t', '\n') }))
-  )
-  .map((arr) => arr.join(''));
+const somePunctuations = [
+  '!',
+  '"',
+  '#',
+  '$',
+  '%',
+  '&',
+  "'",
+  '(',
+  ')',
+  '*',
+  '+',
+  ',',
+  '-',
+  '.',
+  '/',
+  ':',
+  ';',
+  '<',
+  '=',
+  '>',
+  '?',
+  '@',
+  '[',
+  '\\',
+  ']',
+  '^',
+  '_',
+  '`',
+  '{',
+  '|',
+  '}',
+  '~',
+];
+
+const arbExtraWhiteSpacesStr = fc.string({
+  unit: fc.constantFrom(' ', '\t', '\n'),
+});
+const arbPunctuationsStr = fc.string({
+  unit: fc.constantFrom(...somePunctuations),
+});
 
 test('Stub preprocessStr test', () => {
+  const arbStr = fc
+    .array(fc.oneof(fc.string(), arbExtraWhiteSpacesStr, arbPunctuationsStr))
+    .map((arr) => arr.join(''));
   fc.assert(
-    fc.property(arbExtraWhitespaceStr, (str) => {
+    fc.property(arbStr, (str) => {
       const preprocessedStr = str
         .toLowerCase()
         .replace(/\s+/g, ' ')
