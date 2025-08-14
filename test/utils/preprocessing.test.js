@@ -61,8 +61,8 @@ describe('Normalize whitespace', () => {
   test('No extra whitespace between words', () => {
     fc.assert(
       fc.property(arbStr, (str) => {
-        const preprocessedStr = preprocessing.normalizeWhitespace(str);
         let whitespaceBetweenWords = false;
+        const preprocessedStr = preprocessing.normalizeWhitespace(str);
         if (preprocessedStr.length > 0) {
           for (let i = 1; i < preprocessedStr.length; i += 1) {
             if (preprocessedStr[i] === ' ' && preprocessedStr[i - 1] === ' ') {
@@ -83,13 +83,24 @@ test('Replace punctuations with spaces', () => {
     .map((arr) => arr.join(''));
   fc.assert(
     fc.property(arbStr, (str) => {
+      let allPunctuationsReplaced = true;
       const preprocessedStr = preprocessing.punctuationToSpace(str);
-      const allPunctuationsReplaced = [...str].every((ch, i) => {
-        if (somePunctuationsSet.has(ch)) {
-          return preprocessedStr[i] === ' ';
+      if (str.length > 0) {
+        for (let i = 1; i < str.length; i += 1) {
+          const oldChar = str[i];
+          const newChar = preprocessedStr[i];
+          if (somePunctuationsSet.has(oldChar)) {
+            if (newChar !== ' ') {
+              allPunctuationsReplaced = false;
+              break;
+            }
+          } else if (newChar !== oldChar) {
+            // Non-punctuations should be unreplaced
+            allPunctuationsReplaced = false;
+            break;
+          }
         }
-        return preprocessedStr[i] === ch;
-      });
+      }
       expect(allPunctuationsReplaced).toBe(true);
     })
   );
