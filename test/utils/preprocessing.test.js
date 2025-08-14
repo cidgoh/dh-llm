@@ -86,7 +86,7 @@ test('Replace punctuations with spaces', () => {
       let allPunctuationsReplaced = true;
       const preprocessedStr = preprocessing.punctuationToSpace(str);
       if (str.length > 0) {
-        for (let i = 1; i < str.length; i += 1) {
+        for (let i = 0; i < str.length; i += 1) {
           const oldChar = str[i];
           const newChar = preprocessedStr[i];
           if (somePunctuationsSet.has(oldChar)) {
