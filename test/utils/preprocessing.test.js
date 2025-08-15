@@ -1,4 +1,5 @@
 import fc from 'fast-check';
+import { jest } from '@jest/globals';
 import * as preprocessing from '../../src/utils/preprocessing';
 
 const somePunctuationsSet = new Set([
@@ -34,6 +35,10 @@ const arbPunctuationsStr = fc.string({
 });
 const arbStopWordsStr = fc.string({
   unit: fc.constantFrom(...someStopWordsSet),
+});
+
+beforeEach(() => {
+  jest.useFakeTimers();
 });
 
 // describe('Normalize whitespace', () => {

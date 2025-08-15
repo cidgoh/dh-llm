@@ -47,6 +47,7 @@
   },
   "homepage": "https://github.com/ivansg44/dh-llm#readme",
   "devDependencies": {
+    "@jest/globals": "^30.0.5",
     "eslint": "^8.57.1",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-config-prettier": "^10.1.8",
