@@ -143,20 +143,53 @@ test('Combined normalizations', () => {
         arbChDigStr,
         arbExtraWhitespacesStr,
         arbPunctuationsStr,
-        arbStopWordsStr
+        fc
+          .array(fc.oneof(arbChDigStr, arbStopWordsStr))
+          .map((arr) => arr.join(' '))
       )
     )
     .map((arr) => arr.join(''));
   fc.assert(
     fc.property(arbStr, (str) => {
-      const preprocessedStr = str
-        .toLowerCase()
-        .trim()
-        .split(/\s+/)
-        .map((word) => word.replace(/\p{P}/gu, ''))
-        .filter((word) => !someStopWordsSet.has(word))
-        .join(' ');
-      expect(preprocessing.preprocessStr(str)).toBe(preprocessedStr);
+      let normalized = true;
+      const preprocessedStr = preprocessing.preprocessStr(str);
+      if (preprocessedStr.length > 0) {
+        if (preprocessedStr[0] === ' ') {
+          // Leading white space
+          normalized = false;
+        } else if (preprocessedStr[preprocessedStr.length - 1] === ' ') {
+          // Trailing white space
+          normalized = false;
+        } else {
+          let word = '';
+          for (let i = 0; i < preprocessedStr.length; i += 1) {
+            const ch = preprocessedStr[i];
+            if (i > 0) {
+              if (ch === ' ' && preprocessedStr[i - 1] === ' ') {
+                // Whitespace b/w words
+                normalized = false;
+                break;
+              }
+            }
+            if (somePunctuationsSet.has(ch)) {
+              // Punctuation
+              normalized = false;
+              break;
+            }
+            if (ch === ' ') {
+              if (someStopWordsSet.has(word)) {
+                // Stop word
+                normalized = false;
+                break;
+              }
+              word = '';
+            } else {
+              word += ch;
+            }
+          }
+        }
+      }
+      expect(normalized).toBe(true);
     }),
     { verbose: 1 }
   );

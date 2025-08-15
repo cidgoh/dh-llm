@@ -166,7 +166,7 @@ export function removeStopWords(str) {
 /**
  * Preprocess a string:
  * - Enforce lowercase
- * - Replace punctuation with spaces
+ * - Remove punctuation
  * - Remove extra white space
  * - Remove stop words
  * @param {string} str - String to preprocess.
