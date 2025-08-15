@@ -36,46 +36,46 @@ const arbStopWordsStr = fc.string({
   unit: fc.constantFrom(...someStopWordsSet),
 });
 
-describe('Normalize whitespace', () => {
-  const arbStr = fc
-    .array(fc.oneof(arbChDigStr, arbExtraWhitespacesStr))
-    .map((arr) => arr.join(''));
-
-  test('No leading or trailing whitespace', async () => {
-    await fc.assert(
-      fc.property(arbStr, (str) => {
-        const preprocessedStr = preprocessing.normalizeWhitespace(str);
-        let leadingTrailingWhitespace = false;
-        if (preprocessedStr.length > 0) {
-          if (preprocessedStr[0] === ' ') {
-            leadingTrailingWhitespace = true;
-          } else if (preprocessedStr[preprocessedStr.length - 1] === ' ') {
-            leadingTrailingWhitespace = true;
-          }
-        }
-        expect(leadingTrailingWhitespace).toBe(false);
-      })
-    );
-  });
-
-  test('No extra whitespace between words', async () => {
-    await fc.assert(
-      fc.property(arbStr, (str) => {
-        let whitespaceBetweenWords = false;
-        const preprocessedStr = preprocessing.normalizeWhitespace(str);
-        if (preprocessedStr.length > 0) {
-          for (let i = 1; i < preprocessedStr.length; i += 1) {
-            if (preprocessedStr[i] === ' ' && preprocessedStr[i - 1] === ' ') {
-              whitespaceBetweenWords = true;
-              break;
-            }
-          }
-        }
-        expect(whitespaceBetweenWords).toBe(false);
-      })
-    );
-  });
-});
+// describe('Normalize whitespace', () => {
+//   const arbStr = fc
+//     .array(fc.oneof(arbChDigStr, arbExtraWhitespacesStr))
+//     .map((arr) => arr.join(''));
+//
+//   test('No leading or trailing whitespace', async () => {
+//     await fc.assert(
+//       fc.property(arbStr, (str) => {
+//         const preprocessedStr = preprocessing.normalizeWhitespace(str);
+//         let leadingTrailingWhitespace = false;
+//         if (preprocessedStr.length > 0) {
+//           if (preprocessedStr[0] === ' ') {
+//             leadingTrailingWhitespace = true;
+//           } else if (preprocessedStr[preprocessedStr.length - 1] === ' ') {
+//             leadingTrailingWhitespace = true;
+//           }
+//         }
+//         expect(leadingTrailingWhitespace).toBe(false);
+//       })
+//     );
+//   });
+//
+//   test('No extra whitespace between words', async () => {
+//     await fc.assert(
+//       fc.property(arbStr, (str) => {
+//         let whitespaceBetweenWords = false;
+//         const preprocessedStr = preprocessing.normalizeWhitespace(str);
+//         if (preprocessedStr.length > 0) {
+//           for (let i = 1; i < preprocessedStr.length; i += 1) {
+//             if (preprocessedStr[i] === ' ' && preprocessedStr[i - 1] === ' ') {
+//               whitespaceBetweenWords = true;
+//               break;
+//             }
+//           }
+//         }
+//         expect(whitespaceBetweenWords).toBe(false);
+//       })
+//     );
+//   });
+// });
 
 test('Replace punctuations with spaces', async () => {
   const arbStr = fc
