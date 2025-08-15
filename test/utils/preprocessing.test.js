@@ -80,6 +80,7 @@ describe('Normalize whitespace', () => {
 test('Replace punctuations with spaces', () => {
   const arbStr = fc
     .array(fc.oneof(arbChDigStr, arbPunctuationsStr))
+    // Spaces between words
     .map((arr) => arr.join(''));
   fc.assert(
     fc.property(arbStr, (str) => {
@@ -109,13 +110,27 @@ test('Replace punctuations with spaces', () => {
 test('Remove stop words', () => {
   const arbStr = fc
     .array(fc.oneof(arbChDigStr, arbStopWordsStr))
-    .map((arr) => arr.join(''));
+    .map((arr) => arr.join(' '));
   fc.assert(
     fc.property(arbStr, (str) => {
+      let allStopWordsRemoved = true;
       const preprocessedStr = preprocessing.removeStopWords(str);
-      const allStopWordsRemoved = preprocessedStr
-        .split(/\s+/)
-        .every((word) => !someStopWordsSet.has(word));
+      // Acc used to track individual words of preprocessed str in for loop
+      let word = '';
+      for (let i = 0; i < preprocessedStr.length; i += 1) {
+        const ch = preprocessedStr[i];
+        // Words delimited by space; reached end of word?
+        if (ch === ' ') {
+          if (someStopWordsSet.has(word)) {
+            allStopWordsRemoved = false;
+            break;
+          }
+          // Reset acc for next word
+          word = '';
+        } else {
+          word += ch;
+        }
+      }
       expect(allStopWordsRemoved).toBe(true);
     })
   );
