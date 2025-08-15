@@ -41,8 +41,8 @@ describe('Normalize whitespace', () => {
     .array(fc.oneof(arbChDigStr, arbExtraWhitespacesStr))
     .map((arr) => arr.join(''));
 
-  test('No leading or trailing whitespace', () => {
-    fc.assert(
+  test('No leading or trailing whitespace', async () => {
+    await fc.assert(
       fc.property(arbStr, (str) => {
         const preprocessedStr = preprocessing.normalizeWhitespace(str);
         let leadingTrailingWhitespace = false;
@@ -58,8 +58,8 @@ describe('Normalize whitespace', () => {
     );
   });
 
-  test('No extra whitespace between words', () => {
-    fc.assert(
+  test('No extra whitespace between words', async () => {
+    await fc.assert(
       fc.property(arbStr, (str) => {
         let whitespaceBetweenWords = false;
         const preprocessedStr = preprocessing.normalizeWhitespace(str);
@@ -77,12 +77,12 @@ describe('Normalize whitespace', () => {
   });
 });
 
-test('Replace punctuations with spaces', () => {
+test('Replace punctuations with spaces', async () => {
   const arbStr = fc
     .array(fc.oneof(arbChDigStr, arbPunctuationsStr))
     // Spaces between words
     .map((arr) => arr.join(''));
-  fc.assert(
+  await fc.assert(
     fc.property(arbStr, (str) => {
       let allPunctuationsReplaced = true;
       const preprocessedStr = preprocessing.punctuationToSpace(str);
@@ -107,11 +107,11 @@ test('Replace punctuations with spaces', () => {
   );
 });
 
-test('Remove stop words', () => {
+test('Remove stop words', async () => {
   const arbStr = fc
     .array(fc.oneof(arbChDigStr, arbStopWordsStr))
     .map((arr) => arr.join(' '));
-  fc.assert(
+  await fc.assert(
     fc.property(arbStr, (str) => {
       let allStopWordsRemoved = true;
       const preprocessedStr = preprocessing.removeStopWords(str);
@@ -136,7 +136,7 @@ test('Remove stop words', () => {
   );
 });
 
-test('Combined normalizations', () => {
+test('Combined normalizations', async () => {
   const arbStr = fc
     .array(
       fc.oneof(
@@ -149,7 +149,7 @@ test('Combined normalizations', () => {
       )
     )
     .map((arr) => arr.join(''));
-  fc.assert(
+  await fc.assert(
     fc.property(arbStr, (str) => {
       let normalized = true;
       const preprocessedStr = preprocessing.preprocessStr(str);
