@@ -27,7 +27,7 @@ const MappingTermsFixtureSchema = z
   .strictObject({
     slot: z.string(),
     enumsLen: z.int().nonnegative(),
-    terms: z.object({
+    terms: z.strictObject({
       canonical: z.array(z.string()),
       variantSpellingsCaseSpacing: z.array(z.string()),
       synonymsAbbreviations: z.array(z.string()),
