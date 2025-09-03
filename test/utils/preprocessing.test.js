@@ -1,5 +1,6 @@
 import fc from 'fast-check';
 import * as preprocessing from '../../src/utils/preprocessing';
+import preprocessStr from '../../src/utils/preprocessing';
 
 const somePunctuationsSet = new Set([
   '!',
@@ -152,7 +153,7 @@ test('Combined normalizations', () => {
   fc.assert(
     fc.property(arbStr, (str) => {
       let normalized = true;
-      const preprocessedStr = preprocessing.preprocessStr(str);
+      const preprocessedStr = preprocessStr(str);
       if (preprocessedStr.length > 0) {
         if (preprocessedStr[0] === ' ') {
           // Leading white space

@@ -170,9 +170,9 @@ export function removeStopWords(str) {
  * - Remove extra white space
  * - Remove stop words
  * @param {string} str - String to preprocess.
- * @returns {string} Preprocessed {@link str}
+ * @returns {string} Preprocessed {@link string}
  */
-export function preprocessStr(str) {
+export default function preprocessStr(str) {
   // TODO call built-in js lowercase fn
   // TODO call to fns
   let preprocessedStr = str.toLowerCase();
