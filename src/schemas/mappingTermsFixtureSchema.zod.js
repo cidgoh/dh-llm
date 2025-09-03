@@ -2,7 +2,7 @@ import { z } from 'zod';
 import preprocessStr from '../utils/preprocessing';
 
 /**
- * @typedef {object} TermsFixture
+ * @typedef {object} MappingTermsFixture
  * @property {string} slot - Identifies the column in the DH template.
  * @property {number} enums-len - Number of menu items in the column
  *  identified by {@link slot}.
@@ -23,7 +23,7 @@ import preprocessStr from '../utils/preprocessing';
  * @property {string[]} terms.invalidUnrelatedJunk - Values that are
  *  clearly invalid, unrelated, or irrelevant.
  */
-const TermsFixtureSchema = z
+const MappingTermsFixtureSchema = z
   .strictObject({
     slot: z.string(),
     'enums-len': z.int().nonnegative(),
@@ -48,4 +48,4 @@ const TermsFixtureSchema = z
     ),
   }));
 
-export default TermsFixtureSchema;
+export default MappingTermsFixtureSchema;

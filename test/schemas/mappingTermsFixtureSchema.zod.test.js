@@ -1,8 +1,8 @@
 import fc from 'fast-check';
-import TermsFixtureSchema from '../../src/schemas/termsFixtureSchema.zod';
+import MappingTermsFixtureSchema from '../../src/schemas/mappingTermsFixtureSchema.zod';
 import preprocessStr from '../../src/utils/preprocessing';
 
-const arbTermsFixture = fc
+const arbMappingTermsFixture = fc
   .record({
     canonicalTerms: fc.array(fc.string()),
   })
@@ -22,10 +22,10 @@ const arbTermsFixture = fc
     })
   );
 
-test('Valid TermsFixture data structure', () => {
+test('Valid MappingTermsFixture data structure', () => {
   fc.assert(
-    fc.property(arbTermsFixture, (fixture) => {
-      expect(() => TermsFixtureSchema.parse(fixture)).not.toThrow();
+    fc.property(arbMappingTermsFixture, (fixture) => {
+      expect(() => MappingTermsFixtureSchema.parse(fixture)).not.toThrow();
     }),
     { verbose: 1 }
   );
@@ -33,24 +33,25 @@ test('Valid TermsFixture data structure', () => {
 
 test('enums-len smaller than canonical', () => {
   fc.assert(
-    fc.property(arbTermsFixture, (fixture) => {
+    fc.property(arbMappingTermsFixture, (fixture) => {
       // eslint-disable-next-line no-param-reassign
       fixture['enums-len'] = 1;
       // eslint-disable-next-line no-param-reassign
       fixture.terms.canonical = ['foo', 'bar'];
 
-      expect(() => TermsFixtureSchema.parse(fixture)).toThrow();
+      expect(() => MappingTermsFixtureSchema.parse(fixture)).toThrow();
     }),
     { verbose: 1 }
   );
 });
 
 // Integration test
-test('TermsFixture data preprocessed', () => {
+test('MappingTermsFixture data preprocessed', () => {
   fc.assert(
-    fc.property(arbTermsFixture, (fixture) => {
-      const parsedTermsFixture = TermsFixtureSchema.parse(fixture);
-      Object.values(parsedTermsFixture.terms).forEach((arr) => {
+    fc.property(arbMappingTermsFixture, (fixture) => {
+      const parsedMappingTermsFixture =
+        MappingTermsFixtureSchema.parse(fixture);
+      Object.values(parsedMappingTermsFixture.terms).forEach((arr) => {
         expect(arr.every((s) => s === preprocessStr(s))).toBe(true);
       });
     }),
