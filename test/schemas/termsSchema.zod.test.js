@@ -1,5 +1,6 @@
 import fc from 'fast-check';
 import TermsFixtureSchema from '../../src/schemas/termsFixtureSchema.zod';
+import preprocessStr from '../../src/utils/preprocessing';
 
 const arbTermsFixture = fc
   .record({
@@ -7,7 +8,7 @@ const arbTermsFixture = fc
   })
   .chain(({ canonicalTerms }) =>
     fc.record({
-      slots: fc.string(),
+      slot: fc.string(),
       'enums-len': fc.nat({ max: canonicalTerms.length }),
       terms: fc.record({
         canonical: fc.constant(canonicalTerms),
@@ -21,7 +22,7 @@ const arbTermsFixture = fc
     })
   );
 
-test('Valid TermsFixture data', () => {
+test('Valid TermsFixture data structure', () => {
   fc.assert(
     fc.property(arbTermsFixture, (fixture) => {
       expect(() => TermsFixtureSchema.parse(fixture)).not.toThrow();
@@ -39,6 +40,19 @@ test('enums-len smaller than canonical', () => {
       fixture.terms.canonical = ['foo', 'bar'];
 
       expect(() => TermsFixtureSchema.parse(fixture)).toThrow();
+    }),
+    { verbose: 1 }
+  );
+});
+
+// Integration test
+test('TermsFixture data preprocessed', () => {
+  fc.assert(
+    fc.property(arbTermsFixture, (fixture) => {
+      const parsedTermsFixture = TermsFixtureSchema.parse(fixture);
+      Object.values(parsedTermsFixture.terms).forEach((arr) => {
+        expect(arr.every((s) => s === preprocessStr(s))).toBe(true);
+      });
     }),
     { verbose: 1 }
   );
