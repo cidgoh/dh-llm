@@ -1,4 +1,5 @@
 // TODO remove
+// TODO this will be where we expose the mapping fns, and test will be calling them
 // eslint-disable-next-line no-restricted-exports
 export { default as fuzzyMatch } from './mappings/fuzzyMatch';
 

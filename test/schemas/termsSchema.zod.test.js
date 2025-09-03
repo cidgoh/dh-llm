@@ -12,12 +12,12 @@ const arbTermsFixture = fc
       'enums-len': fc.integer({ min: canonicalTerms.length }),
       terms: fc.record({
         canonical: fc.constant(canonicalTerms),
-        'variant spellings, case, spacing': fc.array(fc.string()),
-        'synonyms and abbreviations': fc.array(fc.string()),
-        'human errors, typos, and phonetics': fc.array(fc.string()),
-        'semantically related': fc.array(fc.string()),
-        'null-like values': fc.array(fc.string()),
-        'invalid, unrelated, and junk': fc.array(fc.string()),
+        variantSpellingsCaseSpacing: fc.array(fc.string()),
+        synonymsAbbreviations: fc.array(fc.string()),
+        humanErrorsTyposPhonetics: fc.array(fc.string()),
+        semanticallyRelated: fc.array(fc.string()),
+        nullLikeValues: fc.array(fc.string()),
+        invalidUnrelatedJunk: fc.array(fc.string()),
       }),
     })
   );

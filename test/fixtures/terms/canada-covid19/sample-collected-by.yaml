@@ -8,34 +8,34 @@ terms:
     - Public Health Ontario (PHO)
     - National Microbiology Laboratory (NML)
     - Sunnybrook Health Sciences Centre
-  variant spellings, case, spacing:
+  variantSpellingsCaseSpacing:
     - alberta precision labs (apl)
     - BCCDC public health laboratory
     - Dynacare (brampton)
     - '  Public Health Ontario'
     - national microbiology laboratory
     - sunnybrook health sciences center
-  synonyms and abbreviations:
+  synonymsAbbreviations:
     - APL
     - PHO
     - NML
     - Sunnybrook
     - Dynacare Labs
     - Public Health Ont.
-  human errors, typos, and phonetics:
+  humanErrorsTyposPhonetics:
     - Albrta Precision Labs
     - Dynacrae
     - Pubic Health Ontario
     - National Micobiology Lab
     - Sunybroke Health Centre
     - Ontario Publich Health
-  semantically related:
+  semanticallyRelated:
     - Canadian public health lab
     - Hospital in Toronto
     - COVID testing lab in BC
     - Health agency in Ontario
     - Microbiology research facility
-  null-like values:
+  nullLikeValues:
     - Not Applicable
     - Missing
     - Not Collected
@@ -46,7 +46,7 @@ terms:
     - null
     - '-'
     - unknown
-  invalid, unrelated, and junk:
+  invalidUnrelatedJunk:
     - Dog
     - '123'
     - asdf

@@ -4,7 +4,7 @@ terms:
   canonical:
     - Prior infection
     - No prior infection
-  variant spellings, case, spacing:
+  variantSpellingsCaseSpacing:
     - prior infection
     - NoPriorInfection
     - no prior Infection
@@ -12,7 +12,7 @@ terms:
     - No_prior_infection
     - PRIOR INFECTION
     - noPriorInfection
-  synonyms and abbreviations:
+  synonymsAbbreviations:
     - Previously infected
     - Recovered from COVID
     - Had COVID before
@@ -21,26 +21,26 @@ terms:
     - COVID survivor
     - History of SARS-CoV-2
     - COVID-positive in past
-  human errors, typos, and phonetics:
+  humanErrorsTyposPhonetics:
     - Prior infecton
     - No prior infectoin
     - No prior infectoin reported
     - Previous covid infection
     - Prev. infection
     - Prioor infection
-  semantically related:
+  semanticallyRelated:
     - Tested positive previously
     - History of COVID-19
     - Evidence of past infection
     - COVID antibodies present
     - Confirmed previous case
-  null-like values:
+  nullLikeValues:
     - Not Applicable
     - Missing
     - Not Collected
     - Not Provided
     - Restricted Access
-  invalid, unrelated, and junk:
+  invalidUnrelatedJunk:
     - banana
     - unknown status
     - '42'

@@ -27,7 +27,7 @@ terms:
     - Inferior Nasal Turbinate [UBERON:0005922]
     - Nasopharynx (NP) [UBERON:0001728]
     - Oropharynx (OP) [UBERON:0001729]
-  variant spellings, case, spacing:
+  variantSpellingsCaseSpacing:
     - anus
     - Buccal Mucosa
     - DUODENUM
@@ -37,7 +37,7 @@ terms:
     - nasal cavity
     - nasopharynx (np)
     - oropharynx (OP)
-  synonyms and abbreviations:
+  synonymsAbbreviations:
     - mouth lining
     - gut
     - LRT
@@ -49,7 +49,7 @@ terms:
     - rear throat
     - intestinal tract
     - mucosal membrane
-  human errors, typos, and phonetics:
+  humanErrorsTyposPhonetics:
     - Anuz
     - Bucal mucsoa
     - Duodnem
@@ -68,7 +68,7 @@ terms:
     - Nasel cavity
     - Nasofarynx
     - Oropharinks
-  semantically related:
+  semanticallyRelated:
     - digestive tract
     - respiratory tract
     - throat
@@ -78,7 +78,7 @@ terms:
     - body surface
     - mouth
     - abdominal region
-  null-like values:
+  nullLikeValues:
     - Not Applicable
     - Missing
     - Not Collected
@@ -89,7 +89,7 @@ terms:
     - unknown
     - null
     - '–'
-  invalid, unrelated, and junk:
+  invalidUnrelatedJunk:
     - car
     - apple
     - '987654'

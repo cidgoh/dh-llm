@@ -8,35 +8,35 @@ terms:
     - Brazil
     - South Africa
     - China
-  variant spellings, case, spacing:
+  variantSpellingsCaseSpacing:
     - canada
     - INDIA
     - germany
     - Brazil
     - south  africa
     - china
-  synonyms and abbreviations:
+  synonymsAbbreviations:
     - CA
     - IN
     - GER
     - BR
     - RSA
     - CN
-  human errors, typos, and phonetics:
+  humanErrorsTyposPhonetics:
     - Cnada
     - Inda
     - Germony
     - Brazill
     - Sout Africa
     - Chnia
-  semantically related:
+  semanticallyRelated:
     - Maple country
     - Land of Gandhi
     - The Reich
     - Amazon nation
     - Mandela's homeland
     - Great Wall place
-  null-like values:
+  nullLikeValues:
     - Not Applicable
     - Missing
     - Not Collected
@@ -47,7 +47,7 @@ terms:
     - null
     - '-'
     - unknown
-  invalid, unrelated, and junk:
+  invalidUnrelatedJunk:
     - Dog
     - '123'
     - Earth

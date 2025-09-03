@@ -8,34 +8,34 @@ terms:
     - Retail environment [ENVO:01001448]
     - Broiler barn [ENVO:03501386]
     - Zoo [ENVO:00010625]
-  variant spellings, case, spacing:
+  variantSpellingsCaseSpacing:
     - hospital [envo:00002173]
     - Hospital[ENVO:00002173]
     - ' laboratory facility [ENVO:01001406]'
     - abattoir
     - 'Zoo[ ENVO:00010625]'
-  synonyms and abbreviations:
+  synonymsAbbreviations:
     - slaughterhouse
     - wet market
     - livestock barn
     - research lab
     - city hospital
     - grocery store
-  human errors, typos, and phonetics:
+  humanErrorsTyposPhonetics:
     - Hospitel
     - Laboratary facilty
     - Abatoir
     - Broler barn
     - Z0o
     - Retale enviroment
-  semantically related:
+  semanticallyRelated:
     - Place where animals are killed
     - Building used for scientific experiments
     - Healthcare facility
     - Store selling meat
     - Place with live animals for public viewing
     - Scientific testing location
-  null-like values:
+  nullLikeValues:
     - Not Applicable
     - Missing
     - Not Collected
@@ -46,7 +46,7 @@ terms:
     - null
     - '-'
     - unknown
-  invalid, unrelated, and junk:
+  invalidUnrelatedJunk:
     - Dog
     - '123'
     - asdf

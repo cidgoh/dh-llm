@@ -10,7 +10,7 @@ terms:
     - Field experiment [GENEPIO:0100550]
     - Survey study [GENEPIO:0100582]
     - Surveillance [GENEPIO:0100004]
-  variant spellings, case, spacing:
+  variantSpellingsCaseSpacing:
     - cluster/outbreak investigation
     - diagnostic Testing
     - environmental-testing
@@ -19,7 +19,7 @@ terms:
     - Field  experiment
     - survey study
     - surveillance [GENEPIO:0100004]
-  synonyms and abbreviations:
+  synonymsAbbreviations:
     - outbreak response
     - diagnosis
     - env monitoring
@@ -28,7 +28,7 @@ terms:
     - pilot experiment
     - sample survey
     - monitoring program
-  human errors, typos, and phonetics:
+  humanErrorsTyposPhonetics:
     - Cluser/outbreak investgation
     - Dianostic testng
     - environmnetal tesing
@@ -37,7 +37,7 @@ terms:
     - Filed experiment
     - survay study
     - survelance
-  semantically related:
+  semanticallyRelated:
     - Testing for disease
     - Environmental sampling
     - Scientific analysis
@@ -45,7 +45,7 @@ terms:
     - Public health monitoring
     - Medical research purpose
     - Trial recruitment
-  null-like values:
+  nullLikeValues:
     - Not Applicable
     - Missing
     - Not Collected
@@ -56,7 +56,7 @@ terms:
     - unknown
     - null
     - '–'
-  invalid, unrelated, and junk:
+  invalidUnrelatedJunk:
     - tree
     - '9999'
     - '???'
