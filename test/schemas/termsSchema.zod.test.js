@@ -35,7 +35,7 @@ test('enums-len smaller than canonical', () => {
   fc.assert(
     fc.property(arbTermsFixture, (fixture) => {
       // eslint-disable-next-line no-param-reassign
-      fixture['enums-len'] = '1';
+      fixture['enums-len'] = 1;
       // eslint-disable-next-line no-param-reassign
       fixture.terms.canonical = ['foo', 'bar'];
 
