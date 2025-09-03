@@ -9,7 +9,7 @@ const arbMappingTermsFixture = fc
   .chain(({ canonicalTerms }) =>
     fc.record({
       slot: fc.string(),
-      'enums-len': fc.integer({ min: canonicalTerms.length }),
+      enumsLen: fc.integer({ min: canonicalTerms.length }),
       terms: fc.record({
         canonical: fc.constant(canonicalTerms),
         variantSpellingsCaseSpacing: fc.array(fc.string()),
@@ -31,11 +31,11 @@ test('Valid MappingTermsFixture data structure', () => {
   );
 });
 
-test('enums-len smaller than canonical', () => {
+test('enumsLen smaller than canonical', () => {
   fc.assert(
     fc.property(arbMappingTermsFixture, (fixture) => {
       // eslint-disable-next-line no-param-reassign
-      fixture['enums-len'] = 1;
+      fixture.enumsLen = 1;
       // eslint-disable-next-line no-param-reassign
       fixture.terms.canonical = ['foo', 'bar'];
 

@@ -1,5 +1,5 @@
 slot: purpose_of_sampling
-enums-len: 8
+enumsLen: 8
 terms:
   canonical:
     - Cluster/Outbreak investigation [GENEPIO:0100001]

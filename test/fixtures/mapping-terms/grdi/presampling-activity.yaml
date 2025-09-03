@@ -1,5 +1,5 @@
 slot: presampling_activity
-enums-len: 21
+enumsLen: 21
 terms:
   canonical:
     - Addition of substances to food/water [GENEPIO:0100536]

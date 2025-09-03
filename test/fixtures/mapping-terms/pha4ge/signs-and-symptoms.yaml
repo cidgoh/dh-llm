@@ -1,5 +1,5 @@
 slot: signs_and_symptoms
-enums-len: 87
+enumsLen: 87
 terms:
   canonical:
     - Cough [HP:0012735]

@@ -1,5 +1,5 @@
 slot: environmental_site
-enums-len: 73
+enumsLen: 73
 terms:
   canonical:
     - Hospital [ENVO:00002173]

@@ -4,7 +4,7 @@ import preprocessStr from '../utils/preprocessing';
 /**
  * @typedef {object} MappingTermsFixture
  * @property {string} slot - Identifies the column in the DH template.
- * @property {number} enums-len - Number of menu items in the column
+ * @property {number} enumsLen - Number of menu items in the column
  *  identified by {@link slot}.
  * @property {object} terms - Collection of potential values a user could input
  *  into the column identified by {@link slot}.
@@ -26,7 +26,7 @@ import preprocessStr from '../utils/preprocessing';
 const MappingTermsFixtureSchema = z
   .strictObject({
     slot: z.string(),
-    'enums-len': z.int().nonnegative(),
+    enumsLen: z.int().nonnegative(),
     terms: z.object({
       canonical: z.array(z.string()),
       variantSpellingsCaseSpacing: z.array(z.string()),
@@ -37,7 +37,7 @@ const MappingTermsFixtureSchema = z
       invalidUnrelatedJunk: z.array(z.string()),
     }),
   })
-  .refine((data) => data['enums-len'] >= data.terms.canonical.length)
+  .refine((data) => data.enumsLen >= data.terms.canonical.length)
   .transform((data) => ({
     ...data,
     terms: Object.fromEntries(

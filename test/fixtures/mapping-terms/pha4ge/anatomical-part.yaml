@@ -1,5 +1,5 @@
 slot: anatomical_part
-enums-len: 25
+enumsLen: 25
 terms:
   canonical:
     - Anus [UBERON:0001245]

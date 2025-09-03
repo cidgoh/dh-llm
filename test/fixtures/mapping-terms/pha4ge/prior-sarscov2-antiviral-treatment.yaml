@@ -1,5 +1,5 @@
 slot: prior_sarscov2_antiviral_treatment
-enums-len: 2
+enumsLen: 2
 terms:
   canonical:
     - Prior infection
