@@ -9,7 +9,7 @@ const arbTermsFixture = fc
   .chain(({ canonicalTerms }) =>
     fc.record({
       slot: fc.string(),
-      'enums-len': fc.nat({ max: canonicalTerms.length }),
+      'enums-len': fc.integer({ min: canonicalTerms.length }),
       terms: fc.record({
         canonical: fc.constant(canonicalTerms),
         'variant spellings, case, spacing': fc.array(fc.string()),
