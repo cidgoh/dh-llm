@@ -16,7 +16,7 @@ const arbDHSchemaSchemaFixture = fc
         fc.record({
           any_of: fc.array(
             fc.record({
-              range: fc.constantFrom(...Reflect.ownKeys(enums)),
+              range: fc.constantFrom(...Object.keys(enums)),
             })
           ),
         })
