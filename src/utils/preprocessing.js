@@ -146,9 +146,7 @@ export function punctuationToSpace(str) {
  * @param {string} str - Input string.
  * @returns {string} String with normalized whitespace.
  */
-export function normalizeWhitespace(str) {
-  return str.trim().replace(/\s+/g, ' ');
-}
+export const normalizeWhitespace = (str) => str.trim().replace(/\s+/g, ' ');
 
 /**
  * Removes stop words from a string.
@@ -156,12 +154,11 @@ export function normalizeWhitespace(str) {
  * @param {string} str - Input string.
  * @returns {string} String with all stop words removed.
  */
-export function removeStopWords(str) {
-  return str
+export const removeStopWords = (str) =>
+  str
     .split(/\s+/)
     .filter((word) => !nltkStopWordsSet.has(word))
     .join(' ');
-}
 
 /**
  * Preprocess a string:
@@ -172,12 +169,12 @@ export function removeStopWords(str) {
  * @param {string} str - String to preprocess.
  * @returns {string} Preprocessed {@link str}
  */
-export default function preprocessStr(str) {
-  // TODO call built-in js lowercase fn
-  // TODO call to fns
+const preprocessStr = (str) => {
   let preprocessedStr = str.toLowerCase();
   preprocessedStr = punctuationToSpace(preprocessedStr);
   preprocessedStr = normalizeWhitespace(preprocessedStr);
   preprocessedStr = removeStopWords(preprocessedStr);
   return preprocessedStr;
-}
+};
+
+export default preprocessStr;
