@@ -1,0 +1,32 @@
+import fc from 'fast-check';
+import { jest } from '@jest/globals';
+import yaml from 'js-yaml';
+import arbDHSchemaSchemaFixture from '../schemas/dhSchemaSchema.zod.test';
+import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
+
+jest.unstable_mockModule('fs', () => ({
+  readFileSync: jest.fn(),
+}));
+const { readFileSync } = await import('fs');
+
+test('Invalid path', () => {
+  expect(() =>
+    parseDHSchemaYaml('/this/path/definitely/does/not/exist.yaml')
+  ).toThrow('Invalid path');
+});
+
+test('Invalid DHSchema yaml', () => {
+  readFileSync.mockReturnValue(yaml.dump('valid yaml but no dh-schema'));
+  expect(() => parseDHSchemaYaml('path not parsed due to mocking')).toThrow();
+});
+
+test('Valid DHSchema yaml', () => {
+  fc.assert(
+    fc.property(arbDHSchemaSchemaFixture, (fixture) => {
+      readFileSync.mockImplementation(() => yaml.dump(fixture));
+      expect(() =>
+        parseDHSchemaYaml('path not parsed due to mocking')
+      ).not.toThrow();
+    })
+  );
+});
