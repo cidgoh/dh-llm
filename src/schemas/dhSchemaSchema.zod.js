@@ -1,13 +1,5 @@
 import { z } from 'zod';
 
-/**
- * @typedef {object} DHSchema
- * @property {{[key: string]: { any_of: { range: string }[] }}} slots - Mapping
- *  of slot names to their definitions. We currently only consider slots with
- *  menus. Range values should exist as top level keys in enums.
- * @property {{[key: string]: { permissible_values: string[] }}} enums - Mapping
- *  of enum names to their permissible values.
- */
 const DHSchemaSchema = z
   .object({
     slots: z.record(
