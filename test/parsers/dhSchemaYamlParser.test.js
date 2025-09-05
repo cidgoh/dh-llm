@@ -1,3 +1,4 @@
+import path from 'path';
 import fc from 'fast-check';
 import { jest } from '@jest/globals';
 import yaml from 'js-yaml';
@@ -29,4 +30,12 @@ test('Valid DHSchema yaml', () => {
       ).not.toThrow();
     })
   );
+});
+
+test('Valid DHSchema fixture', () => {
+  expect(() =>
+    parseDHSchemaYaml(
+      path.resolve('test/fixtures/dh-schemas/canada-covid19.yaml')
+    )
+  ).not.toThrow();
 });
