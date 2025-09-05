@@ -7,27 +7,17 @@ import Types from '../types';
  * @returns {Types.PermissibleVals} Permissible values for slots with
  *  ranges pointing to enums.
  */
-const parsePermissibleVals = (dhSchema) => {
-  const result = {};
-
-  Object.entries(dhSchema.slots).forEach(([slotName, slotDef]) => {
-    if (!slotDef.any_of) return;
-
-    const slotValues = [];
-
-    slotDef.any_of.forEach(({ range }) => {
-      if (!Object.prototype.hasOwnProperty.call(dhSchema.enums, range)) return;
-
-      const enumDef = dhSchema.enums[range];
-      slotValues.push(...Object.keys(enumDef.permissible_values));
-    });
-
-    if (slotValues.length > 0) {
-      result[slotName] = slotValues;
-    }
-  });
-
-  return result;
-};
+const parsePermissibleVals = (dhSchema) =>
+  Object.fromEntries(
+    Object.entries(dhSchema.slots)
+      .map(([slotName, { any_of: anyOf }]) => {
+        const vals =
+          anyOf?.flatMap(({ range }) =>
+            Object.keys(dhSchema.enums?.[range]?.permissible_values || [])
+          ) || [];
+        return [slotName, vals];
+      })
+      .filter(([, vals]) => vals.length)
+  );
 
 export default parsePermissibleVals;
