@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import fc from 'fast-check';
 import { jest } from '@jest/globals';
@@ -5,10 +6,9 @@ import yaml from 'js-yaml';
 import arbDHSchemaSchemaFixture from '../schemas/dhSchemaSchema.zod.test';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
 
-jest.unstable_mockModule('fs', () => ({
-  readFileSync: jest.fn(),
-}));
-const { readFileSync } = await import('fs');
+afterEach(() => {
+  jest.restoreAllMocks();
+});
 
 test('Invalid path', () => {
   expect(() =>
@@ -17,14 +17,19 @@ test('Invalid path', () => {
 });
 
 test('Invalid DHSchema yaml', () => {
-  readFileSync.mockReturnValue(yaml.dump('valid yaml but no dh-schema'));
+  jest
+    .spyOn(fs, 'existsSync')
+    .mockReturnValue(yaml.dump('valid yaml but no dh-schema'));
   expect(() => parseDHSchemaYaml('path not parsed due to mocking')).toThrow();
 });
 
 test('Valid DHSchema yaml', () => {
   fc.assert(
     fc.property(arbDHSchemaSchemaFixture, (fixture) => {
-      readFileSync.mockImplementation(() => yaml.dump(fixture));
+      jest
+        .spyOn(fs, 'readFileSync')
+        .mockImplementation(() => yaml.dump(fixture));
+      jest.spyOn(fs, 'existsSync').mockReturnValue(true);
       expect(() =>
         parseDHSchemaYaml('path not parsed due to mocking')
       ).not.toThrow();
