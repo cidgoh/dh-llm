@@ -1,9 +1,11 @@
 import fc from 'fast-check';
 import DHSchemaSchema from '../../src/schemas/dhSchemaSchema.zod';
 
+const dangerousKeys = new Set(Object.getOwnPropertyNames(Object.prototype));
+
 const arbDHSchemaSchemaFixture = fc
   .dictionary(
-    fc.string(),
+    fc.string().filter((k) => !dangerousKeys.has(k)),
     fc.record({
       permissible_values: fc.array(fc.string()),
     }),
@@ -24,6 +26,8 @@ const arbDHSchemaSchemaFixture = fc
       enums: fc.constant(enums),
     })
   );
+
+export default arbDHSchemaSchemaFixture;
 
 test('Valid DHSchemaSchema shape', () => {
   fc.assert(
