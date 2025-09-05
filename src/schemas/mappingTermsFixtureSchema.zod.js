@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import preprocessStr from '../utils/preprocessing';
+import { preprocessStr } from '../utils/preprocessing';
 
 /**
  * @typedef {object} MappingTermsFixture

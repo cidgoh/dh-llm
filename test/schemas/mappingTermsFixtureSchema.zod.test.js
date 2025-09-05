@@ -1,6 +1,6 @@
 import fc from 'fast-check';
 import MappingTermsFixtureSchema from '../../src/schemas/mappingTermsFixtureSchema.zod';
-import preprocessStr from '../../src/utils/preprocessing';
+import { preprocessStr } from '../../src/utils/preprocessing';
 
 const arbMappingTermsFixture = fc
   .record({
