@@ -1,10 +1,35 @@
 /**
  * @typedef {object} DHSchema
- * @property {{[key: string]: { any_of: { range: string }[] }}} slots - Mapping
- *  of slot names to their definitions. We currently only consider slots with
- *  menus. Range values should exist as top level keys in enums.
- * @property {{[key: string]: { permissible_values: string[] }}} enums - Mapping
- *  of enum names to their permissible values.
+ * @property {{[key: string]: {
+ *   any_of?: {range: string}[]
+ * }}} slots - Mapping of slot names to their definitions. Each slot may specify
+ *   an `any_of` array of `range` objects, where each `range` string should
+ *   match to some type ultimately referenced by DataHarmonizer.
+ * @property {{[key: string]: {
+ *   permissible_values: {[key: string]: any}
+ * }}} enums - Mapping of enum names to their definitions. Each enum contains a
+ *   `permissible_values` object, where keys are value identifiers and values
+ *   can be of any type.
+ * @example
+ * // One slot and one enum from pha4ge
+ * {
+ *   'slots': {
+ *     'prior_sarscov2_infection': {
+ *       'any_of': [
+ *         { 'range': 'PriorSarsCov2InfectionMenu' },
+ *         { 'range': 'NullValueMenu' },
+ *       ]
+ *     }
+ *   },
+ *   'enums': {
+ *     'PriorSarsCov2InfectionMenu': {
+ *       'permissible_values': {
+ *         'Prior infection [GENEPIO:0100234]': 'foo'
+ *         'No prior infection [GENEPIO:0100236]': 'bar'
+ *       }
+ *     }
+ *   }
+ * }
  */
 
 /**
@@ -30,6 +55,29 @@
  *  clearly invalid, unrelated, or irrelevant.
  */
 
+/**
+ * Maps each slot name (whose range points to an enum in {@link DHSchema.enums})
+ * to the array of strings defined in that enum’s permissible_values.
+ * @typedef {{[key: string]: string[] }} PermissibleVals
+ * @example
+ * // Extracted from the DHSchema example:
+ * {
+ *   'prior_sarscov2_antiviral_treatment': [
+ *    'Prior infection [GENEPIO:0100234]',
+ *    'No prior infection [GENEPIO:0100236]'
+ *   ]
+ * }
+ */
+
 const Types = {};
+
+/** @type {DHSchema} */
+Types.DHSchema = null;
+
+/** @type {MappingTermsFixture} */
+Types.MappingTermsFixture = null;
+
+/** @type {PermissibleVals} */
+Types.PermissibleVals = null;
 
 export default Types;
