@@ -2,7 +2,7 @@ import Types from '../types';
 
 /**
  * Generates a map of permissible values for any slots whose any_of ranges point
- * to enum properties.
+ * to enum properties with at least one permissible value.
  * @param {Types.DHSchema} dhSchema - DHSchema object.
  * @returns {Types.PermissibleVals} Permissible values for slots with
  *  ranges pointing to enums.

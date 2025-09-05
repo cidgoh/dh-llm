@@ -56,8 +56,9 @@
  */
 
 /**
- * Maps each slot name (whose range points to an enum in {@link DHSchema.enums})
- * to the array of strings defined in that enum’s permissible_values.
+ * Creates a mapping from slot names to the permissible values defined in their
+ * associated enums. Only includes slots whose `range` refers to an enum in
+ * {@link DHSchema.enums} that contains at least one permissible value.
  * @typedef {{[key: string]: string[] }} PermissibleVals
  * @example
  * // Extracted from the DHSchema example:
