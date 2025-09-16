@@ -33,14 +33,13 @@
  */
 
 /**
- * @typedef {object} MappingTermsFixture
- * @property {string} slot - Identifies the column in the DH template.
- * @property {number} enumsLen - Number of menu items in the column
- *  identified by {@link slot}.
+ * @typedef {object} MappingTerms
+ * @property {string} slot - Identifies a column in a DH schema.
+ * @property {number} path - Path to the DH schema yaml file.
  * @property {object} terms - Collection of potential values a user could input
  *  into the column identified by {@link slot}.
  * @property {string[]} terms.canonical - Terms that are direct matches to a
- *  subset of the menu items for {@link slot}.
+ *  subset of the menu items for {@link slot}, or other valid values.
  * @property {string[]} terms.variantSpellingsCaseSpacing - Variations
  *  in spelling, capitalization, or spacing that reference canonical terms.
  * @property {string[]} terms.synonymsAbbreviations - Common synonyms or
@@ -75,8 +74,8 @@ const Types = {};
 /** @type {DHSchema} */
 Types.DHSchema = null;
 
-/** @type {MappingTermsFixture} */
-Types.MappingTermsFixture = null;
+/** @type {MappingTerms} */
+Types.MappingTerms = null;
 
 /** @type {PermissibleVals} */
 Types.PermissibleVals = null;
