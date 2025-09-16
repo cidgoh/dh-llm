@@ -1,5 +1,5 @@
 import fc from 'fast-check';
-import MappingTermsFixtureSchema from '../../src/schemas/mappingTermsFixtureSchema.zod';
+import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
 import { preprocessStr } from '../../src/utils/preprocessing';
 
 const arbMappingTermsFixture = fc
@@ -25,7 +25,7 @@ const arbMappingTermsFixture = fc
 test('Valid MappingTermsFixture data structure', () => {
   fc.assert(
     fc.property(arbMappingTermsFixture, (fixture) => {
-      expect(() => MappingTermsFixtureSchema.parse(fixture)).not.toThrow();
+      expect(() => MappingTermsSchema.parse(fixture)).not.toThrow();
     }),
     { verbose: 1 }
   );
@@ -39,7 +39,7 @@ test('enumsLen smaller than canonical', () => {
       // eslint-disable-next-line no-param-reassign
       fixture.terms.canonical = ['foo', 'bar'];
 
-      expect(() => MappingTermsFixtureSchema.parse(fixture)).toThrow();
+      expect(() => MappingTermsSchema.parse(fixture)).toThrow();
     }),
     { verbose: 1 }
   );
@@ -49,8 +49,7 @@ test('enumsLen smaller than canonical', () => {
 test('MappingTermsFixture data preprocessed', () => {
   fc.assert(
     fc.property(arbMappingTermsFixture, (fixture) => {
-      const parsedMappingTermsFixture =
-        MappingTermsFixtureSchema.parse(fixture);
+      const parsedMappingTermsFixture = MappingTermsSchema.parse(fixture);
       Object.values(parsedMappingTermsFixture.terms).forEach((arr) => {
         expect(arr.every((s) => s === preprocessStr(s))).toBe(true);
       });

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { preprocessStr } from '../utils/preprocessing';
 
-const MappingTermsFixtureSchema = z
+const MappingTermsSchema = z
   .strictObject({
     slot: z.string(),
     enumsLen: z.int().nonnegative(),
@@ -26,4 +26,4 @@ const MappingTermsFixtureSchema = z
     ),
   }));
 
-export default MappingTermsFixtureSchema;
+export default MappingTermsSchema;
