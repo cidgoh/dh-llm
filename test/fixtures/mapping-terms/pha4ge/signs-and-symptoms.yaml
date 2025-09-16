@@ -1,5 +1,4 @@
 slot: signs_and_symptoms
-enumsLen: 87
 path: ../../dh-schemas/pha4ge.yaml
 terms:
   canonical:

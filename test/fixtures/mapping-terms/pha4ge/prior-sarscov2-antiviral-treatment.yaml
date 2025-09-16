@@ -1,5 +1,4 @@
 slot: prior_sarscov2_antiviral_treatment
-enumsLen: 2
 path: ../../dh-schemas/pha4ge.yaml
 terms:
   canonical:

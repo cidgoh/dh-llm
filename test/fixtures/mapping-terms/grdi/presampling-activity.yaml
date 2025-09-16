@@ -1,5 +1,4 @@
 slot: presampling_activity
-enumsLen: 21
 path: ../../dh-schemas/grdi.yaml
 terms:
   canonical:

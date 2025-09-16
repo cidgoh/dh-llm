@@ -1,5 +1,4 @@
 slot: geo_loc_name_country
-enumsLen: 271
 path: ../../dh-schemas/canada-covid19.yaml
 terms:
   canonical:
@@ -45,7 +44,7 @@ terms:
     - Restricted Access
     - ''
     - N/A
-    - null
+    - 'null'
     - '-'
     - unknown
   invalidUnrelatedJunk:

@@ -1,5 +1,4 @@
 slot: purpose_of_sampling
-enumsLen: 8
 path: ../../dh-schemas/grdi.yaml
 terms:
   canonical:
