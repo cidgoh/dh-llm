@@ -6,6 +6,6 @@ export default class MappingTermsResolver {
     // TODO normalize terms
     // TODO cross-file validation
   }
-  // TODO direct letter-for-letter map (to get non-fuzzy logic down)
+  // TODO normalized exact matching (to get non-fuzzy logic down)
   // TODO fuzzy map
 }
