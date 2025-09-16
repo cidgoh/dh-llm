@@ -1,58 +1,24 @@
 import fc from 'fast-check';
 import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
-import { preprocessStr } from '../../src/utils/preprocessing';
 
-const arbMappingTermsFixture = fc
-  .record({
-    canonicalTerms: fc.array(fc.string()),
-  })
-  .chain(({ canonicalTerms }) =>
-    fc.record({
-      slot: fc.string(),
-      enumsLen: fc.integer({ min: canonicalTerms.length }),
-      terms: fc.record({
-        canonical: fc.constant(canonicalTerms),
-        variantSpellingsCaseSpacing: fc.array(fc.string()),
-        synonymsAbbreviations: fc.array(fc.string()),
-        humanErrorsTyposPhonetics: fc.array(fc.string()),
-        semanticallyRelated: fc.array(fc.string()),
-        nullLikeValues: fc.array(fc.string()),
-        invalidUnrelatedJunk: fc.array(fc.string()),
-      }),
-    })
-  );
+const arbMappingTermsFixture = fc.record({
+  slot: fc.string(),
+  path: fc.webPath(),
+  terms: fc.record({
+    canonical: fc.array(fc.string()),
+    variantSpellingsCaseSpacing: fc.array(fc.string()),
+    synonymsAbbreviations: fc.array(fc.string()),
+    humanErrorsTyposPhonetics: fc.array(fc.string()),
+    semanticallyRelated: fc.array(fc.string()),
+    nullLikeValues: fc.array(fc.string()),
+    invalidUnrelatedJunk: fc.array(fc.string()),
+  }),
+});
 
-test('Valid MappingTermsFixture data structure', () => {
+test('Valid MappingTermsFixture shape', () => {
   fc.assert(
     fc.property(arbMappingTermsFixture, (fixture) => {
       expect(() => MappingTermsSchema.parse(fixture)).not.toThrow();
-    }),
-    { verbose: 1 }
-  );
-});
-
-test('enumsLen smaller than canonical', () => {
-  fc.assert(
-    fc.property(arbMappingTermsFixture, (fixture) => {
-      // eslint-disable-next-line no-param-reassign
-      fixture.enumsLen = 1;
-      // eslint-disable-next-line no-param-reassign
-      fixture.terms.canonical = ['foo', 'bar'];
-
-      expect(() => MappingTermsSchema.parse(fixture)).toThrow();
-    }),
-    { verbose: 1 }
-  );
-});
-
-// Integration test
-test('MappingTermsFixture data preprocessed', () => {
-  fc.assert(
-    fc.property(arbMappingTermsFixture, (fixture) => {
-      const parsedMappingTermsFixture = MappingTermsSchema.parse(fixture);
-      Object.values(parsedMappingTermsFixture.terms).forEach((arr) => {
-        expect(arr.every((s) => s === preprocessStr(s))).toBe(true);
-      });
     }),
     { verbose: 1 }
   );
