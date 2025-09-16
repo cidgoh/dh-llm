@@ -1,0 +1,22 @@
+import fs from 'fs';
+import yaml from 'js-yaml';
+import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
+import Types from '../types';
+
+/**
+ * Parses a YAML file into a MappingTerms object.
+ * @param {string} path - Filesystem path to the YAML file containing a
+ *  MappingTerms fixture.
+ * @returns {Types.MappingTerms} The parsed MappingTerms object.
+ * @throws {Error} If the file path does not exist or the YAML is invalid.
+ */
+const parseMappingTermsSchemaYaml = (path) => {
+  if (!fs.existsSync(path)) {
+    throw new Error('Invalid path');
+  }
+  const fileContentsStr = fs.readFileSync(path, 'utf8');
+  const parsedYamlObj = yaml.load(fileContentsStr);
+  return MappingTermsSchema.parse(parsedYamlObj);
+};
+
+export default parseMappingTermsSchemaYaml;

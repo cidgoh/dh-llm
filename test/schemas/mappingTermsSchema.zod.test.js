@@ -15,6 +15,8 @@ const arbMappingTermsFixture = fc.record({
   }),
 });
 
+export default arbMappingTermsFixture;
+
 test('Valid MappingTermsFixture shape', () => {
   fc.assert(
     fc.property(arbMappingTermsFixture, (fixture) => {
