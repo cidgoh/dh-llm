@@ -1,5 +1,6 @@
 slot: organism
 enumsLen: 3
+path: ../../dh-schemas/canada-covid19.yaml
 terms:
   canonical:
     - Severe acute respiratory syndrome coronavirus 2

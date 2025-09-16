@@ -1,5 +1,6 @@
 slot: sample_collected_by
 enumsLen: 36
+path: ../../dh-schemas/canada-covid19.yaml
 terms:
   canonical:
     - Alberta Precision Labs (APL)

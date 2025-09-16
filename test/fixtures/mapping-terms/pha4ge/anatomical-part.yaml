@@ -1,5 +1,6 @@
 slot: anatomical_part
 enumsLen: 25
+path: ../../dh-schemas/pha4ge.yaml
 terms:
   canonical:
     - Anus [UBERON:0001245]

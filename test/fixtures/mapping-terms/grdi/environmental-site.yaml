@@ -1,5 +1,6 @@
 slot: environmental_site
 enumsLen: 73
+path: ../../dh-schemas/grdi.yaml
 terms:
   canonical:
     - Hospital [ENVO:00002173]
