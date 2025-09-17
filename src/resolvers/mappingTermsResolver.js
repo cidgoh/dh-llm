@@ -1,9 +1,18 @@
 import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
+import { preprocessStr } from '../utils/preprocessing';
 
 export default class MappingTermsResolver {
   constructor(mappingTerms) {
-    this.mappingTerms = MappingTermsSchema.parse(mappingTerms);
-    // TODO normalize terms
+    const parsed = MappingTermsSchema.parse(mappingTerms);
+    this.mappingTerms = {
+      ...parsed,
+      terms: Object.fromEntries(
+        Object.entries(parsed.terms).map(([key, arr]) => [
+          key,
+          arr.map(preprocessStr),
+        ])
+      ),
+    };
     // TODO cross-file validation
     // TODO also for permissible vals property
   }
