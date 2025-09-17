@@ -1,5 +1,4 @@
 import fc from 'fast-check';
-import { jest } from '@jest/globals';
 import arbDHSchemaSchemaFixture from '../schemas/dhSchemaSchema.zod.test';
 import arbMappingTermsFixture from '../schemas/mappingTermsSchema.zod.test';
 import MappingTermsResolver from '../../src/resolvers/mappingTermsResolver';
@@ -66,6 +65,5 @@ describe('MappingTermsResolverConstructor', () => {
       slot1: ['X', 'Y'],
       slot2: ['A', 'B'],
     });
-    jest.unstable_unmockModule('../../src/parsers/dhSchemaYamlParser');
   });
 });
