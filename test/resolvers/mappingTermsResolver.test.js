@@ -30,3 +30,5 @@ describe('MappingTermsResolverConstructor', () => {
     }).not.toThrow();
   });
 });
+
+// TODO we will need permissibleVals attribute with similar tests
