@@ -3,7 +3,6 @@ import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
 
 const arbMappingTermsFixture = fc.record({
   slot: fc.string(),
-  path: fc.webPath(),
   terms: fc.record({
     canonical: fc.array(fc.string()),
     variantSpellingsCaseSpacing: fc.array(fc.string()),

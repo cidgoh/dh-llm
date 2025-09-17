@@ -1,5 +1,4 @@
 slot: presampling_activity
-path: ../../dh-schemas/grdi.yaml
 terms:
   canonical:
     - Addition of substances to food/water [GENEPIO:0100536]

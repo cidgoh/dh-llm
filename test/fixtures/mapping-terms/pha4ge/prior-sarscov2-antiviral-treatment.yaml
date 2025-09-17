@@ -1,5 +1,4 @@
 slot: prior_sarscov2_antiviral_treatment
-path: ../../dh-schemas/pha4ge.yaml
 terms:
   canonical:
     - Prior infection

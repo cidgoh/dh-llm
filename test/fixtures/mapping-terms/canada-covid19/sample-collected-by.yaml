@@ -1,5 +1,4 @@
 slot: sample_collected_by
-path: ../../dh-schemas/canada-covid19.yaml
 terms:
   canonical:
     - Alberta Precision Labs (APL)

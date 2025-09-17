@@ -1,5 +1,4 @@
 slot: signs_and_symptoms
-path: ../../dh-schemas/pha4ge.yaml
 terms:
   canonical:
     - Cough [HP:0012735]

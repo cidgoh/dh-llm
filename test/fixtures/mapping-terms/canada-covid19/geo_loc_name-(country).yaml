@@ -1,5 +1,4 @@
 slot: geo_loc_name_country
-path: ../../dh-schemas/canada-covid19.yaml
 terms:
   canonical:
     - Canada

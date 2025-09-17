@@ -1,5 +1,4 @@
 slot: environmental_site
-path: ../../dh-schemas/grdi.yaml
 terms:
   canonical:
     - Hospital [ENVO:00002173]

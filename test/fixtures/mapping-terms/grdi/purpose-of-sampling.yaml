@@ -1,5 +1,4 @@
 slot: purpose_of_sampling
-path: ../../dh-schemas/grdi.yaml
 terms:
   canonical:
     - Cluster/Outbreak investigation [GENEPIO:0100001]
