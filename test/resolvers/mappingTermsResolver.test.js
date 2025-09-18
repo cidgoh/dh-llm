@@ -1,5 +1,5 @@
 import fc from 'fast-check';
-import arbDHSchemaSchemaFixture from '../schemas/dhSchemaSchema.zod.test';
+import arbDHSchemaFixture from '../schemas/dhSchemaSchema.zod.test';
 import arbMappingTermsFixture from '../schemas/mappingTermsSchema.zod.test';
 import MappingTermsResolver from '../../src/resolvers/mappingTermsResolver';
 import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
@@ -14,14 +14,35 @@ const actualMappingTermsFixture = parseMappingTermsSchemaYaml(
   'test/fixtures/mapping-terms/canada-covid19/organism.yaml'
 );
 
+// We need to generate arbitrary slot-linked MappingTerms and DHSchema fixtures
+const arbLinkedFixtures = fc.string().chain((slotName) => {
+  const dhSchemaWithSlot = arbDHSchemaFixture.map((dhSchema) => {
+    // eslint-disable-next-line no-param-reassign
+    dhSchema.slots[slotName] = {
+      any_of: [{ range: `${slotName}Enum` }],
+    };
+    // dhSchema.enums = dhSchema.enums || {};
+    // eslint-disable-next-line no-param-reassign
+    dhSchema.enums[`${slotName}Enum`] = {
+      permissible_values: { foo: {}, bar: {} },
+    };
+    return dhSchema;
+  });
+  const mappingTermsWithSlot = arbMappingTermsFixture.map((mappingTerms) => {
+    // eslint-disable-next-line no-param-reassign
+    mappingTerms.slot = slotName;
+    return mappingTerms;
+  });
+  return fc.tuple(mappingTermsWithSlot, dhSchemaWithSlot);
+});
+
 describe('MappingTermsResolverConstructor', () => {
   // Ensure shape has not distorted after processing in constructor
   test('Arbitrary fixture instance mappingTerms has valid shape', () => {
     fc.assert(
       fc.property(
-        arbMappingTermsFixture,
-        arbDHSchemaSchemaFixture,
-        (mappingTermsFixture, dhSchemaFixture) => {
+        arbLinkedFixtures,
+        ([mappingTermsFixture, dhSchemaFixture]) => {
           const instance = new MappingTermsResolver(
             mappingTermsFixture,
             dhSchemaFixture
@@ -57,13 +78,56 @@ describe('MappingTermsResolverConstructor', () => {
         Enum2: { permissible_values: { A: {}, B: {} } },
       },
     };
+    const someMappingTermsFixture = {
+      ...actualMappingTermsFixture,
+      slot: 'slot1',
+    };
     const instance = new MappingTermsResolver(
-      actualMappingTermsFixture,
+      someMappingTermsFixture,
       someDHSchema
     );
     expect(instance.permissibleVals).toEqual({
       slot1: ['X', 'Y'],
       slot2: ['A', 'B'],
     });
+  });
+
+  test('Constructor does not throw if mappingTerms slot in permissibleVals', () => {
+    fc.assert(
+      fc.property(
+        arbLinkedFixtures,
+        ([mappingTermsFixture, dhSchemaFixture]) => {
+          const instance = new MappingTermsResolver(
+            mappingTermsFixture,
+            dhSchemaFixture
+          );
+          expect(instance.permissibleVals).toHaveProperty([
+            instance.mappingTerms.slot,
+          ]);
+        }
+      ),
+      { verbose: 1 }
+    );
+  });
+
+  test('Constructor throws if mappingTerms slot not in permissibleVals', () => {
+    fc.assert(
+      fc.property(
+        arbLinkedFixtures,
+        ([mappingTermsFixture, dhSchemaFixture]) => {
+          const someMappingTermsFixture = {
+            ...mappingTermsFixture,
+            slot: `${mappingTermsFixture.slot}_missing`,
+          };
+          expect(
+            () =>
+              new MappingTermsResolver(someMappingTermsFixture, dhSchemaFixture)
+          ).toThrow(
+            `Slot "${someMappingTermsFixture.slot}" does not have an any_of pointing to enums in schema`
+          );
+        }
+      ),
+      { verbose: 1 }
+    );
   });
 });
