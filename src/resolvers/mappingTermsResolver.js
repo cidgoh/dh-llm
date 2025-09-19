@@ -11,7 +11,8 @@ export default class MappingTermsResolver {
       );
     }
   }
-  // TODO getSlotValues method which returns permissibleVals for that slot
+
+  getSlotPermissibleValues = () => this.permissibleVals[this.mappingTerms.slot];
   // TODO mapping fn, calls getSlotValues, preprocessStr on things, then a mapping helper fn
   //      this mapping helper fn can be fuzzyMatch, etc.
   // TODO helper fns can accept single term or terms; class map method takes terms, but we will have batchWrapper fn that you can wrap around single term helper fns to map it across terms

@@ -67,7 +67,7 @@ describe('MappingTermsResolverConstructor', () => {
     }).not.toThrow();
   });
 
-  test('Constructor sets permissibleVals correctly', async () => {
+  test('Constructor sets permissibleVals correctly', () => {
     const someDHSchema = {
       slots: {
         slot1: { any_of: [{ range: 'Enum1' }] },
@@ -130,4 +130,24 @@ describe('MappingTermsResolverConstructor', () => {
       { verbose: 1 }
     );
   });
+});
+
+test('getSlotPermissibleValues retrieves correct permissible values', () => {
+  const someDHSchema = {
+    slots: {
+      foo: { any_of: [{ range: 'bar' }] },
+    },
+    enums: {
+      bar: { permissible_values: { ham: {}, spam: {}, eggs: {} } },
+    },
+  };
+  const someMappingTermsFixture = {
+    ...actualMappingTermsFixture,
+    slot: 'foo',
+  };
+  const instance = new MappingTermsResolver(
+    someMappingTermsFixture,
+    someDHSchema
+  );
+  expect(instance.getSlotPermissibleValues()).toEqual(['ham', 'spam', 'eggs']);
 });
