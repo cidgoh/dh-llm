@@ -16,23 +16,27 @@ const actualMappingTermsFixture = parseMappingTermsSchemaYaml(
 
 // We need to generate arbitrary slot-linked MappingTerms and DHSchema fixtures
 const arbLinkedFixtures = fc.string().chain((slotName) => {
-  const dhSchemaWithSlot = arbDHSchemaFixture.map((dhSchema) => {
-    // eslint-disable-next-line no-param-reassign
-    dhSchema.slots[slotName] = {
-      any_of: [{ range: `${slotName}Enum` }],
-    };
-    // dhSchema.enums = dhSchema.enums || {};
-    // eslint-disable-next-line no-param-reassign
-    dhSchema.enums[`${slotName}Enum`] = {
-      permissible_values: { foo: {}, bar: {} },
-    };
-    return dhSchema;
-  });
-  const mappingTermsWithSlot = arbMappingTermsFixture.map((mappingTerms) => {
-    // eslint-disable-next-line no-param-reassign
-    mappingTerms.slot = slotName;
-    return mappingTerms;
-  });
+  const dhSchemaWithSlot = arbDHSchemaFixture.map((dhSchema) => ({
+    ...dhSchema,
+    slots: {
+      ...dhSchema.slots,
+      [slotName]: {
+        any_of: [{ range: `${slotName}Enum` }],
+      },
+    },
+    enums: {
+      ...dhSchema.enums,
+      [`${slotName}Enum`]: {
+        permissible_values: { foo: {}, bar: {} },
+      },
+    },
+  }));
+
+  const mappingTermsWithSlot = arbMappingTermsFixture.map((mappingTerms) => ({
+    ...mappingTerms,
+    slot: slotName,
+  }));
+
   return fc.tuple(mappingTermsWithSlot, dhSchemaWithSlot);
 });
 
