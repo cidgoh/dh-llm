@@ -169,7 +169,7 @@ export const removeStopWords = (str) =>
  * @param {string} str - String to preprocess.
  * @returns {string} Preprocessed {@link str}
  */
-export const preprocessStr = (str) =>
+const preprocessStr = (str) =>
   removeStopWords(normalizeWhitespace(punctuationToSpace(str.toLowerCase())));
 
 export default preprocessStr;
