@@ -1,4 +1,5 @@
 import fc from 'fast-check';
+import { jest } from '@jest/globals';
 import arbDHSchemaFixture from '../schemas/dhSchemaSchema.zod.test';
 import arbMappingTermsFixture from '../schemas/mappingTermsSchema.zod.test';
 import MappingTermsResolver from '../../src/resolvers/mappingTermsResolver';
@@ -154,4 +155,32 @@ test('getSlotPermissibleValues retrieves correct permissible values', () => {
     someDHSchema
   );
   expect(instance.getSlotPermissibleValues()).toEqual(['ham', 'spam', 'eggs']);
+});
+
+test('batchWrapper wraps single term function correctly', () => {
+  const singleFn = jest.fn((term, vocab) => `${term}_${vocab.length}`);
+  const wrappedFn = MappingTermsResolver.batchWrapper(singleFn);
+
+  const result = wrappedFn(['foo', 'bar'], ['ham', 'spam', 'eggs']);
+
+  expect(result).toEqual(['foo_3', 'bar_3']);
+  expect(singleFn).toHaveBeenCalledTimes(2);
+  expect(singleFn).toHaveBeenCalledWith('foo', ['ham', 'spam', 'eggs']);
+  expect(singleFn).toHaveBeenCalledWith('bar', ['ham', 'spam', 'eggs']);
+});
+
+test('mapTerms calls mapperFn with correct arguments', () => {
+  const mapperFn = jest.fn((arr1, arr2) => arr1.map((e, i) => e + arr2[i]));
+  const inputTerms = ['foo', 'bar', 'foobar'];
+  const targetVocabulary = ['ham', 'spam', 'eggs'];
+
+  const result = MappingTermsResolver.mapTerms(
+    inputTerms,
+    targetVocabulary,
+    mapperFn
+  );
+
+  expect(mapperFn).toHaveBeenCalledTimes(1);
+  expect(mapperFn).toHaveBeenCalledWith(inputTerms, targetVocabulary);
+  expect(result).toEqual(['fooham', 'barspam', 'foobareggs']);
 });
