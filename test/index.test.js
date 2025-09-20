@@ -1,10 +1,5 @@
 import fc from 'fast-check';
-import { fuzzyMatch, helloWorld } from '../src/index';
-
-// TODO I'm guessing this will have to be snapshot
-test('fuzzyMatch stub test', () => {
-  expect(fuzzyMatch([])).toEqual([]);
-});
+import { helloWorld } from '../src/index';
 
 // TODO remove
 test('helloWorld returns correct greeting', () => {

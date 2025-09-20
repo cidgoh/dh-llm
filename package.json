@@ -61,6 +61,7 @@
     "prettier": "^3.6.2"
   },
   "dependencies": {
+    "fuse.js": "^7.1.0",
     "js-yaml": "^4.1.0",
     "zod": "^4.0.17"
   }

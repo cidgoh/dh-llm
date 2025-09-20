@@ -1,7 +1,10 @@
 // TODO remove
-// TODO this will be where we expose the mapping fns, and test will be calling them
-// eslint-disable-next-line no-restricted-exports
-export { default as fuzzyMatch } from './mappings/fuzzyMatch';
+// TODO this will be where we expose the mapping terms resolver class and mapping fns, and test all the fixtures
+import MappingTermsResolver from './resolvers/mappingTermsResolver';
+import fuzzyMap from './mappings/fuzzyMapping';
+import normalizedExactMap from './mappings/normalizedExactMapping';
+
+export { MappingTermsResolver, fuzzyMap, normalizedExactMap };
 
 /**
  * Greets a user by name. TODO remove fn
