@@ -14,11 +14,17 @@ export default class MappingTermsResolver {
 
   getSlotPermissibleValues = () => this.permissibleVals[this.mappingTerms.slot];
 
-  static batchWrapper = (singleInputTermFn) => (inputTerms, targetVocabulary) =>
-    inputTerms.map((inputTerm) =>
-      singleInputTermFn(inputTerm, targetVocabulary)
-    );
+  static batchWrapper =
+    (singleInputTermFn) => (mappingTerms, targetVocabulary) =>
+      Object.entries(mappingTerms.terms).map(([category, inputTerms]) => ({
+        category,
+        results: inputTerms.map((inputTerm) =>
+          singleInputTermFn(inputTerm, targetVocabulary)
+        ),
+      }));
 
   static mapTerms = (inputTerms, targetVocabulary, mapperFn) =>
     mapperFn(inputTerms, targetVocabulary);
 }
+
+// TODO have to handle fact that mappingTerms is not flat list of terms--where to go from here?
