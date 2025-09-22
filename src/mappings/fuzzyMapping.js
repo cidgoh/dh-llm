@@ -20,7 +20,7 @@ const fuzzyMap = (inputTerm, targetVocabulary) => {
 
   const fuse = new Fuse(items, {
     keys: ['normalized'],
-    threshold: 0.25,
+    threshold: 0.5,
   });
 
   const [bestMatch] = fuse.search(normalizedInput);
