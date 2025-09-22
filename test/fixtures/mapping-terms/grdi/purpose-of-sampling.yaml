@@ -53,7 +53,7 @@ terms:
     - ''
     - n/a
     - unknown
-    - null
+    - 'null'
     - '–'
   invalidUnrelatedJunk:
     - tree

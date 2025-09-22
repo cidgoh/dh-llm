@@ -43,7 +43,7 @@ terms:
     - Restricted Access
     - ''
     - N/A
-    - null
+    - 'null'
     - '-'
     - unknown
   invalidUnrelatedJunk:
