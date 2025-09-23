@@ -1,0 +1,85 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Alberta Precision Labs (APL)",
+      "BCCDC Public Health Laboratory",
+      "Dynacare",
+      "Public Health Ontario (PHO)",
+      "National Microbiology Laboratory (NML)",
+      "Sunnybrook Health Sciences Centre"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "Alberta Precision Labs (APL)",
+      "BCCDC Public Health Laboratory",
+      "Dynacare (Brampton)",
+      "  Public Health Ontario",
+      "national microbiology laboratory",
+      "sunnybrook health sciences center"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "APL",
+      "PHO",
+      "NML",
+      "Sunnybrook",
+      "Dynacare Labs",
+      "Public Health Ont."
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Albrta Precision Labs",
+      "Dynacrae",
+      "Pubic Health Ontario",
+      "National Micobiology Lab",
+      "Sunybroke Health Centre",
+      "Ontario Publich Health"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "Canadian public health lab",
+      "Hospital in Toronto",
+      "COVID testing lab in BC",
+      "Health agency in Ontario",
+      "Microbiology research facility"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable",
+      "Missing",
+      "Not Collected",
+      "Not Provided",
+      "Restricted Access",
+      "",
+      "N/A",
+      "null",
+      "-",
+      "unknown"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "Dog",
+      "123",
+      "asdf",
+      "<lab>",
+      "apple",
+      "hospitality services",
+      "healthcare.com",
+      "XYZ123",
+      "N"
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Hospital [ENVO:00002173]",
+      "Laboratory facility [ENVO:01001406]",
+      "Abattoir [ENVO:01000925]",
+      "Retail environment [ENVO:01001448]",
+      "Broiler barn [ENVO:03501386]",
+      "Zoo [ENVO:00010625]"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "Hospital [ENVO:00002173]",
+      "Hospital [ENVO:00002173]",
+      "Laboratory facility [ENVO:01001406]",
+      "abattoir",
+      "Zoo [ENVO:00010625]"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "slaughterhouse",
+      "wet market",
+      "livestock barn",
+      "research lab",
+      "city hospital",
+      "grocery store"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Hospitel",
+      "Laboratary facilty",
+      "Abatoir",
+      "Broler barn",
+      "Z0o",
+      "Retale enviroment"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "Place where animals are killed",
+      "Building used for scientific experiments",
+      "Healthcare facility",
+      "Store selling meat",
+      "Place with live animals for public viewing",
+      "Scientific testing location"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable",
+      "Missing",
+      "Not Collected",
+      "Not Provided",
+      "Restricted Access",
+      "",
+      "N/A",
+      "null",
+      "-",
+      "unknown"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "Dog",
+      "123",
+      "asdf",
+      "<location>",
+      "apple",
+      "dungeon",
+      "time travel portal",
+      "XYZ123",
+      "NaCl",
+      "Minecraft base"
+    ]
+  }
+]

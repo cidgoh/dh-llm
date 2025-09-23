@@ -67,18 +67,18 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
         const instance = new MappingTermsResolver(mappingTerms, dhSchema);
         MAPPING_FNS_ARRAY.forEach((mappingFn) => {
           test(mappingFn.name, () => {
-            const wrappedFn = MappingTermsResolver.batchWrapper(fuzzyMap);
+            const wrappedFn = MappingTermsResolver.batchWrapper(mappingFn);
             const output = wrappedFn(
               instance.mappingTerms,
               instance.getSlotPermissibleValues()
             );
 
-            const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName);
+            const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName, slot);
             if (!fs.existsSync(goldenDirPath)) {
-              fs.mkdirSync(goldenDirPath);
+              fs.mkdirSync(goldenDirPath, { recursive: true });
             }
             fs.writeFileSync(
-              path.join(goldenDirPath, `${slot}.json`),
+              path.join(goldenDirPath, `${slot}.${mappingFn.name}.json`),
               JSON.stringify(output, null, 2)
             );
           });

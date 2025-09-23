@@ -1,0 +1,96 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Cluster/Outbreak investigation [GENEPIO:0100001]",
+      "Diagnostic testing [GENEPIO:0100002]",
+      "Environmental testing [GENEPIO:0100548]",
+      "Research [GENEPIO:0100003]",
+      "Clinical trial [GENEPIO:0100549]",
+      "Field experiment [GENEPIO:0100550]",
+      "Survey study [GENEPIO:0100582]",
+      "Surveillance [GENEPIO:0100004]"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "cluster/outbreak investigation",
+      "diagnostic Testing",
+      "environmental-testing",
+      "RESEARCH",
+      "Clinical trial [GENEPIO:0100549]",
+      "Field  experiment",
+      "survey study",
+      "Surveillance [GENEPIO:0100004]"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "outbreak response",
+      "diagnosis",
+      "env monitoring",
+      "scientific study",
+      "RCT",
+      "pilot experiment",
+      "sample survey",
+      "monitoring program"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Cluser/outbreak investgation",
+      "Dianostic testng",
+      "environmnetal tesing",
+      "Reserch",
+      "Clinical trail",
+      "Filed experiment",
+      "survay study",
+      "survelance"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "Testing for disease",
+      "Environmental sampling",
+      "Scientific analysis",
+      "Epidemiological study",
+      "Public health monitoring",
+      "Medical research purpose",
+      "Trial recruitment"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable",
+      "Missing",
+      "Not Collected",
+      "Not Provided",
+      "Restricted Access",
+      "",
+      "n/a",
+      "unknown",
+      "null",
+      "–"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "tree",
+      "9999",
+      "???",
+      "sampled for fun",
+      "why not",
+      "testing mic",
+      "abcd123",
+      "covid LOL",
+      "none of ur business",
+      "XXX"
+    ]
+  }
+]

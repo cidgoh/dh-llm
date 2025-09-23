@@ -1,0 +1,87 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Addition of substances to food/water [GENEPIO:0100536]",
+      "Antimicrobial pre-treatment [GENEPIO:0100537]",
+      "Certified animal husbandry practices [GENEPIO:0100538]",
+      "Cleaning/disinfection [GENEPIO:0100541]",
+      "Vaccination [NCIT:C15346]",
+      "Wastewater microbial treatment [GENEPIO:0100883]"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "addition of substances to food/water",
+      "Antimicrobial pre-treatment [GENEPIO:0100537]",
+      "certified animal husbandry practices",
+      "Cleaning / disinfection",
+      "Vaccination [NCIT:C15346]",
+      "wastewater microbial treatment"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "animal care protocol",
+      "water chlorination",
+      "food additive trial",
+      "farm antibiotic treatment",
+      "immunization",
+      "wastewater filtering step"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Additon of substances to food/water",
+      "Antimicrbial pre-treatment",
+      "certfied organic farming",
+      "Cleanin/disenfection",
+      "Vacinaton",
+      "microbial pretretment"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "Activity before sample was taken",
+      "Intentional food modification",
+      "Lab-induced bacterial exposure",
+      "Animal was vaccinated",
+      "Changes before sampling",
+      "Farm intervention step"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable",
+      "Missing",
+      "Not Collected",
+      "Not Provided",
+      "Restricted Access",
+      "",
+      "N/A",
+      "null",
+      "-",
+      "unknown"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "Dog",
+      "123",
+      "asdf",
+      "<activity>",
+      "apple",
+      "eating lunch",
+      "DNA sequencer",
+      "XYZ123",
+      "NaCl",
+      "SpongeBob mode"
+    ]
+  }
+]

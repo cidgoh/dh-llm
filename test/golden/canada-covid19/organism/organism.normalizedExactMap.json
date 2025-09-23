@@ -1,0 +1,80 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Severe acute respiratory syndrome coronavirus 2",
+      "RaTG13",
+      "RmYN02"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "Severe acute respiratory syndrome coronavirus 2",
+      "Severe acute respiratory syndrome coronavirus 2",
+      "Severe acute respiratory syndrome coronavirus 2",
+      "SARS coronavirus 2",
+      "SARS-CoV-2"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "SARS-CoV-2",
+      "SARS2",
+      "COVID-19 virus",
+      "novel coronavirus",
+      "nCoV-2019"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Sevear acute respiratory syndrome coronavirus 2",
+      "Sever acute respiratory syndrome coronavirus",
+      "SARS cornovirus 2",
+      "SARS-COV2",
+      "RmYNO2"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "Virus responsible for COVID-19",
+      "Coronavirus causing pandemic",
+      "Wuhan coronavirus",
+      "Human coronavirus 2019",
+      "Pandemic SARS virus"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable",
+      "Missing",
+      "Not Collected",
+      "Not Provided",
+      "Restricted Access",
+      "",
+      "N/A",
+      "null",
+      "-",
+      "unknown"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "Dog",
+      "123",
+      "asdf",
+      "<organism>",
+      "apple",
+      "influenza virus",
+      "computer virus",
+      "XYZ123",
+      "NaCl",
+      "SpongeBob"
+    ]
+  }
+]

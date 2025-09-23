@@ -1,0 +1,80 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Prior infection",
+      "No prior infection"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "prior infection",
+      "NoPriorInfection",
+      "no prior Infection",
+      "prior-infection",
+      "No_prior_infection",
+      "PRIOR INFECTION",
+      "noPriorInfection"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "Previously infected",
+      "Recovered from COVID",
+      "Had COVID before",
+      "Past SARS-CoV-2 infection",
+      "Tested positive before",
+      "COVID survivor",
+      "History of SARS-CoV-2",
+      "COVID-positive in past"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Prior infecton",
+      "No prior infectoin",
+      "No prior infectoin reported",
+      "Previous covid infection",
+      "Prev. infection",
+      "Prioor infection"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "Tested positive previously",
+      "History of COVID-19",
+      "Evidence of past infection",
+      "COVID antibodies present",
+      "Confirmed previous case"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable",
+      "Missing",
+      "Not Collected",
+      "Not Provided",
+      "Restricted Access"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "banana",
+      "unknown status",
+      "42",
+      "maybe",
+      "n/a",
+      "???",
+      "--",
+      "none of your business",
+      "x",
+      "prior flu"
+    ]
+  }
+]
