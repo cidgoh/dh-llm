@@ -4,7 +4,7 @@ import fc from 'fast-check';
 import { jest } from '@jest/globals';
 import yaml from 'js-yaml';
 import arbMappingTermsSchema from '../schemas/mappingTermsSchema.zod.test';
-import parseMappingTermsSchemaYaml from '../../src/parsers/mappingTermsYamlParser';
+import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser';
 
 afterEach(() => {
   jest.restoreAllMocks();
@@ -12,7 +12,7 @@ afterEach(() => {
 
 test('Invalid path', () => {
   expect(() =>
-    parseMappingTermsSchemaYaml('/this/path/definitely/does/not/exist.yaml')
+    parseMappingTermsYaml('/this/path/definitely/does/not/exist.yaml')
   ).toThrow('Invalid path');
 });
 
@@ -21,7 +21,7 @@ test('Invalid MappingTerms yaml', () => {
     .spyOn(fs, 'existsSync')
     .mockReturnValue(yaml.dump('valid yaml but no mapping terms'));
   expect(() =>
-    parseMappingTermsSchemaYaml('path not parsed due to mocking')
+    parseMappingTermsYaml('path not parsed due to mocking')
   ).toThrow();
 });
 
@@ -33,7 +33,7 @@ test('Valid MappingTerms yaml', () => {
         .mockImplementation(() => yaml.dump(fixture));
       jest.spyOn(fs, 'existsSync').mockReturnValue(true);
       expect(() =>
-        parseMappingTermsSchemaYaml('path not parsed due to mocking')
+        parseMappingTermsYaml('path not parsed due to mocking')
       ).not.toThrow();
     })
   );
@@ -41,7 +41,7 @@ test('Valid MappingTerms yaml', () => {
 
 test('Valid MappingTerms fixture', () => {
   expect(() =>
-    parseMappingTermsSchemaYaml(
+    parseMappingTermsYaml(
       path.resolve('test/fixtures/mapping-terms/canada-covid19/organism.yaml')
     )
   ).not.toThrow();

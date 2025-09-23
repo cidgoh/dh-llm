@@ -5,13 +5,13 @@ import arbMappingTermsFixture from '../schemas/mappingTermsSchema.zod.test';
 import MappingTermsResolver from '../../src/resolvers/mappingTermsResolver';
 import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
-import parseMappingTermsSchemaYaml from '../../src/parsers/mappingTermsYamlParser';
+import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser';
 
 const actualDHSchemaFixture = parseDHSchemaYaml(
   'test/fixtures/dh-schemas/canada-covid19.yaml'
 );
 
-const actualMappingTermsFixture = parseMappingTermsSchemaYaml(
+const actualMappingTermsFixture = parseMappingTermsYaml(
   'test/fixtures/mapping-terms/canada-covid19/organism.yaml'
 );
 

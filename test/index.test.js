@@ -5,7 +5,7 @@ import {
   fuzzyMap,
   normalizedExactMap,
   parseDHSchemaYaml,
-  parseMappingTermsSchemaYaml,
+  parseMappingTermsYaml,
 } from '../src/index';
 
 const DH_SCHEMA_DIR = path.join('test', 'fixtures', 'dh-schemas');
@@ -45,7 +45,7 @@ const buildTestTbl = () => {
     correspondingMappingTermsFiles.forEach((file) => {
       const slotName = path.basename(file, path.extname(file));
       const mappingTermsPath = path.join(correspondingMappingTermsDir, file);
-      mappingTermsMap[slotName] = parseMappingTermsSchemaYaml(mappingTermsPath);
+      mappingTermsMap[slotName] = parseMappingTermsYaml(mappingTermsPath);
     });
 
     testTbl.push({

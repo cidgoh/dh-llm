@@ -10,7 +10,7 @@ import Types from '../types';
  * @returns {Types.MappingTerms} The parsed MappingTerms object.
  * @throws {Error} If the file path does not exist or the YAML is invalid.
  */
-const parseMappingTermsSchemaYaml = (path) => {
+const parseMappingTermsYaml = (path) => {
   if (!fs.existsSync(path)) {
     throw new Error('Invalid path');
   }
@@ -19,4 +19,4 @@ const parseMappingTermsSchemaYaml = (path) => {
   return MappingTermsSchema.parse(parsedYamlObj);
 };
 
-export default parseMappingTermsSchemaYaml;
+export default parseMappingTermsYaml;
