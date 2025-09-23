@@ -4,7 +4,6 @@ import fc from 'fast-check';
 import {
   MappingTermsResolver,
   fuzzyMap,
-  // eslint-disable-next-line no-unused-vars
   normalizedExactMap,
   parseDHSchemaYaml,
   parseMappingTermsSchemaYaml,
@@ -15,7 +14,7 @@ const DH_SCHEMA_DIR = path.join('test', 'fixtures', 'dh-schemas');
 const GOLDEN_DIR = path.join('test', 'golden');
 const MAPPING_TERMS_DIR = path.join('test', 'fixtures', 'mapping-terms');
 
-// const MAPPING_FNS_ARRAY = [normalizedExactMap, fuzzyMap];
+const MAPPING_FNS_ARRAY = [normalizedExactMap, fuzzyMap];
 
 const buildTestTbl = () => {
   const testTbl = [];
@@ -62,23 +61,29 @@ const buildTestTbl = () => {
 };
 
 buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
-  Object.entries(mappingTermsMap).forEach(([slot, mappingTerms]) => {
-    test(`${dhSchemaName} / ${slot} MappingTermsResolver works`, () => {
-      const instance = new MappingTermsResolver(mappingTerms, dhSchema);
-      const wrappedFn = MappingTermsResolver.batchWrapper(fuzzyMap);
-      const output = wrappedFn(
-        instance.mappingTerms,
-        instance.getSlotPermissibleValues()
-      );
+  describe(dhSchemaName, () => {
+    Object.entries(mappingTermsMap).forEach(([slot, mappingTerms]) => {
+      describe(slot, () => {
+        const instance = new MappingTermsResolver(mappingTerms, dhSchema);
+        MAPPING_FNS_ARRAY.forEach((mappingFn) => {
+          test(mappingFn.name, () => {
+            const wrappedFn = MappingTermsResolver.batchWrapper(fuzzyMap);
+            const output = wrappedFn(
+              instance.mappingTerms,
+              instance.getSlotPermissibleValues()
+            );
 
-      const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName);
-      if (!fs.existsSync(goldenDirPath)) {
-        fs.mkdirSync(goldenDirPath);
-      }
-      fs.writeFileSync(
-        path.join(goldenDirPath, `${slot}.json`),
-        JSON.stringify(output, null, 2)
-      );
+            const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName);
+            if (!fs.existsSync(goldenDirPath)) {
+              fs.mkdirSync(goldenDirPath);
+            }
+            fs.writeFileSync(
+              path.join(goldenDirPath, `${slot}.json`),
+              JSON.stringify(output, null, 2)
+            );
+          });
+        });
+      });
     });
   });
 });
