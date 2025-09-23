@@ -1,2 +1,3 @@
 # Schemas are copy-pasted from DH dir
 test/fixtures/dh-schemas
+test/golden
