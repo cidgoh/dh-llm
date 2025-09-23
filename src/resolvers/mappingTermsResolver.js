@@ -23,8 +23,6 @@ export default class MappingTermsResolver {
         ),
       }));
 
-  static mapTerms = (inputTerms, targetVocabulary, mapperFn) =>
-    mapperFn(inputTerms, targetVocabulary);
+  static mapTerms = (inputData, targetVocabulary, mapperFn) =>
+    mapperFn(inputData, targetVocabulary);
 }
-
-// TODO have to handle fact that mappingTerms is not flat list of terms--where to go from here?

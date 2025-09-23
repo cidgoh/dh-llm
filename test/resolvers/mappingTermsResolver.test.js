@@ -183,16 +183,16 @@ test('batchWrapper wraps single term function correctly', () => {
 
 test('mapTerms calls mapperFn with correct arguments', () => {
   const mapperFn = jest.fn((arr1, arr2) => arr1.map((e, i) => e + arr2[i]));
-  const inputTerms = ['foo', 'bar', 'foobar'];
+  const inputData = ['foo', 'bar', 'foobar'];
   const targetVocabulary = ['ham', 'spam', 'eggs'];
 
   const result = MappingTermsResolver.mapTerms(
-    inputTerms,
+    inputData,
     targetVocabulary,
     mapperFn
   );
 
   expect(mapperFn).toHaveBeenCalledTimes(1);
-  expect(mapperFn).toHaveBeenCalledWith(inputTerms, targetVocabulary);
+  expect(mapperFn).toHaveBeenCalledWith(inputData, targetVocabulary);
   expect(result).toEqual(['fooham', 'barspam', 'foobareggs']);
 });
