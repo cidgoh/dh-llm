@@ -1,13 +1,11 @@
 import fs from 'fs';
 import path from 'path';
-import fc from 'fast-check';
 import {
   MappingTermsResolver,
   fuzzyMap,
   normalizedExactMap,
   parseDHSchemaYaml,
   parseMappingTermsSchemaYaml,
-  helloWorld,
 } from '../src/index';
 
 const DH_SCHEMA_DIR = path.join('test', 'fixtures', 'dh-schemas');
@@ -81,29 +79,11 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
               path.join(goldenDirPath, `${slot}.${mappingFn.name}.json`),
               JSON.stringify(output, null, 2)
             );
+
+            expect(output).toMatchSnapshot();
           });
         });
       });
     });
   });
-});
-
-// TODO remove
-test('helloWorld returns correct greeting', () => {
-  expect(helloWorld()).toBe('Hello, World!');
-  expect(helloWorld('Ivan')).toBe('Hello, Ivan!');
-});
-
-// TODO remove
-test('fast-check is working and integrated', () => {
-  fc.assert(
-    fc.property(fc.integer(), (x) => {
-      expect(x + 0).toBe(x);
-    })
-  );
-});
-
-// TODO remove
-test('helloWorld output matches snapshot', () => {
-  expect(helloWorld('Ivan')).toMatchSnapshot();
 });
