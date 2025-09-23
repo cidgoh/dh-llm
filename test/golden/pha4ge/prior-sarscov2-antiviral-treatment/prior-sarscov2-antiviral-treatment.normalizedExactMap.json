@@ -2,79 +2,208 @@
   {
     "category": "canonical",
     "results": [
-      "Prior infection",
-      "No prior infection"
+      {
+        "input": "Prior infection",
+        "output": "Prior infection"
+      },
+      {
+        "input": "No prior infection",
+        "output": "No prior infection"
+      }
     ]
   },
   {
     "category": "variantSpellingsCaseSpacing",
     "results": [
-      "prior infection",
-      "NoPriorInfection",
-      "no prior Infection",
-      "prior-infection",
-      "No_prior_infection",
-      "PRIOR INFECTION",
-      "noPriorInfection"
+      {
+        "input": "prior infection",
+        "output": "prior infection"
+      },
+      {
+        "input": "NoPriorInfection",
+        "output": "NoPriorInfection"
+      },
+      {
+        "input": "no prior Infection",
+        "output": "no prior Infection"
+      },
+      {
+        "input": "prior-infection",
+        "output": "prior-infection"
+      },
+      {
+        "input": "No_prior_infection",
+        "output": "No_prior_infection"
+      },
+      {
+        "input": "PRIOR INFECTION",
+        "output": "PRIOR INFECTION"
+      },
+      {
+        "input": "noPriorInfection",
+        "output": "noPriorInfection"
+      }
     ]
   },
   {
     "category": "synonymsAbbreviations",
     "results": [
-      "Previously infected",
-      "Recovered from COVID",
-      "Had COVID before",
-      "Past SARS-CoV-2 infection",
-      "Tested positive before",
-      "COVID survivor",
-      "History of SARS-CoV-2",
-      "COVID-positive in past"
+      {
+        "input": "Previously infected",
+        "output": "Previously infected"
+      },
+      {
+        "input": "Recovered from COVID",
+        "output": "Recovered from COVID"
+      },
+      {
+        "input": "Had COVID before",
+        "output": "Had COVID before"
+      },
+      {
+        "input": "Past SARS-CoV-2 infection",
+        "output": "Past SARS-CoV-2 infection"
+      },
+      {
+        "input": "Tested positive before",
+        "output": "Tested positive before"
+      },
+      {
+        "input": "COVID survivor",
+        "output": "COVID survivor"
+      },
+      {
+        "input": "History of SARS-CoV-2",
+        "output": "History of SARS-CoV-2"
+      },
+      {
+        "input": "COVID-positive in past",
+        "output": "COVID-positive in past"
+      }
     ]
   },
   {
     "category": "humanErrorsTyposPhonetics",
     "results": [
-      "Prior infecton",
-      "No prior infectoin",
-      "No prior infectoin reported",
-      "Previous covid infection",
-      "Prev. infection",
-      "Prioor infection"
+      {
+        "input": "Prior infecton",
+        "output": "Prior infecton"
+      },
+      {
+        "input": "No prior infectoin",
+        "output": "No prior infectoin"
+      },
+      {
+        "input": "No prior infectoin reported",
+        "output": "No prior infectoin reported"
+      },
+      {
+        "input": "Previous covid infection",
+        "output": "Previous covid infection"
+      },
+      {
+        "input": "Prev. infection",
+        "output": "Prev. infection"
+      },
+      {
+        "input": "Prioor infection",
+        "output": "Prioor infection"
+      }
     ]
   },
   {
     "category": "semanticallyRelated",
     "results": [
-      "Tested positive previously",
-      "History of COVID-19",
-      "Evidence of past infection",
-      "COVID antibodies present",
-      "Confirmed previous case"
+      {
+        "input": "Tested positive previously",
+        "output": "Tested positive previously"
+      },
+      {
+        "input": "History of COVID-19",
+        "output": "History of COVID-19"
+      },
+      {
+        "input": "Evidence of past infection",
+        "output": "Evidence of past infection"
+      },
+      {
+        "input": "COVID antibodies present",
+        "output": "COVID antibodies present"
+      },
+      {
+        "input": "Confirmed previous case",
+        "output": "Confirmed previous case"
+      }
     ]
   },
   {
     "category": "nullLikeValues",
     "results": [
-      "Not Applicable",
-      "Missing",
-      "Not Collected",
-      "Not Provided",
-      "Restricted Access"
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access"
+      }
     ]
   },
   {
     "category": "invalidUnrelatedJunk",
     "results": [
-      "banana",
-      "unknown status",
-      "42",
-      "maybe",
-      "n/a",
-      "???",
-      "--",
-      "none of your business",
-      "x",
-      "prior flu"
+      {
+        "input": "banana",
+        "output": "banana"
+      },
+      {
+        "input": "unknown status",
+        "output": "unknown status"
+      },
+      {
+        "input": "42",
+        "output": "42"
+      },
+      {
+        "input": "maybe",
+        "output": "maybe"
+      },
+      {
+        "input": "n/a",
+        "output": "n/a"
+      },
+      {
+        "input": "???",
+        "output": "???"
+      },
+      {
+        "input": "--",
+        "output": "--"
+      },
+      {
+        "input": "none of your business",
+        "output": "none of your business"
+      },
+      {
+        "input": "x",
+        "output": "x"
+      },
+      {
+        "input": "prior flu",
+        "output": "prior flu"
+      }
     ]
   }
 ]

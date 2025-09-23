@@ -157,9 +157,9 @@ test('getSlotPermissibleValues retrieves correct permissible values', () => {
   expect(instance.getSlotPermissibleValues()).toEqual(['ham', 'spam', 'eggs']);
 });
 
-test('batchWrapper wraps single term function correctly', () => {
+test('mappingTermsBatchWrapper wraps single term function correctly', () => {
   const singleFn = jest.fn((term, vocab) => `${term}_${vocab.length}`);
-  const wrappedFn = MappingTermsResolver.batchWrapper(singleFn);
+  const wrappedFn = MappingTermsResolver.mappingTermsBatchWrapper(singleFn);
   fc.assert(
     fc.property(arbMappingTermsFixture, (mappingTerms) => {
       const result = wrappedFn(mappingTerms, ['ham', 'spam', 'eggs']);
@@ -174,7 +174,10 @@ test('batchWrapper wraps single term function correctly', () => {
         results.forEach((outputTerm, i) => {
           const inputTerm = mappingTerms.terms[category][i];
           // vocab.length is 3
-          expect(outputTerm).toBe(`${inputTerm}_3`);
+          expect(outputTerm).toEqual({
+            input: inputTerm,
+            output: `${inputTerm}_3`,
+          });
         });
       });
     })

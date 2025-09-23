@@ -2,129 +2,408 @@
   {
     "category": "canonical",
     "results": [
-      "Anus [UBERON:0001245]",
-      "Buccal mucosa [UBERON:0006956]",
-      "Duodenum [UBERON:0002114]",
-      "Eye [UBERON:0000970]",
-      "Intestine [UBERON:0000160]",
-      "Lower respiratory tract [UBERON:0001558]",
-      "Bronchus [UBERON:0002185]",
-      "Lung [UBERON:0002048]",
-      "Bronchiole [UBERON:0002186]",
-      "Alveolar sac [UBERON:0002169]",
-      "Pleural sac [UBERON:0009778]",
-      "Pleural cavity [UBERON:0002402]",
-      "Trachea [UBERON:0003126]",
-      "Rectum [UBERON:0001052]",
-      "Skin [UBERON:0001003]",
-      "Stomach [UBERON:0000945]",
-      "Upper respiratory tract [UBERON:0001557]",
-      "Anterior Nares [UBERON:2001427]",
-      "Esophagus [UBERON:0001043]",
-      "Ethmoid sinus [UBERON:0002453]",
-      "Nasal Cavity [UBERON:0001707]",
-      "Middle Nasal Turbinate [UBERON:0005921]",
-      "Inferior Nasal Turbinate [UBERON:0005922]",
-      "Nasopharynx (NP) [UBERON:0001728]",
-      "Oropharynx (OP) [UBERON:0001729]"
+      {
+        "input": "Anus [UBERON:0001245]",
+        "output": "Anus [UBERON:0001245]"
+      },
+      {
+        "input": "Buccal mucosa [UBERON:0006956]",
+        "output": "Buccal mucosa [UBERON:0006956]"
+      },
+      {
+        "input": "Duodenum [UBERON:0002114]",
+        "output": "Duodenum [UBERON:0002114]"
+      },
+      {
+        "input": "Eye [UBERON:0000970]",
+        "output": "Eye [UBERON:0000970]"
+      },
+      {
+        "input": "Intestine [UBERON:0000160]",
+        "output": "Intestine [UBERON:0000160]"
+      },
+      {
+        "input": "Lower respiratory tract [UBERON:0001558]",
+        "output": "Lower respiratory tract [UBERON:0001558]"
+      },
+      {
+        "input": "Bronchus [UBERON:0002185]",
+        "output": "Bronchus [UBERON:0002185]"
+      },
+      {
+        "input": "Lung [UBERON:0002048]",
+        "output": "Lung [UBERON:0002048]"
+      },
+      {
+        "input": "Bronchiole [UBERON:0002186]",
+        "output": "Bronchiole [UBERON:0002186]"
+      },
+      {
+        "input": "Alveolar sac [UBERON:0002169]",
+        "output": "Alveolar sac [UBERON:0002169]"
+      },
+      {
+        "input": "Pleural sac [UBERON:0009778]",
+        "output": "Pleural sac [UBERON:0009778]"
+      },
+      {
+        "input": "Pleural cavity [UBERON:0002402]",
+        "output": "Pleural cavity [UBERON:0002402]"
+      },
+      {
+        "input": "Trachea [UBERON:0003126]",
+        "output": "Trachea [UBERON:0003126]"
+      },
+      {
+        "input": "Rectum [UBERON:0001052]",
+        "output": "Rectum [UBERON:0001052]"
+      },
+      {
+        "input": "Skin [UBERON:0001003]",
+        "output": "Skin [UBERON:0001003]"
+      },
+      {
+        "input": "Stomach [UBERON:0000945]",
+        "output": "Stomach [UBERON:0000945]"
+      },
+      {
+        "input": "Upper respiratory tract [UBERON:0001557]",
+        "output": "Upper respiratory tract [UBERON:0001557]"
+      },
+      {
+        "input": "Anterior Nares [UBERON:2001427]",
+        "output": "Anterior Nares [UBERON:2001427]"
+      },
+      {
+        "input": "Esophagus [UBERON:0001043]",
+        "output": "Esophagus [UBERON:0001043]"
+      },
+      {
+        "input": "Ethmoid sinus [UBERON:0002453]",
+        "output": "Ethmoid sinus [UBERON:0002453]"
+      },
+      {
+        "input": "Nasal Cavity [UBERON:0001707]",
+        "output": "Nasal Cavity [UBERON:0001707]"
+      },
+      {
+        "input": "Middle Nasal Turbinate [UBERON:0005921]",
+        "output": "Middle Nasal Turbinate [UBERON:0005921]"
+      },
+      {
+        "input": "Inferior Nasal Turbinate [UBERON:0005922]",
+        "output": "Inferior Nasal Turbinate [UBERON:0005922]"
+      },
+      {
+        "input": "Nasopharynx (NP) [UBERON:0001728]",
+        "output": "Nasopharynx (NP) [UBERON:0001728]"
+      },
+      {
+        "input": "Oropharynx (OP) [UBERON:0001729]",
+        "output": "Oropharynx (OP) [UBERON:0001729]"
+      }
     ]
   },
   {
     "category": "variantSpellingsCaseSpacing",
     "results": [
-      "anus",
-      "Buccal Mucosa",
-      "DUODENUM",
-      "Eye [UBERON:0000970]",
-      "lower respiratory tract",
-      "pleural-sac",
-      "nasal cavity",
-      "nasopharynx (np)",
-      "oropharynx (OP)"
+      {
+        "input": "anus",
+        "output": "anus"
+      },
+      {
+        "input": "Buccal Mucosa",
+        "output": "Buccal Mucosa"
+      },
+      {
+        "input": "DUODENUM",
+        "output": "DUODENUM"
+      },
+      {
+        "input": "eye [uberon:0000970]",
+        "output": "Eye [UBERON:0000970]"
+      },
+      {
+        "input": "lower respiratory tract",
+        "output": "lower respiratory tract"
+      },
+      {
+        "input": "pleural-sac",
+        "output": "pleural-sac"
+      },
+      {
+        "input": "nasal cavity",
+        "output": "nasal cavity"
+      },
+      {
+        "input": "nasopharynx (np)",
+        "output": "nasopharynx (np)"
+      },
+      {
+        "input": "oropharynx (OP)",
+        "output": "oropharynx (OP)"
+      }
     ]
   },
   {
     "category": "synonymsAbbreviations",
     "results": [
-      "mouth lining",
-      "gut",
-      "LRT",
-      "URT",
-      "nose",
-      "nostrils",
-      "bronchial tubes",
-      "lungs",
-      "rear throat",
-      "intestinal tract",
-      "mucosal membrane"
+      {
+        "input": "mouth lining",
+        "output": "mouth lining"
+      },
+      {
+        "input": "gut",
+        "output": "gut"
+      },
+      {
+        "input": "LRT",
+        "output": "LRT"
+      },
+      {
+        "input": "URT",
+        "output": "URT"
+      },
+      {
+        "input": "nose",
+        "output": "nose"
+      },
+      {
+        "input": "nostrils",
+        "output": "nostrils"
+      },
+      {
+        "input": "bronchial tubes",
+        "output": "bronchial tubes"
+      },
+      {
+        "input": "lungs",
+        "output": "lungs"
+      },
+      {
+        "input": "rear throat",
+        "output": "rear throat"
+      },
+      {
+        "input": "intestinal tract",
+        "output": "intestinal tract"
+      },
+      {
+        "input": "mucosal membrane",
+        "output": "mucosal membrane"
+      }
     ]
   },
   {
     "category": "humanErrorsTyposPhonetics",
     "results": [
-      "Anuz",
-      "Bucal mucsoa",
-      "Duodnem",
-      "Eie",
-      "intestene",
-      "Lower respirtory tract",
-      "Brochus",
-      "Lunggs",
-      "Bronchiol",
-      "Alveolar sack",
-      "Pleaural cavity",
-      "Tracheeah",
-      "Rectm",
-      "Skinn",
-      "Stomak",
-      "Nasel cavity",
-      "Nasofarynx",
-      "Oropharinks"
+      {
+        "input": "Anuz",
+        "output": "Anuz"
+      },
+      {
+        "input": "Bucal mucsoa",
+        "output": "Bucal mucsoa"
+      },
+      {
+        "input": "Duodnem",
+        "output": "Duodnem"
+      },
+      {
+        "input": "Eie",
+        "output": "Eie"
+      },
+      {
+        "input": "intestene",
+        "output": "intestene"
+      },
+      {
+        "input": "Lower respirtory tract",
+        "output": "Lower respirtory tract"
+      },
+      {
+        "input": "Brochus",
+        "output": "Brochus"
+      },
+      {
+        "input": "Lunggs",
+        "output": "Lunggs"
+      },
+      {
+        "input": "Bronchiol",
+        "output": "Bronchiol"
+      },
+      {
+        "input": "Alveolar sack",
+        "output": "Alveolar sack"
+      },
+      {
+        "input": "Pleaural cavity",
+        "output": "Pleaural cavity"
+      },
+      {
+        "input": "Tracheeah",
+        "output": "Tracheeah"
+      },
+      {
+        "input": "Rectm",
+        "output": "Rectm"
+      },
+      {
+        "input": "Skinn",
+        "output": "Skinn"
+      },
+      {
+        "input": "Stomak",
+        "output": "Stomak"
+      },
+      {
+        "input": "Nasel cavity",
+        "output": "Nasel cavity"
+      },
+      {
+        "input": "Nasofarynx",
+        "output": "Nasofarynx"
+      },
+      {
+        "input": "Oropharinks",
+        "output": "Oropharinks"
+      }
     ]
   },
   {
     "category": "semanticallyRelated",
     "results": [
-      "digestive tract",
-      "respiratory tract",
-      "throat",
-      "airway",
-      "bowel",
-      "facial cavity",
-      "body surface",
-      "mouth",
-      "abdominal region"
+      {
+        "input": "digestive tract",
+        "output": "digestive tract"
+      },
+      {
+        "input": "respiratory tract",
+        "output": "respiratory tract"
+      },
+      {
+        "input": "throat",
+        "output": "throat"
+      },
+      {
+        "input": "airway",
+        "output": "airway"
+      },
+      {
+        "input": "bowel",
+        "output": "bowel"
+      },
+      {
+        "input": "facial cavity",
+        "output": "facial cavity"
+      },
+      {
+        "input": "body surface",
+        "output": "body surface"
+      },
+      {
+        "input": "mouth",
+        "output": "mouth"
+      },
+      {
+        "input": "abdominal region",
+        "output": "abdominal region"
+      }
     ]
   },
   {
     "category": "nullLikeValues",
     "results": [
-      "Not Applicable",
-      "Missing",
-      "Not Collected",
-      "Not Provided",
-      "Restricted Access",
-      "",
-      "n/a",
-      "unknown",
-      "null",
-      "–"
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access"
+      },
+      {
+        "input": "",
+        "output": ""
+      },
+      {
+        "input": "n/a",
+        "output": "n/a"
+      },
+      {
+        "input": "unknown",
+        "output": "unknown"
+      },
+      {
+        "input": "null",
+        "output": "null"
+      },
+      {
+        "input": "–",
+        "output": "–"
+      }
     ]
   },
   {
     "category": "invalidUnrelatedJunk",
     "results": [
-      "car",
-      "apple",
-      "987654",
-      "what is this",
-      "banana peel",
-      "leftover",
-      "abcdefg",
-      "??!!",
-      "asap",
-      "freezer",
-      "XXX"
+      {
+        "input": "car",
+        "output": "car"
+      },
+      {
+        "input": "apple",
+        "output": "apple"
+      },
+      {
+        "input": "987654",
+        "output": "987654"
+      },
+      {
+        "input": "what is this",
+        "output": "what is this"
+      },
+      {
+        "input": "banana peel",
+        "output": "banana peel"
+      },
+      {
+        "input": "leftover",
+        "output": "leftover"
+      },
+      {
+        "input": "abcdefg",
+        "output": "abcdefg"
+      },
+      {
+        "input": "??!!",
+        "output": "??!!"
+      },
+      {
+        "input": "asap",
+        "output": "asap"
+      },
+      {
+        "input": "freezer",
+        "output": "freezer"
+      },
+      {
+        "input": "XXX",
+        "output": "XXX"
+      }
     ]
   }
 ]

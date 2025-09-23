@@ -14,13 +14,14 @@ export default class MappingTermsResolver {
 
   getSlotPermissibleValues = () => this.permissibleVals[this.mappingTerms.slot];
 
-  static batchWrapper =
+  static mappingTermsBatchWrapper =
     (singleInputTermFn) => (mappingTerms, targetVocabulary) =>
       Object.entries(mappingTerms.terms).map(([category, inputTerms]) => ({
         category,
-        results: inputTerms.map((inputTerm) =>
-          singleInputTermFn(inputTerm, targetVocabulary)
-        ),
+        results: inputTerms.map((inputTerm) => ({
+          input: inputTerm,
+          output: singleInputTermFn(inputTerm, targetVocabulary),
+        })),
       }));
 
   static mapTerms = (inputData, targetVocabulary, mapperFn) =>

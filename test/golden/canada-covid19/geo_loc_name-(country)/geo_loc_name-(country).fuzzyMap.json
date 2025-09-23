@@ -2,86 +2,236 @@
   {
     "category": "canonical",
     "results": [
-      "Canada",
-      "India",
-      "Germany",
-      "Brazil",
-      "South Africa",
-      "China"
+      {
+        "input": "Canada",
+        "output": "Canada"
+      },
+      {
+        "input": "India",
+        "output": "India"
+      },
+      {
+        "input": "Germany",
+        "output": "Germany"
+      },
+      {
+        "input": "Brazil",
+        "output": "Brazil"
+      },
+      {
+        "input": "South Africa",
+        "output": "South Africa"
+      },
+      {
+        "input": "China",
+        "output": "China"
+      }
     ]
   },
   {
     "category": "variantSpellingsCaseSpacing",
     "results": [
-      "Canada",
-      "India",
-      "Germany",
-      "Brazil",
-      "South Africa",
-      "China"
+      {
+        "input": "canada",
+        "output": "Canada"
+      },
+      {
+        "input": "INDIA",
+        "output": "India"
+      },
+      {
+        "input": "germany",
+        "output": "Germany"
+      },
+      {
+        "input": "Brazil",
+        "output": "Brazil"
+      },
+      {
+        "input": "south  africa",
+        "output": "South Africa"
+      },
+      {
+        "input": "china",
+        "output": "China"
+      }
     ]
   },
   {
     "category": "synonymsAbbreviations",
     "results": [
-      "Cambodia",
-      "IN",
-      "Germany",
-      "Brazil",
-      "Rwanda",
-      "Andorra"
+      {
+        "input": "CA",
+        "output": "Cambodia"
+      },
+      {
+        "input": "IN",
+        "output": "IN"
+      },
+      {
+        "input": "GER",
+        "output": "Germany"
+      },
+      {
+        "input": "BR",
+        "output": "Brazil"
+      },
+      {
+        "input": "RSA",
+        "output": "Rwanda"
+      },
+      {
+        "input": "CN",
+        "output": "Andorra"
+      }
     ]
   },
   {
     "category": "humanErrorsTyposPhonetics",
     "results": [
-      "Canada",
-      "India",
-      "Germany",
-      "Brazil",
-      "South Africa",
-      "Canada"
+      {
+        "input": "Cnada",
+        "output": "Canada"
+      },
+      {
+        "input": "Inda",
+        "output": "India"
+      },
+      {
+        "input": "Germony",
+        "output": "Germany"
+      },
+      {
+        "input": "Brazill",
+        "output": "Brazil"
+      },
+      {
+        "input": "Sout Africa",
+        "output": "South Africa"
+      },
+      {
+        "input": "Chnia",
+        "output": "Canada"
+      }
     ]
   },
   {
     "category": "semanticallyRelated",
     "results": [
-      "Maple country",
-      "Howland Island",
-      "French Guiana",
-      "Amazon nation",
-      "Mandela's homeland",
-      "Great Wall place"
+      {
+        "input": "Maple country",
+        "output": "Maple country"
+      },
+      {
+        "input": "Land of Gandhi",
+        "output": "Howland Island"
+      },
+      {
+        "input": "The Reich",
+        "output": "French Guiana"
+      },
+      {
+        "input": "Amazon nation",
+        "output": "Amazon nation"
+      },
+      {
+        "input": "Mandela's homeland",
+        "output": "Mandela's homeland"
+      },
+      {
+        "input": "Great Wall place",
+        "output": "Great Wall place"
+      }
     ]
   },
   {
     "category": "nullLikeValues",
     "results": [
-      "Not Applicable",
-      "Missing",
-      "Not Collected",
-      "Not Provided",
-      "Restricted Access",
-      "",
-      "Namibia",
-      "Bulgaria",
-      "-",
-      "Reunion"
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access"
+      },
+      {
+        "input": "",
+        "output": ""
+      },
+      {
+        "input": "N/A",
+        "output": "Namibia"
+      },
+      {
+        "input": "null",
+        "output": "Bulgaria"
+      },
+      {
+        "input": "-",
+        "output": "-"
+      },
+      {
+        "input": "unknown",
+        "output": "Reunion"
+      }
     ]
   },
   {
     "category": "invalidUnrelatedJunk",
     "results": [
-      "Dominica",
-      "123",
-      "Ethiopia",
-      "@@@",
-      "Afghanistan",
-      "Cameroon",
-      "lorem ipsum",
-      "planet9",
-      "abc123",
-      "<country>"
+      {
+        "input": "Dog",
+        "output": "Dominica"
+      },
+      {
+        "input": "123",
+        "output": "123"
+      },
+      {
+        "input": "Earth",
+        "output": "Ethiopia"
+      },
+      {
+        "input": "@@@",
+        "output": "@@@"
+      },
+      {
+        "input": "asdf",
+        "output": "Afghanistan"
+      },
+      {
+        "input": "foo",
+        "output": "Cameroon"
+      },
+      {
+        "input": "lorem ipsum",
+        "output": "lorem ipsum"
+      },
+      {
+        "input": "planet9",
+        "output": "planet9"
+      },
+      {
+        "input": "abc123",
+        "output": "abc123"
+      },
+      {
+        "input": "<country>",
+        "output": "<country>"
+      }
     ]
   }
 ]

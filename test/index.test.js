@@ -65,7 +65,8 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
         const instance = new MappingTermsResolver(mappingTerms, dhSchema);
         MAPPING_FNS_ARRAY.forEach((mappingFn) => {
           test(mappingFn.name, () => {
-            const wrappedFn = MappingTermsResolver.batchWrapper(mappingFn);
+            const wrappedFn =
+              MappingTermsResolver.mappingTermsBatchWrapper(mappingFn);
             const output = wrappedFn(
               instance.mappingTerms,
               instance.getSlotPermissibleValues()

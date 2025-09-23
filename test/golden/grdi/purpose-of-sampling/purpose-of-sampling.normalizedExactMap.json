@@ -2,95 +2,272 @@
   {
     "category": "canonical",
     "results": [
-      "Cluster/Outbreak investigation [GENEPIO:0100001]",
-      "Diagnostic testing [GENEPIO:0100002]",
-      "Environmental testing [GENEPIO:0100548]",
-      "Research [GENEPIO:0100003]",
-      "Clinical trial [GENEPIO:0100549]",
-      "Field experiment [GENEPIO:0100550]",
-      "Survey study [GENEPIO:0100582]",
-      "Surveillance [GENEPIO:0100004]"
+      {
+        "input": "Cluster/Outbreak investigation [GENEPIO:0100001]",
+        "output": "Cluster/Outbreak investigation [GENEPIO:0100001]"
+      },
+      {
+        "input": "Diagnostic testing [GENEPIO:0100002]",
+        "output": "Diagnostic testing [GENEPIO:0100002]"
+      },
+      {
+        "input": "Environmental testing [GENEPIO:0100548]",
+        "output": "Environmental testing [GENEPIO:0100548]"
+      },
+      {
+        "input": "Research [GENEPIO:0100003]",
+        "output": "Research [GENEPIO:0100003]"
+      },
+      {
+        "input": "Clinical trial [GENEPIO:0100549]",
+        "output": "Clinical trial [GENEPIO:0100549]"
+      },
+      {
+        "input": "Field experiment [GENEPIO:0100550]",
+        "output": "Field experiment [GENEPIO:0100550]"
+      },
+      {
+        "input": "Survey study [GENEPIO:0100582]",
+        "output": "Survey study [GENEPIO:0100582]"
+      },
+      {
+        "input": "Surveillance [GENEPIO:0100004]",
+        "output": "Surveillance [GENEPIO:0100004]"
+      }
     ]
   },
   {
     "category": "variantSpellingsCaseSpacing",
     "results": [
-      "cluster/outbreak investigation",
-      "diagnostic Testing",
-      "environmental-testing",
-      "RESEARCH",
-      "Clinical trial [GENEPIO:0100549]",
-      "Field  experiment",
-      "survey study",
-      "Surveillance [GENEPIO:0100004]"
+      {
+        "input": "cluster/outbreak investigation",
+        "output": "cluster/outbreak investigation"
+      },
+      {
+        "input": "diagnostic Testing",
+        "output": "diagnostic Testing"
+      },
+      {
+        "input": "environmental-testing",
+        "output": "environmental-testing"
+      },
+      {
+        "input": "RESEARCH",
+        "output": "RESEARCH"
+      },
+      {
+        "input": "clinical trial [genepio:0100549]",
+        "output": "Clinical trial [GENEPIO:0100549]"
+      },
+      {
+        "input": "Field  experiment",
+        "output": "Field  experiment"
+      },
+      {
+        "input": "survey study",
+        "output": "survey study"
+      },
+      {
+        "input": "surveillance [GENEPIO:0100004]",
+        "output": "Surveillance [GENEPIO:0100004]"
+      }
     ]
   },
   {
     "category": "synonymsAbbreviations",
     "results": [
-      "outbreak response",
-      "diagnosis",
-      "env monitoring",
-      "scientific study",
-      "RCT",
-      "pilot experiment",
-      "sample survey",
-      "monitoring program"
+      {
+        "input": "outbreak response",
+        "output": "outbreak response"
+      },
+      {
+        "input": "diagnosis",
+        "output": "diagnosis"
+      },
+      {
+        "input": "env monitoring",
+        "output": "env monitoring"
+      },
+      {
+        "input": "scientific study",
+        "output": "scientific study"
+      },
+      {
+        "input": "RCT",
+        "output": "RCT"
+      },
+      {
+        "input": "pilot experiment",
+        "output": "pilot experiment"
+      },
+      {
+        "input": "sample survey",
+        "output": "sample survey"
+      },
+      {
+        "input": "monitoring program",
+        "output": "monitoring program"
+      }
     ]
   },
   {
     "category": "humanErrorsTyposPhonetics",
     "results": [
-      "Cluser/outbreak investgation",
-      "Dianostic testng",
-      "environmnetal tesing",
-      "Reserch",
-      "Clinical trail",
-      "Filed experiment",
-      "survay study",
-      "survelance"
+      {
+        "input": "Cluser/outbreak investgation",
+        "output": "Cluser/outbreak investgation"
+      },
+      {
+        "input": "Dianostic testng",
+        "output": "Dianostic testng"
+      },
+      {
+        "input": "environmnetal tesing",
+        "output": "environmnetal tesing"
+      },
+      {
+        "input": "Reserch",
+        "output": "Reserch"
+      },
+      {
+        "input": "Clinical trail",
+        "output": "Clinical trail"
+      },
+      {
+        "input": "Filed experiment",
+        "output": "Filed experiment"
+      },
+      {
+        "input": "survay study",
+        "output": "survay study"
+      },
+      {
+        "input": "survelance",
+        "output": "survelance"
+      }
     ]
   },
   {
     "category": "semanticallyRelated",
     "results": [
-      "Testing for disease",
-      "Environmental sampling",
-      "Scientific analysis",
-      "Epidemiological study",
-      "Public health monitoring",
-      "Medical research purpose",
-      "Trial recruitment"
+      {
+        "input": "Testing for disease",
+        "output": "Testing for disease"
+      },
+      {
+        "input": "Environmental sampling",
+        "output": "Environmental sampling"
+      },
+      {
+        "input": "Scientific analysis",
+        "output": "Scientific analysis"
+      },
+      {
+        "input": "Epidemiological study",
+        "output": "Epidemiological study"
+      },
+      {
+        "input": "Public health monitoring",
+        "output": "Public health monitoring"
+      },
+      {
+        "input": "Medical research purpose",
+        "output": "Medical research purpose"
+      },
+      {
+        "input": "Trial recruitment",
+        "output": "Trial recruitment"
+      }
     ]
   },
   {
     "category": "nullLikeValues",
     "results": [
-      "Not Applicable",
-      "Missing",
-      "Not Collected",
-      "Not Provided",
-      "Restricted Access",
-      "",
-      "n/a",
-      "unknown",
-      "null",
-      "–"
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access"
+      },
+      {
+        "input": "",
+        "output": ""
+      },
+      {
+        "input": "n/a",
+        "output": "n/a"
+      },
+      {
+        "input": "unknown",
+        "output": "unknown"
+      },
+      {
+        "input": "null",
+        "output": "null"
+      },
+      {
+        "input": "–",
+        "output": "–"
+      }
     ]
   },
   {
     "category": "invalidUnrelatedJunk",
     "results": [
-      "tree",
-      "9999",
-      "???",
-      "sampled for fun",
-      "why not",
-      "testing mic",
-      "abcd123",
-      "covid LOL",
-      "none of ur business",
-      "XXX"
+      {
+        "input": "tree",
+        "output": "tree"
+      },
+      {
+        "input": "9999",
+        "output": "9999"
+      },
+      {
+        "input": "???",
+        "output": "???"
+      },
+      {
+        "input": "sampled for fun",
+        "output": "sampled for fun"
+      },
+      {
+        "input": "why not",
+        "output": "why not"
+      },
+      {
+        "input": "testing mic",
+        "output": "testing mic"
+      },
+      {
+        "input": "abcd123",
+        "output": "abcd123"
+      },
+      {
+        "input": "covid LOL",
+        "output": "covid LOL"
+      },
+      {
+        "input": "none of ur business",
+        "output": "none of ur business"
+      },
+      {
+        "input": "XXX",
+        "output": "XXX"
+      }
     ]
   }
 ]
