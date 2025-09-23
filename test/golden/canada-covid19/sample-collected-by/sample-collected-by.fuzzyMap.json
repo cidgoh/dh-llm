@@ -1,0 +1,229 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Alberta Precision Labs (APL)",
+        "output": "Alberta Precision Labs (APL)"
+      },
+      {
+        "input": "BCCDC Public Health Laboratory",
+        "output": "BCCDC Public Health Laboratory"
+      },
+      {
+        "input": "Dynacare",
+        "output": "Dynacare"
+      },
+      {
+        "input": "Public Health Ontario (PHO)",
+        "output": "Public Health Ontario (PHO)"
+      },
+      {
+        "input": "National Microbiology Laboratory (NML)",
+        "output": "National Microbiology Laboratory (NML)"
+      },
+      {
+        "input": "Sunnybrook Health Sciences Centre",
+        "output": "Sunnybrook Health Sciences Centre"
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "alberta precision labs (apl)",
+        "output": "Alberta Precision Labs (APL)"
+      },
+      {
+        "input": "BCCDC public health laboratory",
+        "output": "BCCDC Public Health Laboratory"
+      },
+      {
+        "input": "Dynacare (brampton)",
+        "output": "Dynacare (Brampton)"
+      },
+      {
+        "input": "  Public Health Ontario",
+        "output": "Public Health Ontario (PHO)"
+      },
+      {
+        "input": "national microbiology laboratory",
+        "output": "National Microbiology Laboratory (NML)"
+      },
+      {
+        "input": "sunnybrook health sciences center",
+        "output": "Sunnybrook Health Sciences Centre"
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "APL",
+        "output": "Not Applicable"
+      },
+      {
+        "input": "PHO",
+        "output": "Not Provided"
+      },
+      {
+        "input": "NML",
+        "output": "National Microbiology Laboratory (NML)"
+      },
+      {
+        "input": "Sunnybrook",
+        "output": "Sunnybrook Health Sciences Centre"
+      },
+      {
+        "input": "Dynacare Labs",
+        "output": "Dynacare (Manitoba)"
+      },
+      {
+        "input": "Public Health Ont.",
+        "output": "Public Health Ontario (PHO)"
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Albrta Precision Labs",
+        "output": "Alberta Precision Labs (APL)"
+      },
+      {
+        "input": "Dynacrae",
+        "output": "Dynacare"
+      },
+      {
+        "input": "Pubic Health Ontario",
+        "output": "Public Health Ontario (PHO)"
+      },
+      {
+        "input": "National Micobiology Lab",
+        "output": "National Microbiology Laboratory (NML)"
+      },
+      {
+        "input": "Sunybroke Health Centre",
+        "output": "Sunnybrook Health Sciences Centre"
+      },
+      {
+        "input": "Ontario Publich Health",
+        "output": "BCCDC Public Health Laboratory"
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Canadian public health lab",
+        "output": "BCCDC Public Health Laboratory"
+      },
+      {
+        "input": "Hospital in Toronto",
+        "output": "Shared Hospital Laboratory"
+      },
+      {
+        "input": "COVID testing lab in BC",
+        "output": "COVID testing lab in BC"
+      },
+      {
+        "input": "Health agency in Ontario",
+        "output": "LifeLabs (Ontario)"
+      },
+      {
+        "input": "Microbiology research facility",
+        "output": "Microbiology research facility"
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access"
+      },
+      {
+        "input": "",
+        "output": ""
+      },
+      {
+        "input": "N/A",
+        "output": "Nunavut"
+      },
+      {
+        "input": "null",
+        "output": "Nunavut"
+      },
+      {
+        "input": "-",
+        "output": "-"
+      },
+      {
+        "input": "unknown",
+        "output": "unknown"
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": "Dog"
+      },
+      {
+        "input": "123",
+        "output": "123"
+      },
+      {
+        "input": "asdf",
+        "output": "asdf"
+      },
+      {
+        "input": "<lab>",
+        "output": "LifeLabs"
+      },
+      {
+        "input": "apple",
+        "output": "Not Applicable"
+      },
+      {
+        "input": "hospitality services",
+        "output": "The Hospital for Sick Children (SickKids)"
+      },
+      {
+        "input": "healthcare.com",
+        "output": "St. Joseph's Healthcare Hamilton"
+      },
+      {
+        "input": "XYZ123",
+        "output": "XYZ123"
+      },
+      {
+        "input": "N",
+        "output": "Nunavut"
+      }
+    ]
+  }
+]

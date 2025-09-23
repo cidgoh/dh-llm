@@ -1,0 +1,83 @@
+/**
+ * @typedef {object} DHSchema
+ * @property {{[key: string]: {
+ *   any_of?: {range: string}[]
+ * }}} slots - Mapping of slot names to their definitions. Each slot may specify
+ *   an `any_of` array of `range` objects, where each `range` string should
+ *   match to some type ultimately referenced by DataHarmonizer.
+ * @property {{[key: string]: {
+ *   permissible_values: {[key: string]: any}
+ * }}} enums - Mapping of enum names to their definitions. Each enum contains a
+ *   `permissible_values` object, where keys are value identifiers and values
+ *   can be of any type.
+ * @example
+ * // One slot and one enum from pha4ge
+ * {
+ *   'slots': {
+ *     'prior_sarscov2_infection': {
+ *       'any_of': [
+ *         { 'range': 'PriorSarsCov2InfectionMenu' },
+ *         { 'range': 'NullValueMenu' },
+ *       ]
+ *     }
+ *   },
+ *   'enums': {
+ *     'PriorSarsCov2InfectionMenu': {
+ *       'permissible_values': {
+ *         'Prior infection [GENEPIO:0100234]': 'foo'
+ *         'No prior infection [GENEPIO:0100236]': 'bar'
+ *       }
+ *     }
+ *   }
+ * }
+ */
+
+/**
+ * @typedef {object} MappingTerms
+ * @property {string} slot - Identifies a column in a DH schema.
+ * @property {number} path - Path to the DH schema yaml file.
+ * @property {object} terms - Collection of potential values a user could input
+ *  into the column identified by {@link slot}.
+ * @property {string[]} terms.canonical - Terms that are direct matches to a
+ *  subset of the menu items for {@link slot}, or other valid values.
+ * @property {string[]} terms.variantSpellingsCaseSpacing - Variations
+ *  in spelling, capitalization, or spacing that reference canonical terms.
+ * @property {string[]} terms.synonymsAbbreviations - Common synonyms or
+ *  abbreviations of canonical terms.
+ * @property {string[]} terms.humanErrorsTyposPhonetics - Terms
+ *  resulting from misspellings, typos, or phonetic approximations.
+ * @property {string[]} terms.semanticallyRelated - Terms that are related
+ *  in meaning but not direct matches.
+ * @property {string[]} terms.nullLikeValues - Entries representing null,
+ *  empty, or placeholder values.
+ * @property {string[]} terms.invalidUnrelatedJunk - Values that are
+ *  clearly invalid, unrelated, or irrelevant.
+ */
+
+/**
+ * Creates a mapping from slot names to the permissible values defined in their
+ * associated enums. Only includes slots whose `range` refers to an enum in
+ * {@link DHSchema.enums} that contains at least one permissible value.
+ * @typedef {{[key: string]: string[] }} PermissibleVals
+ * @example
+ * // Extracted from the DHSchema example:
+ * {
+ *   'prior_sarscov2_antiviral_treatment': [
+ *    'Prior infection [GENEPIO:0100234]',
+ *    'No prior infection [GENEPIO:0100236]'
+ *   ]
+ * }
+ */
+
+const Types = {};
+
+/** @type {DHSchema} */
+Types.DHSchema = null;
+
+/** @type {MappingTerms} */
+Types.MappingTerms = null;
+
+/** @type {PermissibleVals} */
+Types.PermissibleVals = null;
+
+export default Types;

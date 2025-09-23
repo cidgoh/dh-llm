@@ -1,0 +1,233 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Hospital [ENVO:00002173]",
+        "output": "Hospital [ENVO:00002173]"
+      },
+      {
+        "input": "Laboratory facility [ENVO:01001406]",
+        "output": "Laboratory facility [ENVO:01001406]"
+      },
+      {
+        "input": "Abattoir [ENVO:01000925]",
+        "output": "Abattoir [ENVO:01000925]"
+      },
+      {
+        "input": "Retail environment [ENVO:01001448]",
+        "output": "Retail environment [ENVO:01001448]"
+      },
+      {
+        "input": "Broiler barn [ENVO:03501386]",
+        "output": "Broiler barn [ENVO:03501386]"
+      },
+      {
+        "input": "Zoo [ENVO:00010625]",
+        "output": "Zoo [ENVO:00010625]"
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "hospital [envo:00002173]",
+        "output": "Hospital [ENVO:00002173]"
+      },
+      {
+        "input": "Hospital[ENVO:00002173]",
+        "output": "Hospital [ENVO:00002173]"
+      },
+      {
+        "input": " laboratory facility [ENVO:01001406]",
+        "output": "Laboratory facility [ENVO:01001406]"
+      },
+      {
+        "input": "abattoir",
+        "output": "Abattoir [ENVO:01000925]"
+      },
+      {
+        "input": "Zoo[ ENVO:00010625]",
+        "output": "Zoo [ENVO:00010625]"
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "slaughterhouse",
+        "output": "Slough [ENVO:03501438]"
+      },
+      {
+        "input": "wet market",
+        "output": "Supermarket [ENVO:01000984]"
+      },
+      {
+        "input": "livestock barn",
+        "output": "livestock barn"
+      },
+      {
+        "input": "research lab",
+        "output": "Research farm [ENVO:03501417]"
+      },
+      {
+        "input": "city hospital",
+        "output": "Hospital [ENVO:00002173]"
+      },
+      {
+        "input": "grocery store",
+        "output": "Pet store [ENVO:03501395]"
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Hospitel",
+        "output": "Hospital [ENVO:00002173]"
+      },
+      {
+        "input": "Laboratary facilty",
+        "output": "Laboratory facility [ENVO:01001406]"
+      },
+      {
+        "input": "Abatoir",
+        "output": "Abattoir [ENVO:01000925]"
+      },
+      {
+        "input": "Broler barn",
+        "output": "Broiler barn [ENVO:03501386]"
+      },
+      {
+        "input": "Z0o",
+        "output": "Zoo [ENVO:00010625]"
+      },
+      {
+        "input": "Retale enviroment",
+        "output": "Retail environment [ENVO:01001448]"
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Place where animals are killed",
+        "output": "Place where animals are killed"
+      },
+      {
+        "input": "Building used for scientific experiments",
+        "output": "Building used for scientific experiments"
+      },
+      {
+        "input": "Healthcare facility",
+        "output": "Laboratory facility [ENVO:01001406]"
+      },
+      {
+        "input": "Store selling meat",
+        "output": "Store selling meat"
+      },
+      {
+        "input": "Place with live animals for public viewing",
+        "output": "Place with live animals for public viewing"
+      },
+      {
+        "input": "Scientific testing location",
+        "output": "Scientific testing location"
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable [GENEPIO:0001619]"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing [GENEPIO:0001618]"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected [GENEPIO:0001620]"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided [GENEPIO:0001668]"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access [GENEPIO:0001810]"
+      },
+      {
+        "input": "",
+        "output": ""
+      },
+      {
+        "input": "N/A",
+        "output": "Animal cage [ENVO:01000922]"
+      },
+      {
+        "input": "null",
+        "output": "Building [ENVO:00000073]"
+      },
+      {
+        "input": "-",
+        "output": "-"
+      },
+      {
+        "input": "unknown",
+        "output": "unknown"
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": "Biodome [ENVO:03501397]"
+      },
+      {
+        "input": "123",
+        "output": "Barn [ENVO:03501257]"
+      },
+      {
+        "input": "asdf",
+        "output": "asdf"
+      },
+      {
+        "input": "<location>",
+        "output": "<location>"
+      },
+      {
+        "input": "apple",
+        "output": "Not Applicable [GENEPIO:0001619]"
+      },
+      {
+        "input": "dungeon",
+        "output": "Building [ENVO:00000073]"
+      },
+      {
+        "input": "time travel portal",
+        "output": "time travel portal"
+      },
+      {
+        "input": "XYZ123",
+        "output": "XYZ123"
+      },
+      {
+        "input": "NaCl",
+        "output": "Alluvial fan [ENVO:00000314]"
+      },
+      {
+        "input": "Minecraft base",
+        "output": "Minecraft base"
+      }
+    ]
+  }
+]

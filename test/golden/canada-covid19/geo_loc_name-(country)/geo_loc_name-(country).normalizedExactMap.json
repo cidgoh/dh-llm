@@ -1,0 +1,237 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Canada",
+        "output": "Canada"
+      },
+      {
+        "input": "India",
+        "output": "India"
+      },
+      {
+        "input": "Germany",
+        "output": "Germany"
+      },
+      {
+        "input": "Brazil",
+        "output": "Brazil"
+      },
+      {
+        "input": "South Africa",
+        "output": "South Africa"
+      },
+      {
+        "input": "China",
+        "output": "China"
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "canada",
+        "output": "Canada"
+      },
+      {
+        "input": "INDIA",
+        "output": "India"
+      },
+      {
+        "input": "germany",
+        "output": "Germany"
+      },
+      {
+        "input": "Brazil",
+        "output": "Brazil"
+      },
+      {
+        "input": "south  africa",
+        "output": "South Africa"
+      },
+      {
+        "input": "china",
+        "output": "China"
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "CA",
+        "output": "CA"
+      },
+      {
+        "input": "IN",
+        "output": "IN"
+      },
+      {
+        "input": "GER",
+        "output": "GER"
+      },
+      {
+        "input": "BR",
+        "output": "BR"
+      },
+      {
+        "input": "RSA",
+        "output": "RSA"
+      },
+      {
+        "input": "CN",
+        "output": "CN"
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Cnada",
+        "output": "Cnada"
+      },
+      {
+        "input": "Inda",
+        "output": "Inda"
+      },
+      {
+        "input": "Germony",
+        "output": "Germony"
+      },
+      {
+        "input": "Brazill",
+        "output": "Brazill"
+      },
+      {
+        "input": "Sout Africa",
+        "output": "Sout Africa"
+      },
+      {
+        "input": "Chnia",
+        "output": "Chnia"
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Maple country",
+        "output": "Maple country"
+      },
+      {
+        "input": "Land of Gandhi",
+        "output": "Land of Gandhi"
+      },
+      {
+        "input": "The Reich",
+        "output": "The Reich"
+      },
+      {
+        "input": "Amazon nation",
+        "output": "Amazon nation"
+      },
+      {
+        "input": "Mandela's homeland",
+        "output": "Mandela's homeland"
+      },
+      {
+        "input": "Great Wall place",
+        "output": "Great Wall place"
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access"
+      },
+      {
+        "input": "",
+        "output": ""
+      },
+      {
+        "input": "N/A",
+        "output": "N/A"
+      },
+      {
+        "input": "null",
+        "output": "null"
+      },
+      {
+        "input": "-",
+        "output": "-"
+      },
+      {
+        "input": "unknown",
+        "output": "unknown"
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": "Dog"
+      },
+      {
+        "input": "123",
+        "output": "123"
+      },
+      {
+        "input": "Earth",
+        "output": "Earth"
+      },
+      {
+        "input": "@@@",
+        "output": "@@@"
+      },
+      {
+        "input": "asdf",
+        "output": "asdf"
+      },
+      {
+        "input": "foo",
+        "output": "foo"
+      },
+      {
+        "input": "lorem ipsum",
+        "output": "lorem ipsum"
+      },
+      {
+        "input": "planet9",
+        "output": "planet9"
+      },
+      {
+        "input": "abc123",
+        "output": "abc123"
+      },
+      {
+        "input": "<country>",
+        "output": "<country>"
+      }
+    ]
+  }
+]

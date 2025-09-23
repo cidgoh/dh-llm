@@ -1,0 +1,213 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Cough [HP:0012735]",
+        "output": "Cough [HP:0012735]"
+      },
+      {
+        "input": "Fever [HP:0001945]",
+        "output": "Fever [HP:0001945]"
+      },
+      {
+        "input": "Fatigue (tiredness) [HP:0012378]",
+        "output": "Fatigue (tiredness) [HP:0012378]"
+      },
+      {
+        "input": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "output": "Dyspnea (breathing difficulty) [HP:0002094]"
+      },
+      {
+        "input": "Loss of speech [HP:0002371]",
+        "output": "Loss of speech [HP:0002371]"
+      },
+      {
+        "input": "Nausea [HP:0002018]",
+        "output": "Nausea [HP:0002018]"
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "cough [hp:0012735]",
+        "output": "Cough [HP:0012735]"
+      },
+      {
+        "input": "FEVER",
+        "output": "Fever [HP:0001945]"
+      },
+      {
+        "input": "fatigue (Tiredness)",
+        "output": "Fatigue (tiredness) [HP:0012378]"
+      },
+      {
+        "input": "dyspnea - breathing difficulty",
+        "output": "Dyspnea (breathing difficulty) [HP:0002094]"
+      },
+      {
+        "input": "Loss of Speech",
+        "output": "Loss of speech [HP:0002371]"
+      },
+      {
+        "input": "nausea",
+        "output": "Nausea [HP:0002018]"
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "Dry cough",
+        "output": "Nonproductive cough (dry cough) [HP:0031246]"
+      },
+      {
+        "input": "High temperature",
+        "output": "High temperature"
+      },
+      {
+        "input": "Tiredness",
+        "output": "Fatigue (tiredness) [HP:0012378]"
+      },
+      {
+        "input": "Shortness of breath",
+        "output": "Dyspnea (breathing difficulty) [HP:0002094]"
+      },
+      {
+        "input": "Speech impairment",
+        "output": "Cognitive impairment [HP:0100543]"
+      },
+      {
+        "input": "Queasiness",
+        "output": "Muscle weakness [HP:0001324]"
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Couhg",
+        "output": "Cough [HP:0012735]"
+      },
+      {
+        "input": "Feever",
+        "output": "Fever [HP:0001945]"
+      },
+      {
+        "input": "Fatige",
+        "output": "Fatigue (tiredness) [HP:0012378]"
+      },
+      {
+        "input": "Disnpnea",
+        "output": "Dyspnea (breathing difficulty) [HP:0002094]"
+      },
+      {
+        "input": "Loss of speach",
+        "output": "Loss of speech [HP:0002371]"
+      },
+      {
+        "input": "Nasea",
+        "output": "Nausea [HP:0002018]"
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Respiratory symptom",
+        "output": "Acute Respiratory Distress Syndrome [HP:0033677]"
+      },
+      {
+        "input": "General malaise",
+        "output": "Malaise (general discomfort/unease) [HP:0033834]"
+      },
+      {
+        "input": "Difficulty breathing",
+        "output": "Dyspnea (breathing difficulty) [HP:0002094]"
+      },
+      {
+        "input": "Speech disorder",
+        "output": "Speech disorder"
+      },
+      {
+        "input": "Gastrointestinal symptom",
+        "output": "Gastrointestinal symptom"
+      },
+      {
+        "input": "Viral symptom",
+        "output": "Viral symptom"
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable [GENEPIO:0001619]"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing [GENEPIO:0001618]"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected [GENEPIO:0001620]"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided [GENEPIO:0001668]"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access [GENEPIO:0001810]"
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Banana",
+        "output": "Nasal obstruction (stuffy nose) [HP:0001742]"
+      },
+      {
+        "input": "123",
+        "output": "Fatigue (tiredness) [HP:0012378]"
+      },
+      {
+        "input": "asdf",
+        "output": "Abdominal pain [HP:0002027]"
+      },
+      {
+        "input": "<symptom>",
+        "output": "<symptom>"
+      },
+      {
+        "input": "Apple",
+        "output": "Not Applicable [GENEPIO:0001619]"
+      },
+      {
+        "input": "xyz",
+        "output": "Coryza (rhinitis) [MP:0001867]"
+      },
+      {
+        "input": "unknown",
+        "output": "unknown"
+      },
+      {
+        "input": "none",
+        "output": "Nose bleed [HP:0000421]"
+      },
+      {
+        "input": "???",
+        "output": "???"
+      }
+    ]
+  }
+]

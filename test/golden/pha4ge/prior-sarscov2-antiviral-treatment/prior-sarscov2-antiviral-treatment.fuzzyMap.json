@@ -1,0 +1,209 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Prior infection",
+        "output": "Prior antiviral treatment [GENEPIO:0100037]"
+      },
+      {
+        "input": "No prior infection",
+        "output": "Prior antiviral treatment [GENEPIO:0100037]"
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "prior infection",
+        "output": "Prior antiviral treatment [GENEPIO:0100037]"
+      },
+      {
+        "input": "NoPriorInfection",
+        "output": "NoPriorInfection"
+      },
+      {
+        "input": "no prior Infection",
+        "output": "Prior antiviral treatment [GENEPIO:0100037]"
+      },
+      {
+        "input": "prior-infection",
+        "output": "Prior antiviral treatment [GENEPIO:0100037]"
+      },
+      {
+        "input": "No_prior_infection",
+        "output": "Prior antiviral treatment [GENEPIO:0100037]"
+      },
+      {
+        "input": "PRIOR INFECTION",
+        "output": "Prior antiviral treatment [GENEPIO:0100037]"
+      },
+      {
+        "input": "noPriorInfection",
+        "output": "noPriorInfection"
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "Previously infected",
+        "output": "Previously infected"
+      },
+      {
+        "input": "Recovered from COVID",
+        "output": "Recovered from COVID"
+      },
+      {
+        "input": "Had COVID before",
+        "output": "Not Provided [GENEPIO:0001668]"
+      },
+      {
+        "input": "Past SARS-CoV-2 infection",
+        "output": "Past SARS-CoV-2 infection"
+      },
+      {
+        "input": "Tested positive before",
+        "output": "Tested positive before"
+      },
+      {
+        "input": "COVID survivor",
+        "output": "COVID survivor"
+      },
+      {
+        "input": "History of SARS-CoV-2",
+        "output": "History of SARS-CoV-2"
+      },
+      {
+        "input": "COVID-positive in past",
+        "output": "COVID-positive in past"
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Prior infecton",
+        "output": "Prior antiviral treatment [GENEPIO:0100037]"
+      },
+      {
+        "input": "No prior infectoin",
+        "output": "Prior antiviral treatment [GENEPIO:0100037]"
+      },
+      {
+        "input": "No prior infectoin reported",
+        "output": "No prior infectoin reported"
+      },
+      {
+        "input": "Previous covid infection",
+        "output": "Previous covid infection"
+      },
+      {
+        "input": "Prev. infection",
+        "output": "Prev. infection"
+      },
+      {
+        "input": "Prioor infection",
+        "output": "Prior antiviral treatment [GENEPIO:0100037]"
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Tested positive previously",
+        "output": "Tested positive previously"
+      },
+      {
+        "input": "History of COVID-19",
+        "output": "History of COVID-19"
+      },
+      {
+        "input": "Evidence of past infection",
+        "output": "Evidence of past infection"
+      },
+      {
+        "input": "COVID antibodies present",
+        "output": "COVID antibodies present"
+      },
+      {
+        "input": "Confirmed previous case",
+        "output": "Confirmed previous case"
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable [GENEPIO:0001619]"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing [GENEPIO:0001618]"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected [GENEPIO:0001620]"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided [GENEPIO:0001668]"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access [GENEPIO:0001810]"
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "banana",
+        "output": "banana"
+      },
+      {
+        "input": "unknown status",
+        "output": "unknown status"
+      },
+      {
+        "input": "42",
+        "output": "42"
+      },
+      {
+        "input": "maybe",
+        "output": "maybe"
+      },
+      {
+        "input": "n/a",
+        "output": "Missing [GENEPIO:0001618]"
+      },
+      {
+        "input": "???",
+        "output": "???"
+      },
+      {
+        "input": "--",
+        "output": "--"
+      },
+      {
+        "input": "none of your business",
+        "output": "none of your business"
+      },
+      {
+        "input": "x",
+        "output": "x"
+      },
+      {
+        "input": "prior flu",
+        "output": "Prior antiviral treatment [GENEPIO:0100037]"
+      }
+    ]
+  }
+]

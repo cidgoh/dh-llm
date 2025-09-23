@@ -1,0 +1,59 @@
+slot: geo_loc_name_country
+terms:
+  canonical:
+    - Canada
+    - India
+    - Germany
+    - Brazil
+    - South Africa
+    - China
+  variantSpellingsCaseSpacing:
+    - canada
+    - INDIA
+    - germany
+    - Brazil
+    - south  africa
+    - china
+  synonymsAbbreviations:
+    - CA
+    - IN
+    - GER
+    - BR
+    - RSA
+    - CN
+  humanErrorsTyposPhonetics:
+    - Cnada
+    - Inda
+    - Germony
+    - Brazill
+    - Sout Africa
+    - Chnia
+  semanticallyRelated:
+    - Maple country
+    - Land of Gandhi
+    - The Reich
+    - Amazon nation
+    - Mandela's homeland
+    - Great Wall place
+  nullLikeValues:
+    - Not Applicable
+    - Missing
+    - Not Collected
+    - Not Provided
+    - Restricted Access
+    - ''
+    - N/A
+    - 'null'
+    - '-'
+    - unknown
+  invalidUnrelatedJunk:
+    - Dog
+    - '123'
+    - Earth
+    - '@@@'
+    - asdf
+    - foo
+    - lorem ipsum
+    - planet9
+    - abc123
+    - <country>

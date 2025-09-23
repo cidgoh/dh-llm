@@ -1,0 +1,237 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Addition of substances to food/water [GENEPIO:0100536]",
+        "output": "Addition of substances to food/water [GENEPIO:0100536]"
+      },
+      {
+        "input": "Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": "Antimicrobial pre-treatment [GENEPIO:0100537]"
+      },
+      {
+        "input": "Certified animal husbandry practices [GENEPIO:0100538]",
+        "output": "Certified animal husbandry practices [GENEPIO:0100538]"
+      },
+      {
+        "input": "Cleaning/disinfection [GENEPIO:0100541]",
+        "output": "Cleaning/disinfection [GENEPIO:0100541]"
+      },
+      {
+        "input": "Vaccination [NCIT:C15346]",
+        "output": "Vaccination [NCIT:C15346]"
+      },
+      {
+        "input": "Wastewater microbial treatment [GENEPIO:0100883]",
+        "output": "Wastewater microbial treatment [GENEPIO:0100883]"
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "addition of substances to food/water",
+        "output": "Addition of substances to food/water [GENEPIO:0100536]"
+      },
+      {
+        "input": " Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": "Antimicrobial pre-treatment [GENEPIO:0100537]"
+      },
+      {
+        "input": "certified animal husbandry practices",
+        "output": "Certified animal husbandry practices [GENEPIO:0100538]"
+      },
+      {
+        "input": "Cleaning / disinfection",
+        "output": "Cleaning/disinfection [GENEPIO:0100541]"
+      },
+      {
+        "input": "vaccination [ncit:c15346]",
+        "output": "Vaccination [NCIT:C15346]"
+      },
+      {
+        "input": "wastewater microbial treatment",
+        "output": "Wastewater microbial treatment [GENEPIO:0100883]"
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "animal care protocol",
+        "output": "animal care protocol"
+      },
+      {
+        "input": "water chlorination",
+        "output": "Wastewater filtration [GENEPIO:0100881]"
+      },
+      {
+        "input": "food additive trial",
+        "output": "food additive trial"
+      },
+      {
+        "input": "farm antibiotic treatment",
+        "output": "Probiotic pre-treatment [GENEPIO:0100547]"
+      },
+      {
+        "input": "immunization",
+        "output": "Vaccination [NCIT:C15346]"
+      },
+      {
+        "input": "wastewater filtering step",
+        "output": "Wastewater filtration [GENEPIO:0100881]"
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Additon of substances to food/water",
+        "output": "Addition of substances to food/water [GENEPIO:0100536]"
+      },
+      {
+        "input": "Antimicrbial pre-treatment",
+        "output": "Antimicrobial pre-treatment [GENEPIO:0100537]"
+      },
+      {
+        "input": "certfied organic farming",
+        "output": "Certified organic farming practices [GENEPIO:0100539]"
+      },
+      {
+        "input": "Cleanin/disenfection",
+        "output": "Cleaning/disinfection [GENEPIO:0100541]"
+      },
+      {
+        "input": "Vacinaton",
+        "output": "Vaccination [NCIT:C15346]"
+      },
+      {
+        "input": "microbial pretretment",
+        "output": "Microbial pre-treatment [GENEPIO:0100546]"
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Activity before sample was taken",
+        "output": "Activity before sample was taken"
+      },
+      {
+        "input": "Intentional food modification",
+        "output": "Intentional food modification"
+      },
+      {
+        "input": "Lab-induced bacterial exposure",
+        "output": "Lab-induced bacterial exposure"
+      },
+      {
+        "input": "Animal was vaccinated",
+        "output": "Animal was vaccinated"
+      },
+      {
+        "input": "Changes before sampling",
+        "output": "Change in storage conditions [GENEPIO:0100540]"
+      },
+      {
+        "input": "Farm intervention step",
+        "output": "Farm intervention step"
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable [GENEPIO:0001619]"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing [GENEPIO:0001618]"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected [GENEPIO:0001620]"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided [GENEPIO:0001668]"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access [GENEPIO:0001810]"
+      },
+      {
+        "input": "",
+        "output": ""
+      },
+      {
+        "input": "N/A",
+        "output": "Antimicrobial pre-treatment [GENEPIO:0100537]"
+      },
+      {
+        "input": "null",
+        "output": "Not Collected [GENEPIO:0001620]"
+      },
+      {
+        "input": "-",
+        "output": "-"
+      },
+      {
+        "input": "unknown",
+        "output": "unknown"
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": "Logistic slaughter [GENEPIO:0100545]"
+      },
+      {
+        "input": "123",
+        "output": "123"
+      },
+      {
+        "input": "asdf",
+        "output": "Addition of substances to food/water [GENEPIO:0100536]"
+      },
+      {
+        "input": "<activity>",
+        "output": "Extended downtime between activities [GENEPIO:0100542]"
+      },
+      {
+        "input": "apple",
+        "output": "Not Applicable [GENEPIO:0001619]"
+      },
+      {
+        "input": "eating lunch",
+        "output": "eating lunch"
+      },
+      {
+        "input": "DNA sequencer",
+        "output": "DNA sequencer"
+      },
+      {
+        "input": "XYZ123",
+        "output": "XYZ123"
+      },
+      {
+        "input": "NaCl",
+        "output": "Conventional farming practices [GENEPIO:0100895]"
+      },
+      {
+        "input": "SpongeBob mode",
+        "output": "SpongeBob mode"
+      }
+    ]
+  }
+]

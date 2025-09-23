@@ -1,0 +1,53 @@
+slot: signs_and_symptoms
+terms:
+  canonical:
+    - Cough [HP:0012735]
+    - Fever [HP:0001945]
+    - Fatigue (tiredness) [HP:0012378]
+    - Dyspnea (breathing difficulty) [HP:0002094]
+    - Loss of speech [HP:0002371]
+    - Nausea [HP:0002018]
+  variantSpellingsCaseSpacing:
+    - cough [hp:0012735]
+    - FEVER
+    - fatigue (Tiredness)
+    - dyspnea - breathing difficulty
+    - Loss of Speech
+    - nausea
+  synonymsAbbreviations:
+    - Dry cough
+    - High temperature
+    - Tiredness
+    - Shortness of breath
+    - Speech impairment
+    - Queasiness
+  humanErrorsTyposPhonetics:
+    - Couhg
+    - Feever
+    - Fatige
+    - Disnpnea
+    - Loss of speach
+    - Nasea
+  semanticallyRelated:
+    - Respiratory symptom
+    - General malaise
+    - Difficulty breathing
+    - Speech disorder
+    - Gastrointestinal symptom
+    - Viral symptom
+  nullLikeValues:
+    - Not Applicable
+    - Missing
+    - Not Collected
+    - Not Provided
+    - Restricted Access
+  invalidUnrelatedJunk:
+    - Banana
+    - '123'
+    - asdf
+    - <symptom>
+    - Apple
+    - xyz
+    - unknown
+    - none
+    - '???'

@@ -1,0 +1,213 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Cough [HP:0012735]",
+        "output": "Cough [HP:0012735]"
+      },
+      {
+        "input": "Fever [HP:0001945]",
+        "output": "Fever [HP:0001945]"
+      },
+      {
+        "input": "Fatigue (tiredness) [HP:0012378]",
+        "output": "Fatigue (tiredness) [HP:0012378]"
+      },
+      {
+        "input": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "output": "Dyspnea (breathing difficulty) [HP:0002094]"
+      },
+      {
+        "input": "Loss of speech [HP:0002371]",
+        "output": "Loss of speech [HP:0002371]"
+      },
+      {
+        "input": "Nausea [HP:0002018]",
+        "output": "Nausea [HP:0002018]"
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "cough [hp:0012735]",
+        "output": "Cough [HP:0012735]"
+      },
+      {
+        "input": "FEVER",
+        "output": "FEVER"
+      },
+      {
+        "input": "fatigue (Tiredness)",
+        "output": "fatigue (Tiredness)"
+      },
+      {
+        "input": "dyspnea - breathing difficulty",
+        "output": "dyspnea - breathing difficulty"
+      },
+      {
+        "input": "Loss of Speech",
+        "output": "Loss of Speech"
+      },
+      {
+        "input": "nausea",
+        "output": "nausea"
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "Dry cough",
+        "output": "Dry cough"
+      },
+      {
+        "input": "High temperature",
+        "output": "High temperature"
+      },
+      {
+        "input": "Tiredness",
+        "output": "Tiredness"
+      },
+      {
+        "input": "Shortness of breath",
+        "output": "Shortness of breath"
+      },
+      {
+        "input": "Speech impairment",
+        "output": "Speech impairment"
+      },
+      {
+        "input": "Queasiness",
+        "output": "Queasiness"
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Couhg",
+        "output": "Couhg"
+      },
+      {
+        "input": "Feever",
+        "output": "Feever"
+      },
+      {
+        "input": "Fatige",
+        "output": "Fatige"
+      },
+      {
+        "input": "Disnpnea",
+        "output": "Disnpnea"
+      },
+      {
+        "input": "Loss of speach",
+        "output": "Loss of speach"
+      },
+      {
+        "input": "Nasea",
+        "output": "Nasea"
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Respiratory symptom",
+        "output": "Respiratory symptom"
+      },
+      {
+        "input": "General malaise",
+        "output": "General malaise"
+      },
+      {
+        "input": "Difficulty breathing",
+        "output": "Difficulty breathing"
+      },
+      {
+        "input": "Speech disorder",
+        "output": "Speech disorder"
+      },
+      {
+        "input": "Gastrointestinal symptom",
+        "output": "Gastrointestinal symptom"
+      },
+      {
+        "input": "Viral symptom",
+        "output": "Viral symptom"
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access"
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Banana",
+        "output": "Banana"
+      },
+      {
+        "input": "123",
+        "output": "123"
+      },
+      {
+        "input": "asdf",
+        "output": "asdf"
+      },
+      {
+        "input": "<symptom>",
+        "output": "<symptom>"
+      },
+      {
+        "input": "Apple",
+        "output": "Apple"
+      },
+      {
+        "input": "xyz",
+        "output": "xyz"
+      },
+      {
+        "input": "unknown",
+        "output": "unknown"
+      },
+      {
+        "input": "none",
+        "output": "none"
+      },
+      {
+        "input": "???",
+        "output": "???"
+      }
+    ]
+  }
+]

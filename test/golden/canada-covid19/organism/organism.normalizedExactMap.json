@@ -1,0 +1,209 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Severe acute respiratory syndrome coronavirus 2",
+        "output": "Severe acute respiratory syndrome coronavirus 2"
+      },
+      {
+        "input": "RaTG13",
+        "output": "RaTG13"
+      },
+      {
+        "input": "RmYN02",
+        "output": "RmYN02"
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "severe acute respiratory syndrome coronavirus 2",
+        "output": "Severe acute respiratory syndrome coronavirus 2"
+      },
+      {
+        "input": "Severe Acute Respiratory Syndrome Coronavirus 2",
+        "output": "Severe acute respiratory syndrome coronavirus 2"
+      },
+      {
+        "input": "Severe acute respiratory syndrome coronavirus-2",
+        "output": "Severe acute respiratory syndrome coronavirus 2"
+      },
+      {
+        "input": "SARS coronavirus 2",
+        "output": "SARS coronavirus 2"
+      },
+      {
+        "input": "SARS-CoV-2",
+        "output": "SARS-CoV-2"
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "SARS-CoV-2",
+        "output": "SARS-CoV-2"
+      },
+      {
+        "input": "SARS2",
+        "output": "SARS2"
+      },
+      {
+        "input": "COVID-19 virus",
+        "output": "COVID-19 virus"
+      },
+      {
+        "input": "novel coronavirus",
+        "output": "novel coronavirus"
+      },
+      {
+        "input": "nCoV-2019",
+        "output": "nCoV-2019"
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Sevear acute respiratory syndrome coronavirus 2",
+        "output": "Sevear acute respiratory syndrome coronavirus 2"
+      },
+      {
+        "input": "Sever acute respiratory syndrome coronavirus",
+        "output": "Sever acute respiratory syndrome coronavirus"
+      },
+      {
+        "input": "SARS cornovirus 2",
+        "output": "SARS cornovirus 2"
+      },
+      {
+        "input": "SARS-COV2",
+        "output": "SARS-COV2"
+      },
+      {
+        "input": "RmYNO2",
+        "output": "RmYNO2"
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Virus responsible for COVID-19",
+        "output": "Virus responsible for COVID-19"
+      },
+      {
+        "input": "Coronavirus causing pandemic",
+        "output": "Coronavirus causing pandemic"
+      },
+      {
+        "input": "Wuhan coronavirus",
+        "output": "Wuhan coronavirus"
+      },
+      {
+        "input": "Human coronavirus 2019",
+        "output": "Human coronavirus 2019"
+      },
+      {
+        "input": "Pandemic SARS virus",
+        "output": "Pandemic SARS virus"
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access"
+      },
+      {
+        "input": "",
+        "output": ""
+      },
+      {
+        "input": "N/A",
+        "output": "N/A"
+      },
+      {
+        "input": "null",
+        "output": "null"
+      },
+      {
+        "input": "-",
+        "output": "-"
+      },
+      {
+        "input": "unknown",
+        "output": "unknown"
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": "Dog"
+      },
+      {
+        "input": "123",
+        "output": "123"
+      },
+      {
+        "input": "asdf",
+        "output": "asdf"
+      },
+      {
+        "input": "<organism>",
+        "output": "<organism>"
+      },
+      {
+        "input": "apple",
+        "output": "apple"
+      },
+      {
+        "input": "influenza virus",
+        "output": "influenza virus"
+      },
+      {
+        "input": "computer virus",
+        "output": "computer virus"
+      },
+      {
+        "input": "XYZ123",
+        "output": "XYZ123"
+      },
+      {
+        "input": "NaCl",
+        "output": "NaCl"
+      },
+      {
+        "input": "SpongeBob",
+        "output": "SpongeBob"
+      }
+    ]
+  }
+]

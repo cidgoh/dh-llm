@@ -1,0 +1,57 @@
+slot: sample_collected_by
+terms:
+  canonical:
+    - Alberta Precision Labs (APL)
+    - BCCDC Public Health Laboratory
+    - Dynacare
+    - Public Health Ontario (PHO)
+    - National Microbiology Laboratory (NML)
+    - Sunnybrook Health Sciences Centre
+  variantSpellingsCaseSpacing:
+    - alberta precision labs (apl)
+    - BCCDC public health laboratory
+    - Dynacare (brampton)
+    - '  Public Health Ontario'
+    - national microbiology laboratory
+    - sunnybrook health sciences center
+  synonymsAbbreviations:
+    - APL
+    - PHO
+    - NML
+    - Sunnybrook
+    - Dynacare Labs
+    - Public Health Ont.
+  humanErrorsTyposPhonetics:
+    - Albrta Precision Labs
+    - Dynacrae
+    - Pubic Health Ontario
+    - National Micobiology Lab
+    - Sunybroke Health Centre
+    - Ontario Publich Health
+  semanticallyRelated:
+    - Canadian public health lab
+    - Hospital in Toronto
+    - COVID testing lab in BC
+    - Health agency in Ontario
+    - Microbiology research facility
+  nullLikeValues:
+    - Not Applicable
+    - Missing
+    - Not Collected
+    - Not Provided
+    - Restricted Access
+    - ''
+    - N/A
+    - 'null'
+    - '-'
+    - unknown
+  invalidUnrelatedJunk:
+    - Dog
+    - '123'
+    - asdf
+    - <lab>
+    - apple
+    - hospitality services
+    - healthcare.com
+    - XYZ123
+    - N

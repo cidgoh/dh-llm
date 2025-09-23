@@ -1,0 +1,233 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Hospital [ENVO:00002173]",
+        "output": "Hospital [ENVO:00002173]"
+      },
+      {
+        "input": "Laboratory facility [ENVO:01001406]",
+        "output": "Laboratory facility [ENVO:01001406]"
+      },
+      {
+        "input": "Abattoir [ENVO:01000925]",
+        "output": "Abattoir [ENVO:01000925]"
+      },
+      {
+        "input": "Retail environment [ENVO:01001448]",
+        "output": "Retail environment [ENVO:01001448]"
+      },
+      {
+        "input": "Broiler barn [ENVO:03501386]",
+        "output": "Broiler barn [ENVO:03501386]"
+      },
+      {
+        "input": "Zoo [ENVO:00010625]",
+        "output": "Zoo [ENVO:00010625]"
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "hospital [envo:00002173]",
+        "output": "Hospital [ENVO:00002173]"
+      },
+      {
+        "input": "Hospital[ENVO:00002173]",
+        "output": "Hospital [ENVO:00002173]"
+      },
+      {
+        "input": " laboratory facility [ENVO:01001406]",
+        "output": "Laboratory facility [ENVO:01001406]"
+      },
+      {
+        "input": "abattoir",
+        "output": "abattoir"
+      },
+      {
+        "input": "Zoo[ ENVO:00010625]",
+        "output": "Zoo [ENVO:00010625]"
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "slaughterhouse",
+        "output": "slaughterhouse"
+      },
+      {
+        "input": "wet market",
+        "output": "wet market"
+      },
+      {
+        "input": "livestock barn",
+        "output": "livestock barn"
+      },
+      {
+        "input": "research lab",
+        "output": "research lab"
+      },
+      {
+        "input": "city hospital",
+        "output": "city hospital"
+      },
+      {
+        "input": "grocery store",
+        "output": "grocery store"
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Hospitel",
+        "output": "Hospitel"
+      },
+      {
+        "input": "Laboratary facilty",
+        "output": "Laboratary facilty"
+      },
+      {
+        "input": "Abatoir",
+        "output": "Abatoir"
+      },
+      {
+        "input": "Broler barn",
+        "output": "Broler barn"
+      },
+      {
+        "input": "Z0o",
+        "output": "Z0o"
+      },
+      {
+        "input": "Retale enviroment",
+        "output": "Retale enviroment"
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Place where animals are killed",
+        "output": "Place where animals are killed"
+      },
+      {
+        "input": "Building used for scientific experiments",
+        "output": "Building used for scientific experiments"
+      },
+      {
+        "input": "Healthcare facility",
+        "output": "Healthcare facility"
+      },
+      {
+        "input": "Store selling meat",
+        "output": "Store selling meat"
+      },
+      {
+        "input": "Place with live animals for public viewing",
+        "output": "Place with live animals for public viewing"
+      },
+      {
+        "input": "Scientific testing location",
+        "output": "Scientific testing location"
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": "Not Applicable"
+      },
+      {
+        "input": "Missing",
+        "output": "Missing"
+      },
+      {
+        "input": "Not Collected",
+        "output": "Not Collected"
+      },
+      {
+        "input": "Not Provided",
+        "output": "Not Provided"
+      },
+      {
+        "input": "Restricted Access",
+        "output": "Restricted Access"
+      },
+      {
+        "input": "",
+        "output": ""
+      },
+      {
+        "input": "N/A",
+        "output": "N/A"
+      },
+      {
+        "input": "null",
+        "output": "null"
+      },
+      {
+        "input": "-",
+        "output": "-"
+      },
+      {
+        "input": "unknown",
+        "output": "unknown"
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": "Dog"
+      },
+      {
+        "input": "123",
+        "output": "123"
+      },
+      {
+        "input": "asdf",
+        "output": "asdf"
+      },
+      {
+        "input": "<location>",
+        "output": "<location>"
+      },
+      {
+        "input": "apple",
+        "output": "apple"
+      },
+      {
+        "input": "dungeon",
+        "output": "dungeon"
+      },
+      {
+        "input": "time travel portal",
+        "output": "time travel portal"
+      },
+      {
+        "input": "XYZ123",
+        "output": "XYZ123"
+      },
+      {
+        "input": "NaCl",
+        "output": "NaCl"
+      },
+      {
+        "input": "Minecraft base",
+        "output": "Minecraft base"
+      }
+    ]
+  }
+]
