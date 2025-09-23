@@ -1,5 +1,87 @@
+import fs from 'fs';
+import path from 'path';
 import fc from 'fast-check';
-import { helloWorld } from '../src/index';
+import {
+  MappingTermsResolver,
+  fuzzyMap,
+  // eslint-disable-next-line no-unused-vars
+  normalizedExactMap,
+  parseDHSchemaYaml,
+  parseMappingTermsSchemaYaml,
+  helloWorld,
+} from '../src/index';
+
+const DH_SCHEMA_DIR = path.join('test', 'fixtures', 'dh-schemas');
+const GOLDEN_DIR = path.join('test', 'golden');
+const MAPPING_TERMS_DIR = path.join('test', 'fixtures', 'mapping-terms');
+
+// const MAPPING_FNS_ARRAY = [normalizedExactMap, fuzzyMap];
+
+const buildTestTbl = () => {
+  const testTbl = [];
+
+  fs.readdirSync(DH_SCHEMA_DIR).forEach((dhSchemaFileName) => {
+    if (
+      !dhSchemaFileName.endsWith('.yaml') &&
+      !dhSchemaFileName.endsWith('.yml')
+    )
+      return;
+
+    const dhSchemaName = path.basename(
+      dhSchemaFileName,
+      path.extname(dhSchemaFileName)
+    );
+    const dhSchemaPath = path.join(DH_SCHEMA_DIR, dhSchemaFileName);
+    const dhSchema = parseDHSchemaYaml(dhSchemaPath);
+
+    const correspondingMappingTermsDir = path.join(
+      MAPPING_TERMS_DIR,
+      dhSchemaName
+    );
+    if (!fs.existsSync(correspondingMappingTermsDir)) return;
+
+    const correspondingMappingTermsFiles = fs
+      .readdirSync(correspondingMappingTermsDir)
+      .filter((f) => f.endsWith('.yaml') || f.endsWith('.yml'));
+
+    const mappingTermsMap = {};
+    correspondingMappingTermsFiles.forEach((file) => {
+      const slotName = path.basename(file, path.extname(file));
+      const mappingTermsPath = path.join(correspondingMappingTermsDir, file);
+      mappingTermsMap[slotName] = parseMappingTermsSchemaYaml(mappingTermsPath);
+    });
+
+    testTbl.push({
+      dhSchemaName,
+      dhSchema,
+      mappingTermsMap,
+    });
+  });
+
+  return testTbl;
+};
+
+buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
+  Object.entries(mappingTermsMap).forEach(([slot, mappingTerms]) => {
+    test(`${dhSchemaName} / ${slot} MappingTermsResolver works`, () => {
+      const instance = new MappingTermsResolver(mappingTerms, dhSchema);
+      const wrappedFn = MappingTermsResolver.batchWrapper(fuzzyMap);
+      const output = wrappedFn(
+        instance.mappingTerms,
+        instance.getSlotPermissibleValues()
+      );
+
+      const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName);
+      if (!fs.existsSync(goldenDirPath)) {
+        fs.mkdirSync(goldenDirPath);
+      }
+      fs.writeFileSync(
+        path.join(goldenDirPath, `${slot}.json`),
+        JSON.stringify(output, null, 2)
+      );
+    });
+  });
+});
 
 // TODO remove
 test('helloWorld returns correct greeting', () => {

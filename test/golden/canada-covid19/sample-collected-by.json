@@ -1,0 +1,85 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Alberta Precision Labs (APL)",
+      "BCCDC Public Health Laboratory",
+      "Dynacare",
+      "Public Health Ontario (PHO)",
+      "National Microbiology Laboratory (NML)",
+      "Sunnybrook Health Sciences Centre"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "Alberta Precision Labs (APL)",
+      "BCCDC Public Health Laboratory",
+      "Dynacare (Brampton)",
+      "Public Health Ontario (PHO)",
+      "National Microbiology Laboratory (NML)",
+      "Sunnybrook Health Sciences Centre"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "Not Applicable",
+      "Not Provided",
+      "National Microbiology Laboratory (NML)",
+      "Sunnybrook Health Sciences Centre",
+      "Dynacare (Manitoba)",
+      "Public Health Ontario (PHO)"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Alberta Precision Labs (APL)",
+      "Dynacare",
+      "Public Health Ontario (PHO)",
+      "National Microbiology Laboratory (NML)",
+      "Sunnybrook Health Sciences Centre",
+      "BCCDC Public Health Laboratory"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "BCCDC Public Health Laboratory",
+      "Shared Hospital Laboratory",
+      "COVID testing lab in BC",
+      "LifeLabs (Ontario)",
+      "Microbiology research facility"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable",
+      "Missing",
+      "Not Collected",
+      "Not Provided",
+      "Restricted Access",
+      "",
+      "Nunavut",
+      "Nunavut",
+      "-",
+      "unknown"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "Dog",
+      "123",
+      "asdf",
+      "LifeLabs",
+      "Not Applicable",
+      "The Hospital for Sick Children (SickKids)",
+      "St. Joseph's Healthcare Hamilton",
+      "XYZ123",
+      "Nunavut"
+    ]
+  }
+]

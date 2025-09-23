@@ -1,0 +1,81 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Cough [HP:0012735]",
+      "Fever [HP:0001945]",
+      "Fatigue (tiredness) [HP:0012378]",
+      "Dyspnea (breathing difficulty) [HP:0002094]",
+      "Loss of speech [HP:0002371]",
+      "Nausea [HP:0002018]"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "Cough [HP:0012735]",
+      "Fever [HP:0001945]",
+      "Fatigue (tiredness) [HP:0012378]",
+      "Dyspnea (breathing difficulty) [HP:0002094]",
+      "Loss of speech [HP:0002371]",
+      "Nausea [HP:0002018]"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "Nonproductive cough (dry cough) [HP:0031246]",
+      "High temperature",
+      "Fatigue (tiredness) [HP:0012378]",
+      "Dyspnea (breathing difficulty) [HP:0002094]",
+      "Cognitive impairment [HP:0100543]",
+      "Muscle weakness [HP:0001324]"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Cough [HP:0012735]",
+      "Fever [HP:0001945]",
+      "Fatigue (tiredness) [HP:0012378]",
+      "Dyspnea (breathing difficulty) [HP:0002094]",
+      "Loss of speech [HP:0002371]",
+      "Nausea [HP:0002018]"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "Acute Respiratory Distress Syndrome [HP:0033677]",
+      "Malaise (general discomfort/unease) [HP:0033834]",
+      "Dyspnea (breathing difficulty) [HP:0002094]",
+      "Speech disorder",
+      "Gastrointestinal symptom",
+      "Viral symptom"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable [GENEPIO:0001619]",
+      "Missing [GENEPIO:0001618]",
+      "Not Collected [GENEPIO:0001620]",
+      "Not Provided [GENEPIO:0001668]",
+      "Restricted Access [GENEPIO:0001810]"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "Nasal obstruction (stuffy nose) [HP:0001742]",
+      "Fatigue (tiredness) [HP:0012378]",
+      "Abdominal pain [HP:0002027]",
+      "<symptom>",
+      "Not Applicable [GENEPIO:0001619]",
+      "Coryza (rhinitis) [MP:0001867]",
+      "unknown",
+      "Nose bleed [HP:0000421]",
+      "???"
+    ]
+  }
+]

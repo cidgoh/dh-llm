@@ -1,0 +1,80 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Prior antiviral treatment [GENEPIO:0100037]",
+      "Prior antiviral treatment [GENEPIO:0100037]"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "Prior antiviral treatment [GENEPIO:0100037]",
+      "NoPriorInfection",
+      "Prior antiviral treatment [GENEPIO:0100037]",
+      "Prior antiviral treatment [GENEPIO:0100037]",
+      "Prior antiviral treatment [GENEPIO:0100037]",
+      "Prior antiviral treatment [GENEPIO:0100037]",
+      "noPriorInfection"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "Previously infected",
+      "Recovered from COVID",
+      "Not Provided [GENEPIO:0001668]",
+      "Past SARS-CoV-2 infection",
+      "Tested positive before",
+      "COVID survivor",
+      "History of SARS-CoV-2",
+      "COVID-positive in past"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Prior antiviral treatment [GENEPIO:0100037]",
+      "Prior antiviral treatment [GENEPIO:0100037]",
+      "No prior infectoin reported",
+      "Previous covid infection",
+      "Prev. infection",
+      "Prior antiviral treatment [GENEPIO:0100037]"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "Tested positive previously",
+      "History of COVID-19",
+      "Evidence of past infection",
+      "COVID antibodies present",
+      "Confirmed previous case"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable [GENEPIO:0001619]",
+      "Missing [GENEPIO:0001618]",
+      "Not Collected [GENEPIO:0001620]",
+      "Not Provided [GENEPIO:0001668]",
+      "Restricted Access [GENEPIO:0001810]"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "banana",
+      "unknown status",
+      "42",
+      "maybe",
+      "Missing [GENEPIO:0001618]",
+      "???",
+      "--",
+      "none of your business",
+      "x",
+      "Prior antiviral treatment [GENEPIO:0100037]"
+    ]
+  }
+]

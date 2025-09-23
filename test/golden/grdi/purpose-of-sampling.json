@@ -1,0 +1,96 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Cluster/Outbreak investigation [GENEPIO:0100001]",
+      "Diagnostic testing [GENEPIO:0100002]",
+      "Environmental testing [GENEPIO:0100548]",
+      "Research [GENEPIO:0100003]",
+      "Clinical trial [GENEPIO:0100549]",
+      "Field experiment [GENEPIO:0100550]",
+      "Survey study [GENEPIO:0100582]",
+      "Surveillance [GENEPIO:0100004]"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "Cluster/Outbreak investigation [GENEPIO:0100001]",
+      "Diagnostic testing [GENEPIO:0100002]",
+      "Environmental testing [GENEPIO:0100548]",
+      "Research [GENEPIO:0100003]",
+      "Clinical trial [GENEPIO:0100549]",
+      "Field experiment [GENEPIO:0100550]",
+      "Survey study [GENEPIO:0100582]",
+      "Surveillance [GENEPIO:0100004]"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "Cluster/Outbreak investigation [GENEPIO:0100001]",
+      "Diagnostic testing [GENEPIO:0100002]",
+      "env monitoring",
+      "scientific study",
+      "Not Collected [GENEPIO:0001620]",
+      "Field experiment [GENEPIO:0100550]",
+      "sample survey",
+      "monitoring program"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Cluster/Outbreak investigation [GENEPIO:0100001]",
+      "Diagnostic testing [GENEPIO:0100002]",
+      "Environmental testing [GENEPIO:0100548]",
+      "Research [GENEPIO:0100003]",
+      "Clinical trial [GENEPIO:0100549]",
+      "Field experiment [GENEPIO:0100550]",
+      "Survey study [GENEPIO:0100582]",
+      "Surveillance [GENEPIO:0100004]"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "Diagnostic testing [GENEPIO:0100002]",
+      "Environmental testing [GENEPIO:0100548]",
+      "Scientific analysis",
+      "Epidemiological study",
+      "Public health monitoring",
+      "Medical research purpose",
+      "Trial recruitment"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable [GENEPIO:0001619]",
+      "Missing [GENEPIO:0001618]",
+      "Not Collected [GENEPIO:0001620]",
+      "Not Provided [GENEPIO:0001668]",
+      "Restricted Access [GENEPIO:0001810]",
+      "",
+      "Environmental testing [GENEPIO:0100548]",
+      "unknown",
+      "Not Collected [GENEPIO:0001620]",
+      "–"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "Research [GENEPIO:0100003]",
+      "9999",
+      "???",
+      "sampled for fun",
+      "why not",
+      "Diagnostic testing [GENEPIO:0100002]",
+      "abcd123",
+      "covid LOL",
+      "none of ur business",
+      "XXX"
+    ]
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Addition of substances to food/water [GENEPIO:0100536]",
+      "Antimicrobial pre-treatment [GENEPIO:0100537]",
+      "Certified animal husbandry practices [GENEPIO:0100538]",
+      "Cleaning/disinfection [GENEPIO:0100541]",
+      "Vaccination [NCIT:C15346]",
+      "Wastewater microbial treatment [GENEPIO:0100883]"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "Addition of substances to food/water [GENEPIO:0100536]",
+      "Antimicrobial pre-treatment [GENEPIO:0100537]",
+      "Certified animal husbandry practices [GENEPIO:0100538]",
+      "Cleaning/disinfection [GENEPIO:0100541]",
+      "Vaccination [NCIT:C15346]",
+      "Wastewater microbial treatment [GENEPIO:0100883]"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "animal care protocol",
+      "Wastewater filtration [GENEPIO:0100881]",
+      "food additive trial",
+      "Probiotic pre-treatment [GENEPIO:0100547]",
+      "Vaccination [NCIT:C15346]",
+      "Wastewater filtration [GENEPIO:0100881]"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Addition of substances to food/water [GENEPIO:0100536]",
+      "Antimicrobial pre-treatment [GENEPIO:0100537]",
+      "Certified organic farming practices [GENEPIO:0100539]",
+      "Cleaning/disinfection [GENEPIO:0100541]",
+      "Vaccination [NCIT:C15346]",
+      "Microbial pre-treatment [GENEPIO:0100546]"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "Activity before sample was taken",
+      "Intentional food modification",
+      "Lab-induced bacterial exposure",
+      "Animal was vaccinated",
+      "Change in storage conditions [GENEPIO:0100540]",
+      "Farm intervention step"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable [GENEPIO:0001619]",
+      "Missing [GENEPIO:0001618]",
+      "Not Collected [GENEPIO:0001620]",
+      "Not Provided [GENEPIO:0001668]",
+      "Restricted Access [GENEPIO:0001810]",
+      "",
+      "Antimicrobial pre-treatment [GENEPIO:0100537]",
+      "Not Collected [GENEPIO:0001620]",
+      "-",
+      "unknown"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "Logistic slaughter [GENEPIO:0100545]",
+      "123",
+      "Addition of substances to food/water [GENEPIO:0100536]",
+      "Extended downtime between activities [GENEPIO:0100542]",
+      "Not Applicable [GENEPIO:0001619]",
+      "eating lunch",
+      "DNA sequencer",
+      "XYZ123",
+      "Conventional farming practices [GENEPIO:0100895]",
+      "SpongeBob mode"
+    ]
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Anus [UBERON:0001245]",
+      "Buccal mucosa [UBERON:0006956]",
+      "Duodenum [UBERON:0002114]",
+      "Eye [UBERON:0000970]",
+      "Intestine [UBERON:0000160]",
+      "Lower respiratory tract [UBERON:0001558]",
+      "Bronchus [UBERON:0002185]",
+      "Lung [UBERON:0002048]",
+      "Bronchiole [UBERON:0002186]",
+      "Alveolar sac [UBERON:0002169]",
+      "Pleural sac [UBERON:0009778]",
+      "Pleural cavity [UBERON:0002402]",
+      "Trachea [UBERON:0003126]",
+      "Rectum [UBERON:0001052]",
+      "Skin [UBERON:0001003]",
+      "Stomach [UBERON:0000945]",
+      "Upper respiratory tract [UBERON:0001557]",
+      "Anterior Nares [UBERON:2001427]",
+      "Esophagus [UBERON:0001043]",
+      "Ethmoid sinus [UBERON:0002453]",
+      "Nasal Cavity [UBERON:0001707]",
+      "Middle Nasal Turbinate [UBERON:0005921]",
+      "Inferior Nasal Turbinate [UBERON:0005922]",
+      "Nasopharynx (NP) [UBERON:0001728]",
+      "Oropharynx (OP) [UBERON:0001729]"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "Anus [UBERON:0001245]",
+      "Buccal mucosa [UBERON:0006956]",
+      "Duodenum [UBERON:0002114]",
+      "Eye [UBERON:0000970]",
+      "Lower respiratory tract [UBERON:0001558]",
+      "Pleural sac [UBERON:0009778]",
+      "Nasal Cavity [UBERON:0001707]",
+      "Nasopharynx (NP) [UBERON:0001728]",
+      "Oropharynx (OP) [UBERON:0001729]"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "mouth lining",
+      "Esophagus [UBERON:0001043]",
+      "Middle Nasal Turbinate [UBERON:0005921]",
+      "Pleural sac [UBERON:0009778]",
+      "Nasal Cavity [UBERON:0001707]",
+      "Restricted Access [GENEPIO:0001810]",
+      "Bronchiole [UBERON:0002186]",
+      "Lung [UBERON:0002048]",
+      "rear throat",
+      "Intestine [UBERON:0000160]",
+      "mucosal membrane"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Anus [UBERON:0001245]",
+      "Buccal mucosa [UBERON:0006956]",
+      "Duodenum [UBERON:0002114]",
+      "Eye [UBERON:0000970]",
+      "Intestine [UBERON:0000160]",
+      "Lower respiratory tract [UBERON:0001558]",
+      "Bronchus [UBERON:0002185]",
+      "Lung [UBERON:0002048]",
+      "Bronchiole [UBERON:0002186]",
+      "Alveolar sac [UBERON:0002169]",
+      "Pleural cavity [UBERON:0002402]",
+      "Trachea [UBERON:0003126]",
+      "Rectum [UBERON:0001052]",
+      "Skin [UBERON:0001003]",
+      "Stomach [UBERON:0000945]",
+      "Nasal Cavity [UBERON:0001707]",
+      "Nasopharynx (NP) [UBERON:0001728]",
+      "Oropharynx (OP) [UBERON:0001729]"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "digestive tract",
+      "Lower respiratory tract [UBERON:0001558]",
+      "Trachea [UBERON:0003126]",
+      "airway",
+      "Lower respiratory tract [UBERON:0001558]",
+      "Nasal Cavity [UBERON:0001707]",
+      "body surface",
+      "mouth",
+      "abdominal region"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable [GENEPIO:0001619]",
+      "Missing [GENEPIO:0001618]",
+      "Not Collected [GENEPIO:0001620]",
+      "Not Provided [GENEPIO:0001668]",
+      "Restricted Access [GENEPIO:0001810]",
+      "",
+      "Nasal Cavity [UBERON:0001707]",
+      "unknown",
+      "Not Collected [GENEPIO:0001620]",
+      "–"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "Not Applicable [GENEPIO:0001619]",
+      "Not Applicable [GENEPIO:0001619]",
+      "987654",
+      "what is this",
+      "banana peel",
+      "Lower respiratory tract [UBERON:0001558]",
+      "Not Applicable [GENEPIO:0001619]",
+      "??!!",
+      "Nasal Cavity [UBERON:0001707]",
+      "freezer",
+      "XXX"
+    ]
+  }
+]

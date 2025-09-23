@@ -1,0 +1,86 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Hospital [ENVO:00002173]",
+      "Laboratory facility [ENVO:01001406]",
+      "Abattoir [ENVO:01000925]",
+      "Retail environment [ENVO:01001448]",
+      "Broiler barn [ENVO:03501386]",
+      "Zoo [ENVO:00010625]"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "Hospital [ENVO:00002173]",
+      "Hospital [ENVO:00002173]",
+      "Laboratory facility [ENVO:01001406]",
+      "Abattoir [ENVO:01000925]",
+      "Zoo [ENVO:00010625]"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "Slough [ENVO:03501438]",
+      "Supermarket [ENVO:01000984]",
+      "livestock barn",
+      "Research farm [ENVO:03501417]",
+      "Hospital [ENVO:00002173]",
+      "Pet store [ENVO:03501395]"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Hospital [ENVO:00002173]",
+      "Laboratory facility [ENVO:01001406]",
+      "Abattoir [ENVO:01000925]",
+      "Broiler barn [ENVO:03501386]",
+      "Zoo [ENVO:00010625]",
+      "Retail environment [ENVO:01001448]"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "Place where animals are killed",
+      "Building used for scientific experiments",
+      "Laboratory facility [ENVO:01001406]",
+      "Store selling meat",
+      "Place with live animals for public viewing",
+      "Scientific testing location"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable [GENEPIO:0001619]",
+      "Missing [GENEPIO:0001618]",
+      "Not Collected [GENEPIO:0001620]",
+      "Not Provided [GENEPIO:0001668]",
+      "Restricted Access [GENEPIO:0001810]",
+      "",
+      "Animal cage [ENVO:01000922]",
+      "Building [ENVO:00000073]",
+      "-",
+      "unknown"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "Biodome [ENVO:03501397]",
+      "Barn [ENVO:03501257]",
+      "asdf",
+      "<location>",
+      "Not Applicable [GENEPIO:0001619]",
+      "Building [ENVO:00000073]",
+      "time travel portal",
+      "XYZ123",
+      "Alluvial fan [ENVO:00000314]",
+      "Minecraft base"
+    ]
+  }
+]

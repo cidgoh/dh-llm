@@ -1,0 +1,87 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      "Canada",
+      "India",
+      "Germany",
+      "Brazil",
+      "South Africa",
+      "China"
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      "Canada",
+      "India",
+      "Germany",
+      "Brazil",
+      "South Africa",
+      "China"
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      "Cambodia",
+      "IN",
+      "Germany",
+      "Brazil",
+      "Rwanda",
+      "Andorra"
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      "Canada",
+      "India",
+      "Germany",
+      "Brazil",
+      "South Africa",
+      "Canada"
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      "Maple country",
+      "Howland Island",
+      "French Guiana",
+      "Amazon nation",
+      "Mandela's homeland",
+      "Great Wall place"
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      "Not Applicable",
+      "Missing",
+      "Not Collected",
+      "Not Provided",
+      "Restricted Access",
+      "",
+      "Namibia",
+      "Bulgaria",
+      "-",
+      "Reunion"
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      "Dominica",
+      "123",
+      "Ethiopia",
+      "@@@",
+      "Afghanistan",
+      "Cameroon",
+      "lorem ipsum",
+      "planet9",
+      "abc123",
+      "<country>"
+    ]
+  }
+]
