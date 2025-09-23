@@ -150,7 +150,6 @@ export const normalizeWhitespace = (str) => str.trim().replace(/\s+/g, ' ');
 
 /**
  * Removes stop words from a string.
- * TODO where are we getting a collection of stop words from?
  * @param {string} str - Input string.
  * @returns {string} String with all stop words removed.
  */
