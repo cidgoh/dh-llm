@@ -5,7 +5,8 @@ import Types from '../types';
 
 /**
  * Parses a YAML file into a DHSchema object.
- * @param {string} path - Filesystem path to the YAML file containing a DHSchema.
+ * @param {string} path - Filesystem path to the YAML file containing a
+ *  DHSchema.
  * @returns {Types.DHSchema} The parsed DHSchema object.
  * @throws {Error} If the file path does not exist or the YAML is invalid.
  */

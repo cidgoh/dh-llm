@@ -97,7 +97,7 @@ describe('MappingTermsResolverConstructor', () => {
     });
   });
 
-  test('Constructor does not throw if mappingTerms slot in permissibleVals', () => {
+  test('No thrown error if mappingTerms slot in permissibleVals', () => {
     fc.assert(
       fc.property(
         arbLinkedFixtures,
@@ -128,7 +128,8 @@ describe('MappingTermsResolverConstructor', () => {
             () =>
               new MappingTermsResolver(someMappingTermsFixture, dhSchemaFixture)
           ).toThrow(
-            `Slot "${someMappingTermsFixture.slot}" does not have an any_of pointing to enums in schema`
+            `Slot "${someMappingTermsFixture.slot}" does not have an any_of ` +
+              'pointing to enums in schema'
           );
         }
       ),

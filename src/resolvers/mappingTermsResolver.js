@@ -7,7 +7,8 @@ export default class MappingTermsResolver {
     this.permissibleVals = parsePermissibleVals(dhSchema);
     if (!Object.hasOwn(this.permissibleVals, this.mappingTerms.slot)) {
       throw new Error(
-        `Slot "${this.mappingTerms.slot}" does not have an any_of pointing to enums in schema`
+        `Slot "${this.mappingTerms.slot}" does not have an any_of pointing ` +
+          'to enums in schema'
       );
     }
   }
