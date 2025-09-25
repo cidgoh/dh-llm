@@ -11,5 +11,17 @@ module.exports = {
   },
   rules: {
     'max-len': ['error', { code: 80 }],
+    'jsdoc/require-description': 'error',
+    'jsdoc/require-jsdoc': [
+      'error',
+      {
+        require: {
+          ArrowFunctionExpression: true,
+          FunctionDeclaration: true,
+          MethodDefinition: true,
+          ClassDeclaration: true,
+        },
+      },
+    ],
   },
 };

@@ -55,6 +55,27 @@
  */
 
 /**
+ * @typedef {object} MappingResult
+ * @property {string} input - The raw input term.
+ * @property {string} output - The resolved output term.
+ * @property {boolean} [success] - Whether mapping was successful.
+ * @typedef {object} CategoryMapping
+ * @property {string} category - Name of the category.
+ * @property {MappingResult[]} results - Array of mapping results for that
+ *  category.
+ * @typedef {CategoryMapping[]} MappingResults
+ * @example
+ * [
+ *   {
+ *     category: "canonical",
+ *     results: [
+ *       { input: "Canada", output: "Canada", success: true }
+ *     ]
+ *   }
+ * ]
+ */
+
+/**
  * Creates a mapping from slot names to the permissible values defined in their
  * associated enums. Only includes slots whose `range` refers to an enum in
  * {@link DHSchema.enums} that contains at least one permissible value.
@@ -76,6 +97,9 @@ Types.DHSchema = null;
 
 /** @type {MappingTerms} */
 Types.MappingTerms = null;
+
+/** @type {MappingResults} */
+Types.MappingResults = null;
 
 /** @type {PermissibleVals} */
 Types.PermissibleVals = null;

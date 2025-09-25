@@ -4,6 +4,7 @@ import arbDHSchemaFixture from '../schemas/dhSchemaSchema.zod.test';
 import arbMappingTermsFixture from '../schemas/mappingTermsSchema.zod.test';
 import MappingTermsResolver from '../../src/resolvers/mappingTermsResolver';
 import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
+import MappingResultsSchema from '../../src/schemas/mappingResultsSchema.zod';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
 import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser';
 
@@ -164,6 +165,8 @@ test('mappingTermsBatchWrapper wraps single term function correctly', () => {
   fc.assert(
     fc.property(arbMappingTermsFixture, (mappingTerms) => {
       const result = wrappedFn(mappingTerms, ['ham', 'spam', 'eggs']);
+      // 0. MappingResultsSchema
+      expect(() => MappingResultsSchema.parse(result)).not.toThrow();
       // 1. categories match
       expect(result.map((r) => r.category)).toEqual(
         Object.keys(mappingTerms.terms)
