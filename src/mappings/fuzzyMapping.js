@@ -7,8 +7,10 @@ import preprocessStr from '../utils/preprocessing';
  * The term and vocabulary entries are normalized with {@link preprocessStr}
  * before fuzzy comparison.
  * @param {string} inputTerm - The term to map.
- * @param {string[]} targetVocabulary - Controlled vocabulary entries to match against.
- * @returns {string} The best matched vocabulary entry. If no match is found, the original term is returned unchanged.
+ * @param {string[]} targetVocabulary - Controlled vocabulary entries to match
+ *  against.
+ * @returns {string} The best matched vocabulary entry. If no match is found,
+ *  the original term is returned unchanged.
  */
 const fuzzyMap = (inputTerm, targetVocabulary) => {
   const normalizedInput = preprocessStr(inputTerm);

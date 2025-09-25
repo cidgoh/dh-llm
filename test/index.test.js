@@ -14,6 +14,7 @@ const MAPPING_TERMS_DIR = path.join('test', 'fixtures', 'mapping-terms');
 
 const MAPPING_FNS_ARRAY = [normalizedExactMap, fuzzyMap];
 
+// eslint-disable-next-line jsdoc/require-jsdoc
 const buildTestTbl = () => {
   const testTbl = [];
 
