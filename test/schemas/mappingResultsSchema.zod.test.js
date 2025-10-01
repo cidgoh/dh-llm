@@ -8,7 +8,8 @@ const arbMappingResults = fc.array(
       fc.record({
         input: fc.string(),
         output: fc.string(),
-        success: fc.option(fc.boolean(), { nil: undefined }),
+        transformed: fc.boolean(),
+        error: fc.option(fc.string()),
       })
     ),
   })

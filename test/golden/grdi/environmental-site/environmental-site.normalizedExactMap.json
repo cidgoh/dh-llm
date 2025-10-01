@@ -4,27 +4,33 @@
     "results": [
       {
         "input": "Hospital [ENVO:00002173]",
-        "output": "Hospital [ENVO:00002173]"
+        "output": "Hospital [ENVO:00002173]",
+        "transformed": false
       },
       {
         "input": "Laboratory facility [ENVO:01001406]",
-        "output": "Laboratory facility [ENVO:01001406]"
+        "output": "Laboratory facility [ENVO:01001406]",
+        "transformed": false
       },
       {
         "input": "Abattoir [ENVO:01000925]",
-        "output": "Abattoir [ENVO:01000925]"
+        "output": "Abattoir [ENVO:01000925]",
+        "transformed": false
       },
       {
         "input": "Retail environment [ENVO:01001448]",
-        "output": "Retail environment [ENVO:01001448]"
+        "output": "Retail environment [ENVO:01001448]",
+        "transformed": false
       },
       {
         "input": "Broiler barn [ENVO:03501386]",
-        "output": "Broiler barn [ENVO:03501386]"
+        "output": "Broiler barn [ENVO:03501386]",
+        "transformed": false
       },
       {
         "input": "Zoo [ENVO:00010625]",
-        "output": "Zoo [ENVO:00010625]"
+        "output": "Zoo [ENVO:00010625]",
+        "transformed": false
       }
     ]
   },
@@ -33,23 +39,28 @@
     "results": [
       {
         "input": "hospital [envo:00002173]",
-        "output": "Hospital [ENVO:00002173]"
+        "output": "Hospital [ENVO:00002173]",
+        "transformed": true
       },
       {
         "input": "Hospital[ENVO:00002173]",
-        "output": "Hospital [ENVO:00002173]"
+        "output": "Hospital [ENVO:00002173]",
+        "transformed": true
       },
       {
         "input": " laboratory facility [ENVO:01001406]",
-        "output": "Laboratory facility [ENVO:01001406]"
+        "output": "Laboratory facility [ENVO:01001406]",
+        "transformed": true
       },
       {
         "input": "abattoir",
-        "output": "abattoir"
+        "output": "abattoir",
+        "transformed": false
       },
       {
         "input": "Zoo[ ENVO:00010625]",
-        "output": "Zoo [ENVO:00010625]"
+        "output": "Zoo [ENVO:00010625]",
+        "transformed": true
       }
     ]
   },
@@ -58,27 +69,33 @@
     "results": [
       {
         "input": "slaughterhouse",
-        "output": "slaughterhouse"
+        "output": "slaughterhouse",
+        "transformed": false
       },
       {
         "input": "wet market",
-        "output": "wet market"
+        "output": "wet market",
+        "transformed": false
       },
       {
         "input": "livestock barn",
-        "output": "livestock barn"
+        "output": "livestock barn",
+        "transformed": false
       },
       {
         "input": "research lab",
-        "output": "research lab"
+        "output": "research lab",
+        "transformed": false
       },
       {
         "input": "city hospital",
-        "output": "city hospital"
+        "output": "city hospital",
+        "transformed": false
       },
       {
         "input": "grocery store",
-        "output": "grocery store"
+        "output": "grocery store",
+        "transformed": false
       }
     ]
   },
@@ -87,27 +104,33 @@
     "results": [
       {
         "input": "Hospitel",
-        "output": "Hospitel"
+        "output": "Hospitel",
+        "transformed": false
       },
       {
         "input": "Laboratary facilty",
-        "output": "Laboratary facilty"
+        "output": "Laboratary facilty",
+        "transformed": false
       },
       {
         "input": "Abatoir",
-        "output": "Abatoir"
+        "output": "Abatoir",
+        "transformed": false
       },
       {
         "input": "Broler barn",
-        "output": "Broler barn"
+        "output": "Broler barn",
+        "transformed": false
       },
       {
         "input": "Z0o",
-        "output": "Z0o"
+        "output": "Z0o",
+        "transformed": false
       },
       {
         "input": "Retale enviroment",
-        "output": "Retale enviroment"
+        "output": "Retale enviroment",
+        "transformed": false
       }
     ]
   },
@@ -116,27 +139,33 @@
     "results": [
       {
         "input": "Place where animals are killed",
-        "output": "Place where animals are killed"
+        "output": "Place where animals are killed",
+        "transformed": false
       },
       {
         "input": "Building used for scientific experiments",
-        "output": "Building used for scientific experiments"
+        "output": "Building used for scientific experiments",
+        "transformed": false
       },
       {
         "input": "Healthcare facility",
-        "output": "Healthcare facility"
+        "output": "Healthcare facility",
+        "transformed": false
       },
       {
         "input": "Store selling meat",
-        "output": "Store selling meat"
+        "output": "Store selling meat",
+        "transformed": false
       },
       {
         "input": "Place with live animals for public viewing",
-        "output": "Place with live animals for public viewing"
+        "output": "Place with live animals for public viewing",
+        "transformed": false
       },
       {
         "input": "Scientific testing location",
-        "output": "Scientific testing location"
+        "output": "Scientific testing location",
+        "transformed": false
       }
     ]
   },
@@ -145,43 +174,53 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable"
+        "output": "Not Applicable",
+        "transformed": false
       },
       {
         "input": "Missing",
-        "output": "Missing"
+        "output": "Missing",
+        "transformed": false
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected"
+        "output": "Not Collected",
+        "transformed": false
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided"
+        "output": "Not Provided",
+        "transformed": false
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access"
+        "output": "Restricted Access",
+        "transformed": false
       },
       {
         "input": "",
-        "output": ""
+        "output": "",
+        "transformed": false
       },
       {
         "input": "N/A",
-        "output": "N/A"
+        "output": "N/A",
+        "transformed": false
       },
       {
         "input": "null",
-        "output": "null"
+        "output": "null",
+        "transformed": false
       },
       {
         "input": "-",
-        "output": "-"
+        "output": "-",
+        "transformed": false
       },
       {
         "input": "unknown",
-        "output": "unknown"
+        "output": "unknown",
+        "transformed": false
       }
     ]
   },
@@ -190,43 +229,53 @@
     "results": [
       {
         "input": "Dog",
-        "output": "Dog"
+        "output": "Dog",
+        "transformed": false
       },
       {
         "input": "123",
-        "output": "123"
+        "output": "123",
+        "transformed": false
       },
       {
         "input": "asdf",
-        "output": "asdf"
+        "output": "asdf",
+        "transformed": false
       },
       {
         "input": "<location>",
-        "output": "<location>"
+        "output": "<location>",
+        "transformed": false
       },
       {
         "input": "apple",
-        "output": "apple"
+        "output": "apple",
+        "transformed": false
       },
       {
         "input": "dungeon",
-        "output": "dungeon"
+        "output": "dungeon",
+        "transformed": false
       },
       {
         "input": "time travel portal",
-        "output": "time travel portal"
+        "output": "time travel portal",
+        "transformed": false
       },
       {
         "input": "XYZ123",
-        "output": "XYZ123"
+        "output": "XYZ123",
+        "transformed": false
       },
       {
         "input": "NaCl",
-        "output": "NaCl"
+        "output": "NaCl",
+        "transformed": false
       },
       {
         "input": "Minecraft base",
-        "output": "Minecraft base"
+        "output": "Minecraft base",
+        "transformed": false
       }
     ]
   }

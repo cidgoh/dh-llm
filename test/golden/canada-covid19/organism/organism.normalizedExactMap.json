@@ -4,15 +4,18 @@
     "results": [
       {
         "input": "Severe acute respiratory syndrome coronavirus 2",
-        "output": "Severe acute respiratory syndrome coronavirus 2"
+        "output": "Severe acute respiratory syndrome coronavirus 2",
+        "transformed": false
       },
       {
         "input": "RaTG13",
-        "output": "RaTG13"
+        "output": "RaTG13",
+        "transformed": false
       },
       {
         "input": "RmYN02",
-        "output": "RmYN02"
+        "output": "RmYN02",
+        "transformed": false
       }
     ]
   },
@@ -21,23 +24,28 @@
     "results": [
       {
         "input": "severe acute respiratory syndrome coronavirus 2",
-        "output": "Severe acute respiratory syndrome coronavirus 2"
+        "output": "Severe acute respiratory syndrome coronavirus 2",
+        "transformed": true
       },
       {
         "input": "Severe Acute Respiratory Syndrome Coronavirus 2",
-        "output": "Severe acute respiratory syndrome coronavirus 2"
+        "output": "Severe acute respiratory syndrome coronavirus 2",
+        "transformed": true
       },
       {
         "input": "Severe acute respiratory syndrome coronavirus-2",
-        "output": "Severe acute respiratory syndrome coronavirus 2"
+        "output": "Severe acute respiratory syndrome coronavirus 2",
+        "transformed": true
       },
       {
         "input": "SARS coronavirus 2",
-        "output": "SARS coronavirus 2"
+        "output": "SARS coronavirus 2",
+        "transformed": false
       },
       {
         "input": "SARS-CoV-2",
-        "output": "SARS-CoV-2"
+        "output": "SARS-CoV-2",
+        "transformed": false
       }
     ]
   },
@@ -46,23 +54,28 @@
     "results": [
       {
         "input": "SARS-CoV-2",
-        "output": "SARS-CoV-2"
+        "output": "SARS-CoV-2",
+        "transformed": false
       },
       {
         "input": "SARS2",
-        "output": "SARS2"
+        "output": "SARS2",
+        "transformed": false
       },
       {
         "input": "COVID-19 virus",
-        "output": "COVID-19 virus"
+        "output": "COVID-19 virus",
+        "transformed": false
       },
       {
         "input": "novel coronavirus",
-        "output": "novel coronavirus"
+        "output": "novel coronavirus",
+        "transformed": false
       },
       {
         "input": "nCoV-2019",
-        "output": "nCoV-2019"
+        "output": "nCoV-2019",
+        "transformed": false
       }
     ]
   },
@@ -71,23 +84,28 @@
     "results": [
       {
         "input": "Sevear acute respiratory syndrome coronavirus 2",
-        "output": "Sevear acute respiratory syndrome coronavirus 2"
+        "output": "Sevear acute respiratory syndrome coronavirus 2",
+        "transformed": false
       },
       {
         "input": "Sever acute respiratory syndrome coronavirus",
-        "output": "Sever acute respiratory syndrome coronavirus"
+        "output": "Sever acute respiratory syndrome coronavirus",
+        "transformed": false
       },
       {
         "input": "SARS cornovirus 2",
-        "output": "SARS cornovirus 2"
+        "output": "SARS cornovirus 2",
+        "transformed": false
       },
       {
         "input": "SARS-COV2",
-        "output": "SARS-COV2"
+        "output": "SARS-COV2",
+        "transformed": false
       },
       {
         "input": "RmYNO2",
-        "output": "RmYNO2"
+        "output": "RmYNO2",
+        "transformed": false
       }
     ]
   },
@@ -96,23 +114,28 @@
     "results": [
       {
         "input": "Virus responsible for COVID-19",
-        "output": "Virus responsible for COVID-19"
+        "output": "Virus responsible for COVID-19",
+        "transformed": false
       },
       {
         "input": "Coronavirus causing pandemic",
-        "output": "Coronavirus causing pandemic"
+        "output": "Coronavirus causing pandemic",
+        "transformed": false
       },
       {
         "input": "Wuhan coronavirus",
-        "output": "Wuhan coronavirus"
+        "output": "Wuhan coronavirus",
+        "transformed": false
       },
       {
         "input": "Human coronavirus 2019",
-        "output": "Human coronavirus 2019"
+        "output": "Human coronavirus 2019",
+        "transformed": false
       },
       {
         "input": "Pandemic SARS virus",
-        "output": "Pandemic SARS virus"
+        "output": "Pandemic SARS virus",
+        "transformed": false
       }
     ]
   },
@@ -121,43 +144,53 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable"
+        "output": "Not Applicable",
+        "transformed": false
       },
       {
         "input": "Missing",
-        "output": "Missing"
+        "output": "Missing",
+        "transformed": false
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected"
+        "output": "Not Collected",
+        "transformed": false
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided"
+        "output": "Not Provided",
+        "transformed": false
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access"
+        "output": "Restricted Access",
+        "transformed": false
       },
       {
         "input": "",
-        "output": ""
+        "output": "",
+        "transformed": false
       },
       {
         "input": "N/A",
-        "output": "N/A"
+        "output": "N/A",
+        "transformed": false
       },
       {
         "input": "null",
-        "output": "null"
+        "output": "null",
+        "transformed": false
       },
       {
         "input": "-",
-        "output": "-"
+        "output": "-",
+        "transformed": false
       },
       {
         "input": "unknown",
-        "output": "unknown"
+        "output": "unknown",
+        "transformed": false
       }
     ]
   },
@@ -166,43 +199,53 @@
     "results": [
       {
         "input": "Dog",
-        "output": "Dog"
+        "output": "Dog",
+        "transformed": false
       },
       {
         "input": "123",
-        "output": "123"
+        "output": "123",
+        "transformed": false
       },
       {
         "input": "asdf",
-        "output": "asdf"
+        "output": "asdf",
+        "transformed": false
       },
       {
         "input": "<organism>",
-        "output": "<organism>"
+        "output": "<organism>",
+        "transformed": false
       },
       {
         "input": "apple",
-        "output": "apple"
+        "output": "apple",
+        "transformed": false
       },
       {
         "input": "influenza virus",
-        "output": "influenza virus"
+        "output": "influenza virus",
+        "transformed": false
       },
       {
         "input": "computer virus",
-        "output": "computer virus"
+        "output": "computer virus",
+        "transformed": false
       },
       {
         "input": "XYZ123",
-        "output": "XYZ123"
+        "output": "XYZ123",
+        "transformed": false
       },
       {
         "input": "NaCl",
-        "output": "NaCl"
+        "output": "NaCl",
+        "transformed": false
       },
       {
         "input": "SpongeBob",
-        "output": "SpongeBob"
+        "output": "SpongeBob",
+        "transformed": false
       }
     ]
   }

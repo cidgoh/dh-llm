@@ -4,27 +4,33 @@
     "results": [
       {
         "input": "Cough [HP:0012735]",
-        "output": "Cough [HP:0012735]"
+        "output": "Cough [HP:0012735]",
+        "transformed": false
       },
       {
         "input": "Fever [HP:0001945]",
-        "output": "Fever [HP:0001945]"
+        "output": "Fever [HP:0001945]",
+        "transformed": false
       },
       {
         "input": "Fatigue (tiredness) [HP:0012378]",
-        "output": "Fatigue (tiredness) [HP:0012378]"
+        "output": "Fatigue (tiredness) [HP:0012378]",
+        "transformed": false
       },
       {
         "input": "Dyspnea (breathing difficulty) [HP:0002094]",
-        "output": "Dyspnea (breathing difficulty) [HP:0002094]"
+        "output": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "transformed": false
       },
       {
         "input": "Loss of speech [HP:0002371]",
-        "output": "Loss of speech [HP:0002371]"
+        "output": "Loss of speech [HP:0002371]",
+        "transformed": false
       },
       {
         "input": "Nausea [HP:0002018]",
-        "output": "Nausea [HP:0002018]"
+        "output": "Nausea [HP:0002018]",
+        "transformed": false
       }
     ]
   },
@@ -33,27 +39,33 @@
     "results": [
       {
         "input": "cough [hp:0012735]",
-        "output": "Cough [HP:0012735]"
+        "output": "Cough [HP:0012735]",
+        "transformed": true
       },
       {
         "input": "FEVER",
-        "output": "Fever [HP:0001945]"
+        "output": "Fever [HP:0001945]",
+        "transformed": true
       },
       {
         "input": "fatigue (Tiredness)",
-        "output": "Fatigue (tiredness) [HP:0012378]"
+        "output": "Fatigue (tiredness) [HP:0012378]",
+        "transformed": true
       },
       {
         "input": "dyspnea - breathing difficulty",
-        "output": "Dyspnea (breathing difficulty) [HP:0002094]"
+        "output": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "transformed": true
       },
       {
         "input": "Loss of Speech",
-        "output": "Loss of speech [HP:0002371]"
+        "output": "Loss of speech [HP:0002371]",
+        "transformed": true
       },
       {
         "input": "nausea",
-        "output": "Nausea [HP:0002018]"
+        "output": "Nausea [HP:0002018]",
+        "transformed": true
       }
     ]
   },
@@ -62,27 +74,33 @@
     "results": [
       {
         "input": "Dry cough",
-        "output": "Nonproductive cough (dry cough) [HP:0031246]"
+        "output": "Nonproductive cough (dry cough) [HP:0031246]",
+        "transformed": true
       },
       {
         "input": "High temperature",
-        "output": "High temperature"
+        "output": "High temperature",
+        "transformed": false
       },
       {
         "input": "Tiredness",
-        "output": "Fatigue (tiredness) [HP:0012378]"
+        "output": "Fatigue (tiredness) [HP:0012378]",
+        "transformed": true
       },
       {
         "input": "Shortness of breath",
-        "output": "Dyspnea (breathing difficulty) [HP:0002094]"
+        "output": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "transformed": true
       },
       {
         "input": "Speech impairment",
-        "output": "Cognitive impairment [HP:0100543]"
+        "output": "Cognitive impairment [HP:0100543]",
+        "transformed": true
       },
       {
         "input": "Queasiness",
-        "output": "Muscle weakness [HP:0001324]"
+        "output": "Muscle weakness [HP:0001324]",
+        "transformed": true
       }
     ]
   },
@@ -91,27 +109,33 @@
     "results": [
       {
         "input": "Couhg",
-        "output": "Cough [HP:0012735]"
+        "output": "Cough [HP:0012735]",
+        "transformed": true
       },
       {
         "input": "Feever",
-        "output": "Fever [HP:0001945]"
+        "output": "Fever [HP:0001945]",
+        "transformed": true
       },
       {
         "input": "Fatige",
-        "output": "Fatigue (tiredness) [HP:0012378]"
+        "output": "Fatigue (tiredness) [HP:0012378]",
+        "transformed": true
       },
       {
         "input": "Disnpnea",
-        "output": "Dyspnea (breathing difficulty) [HP:0002094]"
+        "output": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "transformed": true
       },
       {
         "input": "Loss of speach",
-        "output": "Loss of speech [HP:0002371]"
+        "output": "Loss of speech [HP:0002371]",
+        "transformed": true
       },
       {
         "input": "Nasea",
-        "output": "Nausea [HP:0002018]"
+        "output": "Nausea [HP:0002018]",
+        "transformed": true
       }
     ]
   },
@@ -120,27 +144,33 @@
     "results": [
       {
         "input": "Respiratory symptom",
-        "output": "Acute Respiratory Distress Syndrome [HP:0033677]"
+        "output": "Acute Respiratory Distress Syndrome [HP:0033677]",
+        "transformed": true
       },
       {
         "input": "General malaise",
-        "output": "Malaise (general discomfort/unease) [HP:0033834]"
+        "output": "Malaise (general discomfort/unease) [HP:0033834]",
+        "transformed": true
       },
       {
         "input": "Difficulty breathing",
-        "output": "Dyspnea (breathing difficulty) [HP:0002094]"
+        "output": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "transformed": true
       },
       {
         "input": "Speech disorder",
-        "output": "Speech disorder"
+        "output": "Speech disorder",
+        "transformed": false
       },
       {
         "input": "Gastrointestinal symptom",
-        "output": "Gastrointestinal symptom"
+        "output": "Gastrointestinal symptom",
+        "transformed": false
       },
       {
         "input": "Viral symptom",
-        "output": "Viral symptom"
+        "output": "Viral symptom",
+        "transformed": false
       }
     ]
   },
@@ -149,23 +179,28 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable [GENEPIO:0001619]"
+        "output": "Not Applicable [GENEPIO:0001619]",
+        "transformed": true
       },
       {
         "input": "Missing",
-        "output": "Missing [GENEPIO:0001618]"
+        "output": "Missing [GENEPIO:0001618]",
+        "transformed": true
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected [GENEPIO:0001620]"
+        "output": "Not Collected [GENEPIO:0001620]",
+        "transformed": true
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided [GENEPIO:0001668]"
+        "output": "Not Provided [GENEPIO:0001668]",
+        "transformed": true
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access [GENEPIO:0001810]"
+        "output": "Restricted Access [GENEPIO:0001810]",
+        "transformed": true
       }
     ]
   },
@@ -174,39 +209,48 @@
     "results": [
       {
         "input": "Banana",
-        "output": "Nasal obstruction (stuffy nose) [HP:0001742]"
+        "output": "Nasal obstruction (stuffy nose) [HP:0001742]",
+        "transformed": true
       },
       {
         "input": "123",
-        "output": "Fatigue (tiredness) [HP:0012378]"
+        "output": "Fatigue (tiredness) [HP:0012378]",
+        "transformed": true
       },
       {
         "input": "asdf",
-        "output": "Abdominal pain [HP:0002027]"
+        "output": "Abdominal pain [HP:0002027]",
+        "transformed": true
       },
       {
         "input": "<symptom>",
-        "output": "<symptom>"
+        "output": "<symptom>",
+        "transformed": false
       },
       {
         "input": "Apple",
-        "output": "Not Applicable [GENEPIO:0001619]"
+        "output": "Not Applicable [GENEPIO:0001619]",
+        "transformed": true
       },
       {
         "input": "xyz",
-        "output": "Coryza (rhinitis) [MP:0001867]"
+        "output": "Coryza (rhinitis) [MP:0001867]",
+        "transformed": true
       },
       {
         "input": "unknown",
-        "output": "unknown"
+        "output": "unknown",
+        "transformed": false
       },
       {
         "input": "none",
-        "output": "Nose bleed [HP:0000421]"
+        "output": "Nose bleed [HP:0000421]",
+        "transformed": true
       },
       {
         "input": "???",
-        "output": "???"
+        "output": "???",
+        "transformed": false
       }
     ]
   }
