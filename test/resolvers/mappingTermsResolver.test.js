@@ -159,33 +159,109 @@ test('getSlotPermissibleValues retrieves correct permissible values', () => {
   expect(instance.getSlotPermissibleValues()).toEqual(['ham', 'spam', 'eggs']);
 });
 
-test('mappingTermsBatchWrapper wraps single term function correctly', () => {
-  const singleFn = jest.fn((term, vocab) => `${term}_${vocab.length}`);
-  const wrappedFn = MappingTermsResolver.mappingTermsBatchWrapper(singleFn);
-  fc.assert(
-    fc.property(arbMappingTermsFixture, (mappingTerms) => {
-      const result = wrappedFn(mappingTerms, ['ham', 'spam', 'eggs']);
-      // 0. MappingResultsSchema
-      expect(() => MappingResultsSchema.parse(result)).not.toThrow();
-      // 1. categories match
-      expect(result.map((r) => r.category)).toEqual(
-        Object.keys(mappingTerms.terms)
-      );
-      // 2. results length match
-      result.forEach(({ category, results }) => {
-        expect(results.length).toBe(mappingTerms.terms[category].length);
-        // 3. each result matches singleFn(term, vocab)
-        results.forEach((outputTerm, i) => {
-          const inputTerm = mappingTerms.terms[category][i];
-          // vocab.length is 3
-          expect(outputTerm).toEqual({
-            input: inputTerm,
-            output: `${inputTerm}_3`,
+describe('mappingTermsBatchWrapper', () => {
+  test('Wraps single term function correctly', () => {
+    const singleFn = jest.fn((term, vocab) => `${term}_${vocab.length}`);
+    const wrappedFn = MappingTermsResolver.mappingTermsBatchWrapper(singleFn);
+    fc.assert(
+      fc.property(arbMappingTermsFixture, (mappingTerms) => {
+        const result = wrappedFn(mappingTerms, ['ham', 'spam', 'eggs']);
+        // 0. MappingResultsSchema
+        expect(() => MappingResultsSchema.parse(result)).not.toThrow();
+        // 1. categories match
+        expect(result.map((r) => r.category)).toEqual(
+          Object.keys(mappingTerms.terms)
+        );
+        // 2. results length match
+        result.forEach(({ category, results }) => {
+          expect(results.length).toBe(mappingTerms.terms[category].length);
+          // 3. each result matches singleFn(term, vocab)
+          results.forEach((outputTerm, i) => {
+            const inputTerm = mappingTerms.terms[category][i];
+            // vocab.length is 3
+            expect(outputTerm).toEqual({
+              input: inputTerm,
+              output: `${inputTerm}_3`,
+              transformed: true,
+            });
           });
         });
-      });
-    })
-  );
+      })
+    );
+  });
+
+  test('Defaults output to input when mapper returns undefined or null', () => {
+    const mappingTerms = {
+      terms: {
+        categoryA: ['foo', 'bar', 'baz'],
+      },
+    };
+    const singleFn = jest.fn((term) => {
+      if (term === 'bar') return undefined;
+      if (term === 'baz') return null;
+      return `${term}_mapped`;
+    });
+    const wrappedFn = MappingTermsResolver.mappingTermsBatchWrapper(singleFn);
+    const result = wrappedFn(mappingTerms, {});
+    const { results } = result.find((r) => r.category === 'categoryA');
+    const [foo, bar, baz] = results;
+    expect(foo).toEqual({
+      input: 'foo',
+      output: 'foo_mapped',
+      transformed: true,
+    });
+    expect(bar).toEqual({
+      input: 'bar',
+      output: 'bar',
+      transformed: false,
+    });
+    expect(baz).toEqual({
+      input: 'baz',
+      output: 'baz',
+      transformed: false,
+    });
+  });
+
+  test('Sets transformed flag correctly', () => {
+    const mappingTerms = {
+      terms: {
+        color: ['red', 'blue'],
+      },
+    };
+    const singleFn = jest.fn((term) => (term === 'red' ? 'rouge' : term));
+    const wrappedFn = MappingTermsResolver.mappingTermsBatchWrapper(singleFn);
+    const result = wrappedFn(mappingTerms, {});
+    const { results } = result.find((r) => r.category === 'color');
+    expect(results).toEqual([
+      { input: 'red', output: 'rouge', transformed: true },
+      { input: 'blue', output: 'blue', transformed: false },
+    ]);
+  });
+
+  test('catches errors and records them', () => {
+    const mappingTerms = {
+      terms: {
+        species: ['cat', 'dog', 'fish'],
+      },
+    };
+    const singleFn = jest.fn((term) => {
+      if (term === 'dog') throw new Error('No mapping found');
+      return `${term}_mapped`;
+    });
+    const wrappedFn = MappingTermsResolver.mappingTermsBatchWrapper(singleFn);
+    const result = wrappedFn(mappingTerms, {});
+    const { results } = result.find((r) => r.category === 'species');
+    expect(results).toEqual([
+      { input: 'cat', output: 'cat_mapped', transformed: true },
+      {
+        input: 'dog',
+        output: 'dog',
+        transformed: false,
+        error: 'No mapping found',
+      },
+      { input: 'fish', output: 'fish_mapped', transformed: true },
+    ]);
+  });
 });
 
 test('mapTerms calls mapperFn with correct arguments', () => {

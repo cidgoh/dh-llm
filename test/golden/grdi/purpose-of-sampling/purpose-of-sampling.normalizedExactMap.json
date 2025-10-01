@@ -4,35 +4,43 @@
     "results": [
       {
         "input": "Cluster/Outbreak investigation [GENEPIO:0100001]",
-        "output": "Cluster/Outbreak investigation [GENEPIO:0100001]"
+        "output": "Cluster/Outbreak investigation [GENEPIO:0100001]",
+        "transformed": false
       },
       {
         "input": "Diagnostic testing [GENEPIO:0100002]",
-        "output": "Diagnostic testing [GENEPIO:0100002]"
+        "output": "Diagnostic testing [GENEPIO:0100002]",
+        "transformed": false
       },
       {
         "input": "Environmental testing [GENEPIO:0100548]",
-        "output": "Environmental testing [GENEPIO:0100548]"
+        "output": "Environmental testing [GENEPIO:0100548]",
+        "transformed": false
       },
       {
         "input": "Research [GENEPIO:0100003]",
-        "output": "Research [GENEPIO:0100003]"
+        "output": "Research [GENEPIO:0100003]",
+        "transformed": false
       },
       {
         "input": "Clinical trial [GENEPIO:0100549]",
-        "output": "Clinical trial [GENEPIO:0100549]"
+        "output": "Clinical trial [GENEPIO:0100549]",
+        "transformed": false
       },
       {
         "input": "Field experiment [GENEPIO:0100550]",
-        "output": "Field experiment [GENEPIO:0100550]"
+        "output": "Field experiment [GENEPIO:0100550]",
+        "transformed": false
       },
       {
         "input": "Survey study [GENEPIO:0100582]",
-        "output": "Survey study [GENEPIO:0100582]"
+        "output": "Survey study [GENEPIO:0100582]",
+        "transformed": false
       },
       {
         "input": "Surveillance [GENEPIO:0100004]",
-        "output": "Surveillance [GENEPIO:0100004]"
+        "output": "Surveillance [GENEPIO:0100004]",
+        "transformed": false
       }
     ]
   },
@@ -41,35 +49,43 @@
     "results": [
       {
         "input": "cluster/outbreak investigation",
-        "output": "cluster/outbreak investigation"
+        "output": "cluster/outbreak investigation",
+        "transformed": false
       },
       {
         "input": "diagnostic Testing",
-        "output": "diagnostic Testing"
+        "output": "diagnostic Testing",
+        "transformed": false
       },
       {
         "input": "environmental-testing",
-        "output": "environmental-testing"
+        "output": "environmental-testing",
+        "transformed": false
       },
       {
         "input": "RESEARCH",
-        "output": "RESEARCH"
+        "output": "RESEARCH",
+        "transformed": false
       },
       {
         "input": "clinical trial [genepio:0100549]",
-        "output": "Clinical trial [GENEPIO:0100549]"
+        "output": "Clinical trial [GENEPIO:0100549]",
+        "transformed": true
       },
       {
         "input": "Field  experiment",
-        "output": "Field  experiment"
+        "output": "Field  experiment",
+        "transformed": false
       },
       {
         "input": "survey study",
-        "output": "survey study"
+        "output": "survey study",
+        "transformed": false
       },
       {
         "input": "surveillance [GENEPIO:0100004]",
-        "output": "Surveillance [GENEPIO:0100004]"
+        "output": "Surveillance [GENEPIO:0100004]",
+        "transformed": true
       }
     ]
   },
@@ -78,35 +94,43 @@
     "results": [
       {
         "input": "outbreak response",
-        "output": "outbreak response"
+        "output": "outbreak response",
+        "transformed": false
       },
       {
         "input": "diagnosis",
-        "output": "diagnosis"
+        "output": "diagnosis",
+        "transformed": false
       },
       {
         "input": "env monitoring",
-        "output": "env monitoring"
+        "output": "env monitoring",
+        "transformed": false
       },
       {
         "input": "scientific study",
-        "output": "scientific study"
+        "output": "scientific study",
+        "transformed": false
       },
       {
         "input": "RCT",
-        "output": "RCT"
+        "output": "RCT",
+        "transformed": false
       },
       {
         "input": "pilot experiment",
-        "output": "pilot experiment"
+        "output": "pilot experiment",
+        "transformed": false
       },
       {
         "input": "sample survey",
-        "output": "sample survey"
+        "output": "sample survey",
+        "transformed": false
       },
       {
         "input": "monitoring program",
-        "output": "monitoring program"
+        "output": "monitoring program",
+        "transformed": false
       }
     ]
   },
@@ -115,35 +139,43 @@
     "results": [
       {
         "input": "Cluser/outbreak investgation",
-        "output": "Cluser/outbreak investgation"
+        "output": "Cluser/outbreak investgation",
+        "transformed": false
       },
       {
         "input": "Dianostic testng",
-        "output": "Dianostic testng"
+        "output": "Dianostic testng",
+        "transformed": false
       },
       {
         "input": "environmnetal tesing",
-        "output": "environmnetal tesing"
+        "output": "environmnetal tesing",
+        "transformed": false
       },
       {
         "input": "Reserch",
-        "output": "Reserch"
+        "output": "Reserch",
+        "transformed": false
       },
       {
         "input": "Clinical trail",
-        "output": "Clinical trail"
+        "output": "Clinical trail",
+        "transformed": false
       },
       {
         "input": "Filed experiment",
-        "output": "Filed experiment"
+        "output": "Filed experiment",
+        "transformed": false
       },
       {
         "input": "survay study",
-        "output": "survay study"
+        "output": "survay study",
+        "transformed": false
       },
       {
         "input": "survelance",
-        "output": "survelance"
+        "output": "survelance",
+        "transformed": false
       }
     ]
   },
@@ -152,31 +184,38 @@
     "results": [
       {
         "input": "Testing for disease",
-        "output": "Testing for disease"
+        "output": "Testing for disease",
+        "transformed": false
       },
       {
         "input": "Environmental sampling",
-        "output": "Environmental sampling"
+        "output": "Environmental sampling",
+        "transformed": false
       },
       {
         "input": "Scientific analysis",
-        "output": "Scientific analysis"
+        "output": "Scientific analysis",
+        "transformed": false
       },
       {
         "input": "Epidemiological study",
-        "output": "Epidemiological study"
+        "output": "Epidemiological study",
+        "transformed": false
       },
       {
         "input": "Public health monitoring",
-        "output": "Public health monitoring"
+        "output": "Public health monitoring",
+        "transformed": false
       },
       {
         "input": "Medical research purpose",
-        "output": "Medical research purpose"
+        "output": "Medical research purpose",
+        "transformed": false
       },
       {
         "input": "Trial recruitment",
-        "output": "Trial recruitment"
+        "output": "Trial recruitment",
+        "transformed": false
       }
     ]
   },
@@ -185,43 +224,53 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable"
+        "output": "Not Applicable",
+        "transformed": false
       },
       {
         "input": "Missing",
-        "output": "Missing"
+        "output": "Missing",
+        "transformed": false
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected"
+        "output": "Not Collected",
+        "transformed": false
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided"
+        "output": "Not Provided",
+        "transformed": false
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access"
+        "output": "Restricted Access",
+        "transformed": false
       },
       {
         "input": "",
-        "output": ""
+        "output": "",
+        "transformed": false
       },
       {
         "input": "n/a",
-        "output": "n/a"
+        "output": "n/a",
+        "transformed": false
       },
       {
         "input": "unknown",
-        "output": "unknown"
+        "output": "unknown",
+        "transformed": false
       },
       {
         "input": "null",
-        "output": "null"
+        "output": "null",
+        "transformed": false
       },
       {
         "input": "–",
-        "output": "–"
+        "output": "–",
+        "transformed": false
       }
     ]
   },
@@ -230,43 +279,53 @@
     "results": [
       {
         "input": "tree",
-        "output": "tree"
+        "output": "tree",
+        "transformed": false
       },
       {
         "input": "9999",
-        "output": "9999"
+        "output": "9999",
+        "transformed": false
       },
       {
         "input": "???",
-        "output": "???"
+        "output": "???",
+        "transformed": false
       },
       {
         "input": "sampled for fun",
-        "output": "sampled for fun"
+        "output": "sampled for fun",
+        "transformed": false
       },
       {
         "input": "why not",
-        "output": "why not"
+        "output": "why not",
+        "transformed": false
       },
       {
         "input": "testing mic",
-        "output": "testing mic"
+        "output": "testing mic",
+        "transformed": false
       },
       {
         "input": "abcd123",
-        "output": "abcd123"
+        "output": "abcd123",
+        "transformed": false
       },
       {
         "input": "covid LOL",
-        "output": "covid LOL"
+        "output": "covid LOL",
+        "transformed": false
       },
       {
         "input": "none of ur business",
-        "output": "none of ur business"
+        "output": "none of ur business",
+        "transformed": false
       },
       {
         "input": "XXX",
-        "output": "XXX"
+        "output": "XXX",
+        "transformed": false
       }
     ]
   }

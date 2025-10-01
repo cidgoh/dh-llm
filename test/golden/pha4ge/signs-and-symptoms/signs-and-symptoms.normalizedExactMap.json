@@ -4,27 +4,33 @@
     "results": [
       {
         "input": "Cough [HP:0012735]",
-        "output": "Cough [HP:0012735]"
+        "output": "Cough [HP:0012735]",
+        "transformed": false
       },
       {
         "input": "Fever [HP:0001945]",
-        "output": "Fever [HP:0001945]"
+        "output": "Fever [HP:0001945]",
+        "transformed": false
       },
       {
         "input": "Fatigue (tiredness) [HP:0012378]",
-        "output": "Fatigue (tiredness) [HP:0012378]"
+        "output": "Fatigue (tiredness) [HP:0012378]",
+        "transformed": false
       },
       {
         "input": "Dyspnea (breathing difficulty) [HP:0002094]",
-        "output": "Dyspnea (breathing difficulty) [HP:0002094]"
+        "output": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "transformed": false
       },
       {
         "input": "Loss of speech [HP:0002371]",
-        "output": "Loss of speech [HP:0002371]"
+        "output": "Loss of speech [HP:0002371]",
+        "transformed": false
       },
       {
         "input": "Nausea [HP:0002018]",
-        "output": "Nausea [HP:0002018]"
+        "output": "Nausea [HP:0002018]",
+        "transformed": false
       }
     ]
   },
@@ -33,27 +39,33 @@
     "results": [
       {
         "input": "cough [hp:0012735]",
-        "output": "Cough [HP:0012735]"
+        "output": "Cough [HP:0012735]",
+        "transformed": true
       },
       {
         "input": "FEVER",
-        "output": "FEVER"
+        "output": "FEVER",
+        "transformed": false
       },
       {
         "input": "fatigue (Tiredness)",
-        "output": "fatigue (Tiredness)"
+        "output": "fatigue (Tiredness)",
+        "transformed": false
       },
       {
         "input": "dyspnea - breathing difficulty",
-        "output": "dyspnea - breathing difficulty"
+        "output": "dyspnea - breathing difficulty",
+        "transformed": false
       },
       {
         "input": "Loss of Speech",
-        "output": "Loss of Speech"
+        "output": "Loss of Speech",
+        "transformed": false
       },
       {
         "input": "nausea",
-        "output": "nausea"
+        "output": "nausea",
+        "transformed": false
       }
     ]
   },
@@ -62,27 +74,33 @@
     "results": [
       {
         "input": "Dry cough",
-        "output": "Dry cough"
+        "output": "Dry cough",
+        "transformed": false
       },
       {
         "input": "High temperature",
-        "output": "High temperature"
+        "output": "High temperature",
+        "transformed": false
       },
       {
         "input": "Tiredness",
-        "output": "Tiredness"
+        "output": "Tiredness",
+        "transformed": false
       },
       {
         "input": "Shortness of breath",
-        "output": "Shortness of breath"
+        "output": "Shortness of breath",
+        "transformed": false
       },
       {
         "input": "Speech impairment",
-        "output": "Speech impairment"
+        "output": "Speech impairment",
+        "transformed": false
       },
       {
         "input": "Queasiness",
-        "output": "Queasiness"
+        "output": "Queasiness",
+        "transformed": false
       }
     ]
   },
@@ -91,27 +109,33 @@
     "results": [
       {
         "input": "Couhg",
-        "output": "Couhg"
+        "output": "Couhg",
+        "transformed": false
       },
       {
         "input": "Feever",
-        "output": "Feever"
+        "output": "Feever",
+        "transformed": false
       },
       {
         "input": "Fatige",
-        "output": "Fatige"
+        "output": "Fatige",
+        "transformed": false
       },
       {
         "input": "Disnpnea",
-        "output": "Disnpnea"
+        "output": "Disnpnea",
+        "transformed": false
       },
       {
         "input": "Loss of speach",
-        "output": "Loss of speach"
+        "output": "Loss of speach",
+        "transformed": false
       },
       {
         "input": "Nasea",
-        "output": "Nasea"
+        "output": "Nasea",
+        "transformed": false
       }
     ]
   },
@@ -120,27 +144,33 @@
     "results": [
       {
         "input": "Respiratory symptom",
-        "output": "Respiratory symptom"
+        "output": "Respiratory symptom",
+        "transformed": false
       },
       {
         "input": "General malaise",
-        "output": "General malaise"
+        "output": "General malaise",
+        "transformed": false
       },
       {
         "input": "Difficulty breathing",
-        "output": "Difficulty breathing"
+        "output": "Difficulty breathing",
+        "transformed": false
       },
       {
         "input": "Speech disorder",
-        "output": "Speech disorder"
+        "output": "Speech disorder",
+        "transformed": false
       },
       {
         "input": "Gastrointestinal symptom",
-        "output": "Gastrointestinal symptom"
+        "output": "Gastrointestinal symptom",
+        "transformed": false
       },
       {
         "input": "Viral symptom",
-        "output": "Viral symptom"
+        "output": "Viral symptom",
+        "transformed": false
       }
     ]
   },
@@ -149,23 +179,28 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable"
+        "output": "Not Applicable",
+        "transformed": false
       },
       {
         "input": "Missing",
-        "output": "Missing"
+        "output": "Missing",
+        "transformed": false
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected"
+        "output": "Not Collected",
+        "transformed": false
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided"
+        "output": "Not Provided",
+        "transformed": false
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access"
+        "output": "Restricted Access",
+        "transformed": false
       }
     ]
   },
@@ -174,39 +209,48 @@
     "results": [
       {
         "input": "Banana",
-        "output": "Banana"
+        "output": "Banana",
+        "transformed": false
       },
       {
         "input": "123",
-        "output": "123"
+        "output": "123",
+        "transformed": false
       },
       {
         "input": "asdf",
-        "output": "asdf"
+        "output": "asdf",
+        "transformed": false
       },
       {
         "input": "<symptom>",
-        "output": "<symptom>"
+        "output": "<symptom>",
+        "transformed": false
       },
       {
         "input": "Apple",
-        "output": "Apple"
+        "output": "Apple",
+        "transformed": false
       },
       {
         "input": "xyz",
-        "output": "xyz"
+        "output": "xyz",
+        "transformed": false
       },
       {
         "input": "unknown",
-        "output": "unknown"
+        "output": "unknown",
+        "transformed": false
       },
       {
         "input": "none",
-        "output": "none"
+        "output": "none",
+        "transformed": false
       },
       {
         "input": "???",
-        "output": "???"
+        "output": "???",
+        "transformed": false
       }
     ]
   }

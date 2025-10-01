@@ -7,8 +7,8 @@ const MappingResultsSchema = z.array(
       z.object({
         input: z.string(),
         output: z.string(),
-        // TODO remove optional
-        success: z.boolean().optional(),
+        transformed: z.boolean(),
+        error: z.string().nullable().optional(),
       })
     ),
   })

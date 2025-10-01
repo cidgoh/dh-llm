@@ -4,103 +4,128 @@
     "results": [
       {
         "input": "Anus [UBERON:0001245]",
-        "output": "Anus [UBERON:0001245]"
+        "output": "Anus [UBERON:0001245]",
+        "transformed": false
       },
       {
         "input": "Buccal mucosa [UBERON:0006956]",
-        "output": "Buccal mucosa [UBERON:0006956]"
+        "output": "Buccal mucosa [UBERON:0006956]",
+        "transformed": false
       },
       {
         "input": "Duodenum [UBERON:0002114]",
-        "output": "Duodenum [UBERON:0002114]"
+        "output": "Duodenum [UBERON:0002114]",
+        "transformed": false
       },
       {
         "input": "Eye [UBERON:0000970]",
-        "output": "Eye [UBERON:0000970]"
+        "output": "Eye [UBERON:0000970]",
+        "transformed": false
       },
       {
         "input": "Intestine [UBERON:0000160]",
-        "output": "Intestine [UBERON:0000160]"
+        "output": "Intestine [UBERON:0000160]",
+        "transformed": false
       },
       {
         "input": "Lower respiratory tract [UBERON:0001558]",
-        "output": "Lower respiratory tract [UBERON:0001558]"
+        "output": "Lower respiratory tract [UBERON:0001558]",
+        "transformed": false
       },
       {
         "input": "Bronchus [UBERON:0002185]",
-        "output": "Bronchus [UBERON:0002185]"
+        "output": "Bronchus [UBERON:0002185]",
+        "transformed": false
       },
       {
         "input": "Lung [UBERON:0002048]",
-        "output": "Lung [UBERON:0002048]"
+        "output": "Lung [UBERON:0002048]",
+        "transformed": false
       },
       {
         "input": "Bronchiole [UBERON:0002186]",
-        "output": "Bronchiole [UBERON:0002186]"
+        "output": "Bronchiole [UBERON:0002186]",
+        "transformed": false
       },
       {
         "input": "Alveolar sac [UBERON:0002169]",
-        "output": "Alveolar sac [UBERON:0002169]"
+        "output": "Alveolar sac [UBERON:0002169]",
+        "transformed": false
       },
       {
         "input": "Pleural sac [UBERON:0009778]",
-        "output": "Pleural sac [UBERON:0009778]"
+        "output": "Pleural sac [UBERON:0009778]",
+        "transformed": false
       },
       {
         "input": "Pleural cavity [UBERON:0002402]",
-        "output": "Pleural cavity [UBERON:0002402]"
+        "output": "Pleural cavity [UBERON:0002402]",
+        "transformed": false
       },
       {
         "input": "Trachea [UBERON:0003126]",
-        "output": "Trachea [UBERON:0003126]"
+        "output": "Trachea [UBERON:0003126]",
+        "transformed": false
       },
       {
         "input": "Rectum [UBERON:0001052]",
-        "output": "Rectum [UBERON:0001052]"
+        "output": "Rectum [UBERON:0001052]",
+        "transformed": false
       },
       {
         "input": "Skin [UBERON:0001003]",
-        "output": "Skin [UBERON:0001003]"
+        "output": "Skin [UBERON:0001003]",
+        "transformed": false
       },
       {
         "input": "Stomach [UBERON:0000945]",
-        "output": "Stomach [UBERON:0000945]"
+        "output": "Stomach [UBERON:0000945]",
+        "transformed": false
       },
       {
         "input": "Upper respiratory tract [UBERON:0001557]",
-        "output": "Upper respiratory tract [UBERON:0001557]"
+        "output": "Upper respiratory tract [UBERON:0001557]",
+        "transformed": false
       },
       {
         "input": "Anterior Nares [UBERON:2001427]",
-        "output": "Anterior Nares [UBERON:2001427]"
+        "output": "Anterior Nares [UBERON:2001427]",
+        "transformed": false
       },
       {
         "input": "Esophagus [UBERON:0001043]",
-        "output": "Esophagus [UBERON:0001043]"
+        "output": "Esophagus [UBERON:0001043]",
+        "transformed": false
       },
       {
         "input": "Ethmoid sinus [UBERON:0002453]",
-        "output": "Ethmoid sinus [UBERON:0002453]"
+        "output": "Ethmoid sinus [UBERON:0002453]",
+        "transformed": false
       },
       {
         "input": "Nasal Cavity [UBERON:0001707]",
-        "output": "Nasal Cavity [UBERON:0001707]"
+        "output": "Nasal Cavity [UBERON:0001707]",
+        "transformed": false
       },
       {
         "input": "Middle Nasal Turbinate [UBERON:0005921]",
-        "output": "Middle Nasal Turbinate [UBERON:0005921]"
+        "output": "Middle Nasal Turbinate [UBERON:0005921]",
+        "transformed": false
       },
       {
         "input": "Inferior Nasal Turbinate [UBERON:0005922]",
-        "output": "Inferior Nasal Turbinate [UBERON:0005922]"
+        "output": "Inferior Nasal Turbinate [UBERON:0005922]",
+        "transformed": false
       },
       {
         "input": "Nasopharynx (NP) [UBERON:0001728]",
-        "output": "Nasopharynx (NP) [UBERON:0001728]"
+        "output": "Nasopharynx (NP) [UBERON:0001728]",
+        "transformed": false
       },
       {
         "input": "Oropharynx (OP) [UBERON:0001729]",
-        "output": "Oropharynx (OP) [UBERON:0001729]"
+        "output": "Oropharynx (OP) [UBERON:0001729]",
+        "transformed": false
       }
     ]
   },
@@ -109,39 +134,48 @@
     "results": [
       {
         "input": "anus",
-        "output": "anus"
+        "output": "anus",
+        "transformed": false
       },
       {
         "input": "Buccal Mucosa",
-        "output": "Buccal Mucosa"
+        "output": "Buccal Mucosa",
+        "transformed": false
       },
       {
         "input": "DUODENUM",
-        "output": "DUODENUM"
+        "output": "DUODENUM",
+        "transformed": false
       },
       {
         "input": "eye [uberon:0000970]",
-        "output": "Eye [UBERON:0000970]"
+        "output": "Eye [UBERON:0000970]",
+        "transformed": true
       },
       {
         "input": "lower respiratory tract",
-        "output": "lower respiratory tract"
+        "output": "lower respiratory tract",
+        "transformed": false
       },
       {
         "input": "pleural-sac",
-        "output": "pleural-sac"
+        "output": "pleural-sac",
+        "transformed": false
       },
       {
         "input": "nasal cavity",
-        "output": "nasal cavity"
+        "output": "nasal cavity",
+        "transformed": false
       },
       {
         "input": "nasopharynx (np)",
-        "output": "nasopharynx (np)"
+        "output": "nasopharynx (np)",
+        "transformed": false
       },
       {
         "input": "oropharynx (OP)",
-        "output": "oropharynx (OP)"
+        "output": "oropharynx (OP)",
+        "transformed": false
       }
     ]
   },
@@ -150,47 +184,58 @@
     "results": [
       {
         "input": "mouth lining",
-        "output": "mouth lining"
+        "output": "mouth lining",
+        "transformed": false
       },
       {
         "input": "gut",
-        "output": "gut"
+        "output": "gut",
+        "transformed": false
       },
       {
         "input": "LRT",
-        "output": "LRT"
+        "output": "LRT",
+        "transformed": false
       },
       {
         "input": "URT",
-        "output": "URT"
+        "output": "URT",
+        "transformed": false
       },
       {
         "input": "nose",
-        "output": "nose"
+        "output": "nose",
+        "transformed": false
       },
       {
         "input": "nostrils",
-        "output": "nostrils"
+        "output": "nostrils",
+        "transformed": false
       },
       {
         "input": "bronchial tubes",
-        "output": "bronchial tubes"
+        "output": "bronchial tubes",
+        "transformed": false
       },
       {
         "input": "lungs",
-        "output": "lungs"
+        "output": "lungs",
+        "transformed": false
       },
       {
         "input": "rear throat",
-        "output": "rear throat"
+        "output": "rear throat",
+        "transformed": false
       },
       {
         "input": "intestinal tract",
-        "output": "intestinal tract"
+        "output": "intestinal tract",
+        "transformed": false
       },
       {
         "input": "mucosal membrane",
-        "output": "mucosal membrane"
+        "output": "mucosal membrane",
+        "transformed": false
       }
     ]
   },
@@ -199,75 +244,93 @@
     "results": [
       {
         "input": "Anuz",
-        "output": "Anuz"
+        "output": "Anuz",
+        "transformed": false
       },
       {
         "input": "Bucal mucsoa",
-        "output": "Bucal mucsoa"
+        "output": "Bucal mucsoa",
+        "transformed": false
       },
       {
         "input": "Duodnem",
-        "output": "Duodnem"
+        "output": "Duodnem",
+        "transformed": false
       },
       {
         "input": "Eie",
-        "output": "Eie"
+        "output": "Eie",
+        "transformed": false
       },
       {
         "input": "intestene",
-        "output": "intestene"
+        "output": "intestene",
+        "transformed": false
       },
       {
         "input": "Lower respirtory tract",
-        "output": "Lower respirtory tract"
+        "output": "Lower respirtory tract",
+        "transformed": false
       },
       {
         "input": "Brochus",
-        "output": "Brochus"
+        "output": "Brochus",
+        "transformed": false
       },
       {
         "input": "Lunggs",
-        "output": "Lunggs"
+        "output": "Lunggs",
+        "transformed": false
       },
       {
         "input": "Bronchiol",
-        "output": "Bronchiol"
+        "output": "Bronchiol",
+        "transformed": false
       },
       {
         "input": "Alveolar sack",
-        "output": "Alveolar sack"
+        "output": "Alveolar sack",
+        "transformed": false
       },
       {
         "input": "Pleaural cavity",
-        "output": "Pleaural cavity"
+        "output": "Pleaural cavity",
+        "transformed": false
       },
       {
         "input": "Tracheeah",
-        "output": "Tracheeah"
+        "output": "Tracheeah",
+        "transformed": false
       },
       {
         "input": "Rectm",
-        "output": "Rectm"
+        "output": "Rectm",
+        "transformed": false
       },
       {
         "input": "Skinn",
-        "output": "Skinn"
+        "output": "Skinn",
+        "transformed": false
       },
       {
         "input": "Stomak",
-        "output": "Stomak"
+        "output": "Stomak",
+        "transformed": false
       },
       {
         "input": "Nasel cavity",
-        "output": "Nasel cavity"
+        "output": "Nasel cavity",
+        "transformed": false
       },
       {
         "input": "Nasofarynx",
-        "output": "Nasofarynx"
+        "output": "Nasofarynx",
+        "transformed": false
       },
       {
         "input": "Oropharinks",
-        "output": "Oropharinks"
+        "output": "Oropharinks",
+        "transformed": false
       }
     ]
   },
@@ -276,39 +339,48 @@
     "results": [
       {
         "input": "digestive tract",
-        "output": "digestive tract"
+        "output": "digestive tract",
+        "transformed": false
       },
       {
         "input": "respiratory tract",
-        "output": "respiratory tract"
+        "output": "respiratory tract",
+        "transformed": false
       },
       {
         "input": "throat",
-        "output": "throat"
+        "output": "throat",
+        "transformed": false
       },
       {
         "input": "airway",
-        "output": "airway"
+        "output": "airway",
+        "transformed": false
       },
       {
         "input": "bowel",
-        "output": "bowel"
+        "output": "bowel",
+        "transformed": false
       },
       {
         "input": "facial cavity",
-        "output": "facial cavity"
+        "output": "facial cavity",
+        "transformed": false
       },
       {
         "input": "body surface",
-        "output": "body surface"
+        "output": "body surface",
+        "transformed": false
       },
       {
         "input": "mouth",
-        "output": "mouth"
+        "output": "mouth",
+        "transformed": false
       },
       {
         "input": "abdominal region",
-        "output": "abdominal region"
+        "output": "abdominal region",
+        "transformed": false
       }
     ]
   },
@@ -317,43 +389,53 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable"
+        "output": "Not Applicable",
+        "transformed": false
       },
       {
         "input": "Missing",
-        "output": "Missing"
+        "output": "Missing",
+        "transformed": false
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected"
+        "output": "Not Collected",
+        "transformed": false
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided"
+        "output": "Not Provided",
+        "transformed": false
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access"
+        "output": "Restricted Access",
+        "transformed": false
       },
       {
         "input": "",
-        "output": ""
+        "output": "",
+        "transformed": false
       },
       {
         "input": "n/a",
-        "output": "n/a"
+        "output": "n/a",
+        "transformed": false
       },
       {
         "input": "unknown",
-        "output": "unknown"
+        "output": "unknown",
+        "transformed": false
       },
       {
         "input": "null",
-        "output": "null"
+        "output": "null",
+        "transformed": false
       },
       {
         "input": "–",
-        "output": "–"
+        "output": "–",
+        "transformed": false
       }
     ]
   },
@@ -362,47 +444,58 @@
     "results": [
       {
         "input": "car",
-        "output": "car"
+        "output": "car",
+        "transformed": false
       },
       {
         "input": "apple",
-        "output": "apple"
+        "output": "apple",
+        "transformed": false
       },
       {
         "input": "987654",
-        "output": "987654"
+        "output": "987654",
+        "transformed": false
       },
       {
         "input": "what is this",
-        "output": "what is this"
+        "output": "what is this",
+        "transformed": false
       },
       {
         "input": "banana peel",
-        "output": "banana peel"
+        "output": "banana peel",
+        "transformed": false
       },
       {
         "input": "leftover",
-        "output": "leftover"
+        "output": "leftover",
+        "transformed": false
       },
       {
         "input": "abcdefg",
-        "output": "abcdefg"
+        "output": "abcdefg",
+        "transformed": false
       },
       {
         "input": "??!!",
-        "output": "??!!"
+        "output": "??!!",
+        "transformed": false
       },
       {
         "input": "asap",
-        "output": "asap"
+        "output": "asap",
+        "transformed": false
       },
       {
         "input": "freezer",
-        "output": "freezer"
+        "output": "freezer",
+        "transformed": false
       },
       {
         "input": "XXX",
-        "output": "XXX"
+        "output": "XXX",
+        "transformed": false
       }
     ]
   }

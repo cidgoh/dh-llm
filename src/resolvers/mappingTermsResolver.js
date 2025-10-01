@@ -48,17 +48,36 @@ export default class MappingTermsResolver {
    *   Function that maps a single input term to the target vocabulary.
    * @returns {(mappingTerms: Types.MappingTerms,
    *   targetVocabulary: any) => Types.MappingResults}
-   *   Batch mapping function. // TODO success
+   *   Batch mapping function.
    */
   static mappingTermsBatchWrapper =
     (singleInputTermFn) => (mappingTerms, targetVocabulary) =>
       MappingResultsSchema.parse(
         Object.entries(mappingTerms.terms).map(([category, inputTerms]) => ({
           category,
-          results: inputTerms.map((inputTerm) => ({
-            input: inputTerm,
-            output: singleInputTermFn(inputTerm, targetVocabulary),
-          })),
+          results: inputTerms.map((inputTerm) => {
+            try {
+              const rawOutputTerm = singleInputTermFn(
+                inputTerm,
+                targetVocabulary
+              );
+              // If singleInputTermFn returns null/undefined, return inputTerm
+              const outputTerm = rawOutputTerm ?? inputTerm;
+              return {
+                input: inputTerm,
+                output: outputTerm,
+                transformed: outputTerm !== inputTerm,
+              };
+            } catch (err) {
+              // If singleInputTermFn throws err on failure to map
+              return {
+                input: inputTerm,
+                output: inputTerm,
+                transformed: false,
+                error: err.message,
+              };
+            }
+          }),
         }))
       );
 
