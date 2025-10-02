@@ -16,6 +16,20 @@ const actualMappingTermsFixture = parseMappingTermsYaml(
   'test/fixtures/mapping-terms/canada-covid19/organism.yaml'
 );
 
+const simpleDHSchema = {
+  slots: {
+    someSlot: { any_of: [{ range: 'someEnum' }] },
+  },
+  enums: {
+    someEnum: { permissible_values: { foo: {}, bar: {} } },
+  },
+};
+
+const simpleMappingTerms = {
+  ...actualMappingTermsFixture,
+  slot: 'someSlot',
+};
+
 // We need to generate arbitrary slot-linked MappingTerms and DHSchema fixtures
 const arbLinkedFixtures = fc.string().chain((slotName) => {
   const dhSchemaWithSlot = arbDHSchemaFixture.map((dhSchema) => ({
@@ -73,47 +87,12 @@ describe('MappingTermsResolverConstructor', () => {
     }).not.toThrow();
   });
 
-  test('Constructor sets permissibleVals correctly', () => {
-    const someDHSchema = {
-      slots: {
-        slot1: { any_of: [{ range: 'Enum1' }] },
-        slot2: { any_of: [{ range: 'Enum2' }] },
-      },
-      enums: {
-        Enum1: { permissible_values: { X: {}, Y: {} } },
-        Enum2: { permissible_values: { A: {}, B: {} } },
-      },
-    };
-    const someMappingTermsFixture = {
-      ...actualMappingTermsFixture,
-      slot: 'slot1',
-    };
+  test('Constructor sets slotPermissibleVals correctly', () => {
     const instance = new MappingTermsResolver(
-      someMappingTermsFixture,
-      someDHSchema
+      simpleMappingTerms,
+      simpleDHSchema
     );
-    expect(instance.permissibleVals).toEqual({
-      slot1: ['X', 'Y'],
-      slot2: ['A', 'B'],
-    });
-  });
-
-  test('No thrown error if mappingTerms slot in permissibleVals', () => {
-    fc.assert(
-      fc.property(
-        arbLinkedFixtures,
-        ([mappingTermsFixture, dhSchemaFixture]) => {
-          const instance = new MappingTermsResolver(
-            mappingTermsFixture,
-            dhSchemaFixture
-          );
-          expect(instance.permissibleVals).toHaveProperty([
-            instance.mappingTerms.slot,
-          ]);
-        }
-      ),
-      { verbose: 1 }
-    );
+    expect(instance.slotPermissibleVals).toEqual(['foo', 'bar']);
   });
 
   test('Constructor throws if mappingTerms slot not in permissibleVals', () => {
@@ -139,71 +118,59 @@ describe('MappingTermsResolverConstructor', () => {
   });
 });
 
-test('getSlotPermissibleValues retrieves correct permissible values', () => {
-  const someDHSchema = {
-    slots: {
-      foo: { any_of: [{ range: 'bar' }] },
-    },
-    enums: {
-      bar: { permissible_values: { ham: {}, spam: {}, eggs: {} } },
-    },
-  };
-  const someMappingTermsFixture = {
-    ...actualMappingTermsFixture,
-    slot: 'foo',
-  };
-  const instance = new MappingTermsResolver(
-    someMappingTermsFixture,
-    someDHSchema
-  );
-  expect(instance.getSlotPermissibleValues()).toEqual(['ham', 'spam', 'eggs']);
-});
-
-describe('mappingTermsBatchWrapper', () => {
+describe('mapBatch', () => {
   test('Wraps single term function correctly', () => {
-    const singleFn = jest.fn((term, vocab) => `${term}_${vocab.length}`);
-    const wrappedFn = MappingTermsResolver.mappingTermsBatchWrapper(singleFn);
+    // eslint-disable-next-line no-unused-vars
+    const singleFn = jest.fn((term, _) => `${term}_mapped`);
     fc.assert(
-      fc.property(arbMappingTermsFixture, (mappingTerms) => {
-        const result = wrappedFn(mappingTerms, ['ham', 'spam', 'eggs']);
-        // 0. MappingResultsSchema
-        expect(() => MappingResultsSchema.parse(result)).not.toThrow();
-        // 1. categories match
-        expect(result.map((r) => r.category)).toEqual(
-          Object.keys(mappingTerms.terms)
-        );
-        // 2. results length match
-        result.forEach(({ category, results }) => {
-          expect(results.length).toBe(mappingTerms.terms[category].length);
-          // 3. each result matches singleFn(term, vocab)
-          results.forEach((outputTerm, i) => {
-            const inputTerm = mappingTerms.terms[category][i];
-            // vocab.length is 3
-            expect(outputTerm).toEqual({
-              input: inputTerm,
-              output: `${inputTerm}_3`,
-              transformed: true,
+      fc.property(
+        arbLinkedFixtures,
+        ([mappingTermsFixture, dhSchemaFixture]) => {
+          const instance = new MappingTermsResolver(
+            mappingTermsFixture,
+            dhSchemaFixture
+          );
+          const result = instance.mapBatch(singleFn);
+          // 0. MappingResultsSchema
+          expect(() => MappingResultsSchema.parse(result)).not.toThrow();
+          // 1. categories match
+          expect(result.map((r) => r.category)).toEqual(
+            Object.keys(instance.mappingTerms.terms)
+          );
+          // 2. results length match
+          result.forEach(({ category, results }) => {
+            expect(results.length).toBe(
+              instance.mappingTerms.terms[category].length
+            );
+            // 3. each result matches singleFn(term, vocab)
+            results.forEach((outputTerm, i) => {
+              const inputTerm = instance.mappingTerms.terms[category][i];
+              expect(outputTerm).toEqual({
+                input: inputTerm,
+                output: `${inputTerm}_mapped`,
+                transformed: true,
+              });
             });
           });
-        });
-      })
+        }
+      )
     );
   });
 
   test('Defaults output to input when mapper returns undefined or null', () => {
-    const mappingTerms = {
-      terms: {
-        categoryA: ['foo', 'bar', 'baz'],
-      },
+    const someMappingTerms = {
+      ...simpleMappingTerms,
     };
-    const singleFn = jest.fn((term) => {
+    someMappingTerms.terms.canonical = ['foo', 'bar', 'baz'];
+    // eslint-disable-next-line no-unused-vars
+    const singleFn = jest.fn((term, _) => {
       if (term === 'bar') return undefined;
       if (term === 'baz') return null;
       return `${term}_mapped`;
     });
-    const wrappedFn = MappingTermsResolver.mappingTermsBatchWrapper(singleFn);
-    const result = wrappedFn(mappingTerms, {});
-    const { results } = result.find((r) => r.category === 'categoryA');
+    const instance = new MappingTermsResolver(someMappingTerms, simpleDHSchema);
+    const result = instance.mapBatch(singleFn);
+    const { results } = result.find((r) => r.category === 'canonical');
     const [foo, bar, baz] = results;
     expect(foo).toEqual({
       input: 'foo',
@@ -223,15 +190,13 @@ describe('mappingTermsBatchWrapper', () => {
   });
 
   test('Sets transformed flag correctly', () => {
-    const mappingTerms = {
-      terms: {
-        color: ['red', 'blue'],
-      },
-    };
-    const singleFn = jest.fn((term) => (term === 'red' ? 'rouge' : term));
-    const wrappedFn = MappingTermsResolver.mappingTermsBatchWrapper(singleFn);
-    const result = wrappedFn(mappingTerms, {});
-    const { results } = result.find((r) => r.category === 'color');
+    const someMappingTerms = { ...simpleMappingTerms };
+    someMappingTerms.terms.canonical = ['red', 'blue'];
+    // eslint-disable-next-line no-unused-vars
+    const singleFn = jest.fn((term, _) => (term === 'red' ? 'rouge' : term));
+    const instance = new MappingTermsResolver(someMappingTerms, simpleDHSchema);
+    const result = instance.mapBatch(singleFn);
+    const { results } = result.find((r) => r.category === 'canonical');
     expect(results).toEqual([
       { input: 'red', output: 'rouge', transformed: true },
       { input: 'blue', output: 'blue', transformed: false },
@@ -239,18 +204,15 @@ describe('mappingTermsBatchWrapper', () => {
   });
 
   test('catches errors and records them', () => {
-    const mappingTerms = {
-      terms: {
-        species: ['cat', 'dog', 'fish'],
-      },
-    };
+    const someMappingTerms = { ...simpleMappingTerms };
+    someMappingTerms.terms.canonical = ['cat', 'dog', 'fish'];
     const singleFn = jest.fn((term) => {
       if (term === 'dog') throw new Error('No mapping found');
       return `${term}_mapped`;
     });
-    const wrappedFn = MappingTermsResolver.mappingTermsBatchWrapper(singleFn);
-    const result = wrappedFn(mappingTerms, {});
-    const { results } = result.find((r) => r.category === 'species');
+    const instance = new MappingTermsResolver(someMappingTerms, simpleDHSchema);
+    const result = instance.mapBatch(singleFn);
+    const { results } = result.find((r) => r.category === 'canonical');
     expect(results).toEqual([
       { input: 'cat', output: 'cat_mapped', transformed: true },
       {
@@ -265,17 +227,11 @@ describe('mappingTermsBatchWrapper', () => {
 });
 
 test('mapTerms calls mapperFn with correct arguments', () => {
-  const mapperFn = jest.fn((arr1, arr2) => arr1.map((e, i) => e + arr2[i]));
-  const inputData = ['foo', 'bar', 'foobar'];
-  const targetVocabulary = ['ham', 'spam', 'eggs'];
-
-  const result = MappingTermsResolver.mapTerms(
-    inputData,
-    targetVocabulary,
-    mapperFn
-  );
-
+  // eslint-disable-next-line no-unused-vars
+  const mapperFn = jest.fn((mappingTerms, dhSchema) => 'single return value');
+  const instance = new MappingTermsResolver(simpleMappingTerms, simpleDHSchema);
+  const result = instance.mapTerms(mapperFn);
   expect(mapperFn).toHaveBeenCalledTimes(1);
-  expect(mapperFn).toHaveBeenCalledWith(inputData, targetVocabulary);
-  expect(result).toEqual(['fooham', 'barspam', 'foobareggs']);
+  expect(mapperFn).toHaveBeenCalledWith(simpleMappingTerms, ['foo', 'bar']);
+  expect(result).toEqual('single return value');
 });
