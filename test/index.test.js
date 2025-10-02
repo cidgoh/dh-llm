@@ -10,7 +10,7 @@ import {
 } from '../src/index';
 
 const DH_SCHEMA_DIR = path.join('test', 'fixtures', 'dh-schemas');
-const GOLDEN_DIR = path.join('test', 'golden');
+const GOLDEN_DIR = path.join('test', 'golden', 'mappingTermsResolver');
 const MAPPING_TERMS_DIR = path.join('test', 'fixtures', 'mapping-terms');
 
 const MAPPING_FNS_ARRAY = [normalizedExactMap, fuzzyMap];
