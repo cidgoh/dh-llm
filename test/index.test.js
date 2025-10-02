@@ -1,3 +1,4 @@
+// TODO will need to refactor this somewhat when not using singleInputTerm fns
 import fs from 'fs';
 import path from 'path';
 import {
@@ -66,12 +67,7 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
         const instance = new MappingTermsResolver(mappingTerms, dhSchema);
         MAPPING_FNS_ARRAY.forEach((mappingFn) => {
           test(mappingFn.name, () => {
-            const wrappedFn =
-              MappingTermsResolver.mappingTermsBatchWrapper(mappingFn);
-            const output = wrappedFn(
-              instance.mappingTerms,
-              instance.getSlotPermissibleValues()
-            );
+            const output = instance.mapBatch(mappingFn);
 
             const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName, slot);
             if (!fs.existsSync(goldenDirPath)) {

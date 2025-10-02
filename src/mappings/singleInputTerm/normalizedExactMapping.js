@@ -1,4 +1,4 @@
-import preprocessStr from '../utils/preprocessing';
+import preprocessStr from '../../utils/preprocessing';
 
 /**
  * Map a term to a controlled vocabulary using normalized exact matching.

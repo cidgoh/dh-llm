@@ -1,5 +1,5 @@
 import Fuse from 'fuse.js';
-import preprocessStr from '../utils/preprocessing';
+import preprocessStr from '../../utils/preprocessing';
 
 /**
  * Map a term to a controlled vocabulary using fuzzy matching.
