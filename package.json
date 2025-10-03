@@ -63,6 +63,7 @@
   "dependencies": {
     "fuse.js": "^7.1.0",
     "js-yaml": "^4.1.0",
+    "openai": "^6.1.0",
     "zod": "^4.0.17"
   }
 }
