@@ -232,6 +232,20 @@ test('mapTerms calls mapperFn with correct arguments', () => {
   const instance = new MappingTermsResolver(simpleMappingTerms, simpleDHSchema);
   const result = instance.mapTerms(mapperFn);
   expect(mapperFn).toHaveBeenCalledTimes(1);
-  expect(mapperFn).toHaveBeenCalledWith(simpleMappingTerms, ['foo', 'bar']);
+  expect(mapperFn).toHaveBeenCalledWith(simpleMappingTerms, ['foo', 'bar'], {});
   expect(result).toEqual('single return value');
+});
+
+test('mapTerms forwards non-empty options to mapperFn', () => {
+  const options = { debug: true, prefix: 'X_' };
+  const mapperFn = jest.fn((mappingTerms, slotPermissibleVals, opts) => opts);
+  const instance = new MappingTermsResolver(simpleMappingTerms, simpleDHSchema);
+  const result = instance.mapTerms(mapperFn, options);
+  expect(mapperFn).toHaveBeenCalledTimes(1);
+  expect(mapperFn).toHaveBeenCalledWith(
+    simpleMappingTerms,
+    ['foo', 'bar'],
+    options
+  );
+  expect(result).toEqual(options);
 });
