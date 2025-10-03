@@ -1,0 +1,28 @@
+import z from 'zod';
+import Types from '../../types';
+import MappingResultsSchema from '../../schemas/mappingResultsSchema.zod';
+import createOpenAIClient from '../../lib/openaiClient';
+
+/**
+ * TODO
+ * @param {Types.MappingTerms} mappingTerms - TODO
+ * @param {string[]} slotPermissibleVals - TODO
+ * @param {number} topN - TODO
+ * @param {string} apiKey - Optional key, falls back to
+ *  `process.env.OPENAI_API_KEY`.
+ * @returns {Types.MappingResults} TODO
+ * @throws {z.ZodError} Will throw error if output no valid MappingResults
+ */
+const embeddingCosineSimilarities = (
+  mappingTerms,
+  slotPermissibleVals,
+  // eslint-disable-next-line no-unused-vars
+  topN = 3,
+  apiKey = process.env.OPENAI_API_KEY
+) => {
+  // eslint-disable-next-line no-unused-vars
+  const client = createOpenAIClient(apiKey);
+  return MappingResultsSchema.parse({});
+};
+
+export default embeddingCosineSimilarities;
