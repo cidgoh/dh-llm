@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+// TODO allow ranked output--or maybe always array? idk
 const MappingResultsSchema = z.array(
   z.object({
     category: z.string(),

@@ -88,6 +88,7 @@ export default class MappingTermsResolver extends BaseResolver {
    *   data against the target vocabulary.
    * @returns {*} Mapping output.
    */
+  // TODO allow passing of extra args
   mapTerms = (mapperFn) =>
     mapperFn(this.mappingTerms, this.slotPermissibleVals);
 }

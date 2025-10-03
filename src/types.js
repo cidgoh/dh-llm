@@ -55,7 +55,7 @@
  */
 
 /**
- * @typedef {object} MappingResult
+ * @typedef {object} MappingResult TODO allow ranked output
  * @property {string} input - The raw input term.
  * @property {string} output - The resolved output term.
  * @property {boolean} [success] - Whether mapping was successful.
