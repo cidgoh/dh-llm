@@ -4,32 +4,44 @@
     "results": [
       {
         "input": "Addition of substances to food/water [GENEPIO:0100536]",
-        "output": "Addition of substances to food/water [GENEPIO:0100536]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]"
+        ],
         "transformed": false
       },
       {
         "input": "Antimicrobial pre-treatment [GENEPIO:0100537]",
-        "output": "Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]"
+        ],
         "transformed": false
       },
       {
         "input": "Certified animal husbandry practices [GENEPIO:0100538]",
-        "output": "Certified animal husbandry practices [GENEPIO:0100538]",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]"
+        ],
         "transformed": false
       },
       {
         "input": "Cleaning/disinfection [GENEPIO:0100541]",
-        "output": "Cleaning/disinfection [GENEPIO:0100541]",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]"
+        ],
         "transformed": false
       },
       {
         "input": "Vaccination [NCIT:C15346]",
-        "output": "Vaccination [NCIT:C15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
         "transformed": false
       },
       {
         "input": "Wastewater microbial treatment [GENEPIO:0100883]",
-        "output": "Wastewater microbial treatment [GENEPIO:0100883]",
+        "output": [
+          "Wastewater microbial treatment [GENEPIO:0100883]"
+        ],
         "transformed": false
       }
     ]
@@ -39,32 +51,44 @@
     "results": [
       {
         "input": "addition of substances to food/water",
-        "output": "addition of substances to food/water",
+        "output": [
+          "addition of substances to food/water"
+        ],
         "transformed": false
       },
       {
         "input": " Antimicrobial pre-treatment [GENEPIO:0100537]",
-        "output": "Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]"
+        ],
         "transformed": true
       },
       {
         "input": "certified animal husbandry practices",
-        "output": "certified animal husbandry practices",
+        "output": [
+          "certified animal husbandry practices"
+        ],
         "transformed": false
       },
       {
         "input": "Cleaning / disinfection",
-        "output": "Cleaning / disinfection",
+        "output": [
+          "Cleaning / disinfection"
+        ],
         "transformed": false
       },
       {
         "input": "vaccination [ncit:c15346]",
-        "output": "Vaccination [NCIT:C15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
         "transformed": true
       },
       {
         "input": "wastewater microbial treatment",
-        "output": "wastewater microbial treatment",
+        "output": [
+          "wastewater microbial treatment"
+        ],
         "transformed": false
       }
     ]
@@ -74,32 +98,44 @@
     "results": [
       {
         "input": "animal care protocol",
-        "output": "animal care protocol",
+        "output": [
+          "animal care protocol"
+        ],
         "transformed": false
       },
       {
         "input": "water chlorination",
-        "output": "water chlorination",
+        "output": [
+          "water chlorination"
+        ],
         "transformed": false
       },
       {
         "input": "food additive trial",
-        "output": "food additive trial",
+        "output": [
+          "food additive trial"
+        ],
         "transformed": false
       },
       {
         "input": "farm antibiotic treatment",
-        "output": "farm antibiotic treatment",
+        "output": [
+          "farm antibiotic treatment"
+        ],
         "transformed": false
       },
       {
         "input": "immunization",
-        "output": "immunization",
+        "output": [
+          "immunization"
+        ],
         "transformed": false
       },
       {
         "input": "wastewater filtering step",
-        "output": "wastewater filtering step",
+        "output": [
+          "wastewater filtering step"
+        ],
         "transformed": false
       }
     ]
@@ -109,32 +145,44 @@
     "results": [
       {
         "input": "Additon of substances to food/water",
-        "output": "Additon of substances to food/water",
+        "output": [
+          "Additon of substances to food/water"
+        ],
         "transformed": false
       },
       {
         "input": "Antimicrbial pre-treatment",
-        "output": "Antimicrbial pre-treatment",
+        "output": [
+          "Antimicrbial pre-treatment"
+        ],
         "transformed": false
       },
       {
         "input": "certfied organic farming",
-        "output": "certfied organic farming",
+        "output": [
+          "certfied organic farming"
+        ],
         "transformed": false
       },
       {
         "input": "Cleanin/disenfection",
-        "output": "Cleanin/disenfection",
+        "output": [
+          "Cleanin/disenfection"
+        ],
         "transformed": false
       },
       {
         "input": "Vacinaton",
-        "output": "Vacinaton",
+        "output": [
+          "Vacinaton"
+        ],
         "transformed": false
       },
       {
         "input": "microbial pretretment",
-        "output": "microbial pretretment",
+        "output": [
+          "microbial pretretment"
+        ],
         "transformed": false
       }
     ]
@@ -144,32 +192,44 @@
     "results": [
       {
         "input": "Activity before sample was taken",
-        "output": "Activity before sample was taken",
+        "output": [
+          "Activity before sample was taken"
+        ],
         "transformed": false
       },
       {
         "input": "Intentional food modification",
-        "output": "Intentional food modification",
+        "output": [
+          "Intentional food modification"
+        ],
         "transformed": false
       },
       {
         "input": "Lab-induced bacterial exposure",
-        "output": "Lab-induced bacterial exposure",
+        "output": [
+          "Lab-induced bacterial exposure"
+        ],
         "transformed": false
       },
       {
         "input": "Animal was vaccinated",
-        "output": "Animal was vaccinated",
+        "output": [
+          "Animal was vaccinated"
+        ],
         "transformed": false
       },
       {
         "input": "Changes before sampling",
-        "output": "Changes before sampling",
+        "output": [
+          "Changes before sampling"
+        ],
         "transformed": false
       },
       {
         "input": "Farm intervention step",
-        "output": "Farm intervention step",
+        "output": [
+          "Farm intervention step"
+        ],
         "transformed": false
       }
     ]
@@ -179,52 +239,72 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable",
+        "output": [
+          "Not Applicable"
+        ],
         "transformed": false
       },
       {
         "input": "Missing",
-        "output": "Missing",
+        "output": [
+          "Missing"
+        ],
         "transformed": false
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected",
+        "output": [
+          "Not Collected"
+        ],
         "transformed": false
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided",
+        "output": [
+          "Not Provided"
+        ],
         "transformed": false
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
         "transformed": false
       },
       {
         "input": "",
-        "output": "",
+        "output": [
+          ""
+        ],
         "transformed": false
       },
       {
         "input": "N/A",
-        "output": "N/A",
+        "output": [
+          "N/A"
+        ],
         "transformed": false
       },
       {
         "input": "null",
-        "output": "null",
+        "output": [
+          "null"
+        ],
         "transformed": false
       },
       {
         "input": "-",
-        "output": "-",
+        "output": [
+          "-"
+        ],
         "transformed": false
       },
       {
         "input": "unknown",
-        "output": "unknown",
+        "output": [
+          "unknown"
+        ],
         "transformed": false
       }
     ]
@@ -234,52 +314,72 @@
     "results": [
       {
         "input": "Dog",
-        "output": "Dog",
+        "output": [
+          "Dog"
+        ],
         "transformed": false
       },
       {
         "input": "123",
-        "output": "123",
+        "output": [
+          "123"
+        ],
         "transformed": false
       },
       {
         "input": "asdf",
-        "output": "asdf",
+        "output": [
+          "asdf"
+        ],
         "transformed": false
       },
       {
         "input": "<activity>",
-        "output": "<activity>",
+        "output": [
+          "<activity>"
+        ],
         "transformed": false
       },
       {
         "input": "apple",
-        "output": "apple",
+        "output": [
+          "apple"
+        ],
         "transformed": false
       },
       {
         "input": "eating lunch",
-        "output": "eating lunch",
+        "output": [
+          "eating lunch"
+        ],
         "transformed": false
       },
       {
         "input": "DNA sequencer",
-        "output": "DNA sequencer",
+        "output": [
+          "DNA sequencer"
+        ],
         "transformed": false
       },
       {
         "input": "XYZ123",
-        "output": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
         "transformed": false
       },
       {
         "input": "NaCl",
-        "output": "NaCl",
+        "output": [
+          "NaCl"
+        ],
         "transformed": false
       },
       {
         "input": "SpongeBob mode",
-        "output": "SpongeBob mode",
+        "output": [
+          "SpongeBob mode"
+        ],
         "transformed": false
       }
     ]

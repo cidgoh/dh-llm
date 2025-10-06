@@ -4,12 +4,16 @@
     "results": [
       {
         "input": "Prior infection",
-        "output": "Prior infection",
+        "output": [
+          "Prior infection"
+        ],
         "transformed": false
       },
       {
         "input": "No prior infection",
-        "output": "No prior infection",
+        "output": [
+          "No prior infection"
+        ],
         "transformed": false
       }
     ]
@@ -19,37 +23,51 @@
     "results": [
       {
         "input": "prior infection",
-        "output": "prior infection",
+        "output": [
+          "prior infection"
+        ],
         "transformed": false
       },
       {
         "input": "NoPriorInfection",
-        "output": "NoPriorInfection",
+        "output": [
+          "NoPriorInfection"
+        ],
         "transformed": false
       },
       {
         "input": "no prior Infection",
-        "output": "no prior Infection",
+        "output": [
+          "no prior Infection"
+        ],
         "transformed": false
       },
       {
         "input": "prior-infection",
-        "output": "prior-infection",
+        "output": [
+          "prior-infection"
+        ],
         "transformed": false
       },
       {
         "input": "No_prior_infection",
-        "output": "No_prior_infection",
+        "output": [
+          "No_prior_infection"
+        ],
         "transformed": false
       },
       {
         "input": "PRIOR INFECTION",
-        "output": "PRIOR INFECTION",
+        "output": [
+          "PRIOR INFECTION"
+        ],
         "transformed": false
       },
       {
         "input": "noPriorInfection",
-        "output": "noPriorInfection",
+        "output": [
+          "noPriorInfection"
+        ],
         "transformed": false
       }
     ]
@@ -59,42 +77,58 @@
     "results": [
       {
         "input": "Previously infected",
-        "output": "Previously infected",
+        "output": [
+          "Previously infected"
+        ],
         "transformed": false
       },
       {
         "input": "Recovered from COVID",
-        "output": "Recovered from COVID",
+        "output": [
+          "Recovered from COVID"
+        ],
         "transformed": false
       },
       {
         "input": "Had COVID before",
-        "output": "Had COVID before",
+        "output": [
+          "Had COVID before"
+        ],
         "transformed": false
       },
       {
         "input": "Past SARS-CoV-2 infection",
-        "output": "Past SARS-CoV-2 infection",
+        "output": [
+          "Past SARS-CoV-2 infection"
+        ],
         "transformed": false
       },
       {
         "input": "Tested positive before",
-        "output": "Tested positive before",
+        "output": [
+          "Tested positive before"
+        ],
         "transformed": false
       },
       {
         "input": "COVID survivor",
-        "output": "COVID survivor",
+        "output": [
+          "COVID survivor"
+        ],
         "transformed": false
       },
       {
         "input": "History of SARS-CoV-2",
-        "output": "History of SARS-CoV-2",
+        "output": [
+          "History of SARS-CoV-2"
+        ],
         "transformed": false
       },
       {
         "input": "COVID-positive in past",
-        "output": "COVID-positive in past",
+        "output": [
+          "COVID-positive in past"
+        ],
         "transformed": false
       }
     ]
@@ -104,32 +138,44 @@
     "results": [
       {
         "input": "Prior infecton",
-        "output": "Prior infecton",
+        "output": [
+          "Prior infecton"
+        ],
         "transformed": false
       },
       {
         "input": "No prior infectoin",
-        "output": "No prior infectoin",
+        "output": [
+          "No prior infectoin"
+        ],
         "transformed": false
       },
       {
         "input": "No prior infectoin reported",
-        "output": "No prior infectoin reported",
+        "output": [
+          "No prior infectoin reported"
+        ],
         "transformed": false
       },
       {
         "input": "Previous covid infection",
-        "output": "Previous covid infection",
+        "output": [
+          "Previous covid infection"
+        ],
         "transformed": false
       },
       {
         "input": "Prev. infection",
-        "output": "Prev. infection",
+        "output": [
+          "Prev. infection"
+        ],
         "transformed": false
       },
       {
         "input": "Prioor infection",
-        "output": "Prioor infection",
+        "output": [
+          "Prioor infection"
+        ],
         "transformed": false
       }
     ]
@@ -139,27 +185,37 @@
     "results": [
       {
         "input": "Tested positive previously",
-        "output": "Tested positive previously",
+        "output": [
+          "Tested positive previously"
+        ],
         "transformed": false
       },
       {
         "input": "History of COVID-19",
-        "output": "History of COVID-19",
+        "output": [
+          "History of COVID-19"
+        ],
         "transformed": false
       },
       {
         "input": "Evidence of past infection",
-        "output": "Evidence of past infection",
+        "output": [
+          "Evidence of past infection"
+        ],
         "transformed": false
       },
       {
         "input": "COVID antibodies present",
-        "output": "COVID antibodies present",
+        "output": [
+          "COVID antibodies present"
+        ],
         "transformed": false
       },
       {
         "input": "Confirmed previous case",
-        "output": "Confirmed previous case",
+        "output": [
+          "Confirmed previous case"
+        ],
         "transformed": false
       }
     ]
@@ -169,27 +225,37 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable",
+        "output": [
+          "Not Applicable"
+        ],
         "transformed": false
       },
       {
         "input": "Missing",
-        "output": "Missing",
+        "output": [
+          "Missing"
+        ],
         "transformed": false
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected",
+        "output": [
+          "Not Collected"
+        ],
         "transformed": false
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided",
+        "output": [
+          "Not Provided"
+        ],
         "transformed": false
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
         "transformed": false
       }
     ]
@@ -199,52 +265,72 @@
     "results": [
       {
         "input": "banana",
-        "output": "banana",
+        "output": [
+          "banana"
+        ],
         "transformed": false
       },
       {
         "input": "unknown status",
-        "output": "unknown status",
+        "output": [
+          "unknown status"
+        ],
         "transformed": false
       },
       {
         "input": "42",
-        "output": "42",
+        "output": [
+          "42"
+        ],
         "transformed": false
       },
       {
         "input": "maybe",
-        "output": "maybe",
+        "output": [
+          "maybe"
+        ],
         "transformed": false
       },
       {
         "input": "n/a",
-        "output": "n/a",
+        "output": [
+          "n/a"
+        ],
         "transformed": false
       },
       {
         "input": "???",
-        "output": "???",
+        "output": [
+          "???"
+        ],
         "transformed": false
       },
       {
         "input": "--",
-        "output": "--",
+        "output": [
+          "--"
+        ],
         "transformed": false
       },
       {
         "input": "none of your business",
-        "output": "none of your business",
+        "output": [
+          "none of your business"
+        ],
         "transformed": false
       },
       {
         "input": "x",
-        "output": "x",
+        "output": [
+          "x"
+        ],
         "transformed": false
       },
       {
         "input": "prior flu",
-        "output": "prior flu",
+        "output": [
+          "prior flu"
+        ],
         "transformed": false
       }
     ]

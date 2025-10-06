@@ -67,18 +67,19 @@ export default class MappingTermsResolver extends BaseResolver {
               this.slotPermissibleVals,
               options
             );
+            // TODO in future, mappingFn should return array
             // If singleInputTermFn returns null/undefined, return inputTerm
             const outputTerm = rawOutputTerm ?? inputTerm;
             return {
               input: inputTerm,
-              output: outputTerm,
+              output: [outputTerm],
               transformed: outputTerm !== inputTerm,
             };
           } catch (err) {
             // If singleInputTermFn throws err on failure to map
             return {
               input: inputTerm,
-              output: inputTerm,
+              output: [inputTerm],
               transformed: false,
               error: err.message,
             };

@@ -4,32 +4,44 @@
     "results": [
       {
         "input": "Canada",
-        "output": "Canada",
+        "output": [
+          "Canada"
+        ],
         "transformed": false
       },
       {
         "input": "India",
-        "output": "India",
+        "output": [
+          "India"
+        ],
         "transformed": false
       },
       {
         "input": "Germany",
-        "output": "Germany",
+        "output": [
+          "Germany"
+        ],
         "transformed": false
       },
       {
         "input": "Brazil",
-        "output": "Brazil",
+        "output": [
+          "Brazil"
+        ],
         "transformed": false
       },
       {
         "input": "South Africa",
-        "output": "South Africa",
+        "output": [
+          "South Africa"
+        ],
         "transformed": false
       },
       {
         "input": "China",
-        "output": "China",
+        "output": [
+          "China"
+        ],
         "transformed": false
       }
     ]
@@ -39,32 +51,44 @@
     "results": [
       {
         "input": "canada",
-        "output": "Canada",
+        "output": [
+          "Canada"
+        ],
         "transformed": true
       },
       {
         "input": "INDIA",
-        "output": "India",
+        "output": [
+          "India"
+        ],
         "transformed": true
       },
       {
         "input": "germany",
-        "output": "Germany",
+        "output": [
+          "Germany"
+        ],
         "transformed": true
       },
       {
         "input": "Brazil",
-        "output": "Brazil",
+        "output": [
+          "Brazil"
+        ],
         "transformed": false
       },
       {
         "input": "south  africa",
-        "output": "South Africa",
+        "output": [
+          "South Africa"
+        ],
         "transformed": true
       },
       {
         "input": "china",
-        "output": "China",
+        "output": [
+          "China"
+        ],
         "transformed": true
       }
     ]
@@ -74,32 +98,44 @@
     "results": [
       {
         "input": "CA",
-        "output": "Cambodia",
+        "output": [
+          "Cambodia"
+        ],
         "transformed": true
       },
       {
         "input": "IN",
-        "output": "IN",
+        "output": [
+          "IN"
+        ],
         "transformed": false
       },
       {
         "input": "GER",
-        "output": "Germany",
+        "output": [
+          "Germany"
+        ],
         "transformed": true
       },
       {
         "input": "BR",
-        "output": "Brazil",
+        "output": [
+          "Brazil"
+        ],
         "transformed": true
       },
       {
         "input": "RSA",
-        "output": "Rwanda",
+        "output": [
+          "Rwanda"
+        ],
         "transformed": true
       },
       {
         "input": "CN",
-        "output": "Andorra",
+        "output": [
+          "Andorra"
+        ],
         "transformed": true
       }
     ]
@@ -109,32 +145,44 @@
     "results": [
       {
         "input": "Cnada",
-        "output": "Canada",
+        "output": [
+          "Canada"
+        ],
         "transformed": true
       },
       {
         "input": "Inda",
-        "output": "India",
+        "output": [
+          "India"
+        ],
         "transformed": true
       },
       {
         "input": "Germony",
-        "output": "Germany",
+        "output": [
+          "Germany"
+        ],
         "transformed": true
       },
       {
         "input": "Brazill",
-        "output": "Brazil",
+        "output": [
+          "Brazil"
+        ],
         "transformed": true
       },
       {
         "input": "Sout Africa",
-        "output": "South Africa",
+        "output": [
+          "South Africa"
+        ],
         "transformed": true
       },
       {
         "input": "Chnia",
-        "output": "Canada",
+        "output": [
+          "Canada"
+        ],
         "transformed": true
       }
     ]
@@ -144,32 +192,44 @@
     "results": [
       {
         "input": "Maple country",
-        "output": "Maple country",
+        "output": [
+          "Maple country"
+        ],
         "transformed": false
       },
       {
         "input": "Land of Gandhi",
-        "output": "Howland Island",
+        "output": [
+          "Howland Island"
+        ],
         "transformed": true
       },
       {
         "input": "The Reich",
-        "output": "French Guiana",
+        "output": [
+          "French Guiana"
+        ],
         "transformed": true
       },
       {
         "input": "Amazon nation",
-        "output": "Amazon nation",
+        "output": [
+          "Amazon nation"
+        ],
         "transformed": false
       },
       {
         "input": "Mandela's homeland",
-        "output": "Mandela's homeland",
+        "output": [
+          "Mandela's homeland"
+        ],
         "transformed": false
       },
       {
         "input": "Great Wall place",
-        "output": "Great Wall place",
+        "output": [
+          "Great Wall place"
+        ],
         "transformed": false
       }
     ]
@@ -179,52 +239,72 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable",
+        "output": [
+          "Not Applicable"
+        ],
         "transformed": false
       },
       {
         "input": "Missing",
-        "output": "Missing",
+        "output": [
+          "Missing"
+        ],
         "transformed": false
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected",
+        "output": [
+          "Not Collected"
+        ],
         "transformed": false
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided",
+        "output": [
+          "Not Provided"
+        ],
         "transformed": false
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
         "transformed": false
       },
       {
         "input": "",
-        "output": "",
+        "output": [
+          ""
+        ],
         "transformed": false
       },
       {
         "input": "N/A",
-        "output": "Namibia",
+        "output": [
+          "Namibia"
+        ],
         "transformed": true
       },
       {
         "input": "null",
-        "output": "Bulgaria",
+        "output": [
+          "Bulgaria"
+        ],
         "transformed": true
       },
       {
         "input": "-",
-        "output": "-",
+        "output": [
+          "-"
+        ],
         "transformed": false
       },
       {
         "input": "unknown",
-        "output": "Reunion",
+        "output": [
+          "Reunion"
+        ],
         "transformed": true
       }
     ]
@@ -234,52 +314,72 @@
     "results": [
       {
         "input": "Dog",
-        "output": "Dominica",
+        "output": [
+          "Dominica"
+        ],
         "transformed": true
       },
       {
         "input": "123",
-        "output": "123",
+        "output": [
+          "123"
+        ],
         "transformed": false
       },
       {
         "input": "Earth",
-        "output": "Ethiopia",
+        "output": [
+          "Ethiopia"
+        ],
         "transformed": true
       },
       {
         "input": "@@@",
-        "output": "@@@",
+        "output": [
+          "@@@"
+        ],
         "transformed": false
       },
       {
         "input": "asdf",
-        "output": "Afghanistan",
+        "output": [
+          "Afghanistan"
+        ],
         "transformed": true
       },
       {
         "input": "foo",
-        "output": "Cameroon",
+        "output": [
+          "Cameroon"
+        ],
         "transformed": true
       },
       {
         "input": "lorem ipsum",
-        "output": "lorem ipsum",
+        "output": [
+          "lorem ipsum"
+        ],
         "transformed": false
       },
       {
         "input": "planet9",
-        "output": "planet9",
+        "output": [
+          "planet9"
+        ],
         "transformed": false
       },
       {
         "input": "abc123",
-        "output": "abc123",
+        "output": [
+          "abc123"
+        ],
         "transformed": false
       },
       {
         "input": "<country>",
-        "output": "<country>",
+        "output": [
+          "<country>"
+        ],
         "transformed": false
       }
     ]

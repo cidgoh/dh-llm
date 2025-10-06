@@ -148,7 +148,7 @@ describe('mapBatch', () => {
               const inputTerm = instance.mappingTerms.terms[category][i];
               expect(outputTerm).toEqual({
                 input: inputTerm,
-                output: `${inputTerm}_mapped`,
+                output: [`${inputTerm}_mapped`],
                 transformed: true,
               });
             });
@@ -175,17 +175,17 @@ describe('mapBatch', () => {
     const [foo, bar, baz] = results;
     expect(foo).toEqual({
       input: 'foo',
-      output: 'foo_mapped',
+      output: ['foo_mapped'],
       transformed: true,
     });
     expect(bar).toEqual({
       input: 'bar',
-      output: 'bar',
+      output: ['bar'],
       transformed: false,
     });
     expect(baz).toEqual({
       input: 'baz',
-      output: 'baz',
+      output: ['baz'],
       transformed: false,
     });
   });
@@ -199,8 +199,8 @@ describe('mapBatch', () => {
     const result = instance.mapBatch(singleFn);
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results).toEqual([
-      { input: 'red', output: 'rouge', transformed: true },
-      { input: 'blue', output: 'blue', transformed: false },
+      { input: 'red', output: ['rouge'], transformed: true },
+      { input: 'blue', output: ['blue'], transformed: false },
     ]);
   });
 
@@ -215,14 +215,14 @@ describe('mapBatch', () => {
     const result = instance.mapBatch(singleFn);
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results).toEqual([
-      { input: 'cat', output: 'cat_mapped', transformed: true },
+      { input: 'cat', output: ['cat_mapped'], transformed: true },
       {
         input: 'dog',
-        output: 'dog',
+        output: ['dog'],
         transformed: false,
         error: 'No mapping found',
       },
-      { input: 'fish', output: 'fish_mapped', transformed: true },
+      { input: 'fish', output: ['fish_mapped'], transformed: true },
     ]);
   });
 
@@ -243,7 +243,7 @@ describe('mapBatch', () => {
     // The result array should contain the same options object as output
     Object.values(result).forEach((categoryResult) => {
       categoryResult.results.forEach((r) => {
-        expect(r.output).toEqual(options.prefix);
+        expect(r.output).toEqual([options.prefix]);
       });
     });
   });

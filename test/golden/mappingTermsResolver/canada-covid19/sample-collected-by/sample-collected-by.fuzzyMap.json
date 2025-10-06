@@ -4,32 +4,44 @@
     "results": [
       {
         "input": "Alberta Precision Labs (APL)",
-        "output": "Alberta Precision Labs (APL)",
+        "output": [
+          "Alberta Precision Labs (APL)"
+        ],
         "transformed": false
       },
       {
         "input": "BCCDC Public Health Laboratory",
-        "output": "BCCDC Public Health Laboratory",
+        "output": [
+          "BCCDC Public Health Laboratory"
+        ],
         "transformed": false
       },
       {
         "input": "Dynacare",
-        "output": "Dynacare",
+        "output": [
+          "Dynacare"
+        ],
         "transformed": false
       },
       {
         "input": "Public Health Ontario (PHO)",
-        "output": "Public Health Ontario (PHO)",
+        "output": [
+          "Public Health Ontario (PHO)"
+        ],
         "transformed": false
       },
       {
         "input": "National Microbiology Laboratory (NML)",
-        "output": "National Microbiology Laboratory (NML)",
+        "output": [
+          "National Microbiology Laboratory (NML)"
+        ],
         "transformed": false
       },
       {
         "input": "Sunnybrook Health Sciences Centre",
-        "output": "Sunnybrook Health Sciences Centre",
+        "output": [
+          "Sunnybrook Health Sciences Centre"
+        ],
         "transformed": false
       }
     ]
@@ -39,32 +51,44 @@
     "results": [
       {
         "input": "alberta precision labs (apl)",
-        "output": "Alberta Precision Labs (APL)",
+        "output": [
+          "Alberta Precision Labs (APL)"
+        ],
         "transformed": true
       },
       {
         "input": "BCCDC public health laboratory",
-        "output": "BCCDC Public Health Laboratory",
+        "output": [
+          "BCCDC Public Health Laboratory"
+        ],
         "transformed": true
       },
       {
         "input": "Dynacare (brampton)",
-        "output": "Dynacare (Brampton)",
+        "output": [
+          "Dynacare (Brampton)"
+        ],
         "transformed": true
       },
       {
         "input": "  Public Health Ontario",
-        "output": "Public Health Ontario (PHO)",
+        "output": [
+          "Public Health Ontario (PHO)"
+        ],
         "transformed": true
       },
       {
         "input": "national microbiology laboratory",
-        "output": "National Microbiology Laboratory (NML)",
+        "output": [
+          "National Microbiology Laboratory (NML)"
+        ],
         "transformed": true
       },
       {
         "input": "sunnybrook health sciences center",
-        "output": "Sunnybrook Health Sciences Centre",
+        "output": [
+          "Sunnybrook Health Sciences Centre"
+        ],
         "transformed": true
       }
     ]
@@ -74,32 +98,44 @@
     "results": [
       {
         "input": "APL",
-        "output": "Not Applicable",
+        "output": [
+          "Not Applicable"
+        ],
         "transformed": true
       },
       {
         "input": "PHO",
-        "output": "Not Provided",
+        "output": [
+          "Not Provided"
+        ],
         "transformed": true
       },
       {
         "input": "NML",
-        "output": "National Microbiology Laboratory (NML)",
+        "output": [
+          "National Microbiology Laboratory (NML)"
+        ],
         "transformed": true
       },
       {
         "input": "Sunnybrook",
-        "output": "Sunnybrook Health Sciences Centre",
+        "output": [
+          "Sunnybrook Health Sciences Centre"
+        ],
         "transformed": true
       },
       {
         "input": "Dynacare Labs",
-        "output": "Dynacare (Manitoba)",
+        "output": [
+          "Dynacare (Manitoba)"
+        ],
         "transformed": true
       },
       {
         "input": "Public Health Ont.",
-        "output": "Public Health Ontario (PHO)",
+        "output": [
+          "Public Health Ontario (PHO)"
+        ],
         "transformed": true
       }
     ]
@@ -109,32 +145,44 @@
     "results": [
       {
         "input": "Albrta Precision Labs",
-        "output": "Alberta Precision Labs (APL)",
+        "output": [
+          "Alberta Precision Labs (APL)"
+        ],
         "transformed": true
       },
       {
         "input": "Dynacrae",
-        "output": "Dynacare",
+        "output": [
+          "Dynacare"
+        ],
         "transformed": true
       },
       {
         "input": "Pubic Health Ontario",
-        "output": "Public Health Ontario (PHO)",
+        "output": [
+          "Public Health Ontario (PHO)"
+        ],
         "transformed": true
       },
       {
         "input": "National Micobiology Lab",
-        "output": "National Microbiology Laboratory (NML)",
+        "output": [
+          "National Microbiology Laboratory (NML)"
+        ],
         "transformed": true
       },
       {
         "input": "Sunybroke Health Centre",
-        "output": "Sunnybrook Health Sciences Centre",
+        "output": [
+          "Sunnybrook Health Sciences Centre"
+        ],
         "transformed": true
       },
       {
         "input": "Ontario Publich Health",
-        "output": "BCCDC Public Health Laboratory",
+        "output": [
+          "BCCDC Public Health Laboratory"
+        ],
         "transformed": true
       }
     ]
@@ -144,27 +192,37 @@
     "results": [
       {
         "input": "Canadian public health lab",
-        "output": "BCCDC Public Health Laboratory",
+        "output": [
+          "BCCDC Public Health Laboratory"
+        ],
         "transformed": true
       },
       {
         "input": "Hospital in Toronto",
-        "output": "Shared Hospital Laboratory",
+        "output": [
+          "Shared Hospital Laboratory"
+        ],
         "transformed": true
       },
       {
         "input": "COVID testing lab in BC",
-        "output": "COVID testing lab in BC",
+        "output": [
+          "COVID testing lab in BC"
+        ],
         "transformed": false
       },
       {
         "input": "Health agency in Ontario",
-        "output": "LifeLabs (Ontario)",
+        "output": [
+          "LifeLabs (Ontario)"
+        ],
         "transformed": true
       },
       {
         "input": "Microbiology research facility",
-        "output": "Microbiology research facility",
+        "output": [
+          "Microbiology research facility"
+        ],
         "transformed": false
       }
     ]
@@ -174,52 +232,72 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable",
+        "output": [
+          "Not Applicable"
+        ],
         "transformed": false
       },
       {
         "input": "Missing",
-        "output": "Missing",
+        "output": [
+          "Missing"
+        ],
         "transformed": false
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected",
+        "output": [
+          "Not Collected"
+        ],
         "transformed": false
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided",
+        "output": [
+          "Not Provided"
+        ],
         "transformed": false
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
         "transformed": false
       },
       {
         "input": "",
-        "output": "",
+        "output": [
+          ""
+        ],
         "transformed": false
       },
       {
         "input": "N/A",
-        "output": "Nunavut",
+        "output": [
+          "Nunavut"
+        ],
         "transformed": true
       },
       {
         "input": "null",
-        "output": "Nunavut",
+        "output": [
+          "Nunavut"
+        ],
         "transformed": true
       },
       {
         "input": "-",
-        "output": "-",
+        "output": [
+          "-"
+        ],
         "transformed": false
       },
       {
         "input": "unknown",
-        "output": "unknown",
+        "output": [
+          "unknown"
+        ],
         "transformed": false
       }
     ]
@@ -229,47 +307,65 @@
     "results": [
       {
         "input": "Dog",
-        "output": "Dog",
+        "output": [
+          "Dog"
+        ],
         "transformed": false
       },
       {
         "input": "123",
-        "output": "123",
+        "output": [
+          "123"
+        ],
         "transformed": false
       },
       {
         "input": "asdf",
-        "output": "asdf",
+        "output": [
+          "asdf"
+        ],
         "transformed": false
       },
       {
         "input": "<lab>",
-        "output": "LifeLabs",
+        "output": [
+          "LifeLabs"
+        ],
         "transformed": true
       },
       {
         "input": "apple",
-        "output": "Not Applicable",
+        "output": [
+          "Not Applicable"
+        ],
         "transformed": true
       },
       {
         "input": "hospitality services",
-        "output": "The Hospital for Sick Children (SickKids)",
+        "output": [
+          "The Hospital for Sick Children (SickKids)"
+        ],
         "transformed": true
       },
       {
         "input": "healthcare.com",
-        "output": "St. Joseph's Healthcare Hamilton",
+        "output": [
+          "St. Joseph's Healthcare Hamilton"
+        ],
         "transformed": true
       },
       {
         "input": "XYZ123",
-        "output": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
         "transformed": false
       },
       {
         "input": "N",
-        "output": "Nunavut",
+        "output": [
+          "Nunavut"
+        ],
         "transformed": true
       }
     ]

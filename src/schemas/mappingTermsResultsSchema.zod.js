@@ -7,7 +7,7 @@ const MappingTermsResultsSchema = z.array(
     results: z.array(
       z.object({
         input: z.string(),
-        output: z.string(),
+        output: z.array(z.string()).min(1),
         transformed: z.boolean(),
         error: z.string().nullable().optional(),
       })
