@@ -1,4 +1,3 @@
-import BaseResolver from './baseResolver';
 import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
 // eslint-disable-next-line max-len
 import MappingTermsResultsSchema from '../schemas/mappingTermsResultsSchema.zod';
@@ -9,7 +8,7 @@ import parsePermissibleVals from '../parsers/permissibleValsParser';
  * Resolves MappingTerms data against DHSchema target vocabularies.
  * Inherits from BaseResolver.
  */
-export default class MappingTermsResolver extends BaseResolver {
+export default class MappingTermsResolver {
   /**
    * Initializes a MappingTerms resolver.
    * @param {Types.MappingTerms} mappingTerms - MappingTerms to resolve.
@@ -19,8 +18,6 @@ export default class MappingTermsResolver extends BaseResolver {
   constructor(mappingTerms, dhSchema) {
     const parsedMappingTerms = MappingTermsSchema.parse(mappingTerms);
     const permissibleVals = parsePermissibleVals(dhSchema);
-
-    super();
 
     /**
      * MappingTerms to resolve.
@@ -44,17 +41,21 @@ export default class MappingTermsResolver extends BaseResolver {
   }
 
   /**
-   * See {@link BaseResolver#mapBatch}.
-   * Adds category grouping, transformation tracking, and error capture.
+   * Maps all terms in `mappingTerms` using a single-term mapping function.
+   *
+   * Each input term is processed with `singleInputTermFn`, and the result
+   * indicates whether it was transformed. Errors are captured per term.
    * @param {(
    *   term: string, targetVocabulary: any, options?: object
    * ) => string} singleInputTermFn
    *   Function that maps a single input term against the target vocabulary.
    *   Receives the mapping terms, the slot permissible values, and optionally
    *   any extra options.
+   * @param {object} [options]
+   *   Optional named arguments or configuration to forward to the mapper
+   *   function.
    * @returns {Types.MappingResults} Mapping results validated against the
    *  schema.
-   * @override
    */
   mapBatch = (singleInputTermFn, options = {}) =>
     MappingTermsResultsSchema.parse(
@@ -89,13 +90,16 @@ export default class MappingTermsResolver extends BaseResolver {
     );
 
   /**
-   * See {@link BaseResolver#mapTerms}.
+   * Maps arbitrary structured input data using a generic mapping function.
    * @param {(
    *   input: Types.MappingTerms, targetVocabulary: any, options?: object
    * ) => Types.MappingResults} mapperFn
    *   Function that maps the input data against the target vocabulary. Receives
    *   the mapping terms, the slot permissible values, and optionally any extra
    *   options.
+   * @param {object} [options]
+   *   Optional named arguments or configuration to forward to the mapper
+   *   function.
    * @returns {Types.MappingResults} Mapping results validated against the
    *  schema.
    * @override
@@ -103,5 +107,3 @@ export default class MappingTermsResolver extends BaseResolver {
   mapTerms = (mapperFn, options = {}) =>
     mapperFn(this.mappingTerms, this.slotPermissibleVals, options);
 }
-
-// TODO need to test passing of options
