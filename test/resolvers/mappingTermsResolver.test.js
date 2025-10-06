@@ -225,6 +225,43 @@ describe('mapBatch', () => {
       { input: 'fish', output: 'fish_mapped', transformed: true },
     ]);
   });
+
+  test('mapBatch forwards options to singleInputTermFn', () => {
+    const options = { debug: true, prefix: 'X_' };
+    const singleFn = jest.fn((term, permissibleVals, opts) => opts.prefix);
+    const instance = new MappingTermsResolver(
+      simpleMappingTerms,
+      simpleDHSchema
+    );
+    const result = instance.mapBatch(singleFn, options);
+    // singleFn should have been called for every input term
+    Object.values(simpleMappingTerms.terms)
+      .flat()
+      .forEach((term, i) => {
+        expect(singleFn.mock.calls[i][2]).toEqual(options);
+      });
+    // The result array should contain the same options object as output
+    Object.values(result).forEach((categoryResult) => {
+      categoryResult.results.forEach((r) => {
+        expect(r.output).toEqual(options.prefix);
+      });
+    });
+  });
+
+  test('mapBatch defaults options to empty object if not provided', () => {
+    // eslint-disable-next-line no-unused-vars
+    const singleFn = jest.fn((term, permissibleVals, opts) => 'foo');
+    const instance = new MappingTermsResolver(
+      simpleMappingTerms,
+      simpleDHSchema
+    );
+    instance.mapBatch(singleFn);
+    Object.values(simpleMappingTerms.terms)
+      .flat()
+      .forEach((_, i) => {
+        expect(singleFn.mock.calls[i][2]).toEqual({});
+      });
+  });
 });
 
 test('mapTerms calls mapperFn with correct arguments', () => {
