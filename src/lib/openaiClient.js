@@ -2,7 +2,7 @@ import OpenAI from 'openai';
 
 /**
  * Create a configured OpenAI client.
- * @param {string} apiKey - Optional key, falls back to
+ * @param {string} [apiKey] - Optional key, falls back to
  *  `process.env.OPENAI_API_KEY`.
  * @returns {OpenAI} Configured OpenAI client.
  * @throws {Error} Throws if OpenAI API key is missing.
