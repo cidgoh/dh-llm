@@ -1,6 +1,7 @@
 import BaseResolver from './baseResolver';
 import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
-import MappingResultsSchema from '../schemas/mappingResultsSchema.zod';
+// eslint-disable-next-line max-len
+import MappingTermsResultsSchema from '../schemas/mappingTermsResultsSchema.zod';
 import Types from '../types';
 import parsePermissibleVals from '../parsers/permissibleValsParser';
 
@@ -56,7 +57,7 @@ export default class MappingTermsResolver extends BaseResolver {
    * @override
    */
   mapBatch = (singleInputTermFn, options = {}) =>
-    MappingResultsSchema.parse(
+    MappingTermsResultsSchema.parse(
       Object.entries(this.mappingTerms.terms).map(([category, inputTerms]) => ({
         category,
         results: inputTerms.map((inputTerm) => {

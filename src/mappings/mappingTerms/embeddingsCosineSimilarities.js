@@ -1,6 +1,7 @@
 import z from 'zod';
 import Types from '../../types';
-import MappingResultsSchema from '../../schemas/mappingResultsSchema.zod';
+// eslint-disable-next-line max-len
+import MappingTermsResultsSchema from '../../schemas/mappingTermsResultsSchema.zod';
 import createOpenAIClient from '../../lib/openaiClient';
 
 /**
@@ -22,7 +23,7 @@ const embeddingCosineSimilarities = (
 ) => {
   // eslint-disable-next-line no-unused-vars
   const client = createOpenAIClient(apiKey);
-  return MappingResultsSchema.parse({});
+  return MappingTermsResultsSchema.parse({});
 };
 
 export default embeddingCosineSimilarities;

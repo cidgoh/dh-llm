@@ -4,7 +4,8 @@ import arbDHSchemaFixture from '../schemas/dhSchemaSchema.zod.test';
 import arbMappingTermsFixture from '../schemas/mappingTermsSchema.zod.test';
 import MappingTermsResolver from '../../src/resolvers/mappingTermsResolver';
 import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
-import MappingResultsSchema from '../../src/schemas/mappingResultsSchema.zod';
+// eslint-disable-next-line max-len
+import MappingTermsResultsSchema from '../../src/schemas/mappingTermsResultsSchema.zod';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
 import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser';
 
@@ -131,8 +132,8 @@ describe('mapBatch', () => {
             dhSchemaFixture
           );
           const result = instance.mapBatch(singleFn);
-          // 0. MappingResultsSchema
-          expect(() => MappingResultsSchema.parse(result)).not.toThrow();
+          // 0. MappingTermsResultsSchema
+          expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
           // 1. categories match
           expect(result.map((r) => r.category)).toEqual(
             Object.keys(instance.mappingTerms.terms)
