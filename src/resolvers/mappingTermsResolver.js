@@ -88,22 +88,6 @@ export default class MappingTermsResolver extends BaseResolver {
     );
 
   /**
-   * Maps arbitrary input data using a generic mapping function. Allows passing
-   * of extra options to the mapper function.
-   * @param {(
-   *   input: Types.MappingTerms, targetVocabulary: any, options?: object
-   * ) => Types.MappingResults} mapperFn
-   *   Function that maps the input data against the target vocabulary. Receives
-   *   the mapping terms, the slot permissible values, and optionally any extra
-   *   options.
-   * @param {object} [options]
-   *   Optional named arguments or configuration to forward to the mapper
-   *   function. Can include any keys your mapper function expects (e.g., debug
-   *   flags, prefixes).
-   * @returns {*} Mapping output from the mapper function.
-   */
-
-  /**
    * See {@link BaseResolver#mapTerms}.
    * @param {(
    *   input: Types.MappingTerms, targetVocabulary: any, options?: object
