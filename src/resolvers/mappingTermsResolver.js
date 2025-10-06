@@ -43,16 +43,19 @@ export default class MappingTermsResolver extends BaseResolver {
   }
 
   /**
-   * Maps all terms in `mappingTerms` using a single-term mapping function.
-   *
-   * Each input term is processed with `singleInputTermFn`, and the result
-   * indicates whether it was transformed. Errors are captured per term.
-   * @param {(term: string, targetVocabulary: any) => string} singleInputTermFn
-   *   Function that maps a single input term to the target vocabulary.
+   * See {@link BaseResolver#mapBatch}.
+   * Adds category grouping, transformation tracking, and error capture.
+   * @param {(
+   *   term: string, targetVocabulary: any, options?: object
+   * ) => string} singleInputTermFn
+   *   Function that maps a single input term against the target vocabulary.
+   *   Receives the mapping terms, the slot permissible values, and optionally
+   *   any extra options.
    * @returns {Types.MappingResults} Mapping results validated against the
    *  schema.
+   * @override
    */
-  mapBatch = (singleInputTermFn) =>
+  mapBatch = (singleInputTermFn, options = {}) =>
     MappingResultsSchema.parse(
       Object.entries(this.mappingTerms.terms).map(([category, inputTerms]) => ({
         category,
@@ -60,7 +63,8 @@ export default class MappingTermsResolver extends BaseResolver {
           try {
             const rawOutputTerm = singleInputTermFn(
               inputTerm,
-              this.slotPermissibleVals
+              this.slotPermissibleVals,
+              options
             );
             // If singleInputTermFn returns null/undefined, return inputTerm
             const outputTerm = rawOutputTerm ?? inputTerm;
@@ -97,6 +101,21 @@ export default class MappingTermsResolver extends BaseResolver {
    *   flags, prefixes).
    * @returns {*} Mapping output from the mapper function.
    */
+
+  /**
+   * See {@link BaseResolver#mapTerms}.
+   * @param {(
+   *   input: Types.MappingTerms, targetVocabulary: any, options?: object
+   * ) => Types.MappingResults} mapperFn
+   *   Function that maps the input data against the target vocabulary. Receives
+   *   the mapping terms, the slot permissible values, and optionally any extra
+   *   options.
+   * @returns {Types.MappingResults} Mapping results validated against the
+   *  schema.
+   * @override
+   */
   mapTerms = (mapperFn, options = {}) =>
     mapperFn(this.mappingTerms, this.slotPermissibleVals, options);
 }
+
+// TODO need to test passing of options

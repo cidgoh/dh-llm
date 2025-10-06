@@ -18,31 +18,37 @@ export default class BaseResolver {
   }
 
   /**
-   * Maps input data in batch using a single-term mapping function.
-   * Concrete subclasses must implement this method.
+   * Maps homogenous collections of input terms in batch using a single-term
+   * mapping function. Allows passing of extra options to the mapper function.
    * @abstract
    * @param {Function} singleTermFn - Function that maps a single input term to
    *  an output value.
+   * @param {object} [options]
+   *   Optional named arguments or configuration to forward to the mapper
+   *   function.
    * @returns {*} Mapping results; structure defined by subclass
    *  implementation.
    * @throws {Error} If not implemented in subclass.
    */
   // eslint-disable-next-line no-unused-vars,class-methods-use-this
-  mapBatch(singleTermFn) {
+  mapBatch(singleTermFn, options = {}) {
     throw new Error('mapBatch() must be implemented by subclass');
   }
 
   /**
-   * Maps arbitrary input data using a generic mapping function.
-   * Concrete subclasses must implement this method.
+   * Maps arbitrary structured input data using a generic mapping function.
+   * Allows passing of extra options to the mapper function.
    * @abstract
    * @param {Function} mapperFn - Function that maps the input data.
+   * @param {object} [options]
+   *   Optional named arguments or configuration to forward to the mapper
+   *   function.
    * @returns {*} Mapping results; structure defined by subclass
    *  implementation.
    * @throws {Error} If not implemented in subclass.
    */
   // eslint-disable-next-line no-unused-vars,class-methods-use-this
-  mapTerms(mapperFn) {
+  mapTerms(mapperFn, options = {}) {
     throw new Error('mapTerms() must be implemented by subclass');
   }
 }
