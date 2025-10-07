@@ -88,22 +88,4 @@ export default class MappingTermsResolver {
         }),
       }))
     );
-
-  /**
-   * Maps arbitrary structured input data using a generic mapping function.
-   * @param {(
-   *   input: Types.MappingTerms, targetVocabulary: any, options?: object
-   * ) => Types.MappingResults} mapperFn
-   *   Function that maps the input data against the target vocabulary. Receives
-   *   the mapping terms, the slot permissible values, and optionally any extra
-   *   options.
-   * @param {object} [options]
-   *   Optional named arguments or configuration to forward to the mapper
-   *   function.
-   * @returns {Types.MappingResults} Mapping results validated against the
-   *  schema.
-   * @override
-   */
-  mapTerms = (mapperFn, options = {}) =>
-    mapperFn(this.mappingTerms, this.slotPermissibleVals, options);
 }
