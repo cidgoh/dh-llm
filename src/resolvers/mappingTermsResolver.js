@@ -13,6 +13,12 @@ import parsePermissibleVals from '../parsers/permissibleValsParser';
  */
 export default class MappingTermsResolver {
   /**
+   * Names of mapping functions available for this resolver.
+   * @type {string[]}
+   */
+  static mappingFns = ['normalizedExactMap', 'fuzzyMap'];
+
+  /**
    * Initializes a MappingTerms resolver.
    * @param {Types.MappingTerms} mappingTerms - MappingTerms to resolve.
    * @param {Types.DHSchema} dhSchema - DHSchema containing MappingTerms slot
