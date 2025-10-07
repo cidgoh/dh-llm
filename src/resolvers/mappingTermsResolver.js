@@ -2,6 +2,9 @@ import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
 // eslint-disable-next-line max-len
 import MappingTermsResultsSchema from '../schemas/mappingTermsResultsSchema.zod';
 import Types from '../types';
+import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping';
+// eslint-disable-next-line max-len
+import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping';
 import parsePermissibleVals from '../parsers/permissibleValsParser';
 
 /**
@@ -88,4 +91,17 @@ export default class MappingTermsResolver {
         }),
       }))
     );
+
+  /**
+   * Call inherited [normalizedExactMap]{@link normalizedExactMapFn} using
+   * {@link this.mapBatch}.
+   * @returns {Types.MappingTermsResults} Normalized exact matched results.
+   */
+  normalizedExactMap = () => this.mapBatch(normalizedExactMapFn);
+
+  /**
+   * Call inherited [fuzzyMap]{@link fuzzyMapFn} using {@link this.mapBatch}.
+   * @returns {Types.MappingTermsResults} Fuzzy matched results.
+   */
+  fuzzyMap = () => this.mapBatch(fuzzyMapFn);
 }

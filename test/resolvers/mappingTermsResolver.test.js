@@ -6,6 +6,9 @@ import MappingTermsResolver from '../../src/resolvers/mappingTermsResolver';
 import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
 // eslint-disable-next-line max-len
 import MappingTermsResultsSchema from '../../src/schemas/mappingTermsResultsSchema.zod';
+import fuzzyMap from '../../src/mappings/singleInputTerm/fuzzyMapping';
+// eslint-disable-next-line max-len
+import normalizedExactMapFn from '../../src/mappings/singleInputTerm/normalizedExactMapping';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
 import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser';
 
@@ -261,5 +264,26 @@ describe('mapBatch', () => {
       .forEach((_, i) => {
         expect(singleFn.mock.calls[i][2]).toEqual({});
       });
+  });
+});
+
+describe('MappingTermsResolver wrappers called correctly', () => {
+  let instance;
+
+  beforeEach(() => {
+    instance = new MappingTermsResolver(simpleMappingTerms, simpleDHSchema);
+    jest.spyOn(instance, 'mapBatch').mockReturnValue('mockResult');
+  });
+
+  test('normalizedExactMap', () => {
+    const result = instance.normalizedExactMap();
+    expect(instance.mapBatch).toHaveBeenCalledWith(normalizedExactMapFn);
+    expect(result).toBe('mockResult');
+  });
+
+  test('fuzzyMap', () => {
+    const result = instance.fuzzyMap();
+    expect(instance.mapBatch).toHaveBeenCalledWith(fuzzyMap);
+    expect(result).toBe('mockResult');
   });
 });
