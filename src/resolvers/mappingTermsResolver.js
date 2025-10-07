@@ -54,7 +54,7 @@ export default class MappingTermsResolver {
    * @param {object} [options]
    *   Optional named arguments or configuration to forward to the mapper
    *   function.
-   * @returns {Types.MappingResults} Mapping results validated against the
+   * @returns {Types.MappingTermsResults} Mapping results validated against the
    *  schema.
    */
   mapBatch = (singleInputTermFn, options = {}) =>

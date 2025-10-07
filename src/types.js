@@ -99,7 +99,7 @@ Types.DHSchema = null;
 Types.MappingTerms = null;
 
 /** @type {MappingResults} */
-Types.MappingResults = null;
+Types.MappingTermsResults = null;
 
 /** @type {PermissibleVals} */
 Types.PermissibleVals = null;

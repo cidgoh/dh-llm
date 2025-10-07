@@ -16,7 +16,7 @@ const arbMappingResults = fc.array(
   })
 );
 
-test('Valid MappingResults shape', () => {
+test('Valid MappingTermsResults shape', () => {
   fc.assert(
     fc.property(arbMappingResults, (fixture) => {
       expect(() => MappingTermsResultsSchema.parse(fixture)).not.toThrow();

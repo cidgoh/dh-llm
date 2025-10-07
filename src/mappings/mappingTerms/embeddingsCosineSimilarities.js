@@ -11,8 +11,8 @@ import createOpenAIClient from '../../lib/openaiClient';
  * @param {number} [topN] - TODO
  * @param {string} [apiKey] - Optional key, falls back to
  *  `process.env.OPENAI_API_KEY`.
- * @returns {Types.MappingResults} TODO
- * @throws {z.ZodError} Will throw error if output no valid MappingResults
+ * @returns {Types.MappingTermsResults} TODO
+ * @throws {z.ZodError} Will throw error if output no valid MappingTermsResults
  */
 const embeddingCosineSimilarities = (
   mappingTerms,
