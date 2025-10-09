@@ -9,10 +9,11 @@ import preprocessStr from '../../utils/preprocessing';
  * @param {string} inputTerm - The term to map.
  * @param {string[]} targetVocabulary - Controlled vocabulary entries to match
  *  against.
- * @returns {string} The best matched vocabulary entry. If no match is found,
- *  the original term is returned unchanged.
+ *  @param {number} [topN] - How many top matches to return.
+ *  @returns {string[]} Array of top matched vocabulary entries.
+ *    If no match is found, returns an array containing the original term.
  */
-const fuzzyMap = (inputTerm, targetVocabulary) => {
+const fuzzyMap = (inputTerm, targetVocabulary, topN = 5) => {
   const normalizedInput = preprocessStr(inputTerm);
 
   const items = targetVocabulary.map((v) => ({
@@ -25,9 +26,12 @@ const fuzzyMap = (inputTerm, targetVocabulary) => {
     threshold: 0.5,
   });
 
-  const [bestMatch] = fuse.search(normalizedInput);
+  const results = fuse.search(normalizedInput);
 
-  return bestMatch ? bestMatch.item.original : inputTerm;
+  if (!results.length) return [inputTerm];
+
+  // Return top N matches as an array
+  return results.slice(0, topN).map((r) => r.item.original);
 };
 
 export default fuzzyMap;

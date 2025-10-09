@@ -9,6 +9,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Canada",
         "output": [
           "Canada",
+          "Panama",
+          "Grenada",
+          "Rwanda",
+          "Uganda",
         ],
         "transformed": false,
       },
@@ -16,6 +20,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "India",
         "output": [
           "India",
+          "Bassas da India",
+          "Indonesia",
+          "Finland",
+          "Singapore",
         ],
         "transformed": false,
       },
@@ -23,6 +31,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Germany",
         "output": [
           "Germany",
+          "Algeria",
+          "Nigeria",
+          "Netherlands",
+          "Switzerland",
         ],
         "transformed": false,
       },
@@ -30,6 +42,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Brazil",
         "output": [
           "Brazil",
+          "Swaziland",
+          "Gibraltar",
+          "Bangladesh",
+          "Thailand",
         ],
         "transformed": false,
       },
@@ -37,6 +53,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "South Africa",
         "output": [
           "South Africa",
+          "South Korea",
+          "Costa Rica",
+          "South Sudan",
+          "North Korea",
         ],
         "transformed": false,
       },
@@ -44,6 +64,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "China",
         "output": [
           "China",
+          "Canada",
+          "Chad",
+          "Chile",
+          "Ghana",
         ],
         "transformed": false,
       },
@@ -56,6 +80,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "canada",
         "output": [
           "Canada",
+          "Panama",
+          "Grenada",
+          "Rwanda",
+          "Uganda",
         ],
         "transformed": true,
       },
@@ -63,6 +91,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "INDIA",
         "output": [
           "India",
+          "Bassas da India",
+          "Indonesia",
+          "Finland",
+          "Singapore",
         ],
         "transformed": true,
       },
@@ -70,6 +102,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "germany",
         "output": [
           "Germany",
+          "Algeria",
+          "Nigeria",
+          "Netherlands",
+          "Switzerland",
         ],
         "transformed": true,
       },
@@ -77,6 +113,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Brazil",
         "output": [
           "Brazil",
+          "Swaziland",
+          "Gibraltar",
+          "Bangladesh",
+          "Thailand",
         ],
         "transformed": false,
       },
@@ -84,6 +124,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "south  africa",
         "output": [
           "South Africa",
+          "South Korea",
+          "Costa Rica",
+          "South Sudan",
+          "North Korea",
         ],
         "transformed": true,
       },
@@ -91,6 +135,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "china",
         "output": [
           "China",
+          "Canada",
+          "Chad",
+          "Chile",
+          "Ghana",
         ],
         "transformed": true,
       },
@@ -103,6 +151,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "CA",
         "output": [
           "Cambodia",
+          "Cameroon",
+          "Canada",
+          "Cape Verde",
+          "Cayman Islands",
         ],
         "transformed": true,
       },
@@ -117,6 +169,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "GER",
         "output": [
           "Germany",
+          "Algeria",
+          "Niger",
+          "Nigeria",
+          "Bermuda",
         ],
         "transformed": true,
       },
@@ -124,6 +180,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "BR",
         "output": [
           "Brazil",
+          "Brunei",
+          "British Virgin Islands",
+          "Gibraltar",
+          "Argentina",
         ],
         "transformed": true,
       },
@@ -131,6 +191,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "RSA",
         "output": [
           "Rwanda",
+          "Samoa",
+          "Brazil",
+          "Croatia",
+          "France",
         ],
         "transformed": true,
       },
@@ -138,6 +202,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "CN",
         "output": [
           "Andorra",
+          "Angola",
+          "Anguilla",
+          "Antarctica",
+          "Cambodia",
         ],
         "transformed": true,
       },
@@ -150,6 +218,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Cnada",
         "output": [
           "Canada",
+          "Grenada",
+          "Chad",
+          "Madagascar",
+          "Ecuador",
         ],
         "transformed": true,
       },
@@ -157,6 +229,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Inda",
         "output": [
           "India",
+          "Indonesia",
+          "Finland",
+          "Singapore",
+          "China",
         ],
         "transformed": true,
       },
@@ -164,6 +240,8 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Germony",
         "output": [
           "Germany",
+          "Cameroon",
+          "Clipperton Island",
         ],
         "transformed": true,
       },
@@ -171,6 +249,8 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Brazill",
         "output": [
           "Brazil",
+          "Swaziland",
+          "Gibraltar",
         ],
         "transformed": true,
       },
@@ -178,6 +258,9 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Sout Africa",
         "output": [
           "South Africa",
+          "Costa Rica",
+          "South Korea",
+          "Central African Republic",
         ],
         "transformed": true,
       },
@@ -185,6 +268,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Chnia",
         "output": [
           "Canada",
+          "Chad",
+          "Chile",
+          "China",
+          "Albania",
         ],
         "transformed": true,
       },
@@ -204,6 +291,7 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Land of Gandhi",
         "output": [
           "Howland Island",
+          "Falkland Islands (Islas Malvinas)",
         ],
         "transformed": true,
       },
@@ -211,6 +299,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "The Reich",
         "output": [
           "French Guiana",
+          "French Polynesia",
+          "Seychelles",
+          "Greece",
+          "Liechtenstein",
         ],
         "transformed": true,
       },
@@ -251,6 +343,7 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Missing",
         "output": [
           "Missing",
+          "Singapore",
         ],
         "transformed": false,
       },
@@ -265,6 +358,7 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Not Provided",
         "output": [
           "Not Provided",
+          "Trinidad and Tobago",
         ],
         "transformed": false,
       },
@@ -286,6 +380,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "N/A",
         "output": [
           "Namibia",
+          "Nauru",
+          "Nepal",
+          "Netherlands",
+          "Nicaragua",
         ],
         "transformed": true,
       },
@@ -293,6 +391,8 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "null",
         "output": [
           "Bulgaria",
+          "Not Collected",
+          "Wallis and Futuna",
         ],
         "transformed": true,
       },
@@ -319,6 +419,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Dog",
         "output": [
           "Dominica",
+          "Togo",
+          "Andorra",
+          "Indonesia",
+          "Madagascar",
         ],
         "transformed": true,
       },
@@ -333,6 +437,10 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "Earth",
         "output": [
           "Ethiopia",
+          "Martinique",
+          "Lesotho",
+          "Netherlands",
+          "Marshall Islands",
         ],
         "transformed": true,
       },
@@ -347,6 +455,8 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "asdf",
         "output": [
           "Afghanistan",
+          "Andorra",
+          "Ashmore and Cartier Islands",
         ],
         "transformed": true,
       },
@@ -354,6 +464,8 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
         "input": "foo",
         "output": [
           "Cameroon",
+          "Cook Islands",
+          "Norfolk Island",
         ],
         "transformed": true,
       },
@@ -1017,6 +1129,8 @@ exports[`canada-covid19 organism fuzzyMap 1`] = `
         "input": "N/A",
         "output": [
           "RmYN02",
+          "Missing",
+          "Severe acute respiratory syndrome coronavirus 2",
         ],
         "transformed": true,
       },
@@ -1471,6 +1585,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Alberta Precision Labs (APL)",
         "output": [
           "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
         ],
         "transformed": false,
       },
@@ -1478,6 +1594,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "BCCDC Public Health Laboratory",
         "output": [
           "BCCDC Public Health Laboratory",
+          "Public Health Ontario (PHO)",
+          "Shared Hospital Laboratory",
         ],
         "transformed": false,
       },
@@ -1485,6 +1603,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Dynacare",
         "output": [
           "Dynacare",
+          "Dynacare (Manitoba)",
+          "Dynacare (Brampton)",
         ],
         "transformed": false,
       },
@@ -1492,6 +1612,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Public Health Ontario (PHO)",
         "output": [
           "Public Health Ontario (PHO)",
+          "BCCDC Public Health Laboratory",
+          "Unity Health Toronto",
         ],
         "transformed": false,
       },
@@ -1506,6 +1628,9 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Sunnybrook Health Sciences Centre",
         "output": [
           "Sunnybrook Health Sciences Centre",
+          "Kingston Health Sciences Centre",
+          "Hamilton Health Sciences",
+          "Queen's University / Kingston Health Sciences Centre",
         ],
         "transformed": false,
       },
@@ -1518,6 +1643,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "alberta precision labs (apl)",
         "output": [
           "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
         ],
         "transformed": true,
       },
@@ -1525,6 +1652,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "BCCDC public health laboratory",
         "output": [
           "BCCDC Public Health Laboratory",
+          "Public Health Ontario (PHO)",
+          "Shared Hospital Laboratory",
         ],
         "transformed": true,
       },
@@ -1532,6 +1661,7 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Dynacare (brampton)",
         "output": [
           "Dynacare (Brampton)",
+          "Dynacare (Manitoba)",
         ],
         "transformed": true,
       },
@@ -1539,6 +1669,9 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "  Public Health Ontario",
         "output": [
           "Public Health Ontario (PHO)",
+          "BCCDC Public Health Laboratory",
+          "LifeLabs (Ontario)",
+          "Unity Health Toronto",
         ],
         "transformed": true,
       },
@@ -1553,6 +1686,9 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "sunnybrook health sciences center",
         "output": [
           "Sunnybrook Health Sciences Centre",
+          "Kingston Health Sciences Centre",
+          "Hamilton Health Sciences",
+          "Queen's University / Kingston Health Sciences Centre",
         ],
         "transformed": true,
       },
@@ -1565,6 +1701,10 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "APL",
         "output": [
           "Not Applicable",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "Alberta Precision Labs (APL)",
+          "Switch Health",
         ],
         "transformed": true,
       },
@@ -1572,6 +1712,10 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "PHO",
         "output": [
           "Not Provided",
+          "Public Health Ontario (PHO)",
+          "The Hospital for Sick Children (SickKids)",
+          "Dynacare (Brampton)",
+          "Shared Hospital Laboratory",
         ],
         "transformed": true,
       },
@@ -1579,6 +1723,9 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "NML",
         "output": [
           "National Microbiology Laboratory (NML)",
+          "Newfoundland and Labrador - Eastern Health",
+          "Newfoundland and Labrador - Newfoundland and Labrador Health Services",
+          "Alberta Precision Labs (APL)",
         ],
         "transformed": true,
       },
@@ -1586,6 +1733,7 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Sunnybrook",
         "output": [
           "Sunnybrook Health Sciences Centre",
+          "St. John's Rehab at Sunnybrook Hospital",
         ],
         "transformed": true,
       },
@@ -1593,6 +1741,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Dynacare Labs",
         "output": [
           "Dynacare (Manitoba)",
+          "Dynacare (Brampton)",
+          "Dynacare",
         ],
         "transformed": true,
       },
@@ -1600,6 +1750,9 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Public Health Ont.",
         "output": [
           "Public Health Ontario (PHO)",
+          "BCCDC Public Health Laboratory",
+          "Unity Health Toronto",
+          "Nova Scotia Health Authority",
         ],
         "transformed": true,
       },
@@ -1612,6 +1765,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Albrta Precision Labs",
         "output": [
           "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
         ],
         "transformed": true,
       },
@@ -1619,6 +1774,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Dynacrae",
         "output": [
           "Dynacare",
+          "Dynacare (Manitoba)",
+          "Dynacare (Brampton)",
         ],
         "transformed": true,
       },
@@ -1626,6 +1783,9 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Pubic Health Ontario",
         "output": [
           "Public Health Ontario (PHO)",
+          "Unity Health Toronto",
+          "LifeLabs (Ontario)",
+          "BCCDC Public Health Laboratory",
         ],
         "transformed": true,
       },
@@ -1640,6 +1800,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Sunybroke Health Centre",
         "output": [
           "Sunnybrook Health Sciences Centre",
+          "Kingston Health Sciences Centre",
+          "Public Health Ontario (PHO)",
         ],
         "transformed": true,
       },
@@ -1647,6 +1809,7 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Ontario Publich Health",
         "output": [
           "BCCDC Public Health Laboratory",
+          "Public Health Ontario (PHO)",
         ],
         "transformed": true,
       },
@@ -1659,6 +1822,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Canadian public health lab",
         "output": [
           "BCCDC Public Health Laboratory",
+          "Public Health Ontario (PHO)",
+          "Nova Scotia Health Authority",
         ],
         "transformed": true,
       },
@@ -1666,6 +1831,9 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Hospital in Toronto",
         "output": [
           "Shared Hospital Laboratory",
+          "Unity Health Toronto",
+          "The Hospital for Sick Children (SickKids)",
+          "Lake of the Woods District Hospital - Ontario",
         ],
         "transformed": true,
       },
@@ -1680,6 +1848,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "Health agency in Ontario",
         "output": [
           "LifeLabs (Ontario)",
+          "Public Health Ontario (PHO)",
+          "Eastern Ontario Regional Laboratory Association",
         ],
         "transformed": true,
       },
@@ -1741,6 +1911,10 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "N/A",
         "output": [
           "Nunavut",
+          "Dynacare",
+          "National Microbiology Laboratory (NML)",
+          "Newfoundland and Labrador - Eastern Health",
+          "Nova Scotia Health Authority",
         ],
         "transformed": true,
       },
@@ -1748,6 +1922,9 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "null",
         "output": [
           "Nunavut",
+          "Not Collected",
+          "Public Health Ontario (PHO)",
+          "William Osler Health System",
         ],
         "transformed": true,
       },
@@ -1795,6 +1972,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "<lab>",
         "output": [
           "LifeLabs",
+          "LifeLabs (Ontario)",
+          "Laboratoire de santé publique du Québec (LSPQ)",
         ],
         "transformed": true,
       },
@@ -1802,6 +1981,7 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "apple",
         "output": [
           "Not Applicable",
+          "Alberta Precision Labs (APL)",
         ],
         "transformed": true,
       },
@@ -1816,6 +1996,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "healthcare.com",
         "output": [
           "St. Joseph's Healthcare Hamilton",
+          "Unity Health Toronto",
+          "Public Health Ontario (PHO)",
         ],
         "transformed": true,
       },
@@ -1830,6 +2012,10 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "input": "N",
         "output": [
           "Nunavut",
+          "Dynacare",
+          "National Microbiology Laboratory (NML)",
+          "Newfoundland and Labrador - Eastern Health",
+          "Nova Scotia Health Authority",
         ],
         "transformed": true,
       },
@@ -2223,6 +2409,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Hospital [ENVO:00002173]",
         "output": [
           "Hospital [ENVO:00002173]",
+          "Shop [ENVO:00002221]",
+          "Ditch [ENVO:00000037]",
+          "Stream [ENVO:00000023]",
+          "Aquarium [ENVO:00002196]",
         ],
         "transformed": false,
       },
@@ -2230,6 +2420,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Laboratory facility [ENVO:01001406]",
         "output": [
           "Laboratory facility [ENVO:01001406]",
+          "Poultry hatchery [ENVO:01001874]",
+          "Manure digester facility [ENVO:03501422]",
+          "Water surface [ENVO:01001191]",
+          "Dairy farm [ENVO:03501416]",
         ],
         "transformed": false,
       },
@@ -2237,6 +2431,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Abattoir [ENVO:01000925]",
         "output": [
           "Abattoir [ENVO:01000925]",
+          "Reservoir [ENVO:00000025]",
+          "Feedlot [ENVO:01000627]",
+          "Tributary [ENVO:00000495]",
+          "Supermarket [ENVO:01000984]",
         ],
         "transformed": false,
       },
@@ -2244,6 +2442,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Retail environment [ENVO:01001448]",
         "output": [
           "Retail environment [ENVO:01001448]",
+          "Marine environment [ENVO:01000320]",
+          "Freshwater environment [ENVO:01000306]",
+          "Benthic zone [ENVO:03501440]",
+          "Breeding ground [ENVO:03501441]",
         ],
         "transformed": false,
       },
@@ -2251,6 +2453,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Broiler barn [ENVO:03501386]",
         "output": [
           "Broiler barn [ENVO:03501386]",
+          "Breeder barn [ENVO:03501383]",
+          "Breeder farm [ENVO:03501384]",
+          "Sheep barn [ENVO:03501385]",
+          "Trailer [ENVO:03501394]",
         ],
         "transformed": false,
       },
@@ -2258,6 +2464,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Zoo [ENVO:00010625]",
         "output": [
           "Zoo [ENVO:00010625]",
+          "Shop [ENVO:00002221]",
+          "Feedlot [ENVO:01000627]",
+          "Reservoir [ENVO:00000025]",
+          "Lake [ENVO:00000020]",
         ],
         "transformed": false,
       },
@@ -2270,6 +2480,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "hospital [envo:00002173]",
         "output": [
           "Hospital [ENVO:00002173]",
+          "Shop [ENVO:00002221]",
+          "Ditch [ENVO:00000037]",
+          "Stream [ENVO:00000023]",
+          "Aquarium [ENVO:00002196]",
         ],
         "transformed": true,
       },
@@ -2277,6 +2491,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Hospital[ENVO:00002173]",
         "output": [
           "Hospital [ENVO:00002173]",
+          "Shop [ENVO:00002221]",
+          "Ditch [ENVO:00000037]",
+          "Stream [ENVO:00000023]",
+          "Aquarium [ENVO:00002196]",
         ],
         "transformed": true,
       },
@@ -2284,6 +2502,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": " laboratory facility [ENVO:01001406]",
         "output": [
           "Laboratory facility [ENVO:01001406]",
+          "Poultry hatchery [ENVO:01001874]",
+          "Manure digester facility [ENVO:03501422]",
+          "Water surface [ENVO:01001191]",
+          "Dairy farm [ENVO:03501416]",
         ],
         "transformed": true,
       },
@@ -2298,6 +2520,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Zoo[ ENVO:00010625]",
         "output": [
           "Zoo [ENVO:00010625]",
+          "Shop [ENVO:00002221]",
+          "Feedlot [ENVO:01000627]",
+          "Reservoir [ENVO:00000025]",
+          "Lake [ENVO:00000020]",
         ],
         "transformed": true,
       },
@@ -2371,6 +2597,7 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Abatoir",
         "output": [
           "Abattoir [ENVO:01000925]",
+          "Laboratory facility [ENVO:01001406]",
         ],
         "transformed": true,
       },
@@ -2378,6 +2605,9 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Broler barn",
         "output": [
           "Broiler barn [ENVO:03501386]",
+          "Breeder barn [ENVO:03501383]",
+          "Sheep barn [ENVO:03501385]",
+          "Breeder farm [ENVO:03501384]",
         ],
         "transformed": true,
       },
@@ -2385,6 +2615,8 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Z0o",
         "output": [
           "Zoo [ENVO:00010625]",
+          "Benthic zone [ENVO:03501440]",
+          "Pelagic zone [ENVO:00000208]",
         ],
         "transformed": true,
       },
@@ -2392,6 +2624,9 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Retale enviroment",
         "output": [
           "Retail environment [ENVO:01001448]",
+          "Marine environment [ENVO:01000320]",
+          "Freshwater environment [ENVO:01000306]",
+          "Central Experimental Farm [GAZ:00004603]",
         ],
         "transformed": true,
       },
@@ -2418,6 +2653,7 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Healthcare facility",
         "output": [
           "Laboratory facility [ENVO:01001406]",
+          "Manure digester facility [ENVO:03501422]",
         ],
         "transformed": true,
       },
@@ -2458,6 +2694,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Missing",
         "output": [
           "Missing [GENEPIO:0001618]",
+          "Building [ENVO:00000073]",
+          "Building part (organizational term)",
+          "Building floor [ENVO:01000486]",
+          "Building wall [ENVO:01000465]",
         ],
         "transformed": true,
       },
@@ -2472,6 +2712,7 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Not Provided",
         "output": [
           "Not Provided [GENEPIO:0001668]",
+          "Broiler barn [ENVO:03501386]",
         ],
         "transformed": true,
       },
@@ -2493,6 +2734,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "N/A",
         "output": [
           "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]",
+          "Pond [ENVO:00000033]",
+          "Barn [ENVO:03501257]",
+          "Countertop [ENVO:03501404]",
         ],
         "transformed": true,
       },
@@ -2500,6 +2745,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "null",
         "output": [
           "Building [ENVO:00000073]",
+          "Not Collected [GENEPIO:0001620]",
+          "Alluvial fan [ENVO:00000314]",
+          "Building part (organizational term)",
+          "Building floor [ENVO:01000486]",
         ],
         "transformed": true,
       },
@@ -2526,6 +2775,10 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "Dog",
         "output": [
           "Biodome [ENVO:03501397]",
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+          "Window sill [ENVO:03501381]",
+          "Manure digester facility [ENVO:03501422]",
         ],
         "transformed": true,
       },
@@ -2533,6 +2786,7 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "123",
         "output": [
           "Barn [ENVO:03501257]",
+          "Slough [ENVO:03501438]",
         ],
         "transformed": true,
       },
@@ -2554,6 +2808,8 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "apple",
         "output": [
           "Not Applicable [GENEPIO:0001619]",
+          "Trailer [ENVO:03501394]",
+          "Beef cattle feedlot [ENVO:03501444]",
         ],
         "transformed": true,
       },
@@ -2561,6 +2817,7 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "dungeon",
         "output": [
           "Building [ENVO:00000073]",
+          "Not Provided [GENEPIO:0001668]",
         ],
         "transformed": true,
       },
@@ -2582,6 +2839,7 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
         "input": "NaCl",
         "output": [
           "Alluvial fan [ENVO:00000314]",
+          "Building part (organizational term)",
         ],
         "transformed": true,
       },
@@ -2989,6 +3247,10 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "Addition of substances to food/water [GENEPIO:0100536]",
         "output": [
           "Addition of substances to food/water [GENEPIO:0100536]",
+          "Logistic slaughter [GENEPIO:0100545]",
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Change in storage conditions [GENEPIO:0100540]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
         ],
         "transformed": false,
       },
@@ -2996,6 +3258,10 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "Antimicrobial pre-treatment [GENEPIO:0100537]",
         "output": [
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
         ],
         "transformed": false,
       },
@@ -3003,6 +3269,10 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "Certified animal husbandry practices [GENEPIO:0100538]",
         "output": [
           "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
         ],
         "transformed": false,
       },
@@ -3010,6 +3280,10 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "Cleaning/disinfection [GENEPIO:0100541]",
         "output": [
           "Cleaning/disinfection [GENEPIO:0100541]",
+          "Genetic mutation [GENEPIO:0100544]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Change in storage conditions [GENEPIO:0100540]",
         ],
         "transformed": false,
       },
@@ -3024,6 +3298,10 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "Wastewater microbial treatment [GENEPIO:0100883]",
         "output": [
           "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
         ],
         "transformed": false,
       },
@@ -3043,6 +3321,10 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": " Antimicrobial pre-treatment [GENEPIO:0100537]",
         "output": [
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
         ],
         "transformed": true,
       },
@@ -3050,6 +3332,8 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "certified animal husbandry practices",
         "output": [
           "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
         ],
         "transformed": true,
       },
@@ -3071,6 +3355,10 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "wastewater microbial treatment",
         "output": [
           "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater treatment process [ENVO:06105300]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater secondary sedimentation [GENEPIO:0100885]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]",
         ],
         "transformed": true,
       },
@@ -3090,6 +3378,8 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "water chlorination",
         "output": [
           "Wastewater filtration [GENEPIO:0100881]",
+          "Vaccination [NCIT:C15346]",
+          "Wastewater treatment process [ENVO:06105300]",
         ],
         "transformed": true,
       },
@@ -3104,6 +3394,7 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "farm antibiotic treatment",
         "output": [
           "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Wastewater treatment process [ENVO:06105300]",
         ],
         "transformed": true,
       },
@@ -3111,6 +3402,7 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "immunization",
         "output": [
           "Vaccination [NCIT:C15346]",
+          "Genetic mutation [GENEPIO:0100544]",
         ],
         "transformed": true,
       },
@@ -3118,6 +3410,10 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "wastewater filtering step",
         "output": [
           "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]",
+          "Wastewater treatment process [ENVO:06105300]",
         ],
         "transformed": true,
       },
@@ -3137,6 +3433,10 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "Antimicrbial pre-treatment",
         "output": [
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
         ],
         "transformed": true,
       },
@@ -3144,6 +3444,9 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "certfied organic farming",
         "output": [
           "Certified organic farming practices [GENEPIO:0100539]",
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
         ],
         "transformed": true,
       },
@@ -3165,6 +3468,9 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "microbial pretretment",
         "output": [
           "Microbial pre-treatment [GENEPIO:0100546]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
         ],
         "transformed": true,
       },
@@ -3245,6 +3551,7 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "Not Provided",
         "output": [
           "Not Provided [GENEPIO:0001668]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
         ],
         "transformed": true,
       },
@@ -3266,6 +3573,10 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "N/A",
         "output": [
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Genetic mutation [GENEPIO:0100544]",
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Vaccination [NCIT:C15346]",
+          "Missing [GENEPIO:0001618]",
         ],
         "transformed": true,
       },
@@ -3299,6 +3610,9 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "Dog",
         "output": [
           "Logistic slaughter [GENEPIO:0100545]",
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+          "Extended downtime between activities [GENEPIO:0100542]",
         ],
         "transformed": true,
       },
@@ -3355,6 +3669,8 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "NaCl",
         "output": [
           "Conventional farming practices [GENEPIO:0100895]",
+          "Vaccination [NCIT:C15346]",
+          "Cleaning/disinfection [GENEPIO:0100541]",
         ],
         "transformed": true,
       },
@@ -3769,6 +4085,9 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "Cluster/Outbreak investigation [GENEPIO:0100001]",
         "output": [
           "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Surveillance [GENEPIO:0100004]",
+          "Environmental testing [GENEPIO:0100548]",
         ],
         "transformed": false,
       },
@@ -3776,6 +4095,10 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "Diagnostic testing [GENEPIO:0100002]",
         "output": [
           "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Missing [GENEPIO:0001618]",
+          "Research [GENEPIO:0100003]",
+          "Not Collected [GENEPIO:0001620]",
         ],
         "transformed": false,
       },
@@ -3783,6 +4106,10 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "Environmental testing [GENEPIO:0100548]",
         "output": [
           "Environmental testing [GENEPIO:0100548]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Survey study [GENEPIO:0100582]",
+          "Restricted Access [GENEPIO:0001810]",
         ],
         "transformed": false,
       },
@@ -3790,6 +4117,10 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "Research [GENEPIO:0100003]",
         "output": [
           "Research [GENEPIO:0100003]",
+          "Surveillance [GENEPIO:0100004]",
+          "Missing [GENEPIO:0001618]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
         ],
         "transformed": false,
       },
@@ -3797,6 +4128,10 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "Clinical trial [GENEPIO:0100549]",
         "output": [
           "Clinical trial [GENEPIO:0100549]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Research [GENEPIO:0100003]",
+          "Not Collected [GENEPIO:0001620]",
+          "Environmental testing [GENEPIO:0100548]",
         ],
         "transformed": false,
       },
@@ -3804,6 +4139,9 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "Field experiment [GENEPIO:0100550]",
         "output": [
           "Field experiment [GENEPIO:0100550]",
+          "Research [GENEPIO:0100003]",
+          "Surveillance [GENEPIO:0100004]",
+          "Clinical trial [GENEPIO:0100549]",
         ],
         "transformed": false,
       },
@@ -3811,6 +4149,10 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "Survey study [GENEPIO:0100582]",
         "output": [
           "Survey study [GENEPIO:0100582]",
+          "Surveillance [GENEPIO:0100004]",
+          "Not Collected [GENEPIO:0001620]",
+          "Research [GENEPIO:0100003]",
+          "Not Provided [GENEPIO:0001668]",
         ],
         "transformed": false,
       },
@@ -3818,6 +4160,10 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "Surveillance [GENEPIO:0100004]",
         "output": [
           "Surveillance [GENEPIO:0100004]",
+          "Research [GENEPIO:0100003]",
+          "Survey study [GENEPIO:0100582]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Missing [GENEPIO:0001618]",
         ],
         "transformed": false,
       },
@@ -3837,6 +4183,7 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "diagnostic Testing",
         "output": [
           "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
         ],
         "transformed": true,
       },
@@ -3844,6 +4191,7 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "environmental-testing",
         "output": [
           "Environmental testing [GENEPIO:0100548]",
+          "Diagnostic testing [GENEPIO:0100002]",
         ],
         "transformed": true,
       },
@@ -3851,6 +4199,7 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "RESEARCH",
         "output": [
           "Research [GENEPIO:0100003]",
+          "Restricted Access [GENEPIO:0001810]",
         ],
         "transformed": true,
       },
@@ -3858,6 +4207,10 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "clinical trial [genepio:0100549]",
         "output": [
           "Clinical trial [GENEPIO:0100549]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Research [GENEPIO:0100003]",
+          "Not Collected [GENEPIO:0001620]",
+          "Environmental testing [GENEPIO:0100548]",
         ],
         "transformed": true,
       },
@@ -3879,6 +4232,10 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "surveillance [GENEPIO:0100004]",
         "output": [
           "Surveillance [GENEPIO:0100004]",
+          "Research [GENEPIO:0100003]",
+          "Survey study [GENEPIO:0100582]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Missing [GENEPIO:0001618]",
         ],
         "transformed": true,
       },
@@ -3919,6 +4276,8 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "RCT",
         "output": [
           "Not Collected [GENEPIO:0001620]",
+          "Research [GENEPIO:0100003]",
+          "Restricted Access [GENEPIO:0001810]",
         ],
         "transformed": true,
       },
@@ -3973,6 +4332,7 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "Reserch",
         "output": [
           "Research [GENEPIO:0100003]",
+          "Restricted Access [GENEPIO:0001810]",
         ],
         "transformed": true,
       },
@@ -4001,6 +4361,7 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "survelance",
         "output": [
           "Surveillance [GENEPIO:0100004]",
+          "Survey study [GENEPIO:0100582]",
         ],
         "transformed": true,
       },
@@ -4013,6 +4374,7 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "Testing for disease",
         "output": [
           "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
         ],
         "transformed": true,
       },
@@ -4109,6 +4471,10 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "n/a",
         "output": [
           "Environmental testing [GENEPIO:0100548]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Missing [GENEPIO:0001618]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Surveillance [GENEPIO:0100004]",
         ],
         "transformed": true,
       },
@@ -4142,6 +4508,7 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "tree",
         "output": [
           "Research [GENEPIO:0100003]",
+          "Restricted Access [GENEPIO:0001810]",
         ],
         "transformed": true,
       },
@@ -4177,6 +4544,7 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "testing mic",
         "output": [
           "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
         ],
         "transformed": true,
       },
@@ -4675,6 +5043,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Anus [UBERON:0001245]",
         "output": [
           "Anus [UBERON:0001245]",
+          "Esophagus [UBERON:0001043]",
+          "Rectum [UBERON:0001052]",
+          "Ethmoid sinus [UBERON:0002453]",
+          "Duodenum [UBERON:0002114]",
         ],
         "transformed": false,
       },
@@ -4682,6 +5054,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Buccal mucosa [UBERON:0006956]",
         "output": [
           "Buccal mucosa [UBERON:0006956]",
+          "Trachea [UBERON:0003126]",
+          "Pleural sac [UBERON:0009778]",
+          "Anus [UBERON:0001245]",
+          "Bronchus [UBERON:0002185]",
         ],
         "transformed": false,
       },
@@ -4689,6 +5065,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Duodenum [UBERON:0002114]",
         "output": [
           "Duodenum [UBERON:0002114]",
+          "Anus [UBERON:0001245]",
+          "Bronchus [UBERON:0002185]",
+          "Lung [UBERON:0002048]",
+          "Rectum [UBERON:0001052]",
         ],
         "transformed": false,
       },
@@ -4696,6 +5076,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Eye [UBERON:0000970]",
         "output": [
           "Eye [UBERON:0000970]",
+          "Stomach [UBERON:0000945]",
+          "Intestine [UBERON:0000160]",
+          "Lung [UBERON:0002048]",
+          "Skin [UBERON:0001003]",
         ],
         "transformed": false,
       },
@@ -4703,6 +5087,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Intestine [UBERON:0000160]",
         "output": [
           "Intestine [UBERON:0000160]",
+          "Skin [UBERON:0001003]",
+          "Eye [UBERON:0000970]",
+          "Rectum [UBERON:0001052]",
+          "Anus [UBERON:0001245]",
         ],
         "transformed": false,
       },
@@ -4710,6 +5098,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Lower respiratory tract [UBERON:0001558]",
         "output": [
           "Lower respiratory tract [UBERON:0001558]",
+          "Upper respiratory tract [UBERON:0001557]",
+          "Pleural sac [UBERON:0009778]",
+          "Alveolar sac [UBERON:0002169]",
+          "Nasopharynx (NP) [UBERON:0001728]",
         ],
         "transformed": false,
       },
@@ -4717,6 +5109,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Bronchus [UBERON:0002185]",
         "output": [
           "Bronchus [UBERON:0002185]",
+          "Bronchiole [UBERON:0002186]",
+          "Rectum [UBERON:0001052]",
+          "Anus [UBERON:0001245]",
+          "Duodenum [UBERON:0002114]",
         ],
         "transformed": false,
       },
@@ -4724,6 +5120,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Lung [UBERON:0002048]",
         "output": [
           "Lung [UBERON:0002048]",
+          "Bronchus [UBERON:0002185]",
+          "Anus [UBERON:0001245]",
+          "Skin [UBERON:0001003]",
+          "Rectum [UBERON:0001052]",
         ],
         "transformed": false,
       },
@@ -4731,6 +5131,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Bronchiole [UBERON:0002186]",
         "output": [
           "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+          "Trachea [UBERON:0003126]",
+          "Intestine [UBERON:0000160]",
+          "Duodenum [UBERON:0002114]",
         ],
         "transformed": false,
       },
@@ -4738,6 +5142,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Alveolar sac [UBERON:0002169]",
         "output": [
           "Alveolar sac [UBERON:0002169]",
+          "Pleural sac [UBERON:0009778]",
+          "Bronchus [UBERON:0002185]",
+          "Trachea [UBERON:0003126]",
+          "Bronchiole [UBERON:0002186]",
         ],
         "transformed": false,
       },
@@ -4745,6 +5153,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Pleural sac [UBERON:0009778]",
         "output": [
           "Pleural sac [UBERON:0009778]",
+          "Alveolar sac [UBERON:0002169]",
+          "Pleural cavity [UBERON:0002402]",
+          "Lung [UBERON:0002048]",
+          "Trachea [UBERON:0003126]",
         ],
         "transformed": false,
       },
@@ -4752,6 +5164,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Pleural cavity [UBERON:0002402]",
         "output": [
           "Pleural cavity [UBERON:0002402]",
+          "Nasal Cavity [UBERON:0001707]",
+          "Pleural sac [UBERON:0009778]",
+          "Lung [UBERON:0002048]",
+          "Trachea [UBERON:0003126]",
         ],
         "transformed": false,
       },
@@ -4759,6 +5175,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Trachea [UBERON:0003126]",
         "output": [
           "Trachea [UBERON:0003126]",
+          "Anus [UBERON:0001245]",
+          "Bronchus [UBERON:0002185]",
+          "Rectum [UBERON:0001052]",
+          "Stomach [UBERON:0000945]",
         ],
         "transformed": false,
       },
@@ -4766,6 +5186,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Rectum [UBERON:0001052]",
         "output": [
           "Rectum [UBERON:0001052]",
+          "Duodenum [UBERON:0002114]",
+          "Anus [UBERON:0001245]",
+          "Bronchus [UBERON:0002185]",
+          "Trachea [UBERON:0003126]",
         ],
         "transformed": false,
       },
@@ -4773,6 +5197,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Skin [UBERON:0001003]",
         "output": [
           "Skin [UBERON:0001003]",
+          "Intestine [UBERON:0000160]",
+          "Esophagus [UBERON:0001043]",
+          "Rectum [UBERON:0001052]",
+          "Anus [UBERON:0001245]",
         ],
         "transformed": false,
       },
@@ -4780,6 +5208,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Stomach [UBERON:0000945]",
         "output": [
           "Stomach [UBERON:0000945]",
+          "Rectum [UBERON:0001052]",
+          "Anus [UBERON:0001245]",
+          "Intestine [UBERON:0000160]",
+          "Eye [UBERON:0000970]",
         ],
         "transformed": false,
       },
@@ -4787,6 +5219,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Upper respiratory tract [UBERON:0001557]",
         "output": [
           "Upper respiratory tract [UBERON:0001557]",
+          "Lower respiratory tract [UBERON:0001558]",
+          "Pleural sac [UBERON:0009778]",
+          "Oropharynx (OP) [UBERON:0001729]",
+          "Anterior Nares [UBERON:2001427]",
         ],
         "transformed": false,
       },
@@ -4794,6 +5230,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Anterior Nares [UBERON:2001427]",
         "output": [
           "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Intestine [UBERON:0000160]",
+          "Bronchus [UBERON:0002185]",
+          "Esophagus [UBERON:0001043]",
         ],
         "transformed": false,
       },
@@ -4801,6 +5241,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Esophagus [UBERON:0001043]",
         "output": [
           "Esophagus [UBERON:0001043]",
+          "Anus [UBERON:0001245]",
+          "Skin [UBERON:0001003]",
+          "Rectum [UBERON:0001052]",
+          "Duodenum [UBERON:0002114]",
         ],
         "transformed": false,
       },
@@ -4808,6 +5252,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Ethmoid sinus [UBERON:0002453]",
         "output": [
           "Ethmoid sinus [UBERON:0002453]",
+          "Anus [UBERON:0001245]",
+          "Duodenum [UBERON:0002114]",
+          "Esophagus [UBERON:0001043]",
+          "Bronchus [UBERON:0002185]",
         ],
         "transformed": false,
       },
@@ -4815,6 +5263,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Nasal Cavity [UBERON:0001707]",
         "output": [
           "Nasal Cavity [UBERON:0001707]",
+          "Pleural cavity [UBERON:0002402]",
+          "Pleural sac [UBERON:0009778]",
+          "Skin [UBERON:0001003]",
+          "Esophagus [UBERON:0001043]",
         ],
         "transformed": false,
       },
@@ -4822,6 +5274,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Middle Nasal Turbinate [UBERON:0005921]",
         "output": [
           "Middle Nasal Turbinate [UBERON:0005921]",
+          "Inferior Nasal Turbinate [UBERON:0005922]",
+          "Intestine [UBERON:0000160]",
+          "Nasal Cavity [UBERON:0001707]",
+          "Pleural cavity [UBERON:0002402]",
         ],
         "transformed": false,
       },
@@ -4829,6 +5285,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Inferior Nasal Turbinate [UBERON:0005922]",
         "output": [
           "Inferior Nasal Turbinate [UBERON:0005922]",
+          "Middle Nasal Turbinate [UBERON:0005921]",
+          "Anterior Nares [UBERON:2001427]",
+          "Nasal Cavity [UBERON:0001707]",
+          "Intestine [UBERON:0000160]",
         ],
         "transformed": false,
       },
@@ -4836,6 +5296,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Nasopharynx (NP) [UBERON:0001728]",
         "output": [
           "Nasopharynx (NP) [UBERON:0001728]",
+          "Oropharynx (OP) [UBERON:0001729]",
+          "Esophagus [UBERON:0001043]",
+          "Anus [UBERON:0001245]",
+          "Nasal Cavity [UBERON:0001707]",
         ],
         "transformed": false,
       },
@@ -4843,6 +5307,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Oropharynx (OP) [UBERON:0001729]",
         "output": [
           "Oropharynx (OP) [UBERON:0001729]",
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Esophagus [UBERON:0001043]",
+          "Anus [UBERON:0001245]",
+          "Bronchus [UBERON:0002185]",
         ],
         "transformed": false,
       },
@@ -4855,6 +5323,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "anus",
         "output": [
           "Anus [UBERON:0001245]",
+          "Esophagus [UBERON:0001043]",
+          "Ethmoid sinus [UBERON:0002453]",
+          "Anterior Nares [UBERON:2001427]",
+          "Nasal Cavity [UBERON:0001707]",
         ],
         "transformed": true,
       },
@@ -4876,6 +5348,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "eye [uberon:0000970]",
         "output": [
           "Eye [UBERON:0000970]",
+          "Stomach [UBERON:0000945]",
+          "Intestine [UBERON:0000160]",
+          "Lung [UBERON:0002048]",
+          "Skin [UBERON:0001003]",
         ],
         "transformed": true,
       },
@@ -4883,6 +5359,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "lower respiratory tract",
         "output": [
           "Lower respiratory tract [UBERON:0001558]",
+          "Upper respiratory tract [UBERON:0001557]",
         ],
         "transformed": true,
       },
@@ -4890,6 +5367,8 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "pleural-sac",
         "output": [
           "Pleural sac [UBERON:0009778]",
+          "Pleural cavity [UBERON:0002402]",
+          "Alveolar sac [UBERON:0002169]",
         ],
         "transformed": true,
       },
@@ -4897,6 +5376,8 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "nasal cavity",
         "output": [
           "Nasal Cavity [UBERON:0001707]",
+          "Pleural cavity [UBERON:0002402]",
+          "Middle Nasal Turbinate [UBERON:0005921]",
         ],
         "transformed": true,
       },
@@ -4904,6 +5385,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "nasopharynx (np)",
         "output": [
           "Nasopharynx (NP) [UBERON:0001728]",
+          "Oropharynx (OP) [UBERON:0001729]",
         ],
         "transformed": true,
       },
@@ -4911,6 +5393,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "oropharynx (OP)",
         "output": [
           "Oropharynx (OP) [UBERON:0001729]",
+          "Nasopharynx (NP) [UBERON:0001728]",
         ],
         "transformed": true,
       },
@@ -4937,6 +5420,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "LRT",
         "output": [
           "Middle Nasal Turbinate [UBERON:0005921]",
+          "Inferior Nasal Turbinate [UBERON:0005922]",
         ],
         "transformed": true,
       },
@@ -4944,6 +5428,9 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "URT",
         "output": [
           "Pleural sac [UBERON:0009778]",
+          "Pleural cavity [UBERON:0002402]",
+          "Middle Nasal Turbinate [UBERON:0005921]",
+          "Inferior Nasal Turbinate [UBERON:0005922]",
         ],
         "transformed": true,
       },
@@ -4951,6 +5438,8 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "nose",
         "output": [
           "Nasal Cavity [UBERON:0001707]",
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Lower respiratory tract [UBERON:0001558]",
         ],
         "transformed": true,
       },
@@ -4965,6 +5454,8 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "bronchial tubes",
         "output": [
           "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+          "Trachea [UBERON:0003126]",
         ],
         "transformed": true,
       },
@@ -5005,6 +5496,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Anuz",
         "output": [
           "Anus [UBERON:0001245]",
+          "Anterior Nares [UBERON:2001427]",
         ],
         "transformed": true,
       },
@@ -5026,6 +5518,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Eie",
         "output": [
           "Eye [UBERON:0000970]",
+          "Missing [GENEPIO:0001618]",
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Applicable [GENEPIO:0001619]",
         ],
         "transformed": true,
       },
@@ -5033,6 +5529,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "intestene",
         "output": [
           "Intestine [UBERON:0000160]",
+          "Missing [GENEPIO:0001618]",
         ],
         "transformed": true,
       },
@@ -5040,6 +5537,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Lower respirtory tract",
         "output": [
           "Lower respiratory tract [UBERON:0001558]",
+          "Upper respiratory tract [UBERON:0001557]",
         ],
         "transformed": true,
       },
@@ -5047,6 +5545,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Brochus",
         "output": [
           "Bronchus [UBERON:0002185]",
+          "Bronchiole [UBERON:0002186]",
         ],
         "transformed": true,
       },
@@ -5061,6 +5560,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Bronchiol",
         "output": [
           "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
         ],
         "transformed": true,
       },
@@ -5068,6 +5568,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Alveolar sack",
         "output": [
           "Alveolar sac [UBERON:0002169]",
+          "Pleural sac [UBERON:0009778]",
         ],
         "transformed": true,
       },
@@ -5075,6 +5576,8 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Pleaural cavity",
         "output": [
           "Pleural cavity [UBERON:0002402]",
+          "Nasal Cavity [UBERON:0001707]",
+          "Pleural sac [UBERON:0009778]",
         ],
         "transformed": true,
       },
@@ -5089,6 +5592,8 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Rectm",
         "output": [
           "Rectum [UBERON:0001052]",
+          "Not Collected [GENEPIO:0001620]",
+          "Restricted Access [GENEPIO:0001810]",
         ],
         "transformed": true,
       },
@@ -5096,6 +5601,9 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Skinn",
         "output": [
           "Skin [UBERON:0001003]",
+          "Missing [GENEPIO:0001618]",
+          "Intestine [UBERON:0000160]",
+          "Ethmoid sinus [UBERON:0002453]",
         ],
         "transformed": true,
       },
@@ -5110,6 +5618,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Nasel cavity",
         "output": [
           "Nasal Cavity [UBERON:0001707]",
+          "Pleural cavity [UBERON:0002402]",
         ],
         "transformed": true,
       },
@@ -5117,6 +5626,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Nasofarynx",
         "output": [
           "Nasopharynx (NP) [UBERON:0001728]",
+          "Oropharynx (OP) [UBERON:0001729]",
         ],
         "transformed": true,
       },
@@ -5124,6 +5634,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "Oropharinks",
         "output": [
           "Oropharynx (OP) [UBERON:0001729]",
+          "Nasopharynx (NP) [UBERON:0001728]",
         ],
         "transformed": true,
       },
@@ -5143,6 +5654,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "respiratory tract",
         "output": [
           "Lower respiratory tract [UBERON:0001558]",
+          "Upper respiratory tract [UBERON:0001557]",
         ],
         "transformed": true,
       },
@@ -5171,6 +5683,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "facial cavity",
         "output": [
           "Nasal Cavity [UBERON:0001707]",
+          "Pleural cavity [UBERON:0002402]",
         ],
         "transformed": true,
       },
@@ -5246,6 +5759,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "n/a",
         "output": [
           "Nasal Cavity [UBERON:0001707]",
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Anus [UBERON:0001245]",
+          "Intestine [UBERON:0000160]",
+          "Anterior Nares [UBERON:2001427]",
         ],
         "transformed": true,
       },
@@ -5279,6 +5796,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "car",
         "output": [
           "Not Applicable [GENEPIO:0001619]",
+          "Buccal mucosa [UBERON:0006956]",
+          "Oropharynx (OP) [UBERON:0001729]",
+          "Alveolar sac [UBERON:0002169]",
+          "Nasopharynx (NP) [UBERON:0001728]",
         ],
         "transformed": true,
       },
@@ -5286,6 +5807,9 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "apple",
         "output": [
           "Not Applicable [GENEPIO:0001619]",
+          "Pleural sac [UBERON:0009778]",
+          "Pleural cavity [UBERON:0002402]",
+          "Upper respiratory tract [UBERON:0001557]",
         ],
         "transformed": true,
       },
@@ -5335,6 +5859,10 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
         "input": "asap",
         "output": [
           "Nasal Cavity [UBERON:0001707]",
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Middle Nasal Turbinate [UBERON:0005921]",
+          "Inferior Nasal Turbinate [UBERON:0005922]",
+          "Esophagus [UBERON:0001043]",
         ],
         "transformed": true,
       },
@@ -6057,6 +6585,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "Prior infection",
         "output": [
           "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
         ],
         "transformed": true,
       },
@@ -6064,6 +6593,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "No prior infection",
         "output": [
           "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
         ],
         "transformed": true,
       },
@@ -6076,6 +6606,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "prior infection",
         "output": [
           "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
         ],
         "transformed": true,
       },
@@ -6090,6 +6621,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "no prior Infection",
         "output": [
           "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
         ],
         "transformed": true,
       },
@@ -6097,6 +6629,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "prior-infection",
         "output": [
           "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
         ],
         "transformed": true,
       },
@@ -6104,6 +6637,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "No_prior_infection",
         "output": [
           "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
         ],
         "transformed": true,
       },
@@ -6111,6 +6645,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "PRIOR INFECTION",
         "output": [
           "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
         ],
         "transformed": true,
       },
@@ -6191,6 +6726,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "Prior infecton",
         "output": [
           "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
         ],
         "transformed": true,
       },
@@ -6198,6 +6734,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "No prior infectoin",
         "output": [
           "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
         ],
         "transformed": true,
       },
@@ -6226,6 +6763,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "Prioor infection",
         "output": [
           "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
         ],
         "transformed": true,
       },
@@ -6346,6 +6884,10 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "n/a",
         "output": [
           "Missing [GENEPIO:0001618]",
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
         ],
         "transformed": true,
       },
@@ -6381,6 +6923,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "prior flu",
         "output": [
           "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
         ],
         "transformed": true,
       },
@@ -6739,6 +7282,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Cough [HP:0012735]",
         "output": [
           "Cough [HP:0012735]",
+          "Coma [HP:0001259]",
+          "Pain [HP:0012531]",
+          "Seizure [HP:0001250]",
+          "Sneezing [HP:0025095]",
         ],
         "transformed": false,
       },
@@ -6746,6 +7293,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Fever [HP:0001945]",
         "output": [
           "Fever [HP:0001945]",
+          "Seizure [HP:0001250]",
+          "Coma [HP:0001259]",
+          "Stroke [HP:0001297]",
+          "Headache [HP:0002315]",
         ],
         "transformed": false,
       },
@@ -6753,6 +7304,7 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Fatigue (tiredness) [HP:0012378]",
         "output": [
           "Fatigue (tiredness) [HP:0012378]",
+          "Vertigo (dizziness) [HP:0002321]",
         ],
         "transformed": false,
       },
@@ -6767,6 +7319,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Loss of speech [HP:0002371]",
         "output": [
           "Loss of speech [HP:0002371]",
+          "Slurred speech [HP:0001350]",
+          "Nose bleed [HP:0000421]",
+          "Headache [HP:0002315]",
+          "Nausea [HP:0002018]",
         ],
         "transformed": false,
       },
@@ -6774,6 +7330,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Nausea [HP:0002018]",
         "output": [
           "Nausea [HP:0002018]",
+          "Rash [HP:0000988]",
+          "Headache [HP:0002315]",
+          "Pneumonia [HP:0002090]",
+          "Confusion [HP:0001289]",
         ],
         "transformed": false,
       },
@@ -6786,6 +7346,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "cough [hp:0012735]",
         "output": [
           "Cough [HP:0012735]",
+          "Coma [HP:0001259]",
+          "Pain [HP:0012531]",
+          "Seizure [HP:0001250]",
+          "Sneezing [HP:0025095]",
         ],
         "transformed": true,
       },
@@ -6793,6 +7357,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "FEVER",
         "output": [
           "Fever [HP:0001945]",
+          "Fever (>=38°C) [GENEPIO:0100066]",
+          "Rigors (fever shakes) [HP:0025145]",
+          "Vertigo (dizziness) [HP:0002321]",
+          "Delirium (sudden severe confusion) [HP:0031258]",
         ],
         "transformed": true,
       },
@@ -6800,6 +7368,7 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "fatigue (Tiredness)",
         "output": [
           "Fatigue (tiredness) [HP:0012378]",
+          "Vertigo (dizziness) [HP:0002321]",
         ],
         "transformed": true,
       },
@@ -6814,6 +7383,8 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Loss of Speech",
         "output": [
           "Loss of speech [HP:0002371]",
+          "Slurred speech [HP:0001350]",
+          "Loss of Fine Movements [NCIT:C121416]",
         ],
         "transformed": true,
       },
@@ -6821,6 +7392,8 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "nausea",
         "output": [
           "Nausea [HP:0002018]",
+          "Nasal obstruction (stuffy nose) [HP:0001742]",
+          "Nose bleed [HP:0000421]",
         ],
         "transformed": true,
       },
@@ -6833,6 +7406,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Dry cough",
         "output": [
           "Nonproductive cough (dry cough) [HP:0031246]",
+          "Cough [HP:0012735]",
+          "Hemoptysis (coughing up blood) [HP:0002105]",
+          "Dry gangrene [MP:0031127]",
+          "Productive cough (wet cough) [HP:0031245]",
         ],
         "transformed": true,
       },
@@ -6847,6 +7424,7 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Tiredness",
         "output": [
           "Fatigue (tiredness) [HP:0012378]",
+          "Chest tightness or pressure [HP:0031352]",
         ],
         "transformed": true,
       },
@@ -6880,6 +7458,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Couhg",
         "output": [
           "Cough [HP:0012735]",
+          "Hemoptysis (coughing up blood) [HP:0002105]",
+          "Productive cough (wet cough) [HP:0031245]",
+          "Cognitive impairment [HP:0100543]",
+          "Nonproductive cough (dry cough) [HP:0031246]",
         ],
         "transformed": true,
       },
@@ -6887,6 +7469,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Feever",
         "output": [
           "Fever [HP:0001945]",
+          "Fever (>=38°C) [GENEPIO:0100066]",
+          "Rigors (fever shakes) [HP:0025145]",
+          "Vertigo (dizziness) [HP:0002321]",
+          "Delirium (sudden severe confusion) [HP:0031258]",
         ],
         "transformed": true,
       },
@@ -6894,6 +7480,8 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Fatige",
         "output": [
           "Fatigue (tiredness) [HP:0012378]",
+          "Ageusia (complete loss of taste) [HP:0041051]",
+          "Parageusia (distorted sense of taste) [HP:0031249]",
         ],
         "transformed": true,
       },
@@ -6901,6 +7489,7 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Disnpnea",
         "output": [
           "Dyspnea (breathing difficulty) [HP:0002094]",
+          "Diarrhea (watery stool) [HP:0002014]",
         ],
         "transformed": true,
       },
@@ -6908,6 +7497,8 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Loss of speach",
         "output": [
           "Loss of speech [HP:0002371]",
+          "Slurred speech [HP:0001350]",
+          "Ground Glass Opacities (GGO) [GENEPIO:0100067]",
         ],
         "transformed": true,
       },
@@ -6915,6 +7506,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Nasea",
         "output": [
           "Nausea [HP:0002018]",
+          "Nasal obstruction (stuffy nose) [HP:0001742]",
+          "Nose bleed [HP:0000421]",
+          "Pharyngeal exudate [GENEPIO:0100070]",
+          "Dyspnea (breathing difficulty) [HP:0002094]",
         ],
         "transformed": true,
       },
@@ -6934,6 +7529,7 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "General malaise",
         "output": [
           "Malaise (general discomfort/unease) [HP:0033834]",
+          "Asthenia (generalized weakness) [HP:0025406]",
         ],
         "transformed": true,
       },
@@ -6981,6 +7577,9 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Missing",
         "output": [
           "Missing [GENEPIO:0001618]",
+          "Vomiting (throwing up) [HP:0002013]",
+          "Meningismus/nuchal rigidity [HP:0031179]",
+          "Glossitis (inflammation of the tongue) [HP:0000206]",
         ],
         "transformed": true,
       },
@@ -6995,6 +7594,7 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Not Provided",
         "output": [
           "Not Provided [GENEPIO:0001668]",
+          "Productive cough (wet cough) [HP:0031245]",
         ],
         "transformed": true,
       },
@@ -7021,6 +7621,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "123",
         "output": [
           "Fatigue (tiredness) [HP:0012378]",
+          "Pain [HP:0012531]",
+          "Coma [HP:0001259]",
+          "Cough [HP:0012735]",
+          "Stroke [HP:0001297]",
         ],
         "transformed": true,
       },
@@ -7028,6 +7632,7 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "asdf",
         "output": [
           "Abdominal pain [HP:0002027]",
+          "Asthenia (generalized weakness) [HP:0025406]",
         ],
         "transformed": true,
       },
@@ -7042,6 +7647,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Apple",
         "output": [
           "Not Applicable [GENEPIO:0001619]",
+          "Low appetite [HP:0004396]",
+          "Pleural effusion [HP:0002202]",
+          "Pleuritic chest pain [HP:0033771]",
+          "Ageusia (complete loss of taste) [HP:0041051]",
         ],
         "transformed": true,
       },
@@ -7063,6 +7672,10 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "none",
         "output": [
           "Nose bleed [HP:0000421]",
+          "Nonproductive cough (dry cough) [HP:0031246]",
+          "Swollen Lymph Nodes [HP:0002716]",
+          "Confusion [HP:0001289]",
+          "Pneumonia [HP:0002090]",
         ],
         "transformed": true,
       },

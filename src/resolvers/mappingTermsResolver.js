@@ -64,11 +64,12 @@ export default class MappingTermsResolver {
   /**
    * Call inherited [fuzzyMap]{@link fuzzyMapFn} using {@link mapBatch}. Closure
    * provides additional variables.
+   * @param {number} [topN] See {@link fuzzyMapFn} `topN` parameter.
    * @returns {Types.MappingTermsResults} Fuzzy matched results.
    */
-  fuzzyMap = () =>
+  fuzzyMap = (topN = 5) =>
     mapBatch(
-      (inputTerm) => [fuzzyMapFn(inputTerm, this.slotPermissibleVals)],
+      (inputTerm) => fuzzyMapFn(inputTerm, this.slotPermissibleVals, topN),
       this.mappingTerms
     );
 }

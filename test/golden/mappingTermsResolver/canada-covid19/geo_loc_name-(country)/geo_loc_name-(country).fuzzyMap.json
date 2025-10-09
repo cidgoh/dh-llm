@@ -5,42 +5,66 @@
       {
         "input": "Canada",
         "output": [
-          "Canada"
+          "Canada",
+          "Panama",
+          "Grenada",
+          "Rwanda",
+          "Uganda"
         ],
         "transformed": false
       },
       {
         "input": "India",
         "output": [
-          "India"
+          "India",
+          "Bassas da India",
+          "Indonesia",
+          "Finland",
+          "Singapore"
         ],
         "transformed": false
       },
       {
         "input": "Germany",
         "output": [
-          "Germany"
+          "Germany",
+          "Algeria",
+          "Nigeria",
+          "Netherlands",
+          "Switzerland"
         ],
         "transformed": false
       },
       {
         "input": "Brazil",
         "output": [
-          "Brazil"
+          "Brazil",
+          "Swaziland",
+          "Gibraltar",
+          "Bangladesh",
+          "Thailand"
         ],
         "transformed": false
       },
       {
         "input": "South Africa",
         "output": [
-          "South Africa"
+          "South Africa",
+          "South Korea",
+          "Costa Rica",
+          "South Sudan",
+          "North Korea"
         ],
         "transformed": false
       },
       {
         "input": "China",
         "output": [
-          "China"
+          "China",
+          "Canada",
+          "Chad",
+          "Chile",
+          "Ghana"
         ],
         "transformed": false
       }
@@ -52,42 +76,66 @@
       {
         "input": "canada",
         "output": [
-          "Canada"
+          "Canada",
+          "Panama",
+          "Grenada",
+          "Rwanda",
+          "Uganda"
         ],
         "transformed": true
       },
       {
         "input": "INDIA",
         "output": [
-          "India"
+          "India",
+          "Bassas da India",
+          "Indonesia",
+          "Finland",
+          "Singapore"
         ],
         "transformed": true
       },
       {
         "input": "germany",
         "output": [
-          "Germany"
+          "Germany",
+          "Algeria",
+          "Nigeria",
+          "Netherlands",
+          "Switzerland"
         ],
         "transformed": true
       },
       {
         "input": "Brazil",
         "output": [
-          "Brazil"
+          "Brazil",
+          "Swaziland",
+          "Gibraltar",
+          "Bangladesh",
+          "Thailand"
         ],
         "transformed": false
       },
       {
         "input": "south  africa",
         "output": [
-          "South Africa"
+          "South Africa",
+          "South Korea",
+          "Costa Rica",
+          "South Sudan",
+          "North Korea"
         ],
         "transformed": true
       },
       {
         "input": "china",
         "output": [
-          "China"
+          "China",
+          "Canada",
+          "Chad",
+          "Chile",
+          "Ghana"
         ],
         "transformed": true
       }
@@ -99,7 +147,11 @@
       {
         "input": "CA",
         "output": [
-          "Cambodia"
+          "Cambodia",
+          "Cameroon",
+          "Canada",
+          "Cape Verde",
+          "Cayman Islands"
         ],
         "transformed": true
       },
@@ -113,28 +165,44 @@
       {
         "input": "GER",
         "output": [
-          "Germany"
+          "Germany",
+          "Algeria",
+          "Niger",
+          "Nigeria",
+          "Bermuda"
         ],
         "transformed": true
       },
       {
         "input": "BR",
         "output": [
-          "Brazil"
+          "Brazil",
+          "Brunei",
+          "British Virgin Islands",
+          "Gibraltar",
+          "Argentina"
         ],
         "transformed": true
       },
       {
         "input": "RSA",
         "output": [
-          "Rwanda"
+          "Rwanda",
+          "Samoa",
+          "Brazil",
+          "Croatia",
+          "France"
         ],
         "transformed": true
       },
       {
         "input": "CN",
         "output": [
-          "Andorra"
+          "Andorra",
+          "Angola",
+          "Anguilla",
+          "Antarctica",
+          "Cambodia"
         ],
         "transformed": true
       }
@@ -146,42 +214,61 @@
       {
         "input": "Cnada",
         "output": [
-          "Canada"
+          "Canada",
+          "Grenada",
+          "Chad",
+          "Madagascar",
+          "Ecuador"
         ],
         "transformed": true
       },
       {
         "input": "Inda",
         "output": [
-          "India"
+          "India",
+          "Indonesia",
+          "Finland",
+          "Singapore",
+          "China"
         ],
         "transformed": true
       },
       {
         "input": "Germony",
         "output": [
-          "Germany"
+          "Germany",
+          "Cameroon",
+          "Clipperton Island"
         ],
         "transformed": true
       },
       {
         "input": "Brazill",
         "output": [
-          "Brazil"
+          "Brazil",
+          "Swaziland",
+          "Gibraltar"
         ],
         "transformed": true
       },
       {
         "input": "Sout Africa",
         "output": [
-          "South Africa"
+          "South Africa",
+          "Costa Rica",
+          "South Korea",
+          "Central African Republic"
         ],
         "transformed": true
       },
       {
         "input": "Chnia",
         "output": [
-          "Canada"
+          "Canada",
+          "Chad",
+          "Chile",
+          "China",
+          "Albania"
         ],
         "transformed": true
       }
@@ -200,14 +287,19 @@
       {
         "input": "Land of Gandhi",
         "output": [
-          "Howland Island"
+          "Howland Island",
+          "Falkland Islands (Islas Malvinas)"
         ],
         "transformed": true
       },
       {
         "input": "The Reich",
         "output": [
-          "French Guiana"
+          "French Guiana",
+          "French Polynesia",
+          "Seychelles",
+          "Greece",
+          "Liechtenstein"
         ],
         "transformed": true
       },
@@ -247,7 +339,8 @@
       {
         "input": "Missing",
         "output": [
-          "Missing"
+          "Missing",
+          "Singapore"
         ],
         "transformed": false
       },
@@ -261,7 +354,8 @@
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided"
+          "Not Provided",
+          "Trinidad and Tobago"
         ],
         "transformed": false
       },
@@ -282,14 +376,20 @@
       {
         "input": "N/A",
         "output": [
-          "Namibia"
+          "Namibia",
+          "Nauru",
+          "Nepal",
+          "Netherlands",
+          "Nicaragua"
         ],
         "transformed": true
       },
       {
         "input": "null",
         "output": [
-          "Bulgaria"
+          "Bulgaria",
+          "Not Collected",
+          "Wallis and Futuna"
         ],
         "transformed": true
       },
@@ -315,7 +415,11 @@
       {
         "input": "Dog",
         "output": [
-          "Dominica"
+          "Dominica",
+          "Togo",
+          "Andorra",
+          "Indonesia",
+          "Madagascar"
         ],
         "transformed": true
       },
@@ -329,7 +433,11 @@
       {
         "input": "Earth",
         "output": [
-          "Ethiopia"
+          "Ethiopia",
+          "Martinique",
+          "Lesotho",
+          "Netherlands",
+          "Marshall Islands"
         ],
         "transformed": true
       },
@@ -343,14 +451,18 @@
       {
         "input": "asdf",
         "output": [
-          "Afghanistan"
+          "Afghanistan",
+          "Andorra",
+          "Ashmore and Cartier Islands"
         ],
         "transformed": true
       },
       {
         "input": "foo",
         "output": [
-          "Cameroon"
+          "Cameroon",
+          "Cook Islands",
+          "Norfolk Island"
         ],
         "transformed": true
       },

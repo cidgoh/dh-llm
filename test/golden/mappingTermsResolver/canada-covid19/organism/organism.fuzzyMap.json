@@ -233,7 +233,9 @@
       {
         "input": "N/A",
         "output": [
-          "RmYN02"
+          "RmYN02",
+          "Missing",
+          "Severe acute respiratory syndrome coronavirus 2"
         ],
         "transformed": true
       },
