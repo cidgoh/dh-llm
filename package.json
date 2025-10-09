@@ -61,6 +61,7 @@
     "prettier": "^3.6.2"
   },
   "dependencies": {
+    "compute-cosine-similarity": "^1.1.0",
     "fuse.js": "^7.1.0",
     "js-yaml": "^4.1.0",
     "openai": "^6.1.0",
