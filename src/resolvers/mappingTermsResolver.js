@@ -1,8 +1,7 @@
 import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
-// eslint-disable-next-line max-len
-import MappingTermsResultsSchema from '../schemas/mappingTermsResultsSchema.zod';
 import Types from '../types';
 import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping';
+import mapBatch from '../mappings/mappingTerms/mapBatch';
 // eslint-disable-next-line max-len
 import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping';
 import parsePermissibleVals from '../parsers/permissibleValsParser';
@@ -36,7 +35,7 @@ export default class MappingTermsResolver {
     this.mappingTerms = parsedMappingTerms;
 
     /**
-     * Permissible values for the current slot.
+     * Permissible values for the slot referenced by {@link this.mappingTerms}.
      * @type {Array|string[]}
      */
     this.slotPermissibleVals = permissibleVals[parsedMappingTerms.slot];
@@ -50,64 +49,26 @@ export default class MappingTermsResolver {
   }
 
   /**
-   * Maps all terms in `mappingTerms` using a single-term mapping function.
-   *
-   * Each input term is processed with `singleInputTermFn`, and the result
-   * indicates whether it was transformed. Errors are captured per term.
-   * @param {(
-   *   term: string, targetVocabulary: any, options?: object
-   * ) => string} singleInputTermFn
-   *   Function that maps a single input term against the target vocabulary.
-   *   Receives the mapping terms, the slot permissible values, and optionally
-   *   any extra options.
-   * @param {object} [options]
-   *   Optional named arguments or configuration to forward to the mapper
-   *   function.
-   * @returns {Types.MappingTermsResults} Mapping results validated against the
-   *  schema.
+   * Call inherited [normalizedExactMap]{@link normalizedExactMapFn} using
+   * {@link mapBatch}. Closure provides additional variables.
+   * @returns {Types.MappingTermsResults} Normalized exact matched results.
    */
-  mapBatch = (singleInputTermFn, options = {}) =>
-    MappingTermsResultsSchema.parse(
-      Object.entries(this.mappingTerms.terms).map(([category, inputTerms]) => ({
-        category,
-        results: inputTerms.map((inputTerm) => {
-          try {
-            const rawOutputTerm = singleInputTermFn(
-              inputTerm,
-              this.slotPermissibleVals,
-              options
-            );
-            // TODO in future, mappingFn should return array
-            // If singleInputTermFn returns null/undefined, return inputTerm
-            const outputTerm = rawOutputTerm ?? inputTerm;
-            return {
-              input: inputTerm,
-              output: [outputTerm],
-              transformed: outputTerm !== inputTerm,
-            };
-          } catch (err) {
-            // If singleInputTermFn throws err on failure to map
-            return {
-              input: inputTerm,
-              output: [inputTerm],
-              transformed: false,
-              error: err.message,
-            };
-          }
-        }),
-      }))
+  normalizedExactMap = () =>
+    mapBatch(
+      (inputTerm) => [
+        normalizedExactMapFn(inputTerm, this.slotPermissibleVals),
+      ],
+      this.mappingTerms
     );
 
   /**
-   * Call inherited [normalizedExactMap]{@link normalizedExactMapFn} using
-   * {@link this.mapBatch}.
-   * @returns {Types.MappingTermsResults} Normalized exact matched results.
-   */
-  normalizedExactMap = () => this.mapBatch(normalizedExactMapFn);
-
-  /**
-   * Call inherited [fuzzyMap]{@link fuzzyMapFn} using {@link this.mapBatch}.
+   * Call inherited [fuzzyMap]{@link fuzzyMapFn} using {@link mapBatch}. Closure
+   * provides additional variables.
    * @returns {Types.MappingTermsResults} Fuzzy matched results.
    */
-  fuzzyMap = () => this.mapBatch(fuzzyMapFn);
+  fuzzyMap = () =>
+    mapBatch(
+      (inputTerm) => [fuzzyMapFn(inputTerm, this.slotPermissibleVals)],
+      this.mappingTerms
+    );
 }

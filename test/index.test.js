@@ -1,4 +1,3 @@
-// TODO will need to refactor this somewhat when not using singleInputTerm fns
 import fs from 'fs';
 import path from 'path';
 import {

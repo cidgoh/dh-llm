@@ -3,7 +3,7 @@ import path from 'path';
 import fc from 'fast-check';
 import { jest } from '@jest/globals';
 import yaml from 'js-yaml';
-import arbMappingTermsSchema from '../schemas/mappingTermsSchema.zod.test';
+import { arbMappingTermsFixture } from '../fixtures/sharedFixtures';
 import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser';
 
 afterEach(() => {
@@ -27,7 +27,7 @@ test('Invalid MappingTerms yaml', () => {
 
 test('Valid MappingTerms yaml', () => {
   fc.assert(
-    fc.property(arbMappingTermsSchema, (fixture) => {
+    fc.property(arbMappingTermsFixture, (fixture) => {
       jest
         .spyOn(fs, 'readFileSync')
         .mockImplementation(() => yaml.dump(fixture));
