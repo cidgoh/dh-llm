@@ -1,7 +1,16 @@
-import { jest } from '@jest/globals';
-import embeddingCosineSimilarities, {
+import { beforeEach, jest } from '@jest/globals';
+
+jest.unstable_mockModule('compute-cosine-similarity', () => ({
+  default: jest.fn(),
+}));
+const { default: similarity } = await import('compute-cosine-similarity');
+const {
+  computeSimilarities,
   embedTerms,
-} from '../../../src/mappings/mappingTerms/embeddingsCosineSimilarities';
+  default: embeddingCosineSimilarities,
+} = await import(
+  '../../../src/mappings/mappingTerms/embeddingsCosineSimilarities'
+);
 
 describe('embedTerms', () => {
   let mockClient;
@@ -48,6 +57,89 @@ describe('embedTerms', () => {
     const result = await embedTerms([], mockClient);
     expect(result).toEqual([]);
     expect(mockClient.embeddings.create).not.toHaveBeenCalled();
+  });
+});
+
+describe('computeSimilarities', () => {
+  const termEmbedding = [1, 2, 3];
+  const slotPermissibleVals = ['apple', 'banana', 'cherry'];
+  const slotPermissibleValsEmbeddings = [
+    [0.1, 0.2, 0.3],
+    [0.4, 0.5, 0.6],
+    [0.7, 0.8, 0.9],
+  ];
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test('returns unsorted similarities when sort = false', async () => {
+    similarity
+      .mockReturnValueOnce(0.1)
+      .mockReturnValueOnce(0.5)
+      .mockReturnValueOnce(0.3);
+    const result = computeSimilarities(
+      termEmbedding,
+      slotPermissibleVals,
+      slotPermissibleValsEmbeddings,
+      false
+    );
+    expect(result).toEqual([
+      { value: 'apple', score: 0.1 },
+      { value: 'banana', score: 0.5 },
+      { value: 'cherry', score: 0.3 },
+    ]);
+    expect(similarity).toHaveBeenCalledTimes(3);
+  });
+
+  test('returns sorted similarities when sort = true', () => {
+    similarity
+      .mockReturnValueOnce(0.1)
+      .mockReturnValueOnce(0.5)
+      .mockReturnValueOnce(0.3);
+    const result = computeSimilarities(
+      termEmbedding,
+      slotPermissibleVals,
+      slotPermissibleValsEmbeddings,
+      true
+    );
+    expect(result).toEqual([
+      { value: 'banana', score: 0.5 },
+      { value: 'cherry', score: 0.3 },
+      { value: 'apple', score: 0.1 },
+    ]);
+  });
+
+  test('handles empty inputs gracefully', () => {
+    similarity.mockReturnValue(0.42);
+    const result = computeSimilarities([], [], [], true);
+    expect(result).toEqual([]);
+    expect(similarity).not.toHaveBeenCalled();
+  });
+
+  test('passes correct arguments to similarity', () => {
+    similarity.mockReturnValue(0.99);
+    computeSimilarities(
+      termEmbedding,
+      slotPermissibleVals,
+      slotPermissibleValsEmbeddings,
+      false
+    );
+    expect(similarity).toHaveBeenNthCalledWith(
+      1,
+      termEmbedding,
+      slotPermissibleValsEmbeddings[0]
+    );
+    expect(similarity).toHaveBeenNthCalledWith(
+      2,
+      termEmbedding,
+      slotPermissibleValsEmbeddings[1]
+    );
+    expect(similarity).toHaveBeenNthCalledWith(
+      3,
+      termEmbedding,
+      slotPermissibleValsEmbeddings[2]
+    );
   });
 });
 

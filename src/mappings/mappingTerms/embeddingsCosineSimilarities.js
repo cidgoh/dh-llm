@@ -1,5 +1,6 @@
 import z from 'zod';
 import { OpenAI } from 'openai';
+import similarity from 'compute-cosine-similarity';
 import Types from '../../types';
 // eslint-disable-next-line max-len
 import MappingTermsResultsSchema from '../../schemas/mappingTermsResultsSchema.zod';
@@ -33,6 +34,35 @@ const embedTerms = async (terms, client, batchSize = 100) => {
 };
 
 /**
+ * Computes cosine similarity scores between a given term embedding and a list
+ * of permissible value embeddings. Optionally sorts results in descending order
+ * of similarity.
+ * @param {number[]} termEmbedding - Embedding vector of the term to compare.
+ * @param {string[]} slotPermissibleVals - The list of permissible string values
+ *  corresponding to each embedding in `slotPermissibleValsEmbeddings`. See
+ *  {@link MappingTermsResolver#slotPermissibleVals}.
+ * @param {number[][]} slotPermissibleValsEmbeddings - A list of embedding
+ *  vectors, one per permissible value.
+ * @param {boolean} [sort] - Whether to sort results by descending similarity
+ *  score.
+ * @returns {{value: string, score: number}[]} An array of objects containing
+ *  each permissible value and its cosine similarity score to the input term
+ *  embedding.
+ */
+const computeSimilarities = (
+  termEmbedding,
+  slotPermissibleVals,
+  slotPermissibleValsEmbeddings,
+  sort = false
+) => {
+  const similarities = slotPermissibleValsEmbeddings.map((embedding, j) => ({
+    value: slotPermissibleVals[j],
+    score: similarity(termEmbedding, embedding),
+  }));
+  return sort ? similarities.sort((a, b) => b.score - a.score) : similarities;
+};
+
+/**
  * TODO
  * @param {Types.MappingTerms} mappingTerms - TODO
  * @param {string[]} slotPermissibleVals - TODO
@@ -54,6 +84,6 @@ const embeddingCosineSimilarities = (
   return MappingTermsResultsSchema.parse({});
 };
 
-export { embedTerms };
+export { embedTerms, computeSimilarities };
 
 export default embeddingCosineSimilarities;
