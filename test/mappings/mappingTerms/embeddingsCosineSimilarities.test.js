@@ -73,7 +73,7 @@ describe('computeSimilarities', () => {
     jest.clearAllMocks();
   });
 
-  test('returns unsorted similarities when sort = false', async () => {
+  test('returns expected values', () => {
     similarity
       .mockReturnValueOnce(0.1)
       .mockReturnValueOnce(0.5)
@@ -90,24 +90,6 @@ describe('computeSimilarities', () => {
       { value: 'cherry', score: 0.3 },
     ]);
     expect(similarity).toHaveBeenCalledTimes(3);
-  });
-
-  test('returns sorted similarities when sort = true', () => {
-    similarity
-      .mockReturnValueOnce(0.1)
-      .mockReturnValueOnce(0.5)
-      .mockReturnValueOnce(0.3);
-    const result = computeSimilarities(
-      termEmbedding,
-      slotPermissibleVals,
-      slotPermissibleValsEmbeddings,
-      true
-    );
-    expect(result).toEqual([
-      { value: 'banana', score: 0.5 },
-      { value: 'cherry', score: 0.3 },
-      { value: 'apple', score: 0.1 },
-    ]);
   });
 
   test('handles empty inputs gracefully', () => {

@@ -35,16 +35,13 @@ const embedTerms = async (terms, client, batchSize = 100) => {
 
 /**
  * Computes cosine similarity scores between a given term embedding and a list
- * of permissible value embeddings. Optionally sorts results in descending order
- * of similarity.
+ * of permissible value embeddings.
  * @param {number[]} termEmbedding - Embedding vector of the term to compare.
  * @param {string[]} slotPermissibleVals - The list of permissible string values
  *  corresponding to each embedding in `slotPermissibleValsEmbeddings`. See
  *  {@link MappingTermsResolver#slotPermissibleVals}.
  * @param {number[][]} slotPermissibleValsEmbeddings - A list of embedding
  *  vectors, one per permissible value.
- * @param {boolean} [sort] - Whether to sort results by descending similarity
- *  score.
  * @returns {{value: string, score: number}[]} An array of objects containing
  *  each permissible value and its cosine similarity score to the input term
  *  embedding.
@@ -52,15 +49,12 @@ const embedTerms = async (terms, client, batchSize = 100) => {
 const computeSimilarities = (
   termEmbedding,
   slotPermissibleVals,
-  slotPermissibleValsEmbeddings,
-  sort = false
-) => {
-  const similarities = slotPermissibleValsEmbeddings.map((embedding, j) => ({
+  slotPermissibleValsEmbeddings
+) =>
+  slotPermissibleValsEmbeddings.map((embedding, j) => ({
     value: slotPermissibleVals[j],
     score: similarity(termEmbedding, embedding),
   }));
-  return sort ? similarities.sort((a, b) => b.score - a.score) : similarities;
-};
 
 /**
  * TODO
