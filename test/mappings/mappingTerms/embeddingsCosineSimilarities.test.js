@@ -7,6 +7,7 @@ const { default: similarity } = await import('compute-cosine-similarity');
 const {
   computeSimilarities,
   embedTerms,
+  getTopMatches,
   default: embeddingCosineSimilarities,
 } = await import(
   '../../../src/mappings/mappingTerms/embeddingsCosineSimilarities'
@@ -122,6 +123,51 @@ describe('computeSimilarities', () => {
       termEmbedding,
       slotPermissibleValsEmbeddings[2]
     );
+  });
+});
+
+describe('getTopMatches', () => {
+  test('returns top N values sorted by descending score', () => {
+    const similarities = [
+      { value: 'a', score: 0.2 },
+      { value: 'b', score: 0.9 },
+      { value: 'c', score: 0.5 },
+    ];
+    const result = getTopMatches(similarities, 2);
+    expect(result).toEqual(['b', 'c']);
+  });
+
+  test('works when input is already sorted', () => {
+    const similarities = [
+      { value: 'b', score: 0.9 },
+      { value: 'c', score: 0.5 },
+      { value: 'a', score: 0.2 },
+    ];
+    const result = getTopMatches(similarities, 2);
+    expect(result).toEqual(['b', 'c']);
+  });
+
+  test('returns all values if topN exceeds array length', () => {
+    const similarities = [
+      { value: 'x', score: 0.1 },
+      { value: 'y', score: 0.2 },
+    ];
+    const result = getTopMatches(similarities, 5);
+    expect(result).toEqual(['y', 'x']);
+  });
+
+  test('returns empty array if input is empty', () => {
+    const result = getTopMatches([], 3);
+    expect(result).toEqual([]);
+  });
+
+  test('returns empty array if topN is 0', () => {
+    const similarities = [
+      { value: 'a', score: 0.5 },
+      { value: 'b', score: 0.9 },
+    ];
+    const result = getTopMatches(similarities, 0);
+    expect(result).toEqual([]);
   });
 });
 

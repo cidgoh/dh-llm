@@ -57,6 +57,20 @@ const computeSimilarities = (
   }));
 
 /**
+ * Returns the top N values based on their similarity scores.
+ * @param {{value: string, score: number}[]} similarities - Array of objects
+ *  containing values and their similarity scores. See
+ *  {@link computeSimilarities} return value.
+ * @param {number} topN - Number of top results to return.
+ * @returns {string[]} Array of values corresponding to the N highest scores.
+ */
+const getTopMatches = (similarities, topN) =>
+  similarities
+    .sort((a, b) => b.score - a.score)
+    .slice(0, topN)
+    .map(({ value }) => value);
+
+/**
  * TODO
  * @param {Types.MappingTerms} mappingTerms - TODO
  * @param {string[]} slotPermissibleVals - TODO
@@ -78,6 +92,6 @@ const embeddingCosineSimilarities = (
   return MappingTermsResultsSchema.parse({});
 };
 
-export { embedTerms, computeSimilarities };
+export { embedTerms, computeSimilarities, getTopMatches };
 
 export default embeddingCosineSimilarities;
