@@ -6,7 +6,6 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 }));
 
 jest.unstable_mockModule('../../../src/lib/openaiClient', () => ({
-  __esModule: true,
   default: jest.fn(),
 }));
 
