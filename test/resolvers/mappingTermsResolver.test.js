@@ -1,3 +1,4 @@
+import { jest } from '@jest/globals';
 import fc from 'fast-check';
 import {
   arbDHSchemaSchemaFixture,
@@ -5,10 +6,23 @@ import {
   arbMappingTermsFixture,
   simpleMappingTerms,
 } from '../fixtures/sharedFixtures';
-import MappingTermsResolver from '../../src/resolvers/mappingTermsResolver';
 import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
+import fuzzyMapFn from '../../src/mappings/singleInputTerm/fuzzyMapping';
 // eslint-disable-next-line max-len
+import normalizedExactMapFn from '../../src/mappings/singleInputTerm/normalizedExactMapping';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
+
+jest.unstable_mockModule('../../src/mappings/mappingTerms/mapBatch', () => ({
+  default: jest.fn(),
+}));
+
+const { default: mapBatch } = await import(
+  '../../src/mappings/mappingTerms/mapBatch'
+);
+
+const { default: MappingTermsResolver } = await import(
+  '../../src/resolvers/mappingTermsResolver'
+);
 
 const actualDHSchemaFixture = parseDHSchemaYaml(
   'test/fixtures/dh-schemas/canada-covid19.yaml'
@@ -108,5 +122,38 @@ describe('MappingTermsResolverConstructor', () => {
       ),
       { verbose: 1 }
     );
+  });
+});
+
+describe('MappingTermsResolver wrappers called correctly', () => {
+  let instance;
+  let slotPermissibleVals;
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    instance = new MappingTermsResolver(simpleMappingTerms, simpleDHSchema);
+    slotPermissibleVals = instance.slotPermissibleVals;
+  });
+
+  test('normalizedExactMap', () => {
+    instance.normalizedExactMap();
+    expect(mapBatch).toHaveBeenCalledWith(
+      expect.any(Function),
+      simpleMappingTerms
+    );
+    const output = mapBatch.mock.calls[0][0]('someInput');
+    expect(output).toEqual([
+      normalizedExactMapFn('someInput', slotPermissibleVals),
+    ]);
+  });
+
+  test('fuzzyMap', () => {
+    instance.fuzzyMap();
+    expect(mapBatch).toHaveBeenCalledWith(
+      expect.any(Function),
+      simpleMappingTerms
+    );
+    const output = mapBatch.mock.calls[0][0]('someInput');
+    expect(output).toEqual(fuzzyMapFn('someInput', slotPermissibleVals));
   });
 });
