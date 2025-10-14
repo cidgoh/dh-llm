@@ -18,9 +18,6 @@ const {
   '../../../src/mappings/mappingTerms/embeddingsCosineSimilarities'
 );
 
-const { default: createOpenAIClient } = await import(
-  '../../../src/lib/openaiClient'
-);
 const { default: similarity } = await import('compute-cosine-similarity');
 
 jest.unstable_unmockModule('compute-cosine-similarity');
@@ -193,7 +190,6 @@ describe('embeddingCosineSimilarities', () => {
     jest.clearAllMocks();
     mockClient = { embeddings: { create: jest.fn() } };
     similarity.mockImplementation((a, b) => originalSimilarity(a, b));
-    createOpenAIClient.mockReturnValue(mockClient);
     // Provide a stub implementation that returns an empty embedding.
     // Otherwise, will run into undefined error for some tests where
     // implementation not otherwise required.
@@ -214,6 +210,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      mockClient,
       2
     );
     const { results } = result.find((r) => r.category === 'canonical');
@@ -242,6 +239,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      mockClient,
       2
     );
     expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
@@ -262,6 +260,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      mockClient,
       20
     );
     const { results } = result.find((r) => r.category === 'canonical');
@@ -275,6 +274,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      mockClient,
       99
     );
     const { results } = result.find((r) => r.category === 'canonical');
@@ -286,7 +286,7 @@ describe('embeddingCosineSimilarities', () => {
       throw new Error('embedding failed');
     });
     await expect(
-      embeddingCosineSimilarities(simpleMappingTerms, ['apple'], 0)
+      embeddingCosineSimilarities(simpleMappingTerms, ['apple'], mockClient, 0)
     ).rejects.toThrow('embedding failed');
   });
 
@@ -308,6 +308,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      mockClient,
       1
     );
     const { results } = result.find((r) => r.category === 'canonical');
@@ -322,6 +323,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      mockClient,
       0
     );
     const { results } = result.find((r) => r.category === 'canonical');

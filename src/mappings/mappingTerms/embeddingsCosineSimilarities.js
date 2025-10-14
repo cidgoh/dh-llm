@@ -83,10 +83,10 @@ const getTopMatches = (similarities, topN) =>
  * @param {string[]} slotPermissibleVals - A list of valid target strings to
  *  compare the input terms against. Each term will be mapped to the closest
  *  matches in this list. See {@link MappingTermsResolver#slotPermissibleVals}.
+ * @param {OpenAI} client - Configured OpenAI client. See
+ *  {@link createOpenAIClient}.
  * @param {number} [topN] - The maximum number of top similar values to return
  *  for each term.
- * @param {string} [apiKey] - Optional key, falls back to
- *  `process.env.OPENAI_API_KEY`.
  * @returns {Types.MappingTermsResults} Mapping results validated against the
  *  schema.
  * @throws {z.ZodError} Throws if the final results do not conform to the
@@ -95,11 +95,9 @@ const getTopMatches = (similarities, topN) =>
 const embeddingCosineSimilarities = async (
   mappingTerms,
   slotPermissibleVals,
-  topN = 3,
-  apiKey = process.env.OPENAI_API_KEY
+  client,
+  topN = 3
 ) => {
-  const client = createOpenAIClient(apiKey);
-
   const normalizedSlotPermissibleVals = slotPermissibleVals.map(preprocessStr);
   const slotPermissibleValsEmbeddings = await embedTerms(
     normalizedSlotPermissibleVals,
