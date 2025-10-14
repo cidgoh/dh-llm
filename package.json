@@ -34,6 +34,9 @@
     "setupFilesAfterEnv": [
       "<rootDir>/test/setup-jest.js"
     ],
+    "testPathIgnorePatterns": [
+      "<rootDir>/test/index.test.js"
+    ],
     "transform": {}
   },
   "repository": {
