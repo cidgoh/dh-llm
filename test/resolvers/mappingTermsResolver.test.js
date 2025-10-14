@@ -15,11 +15,19 @@ import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
 jest.unstable_mockModule('../../src/mappings/mappingTerms/mapBatch', () => ({
   default: jest.fn(),
 }));
+jest.unstable_mockModule(
+  '../../src/mappings/mappingTerms/embeddingsCosineSimilarities',
+  () => ({
+    default: jest.fn(() => 'mockResult'),
+  })
+);
 
 const { default: mapBatch } = await import(
   '../../src/mappings/mappingTerms/mapBatch'
 );
-
+const { default: embeddingCosineSimilarities } = await import(
+  '../../src/mappings/mappingTerms/embeddingsCosineSimilarities'
+);
 const { default: MappingTermsResolver } = await import(
   '../../src/resolvers/mappingTermsResolver'
 );
@@ -155,5 +163,16 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     );
     const output = mapBatch.mock.calls[0][0]('someInput');
     expect(output).toEqual(fuzzyMapFn('someInput', slotPermissibleVals));
+  });
+
+  test('embeddingCosineSimilarities', () => {
+    const result = instance.embeddingCosineSimilarities(10, 'fake-api-key');
+    expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
+      simpleMappingTerms,
+      slotPermissibleVals,
+      10,
+      'fake-api-key'
+    );
+    expect(result).toBe('mockResult');
   });
 });
