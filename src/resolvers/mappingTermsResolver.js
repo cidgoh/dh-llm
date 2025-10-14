@@ -19,7 +19,11 @@ export default class MappingTermsResolver {
    * Names of mapping functions available for this resolver.
    * @type {string[]}
    */
-  static mappingFns = ['normalizedExactMap', 'fuzzyMap'];
+  static mappingFns = [
+    'normalizedExactMap',
+    'fuzzyMap',
+    'embeddingCosineSimilarities',
+  ];
 
   /**
    * Initializes a MappingTerms resolver.

@@ -61,9 +61,9 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
     Object.entries(mappingTermsMap).forEach(([slot, mappingTerms]) => {
       describe(slot, () => {
         MappingTermsResolver.mappingFns.forEach((mappingFnName) => {
-          test(mappingFnName, () => {
+          test(mappingFnName, async () => {
             const instance = new MappingTermsResolver(mappingTerms, dhSchema);
-            const output = instance[mappingFnName]();
+            const output = await instance[mappingFnName]();
 
             const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName, slot);
             if (!fs.existsSync(goldenDirPath)) {
