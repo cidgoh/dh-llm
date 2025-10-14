@@ -55,7 +55,6 @@ const buildTestTbl = () => {
   return testTbl;
 };
 
-// TODO eventually run with github secret key; need to overwrite 'fake-api-key'
 buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
   describe(dhSchemaName, () => {
     Object.entries(mappingTermsMap).forEach(([slot, mappingTerms]) => {
