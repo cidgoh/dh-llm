@@ -3,7 +3,7 @@ import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
 import Types from '../types';
 import createOpenAIClient from '../lib/openaiClient';
 // eslint-disable-next-line max-len
-import embeddingCosineSimilarities from '../mappings/mappingTerms/embeddingsCosineSimilarities';
+import embeddingCosineSimilaritiesFn from '../mappings/mappingTerms/embeddingsCosineSimilarities';
 import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping';
 import mapBatch from '../mappings/mappingTerms/mapBatch';
 // eslint-disable-next-line max-len
@@ -88,15 +88,16 @@ export default class MappingTermsResolver {
 
   /**
    * Call inherited
-   * [embeddingCosineSimilarities]{@link embeddingCosineSimilarities} using
-   * {@link embeddingCosineSimilarities}. Closure provides additional variables.
+   * [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}. Closure
+   * provides additional variables.
    * @param {number} [topN]
-   *  See {@link embeddingCosineSimilarities} `topN` parameter.
+   *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
+   *  `topN` parameter.
    * @returns {Types.MappingTermsResults}
    *  Embedding cosine similarity mapped results.
    */
   embeddingCosineSimilarities = (topN = 5) =>
-    embeddingCosineSimilarities(
+    embeddingCosineSimilaritiesFn(
       this.mappingTerms,
       this.slotPermissibleVals,
       this.client,
