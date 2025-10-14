@@ -1,4 +1,4 @@
-import { beforeEach, jest } from '@jest/globals';
+import { jest } from '@jest/globals';
 import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
 
 jest.unstable_mockModule('compute-cosine-similarity', () => ({
