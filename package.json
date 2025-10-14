@@ -31,7 +31,9 @@
         "statements": 80
       }
     },
-    "setupFilesAfterEnv": ["<rootDir>/test/setup-jest.js"],
+    "setupFilesAfterEnv": [
+      "<rootDir>/test/setup-jest.js"
+    ],
     "transform": {}
   },
   "repository": {
