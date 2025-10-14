@@ -1,5 +1,7 @@
+import { OpenAI } from 'openai';
 import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
 import Types from '../types';
+import createOpenAIClient from '../lib/openaiClient';
 // eslint-disable-next-line max-len
 import embeddingCosineSimilarities from '../mappings/mappingTerms/embeddingsCosineSimilarities';
 import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping';
@@ -24,8 +26,10 @@ export default class MappingTermsResolver {
    * @param {Types.MappingTerms} mappingTerms - MappingTerms to resolve.
    * @param {Types.DHSchema} dhSchema - DHSchema containing MappingTerms slot
    *  data to resolve against.
+   * @param {string} [apiKey] - Optional OpenAI key, falls back to
+   *  `process.env.OPENAI_API_KEY`.
    */
-  constructor(mappingTerms, dhSchema) {
+  constructor(mappingTerms, dhSchema, apiKey = process.env.OPENAI_API_KEY) {
     const parsedMappingTerms = MappingTermsSchema.parse(mappingTerms);
     const permissibleVals = parsePermissibleVals(dhSchema);
 
@@ -48,6 +52,13 @@ export default class MappingTermsResolver {
           'to enums in schema'
       );
     }
+
+    /**
+     * Configured OpenAI client.
+     * @type {OpenAI}
+     * @public
+     */
+    this.client = createOpenAIClient(apiKey);
   }
 
   /**

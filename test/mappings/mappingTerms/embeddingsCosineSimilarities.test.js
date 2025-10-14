@@ -214,8 +214,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
-      2,
-      'fake-api-key'
+      2
     );
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results[0]).toEqual({
@@ -243,8 +242,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
-      2,
-      'fake-api-key'
+      2
     );
     expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
     const { results: canonicalResults } = result.find(
@@ -264,8 +262,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
-      20,
-      'fake-api-key'
+      20
     );
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results).toEqual([]);
@@ -278,8 +275,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
-      99,
-      'fake-api-key'
+      99
     );
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results[0].output).toEqual(['apple']);
@@ -290,12 +286,7 @@ describe('embeddingCosineSimilarities', () => {
       throw new Error('embedding failed');
     });
     await expect(
-      embeddingCosineSimilarities(
-        simpleMappingTerms,
-        ['apple'],
-        0,
-        'fake-api-key'
-      )
+      embeddingCosineSimilarities(simpleMappingTerms, ['apple'], 0)
     ).rejects.toThrow('embedding failed');
   });
 
@@ -317,8 +308,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
-      1,
-      'fake-api-key'
+      1
     );
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results[0].error).toBeUndefined();
@@ -332,8 +322,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
-      0,
-      'fake-api-key'
+      0
     );
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results).toHaveLength(1);

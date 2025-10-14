@@ -55,13 +55,14 @@ const buildTestTbl = () => {
   return testTbl;
 };
 
+// TODO eventually run with github secret key; need to overwrite 'fake-api-key'
 buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
   describe(dhSchemaName, () => {
     Object.entries(mappingTermsMap).forEach(([slot, mappingTerms]) => {
       describe(slot, () => {
-        const instance = new MappingTermsResolver(mappingTerms, dhSchema);
         MappingTermsResolver.mappingFns.forEach((mappingFnName) => {
           test(mappingFnName, () => {
+            const instance = new MappingTermsResolver(mappingTerms, dhSchema);
             const output = instance[mappingFnName]();
 
             const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName, slot);

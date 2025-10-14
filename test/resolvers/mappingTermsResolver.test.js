@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals';
 import fc from 'fast-check';
+import OpenAI from 'openai';
 import {
   arbDHSchemaSchemaFixture,
   actualMappingTermsFixture,
@@ -131,6 +132,15 @@ describe('MappingTermsResolverConstructor', () => {
       { verbose: 1 }
     );
   });
+
+  test('Constructor sets client correctly', () => {
+    const instance = new MappingTermsResolver(
+      simpleMappingTerms,
+      simpleDHSchema
+    );
+    expect(instance.client).toBeInstanceOf(OpenAI);
+    expect(typeof instance.client.embeddings.create).toBe('function');
+  });
 });
 
 describe('MappingTermsResolver wrappers called correctly', () => {
@@ -166,7 +176,7 @@ describe('MappingTermsResolver wrappers called correctly', () => {
   });
 
   test('embeddingCosineSimilarities', () => {
-    const result = instance.embeddingCosineSimilarities(10, 'fake-api-key');
+    const result = instance.embeddingCosineSimilarities(10);
     expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
       simpleMappingTerms,
       slotPermissibleVals,

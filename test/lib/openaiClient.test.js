@@ -3,19 +3,12 @@ import OpenAI from 'openai';
 import createOpenAIClient from '../../src/lib/openaiClient';
 
 describe('createOpenAIClient', () => {
-  const OLD_ENV = process.env;
   let spy;
 
   beforeEach(() => {
-    process.env = { ...OLD_ENV };
     delete process.env.OPENAI_API_KEY;
     // OpenAI is a class
     spy = jest.spyOn(OpenAI.prototype, 'constructor');
-  });
-
-  afterEach(() => {
-    jest.restoreAllMocks();
-    process.env = OLD_ENV;
   });
 
   test('throws when no key provided', () => {
