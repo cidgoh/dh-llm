@@ -13,7 +13,8 @@
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint --fix .",
     "prepare": "husky",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:index": "node --experimental-vm-modules node_modules/jest/bin/jest.js test/index.test.js --coverage=false --testPathIgnorePatterns=[]"
   },
   "lint-staged": {
     "*.js": [
