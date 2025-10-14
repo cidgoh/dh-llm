@@ -5,6 +5,7 @@ import Types from '../../types';
 // eslint-disable-next-line max-len
 import MappingTermsResultsSchema from '../../schemas/mappingTermsResultsSchema.zod';
 import createOpenAIClient from '../../lib/openaiClient';
+import preprocessStr from '../../utils/preprocessing';
 
 /**
  * Generate embeddings for a list of terms using the OpenAI embeddings API.
@@ -71,25 +72,78 @@ const getTopMatches = (similarities, topN) =>
     .map(({ value }) => value);
 
 /**
- * TODO
- * @param {Types.MappingTerms} mappingTerms - TODO
- * @param {string[]} slotPermissibleVals - TODO
- * @param {number} [topN] - TODO
+ *  Maps a set of terms to their most similar values from a list of permissible
+ *  values using OpenAI embeddings and cosine similarity.
+ *  For each category in `mappingTerms`, each term is embedded and compared to
+ *  the embeddings of the `slotPermissibleVals`. The top N most similar values
+ *  are returned for each term. If no matches are found, the original term is
+ *  returned. If an error occurs while computing similarities for a term, the
+ *  error is captured in the result object for that term.
+ * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
+ * @param {string[]} slotPermissibleVals - A list of valid target strings to
+ *  compare the input terms against. Each term will be mapped to the closest
+ *  matches in this list. See {@link MappingTermsResolver#slotPermissibleVals}.
+ * @param {number} [topN] - The maximum number of top similar values to return
+ *  for each term.
  * @param {string} [apiKey] - Optional key, falls back to
  *  `process.env.OPENAI_API_KEY`.
- * @returns {Types.MappingTermsResults} TODO
- * @throws {z.ZodError} Will throw error if output no valid MappingTermsResults
+ * @returns {Types.MappingTermsResults} Mapping results validated against the
+ *  schema.
+ * @throws {z.ZodError} Throws if the final results do not conform to the
+ *  `MappingTermsResultsSchema`.
  */
-const embeddingCosineSimilarities = (
+const embeddingCosineSimilarities = async (
   mappingTerms,
   slotPermissibleVals,
-  // eslint-disable-next-line no-unused-vars
   topN = 3,
   apiKey = process.env.OPENAI_API_KEY
 ) => {
-  // eslint-disable-next-line no-unused-vars
   const client = createOpenAIClient(apiKey);
-  return MappingTermsResultsSchema.parse({});
+
+  const normalizedSlotPermissibleVals = slotPermissibleVals.map(preprocessStr);
+  const slotPermissibleValsEmbeddings = await embedTerms(
+    normalizedSlotPermissibleVals,
+    client
+  );
+
+  const results = await Promise.all(
+    Object.entries(mappingTerms.terms).map(async ([category, terms]) => {
+      const normalizedTerms = terms.map(preprocessStr);
+      const termEmbeddings = await embedTerms(normalizedTerms, client);
+
+      const categoryResults = terms.map((term, i) => {
+        // TODO similar try/catch to mapBatch. Abstract if done a third time.
+        try {
+          const similarities = computeSimilarities(
+            termEmbeddings[i],
+            slotPermissibleVals,
+            slotPermissibleValsEmbeddings
+          );
+
+          const topMatches = getTopMatches(similarities, topN);
+
+          const output = topMatches.length > 0 ? topMatches : [term];
+
+          return {
+            input: term,
+            output,
+            transformed: topMatches[0] !== term,
+          };
+        } catch (err) {
+          return {
+            input: term,
+            output: [term],
+            transformed: false,
+            error: err instanceof Error ? err.message : String(err),
+          };
+        }
+      });
+
+      return { category, results: categoryResults };
+    })
+  );
+
+  return MappingTermsResultsSchema.parse(results);
 };
 
 export { embedTerms, computeSimilarities, getTopMatches };

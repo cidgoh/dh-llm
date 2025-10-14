@@ -1,9 +1,15 @@
 import { beforeEach, jest } from '@jest/globals';
+import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
 
 jest.unstable_mockModule('compute-cosine-similarity', () => ({
   default: jest.fn(),
 }));
-const { default: similarity } = await import('compute-cosine-similarity');
+
+jest.unstable_mockModule('../../../src/lib/openaiClient', () => ({
+  __esModule: true,
+  default: jest.fn(),
+}));
+
 const {
   computeSimilarities,
   embedTerms,
@@ -11,6 +17,16 @@ const {
   default: embeddingCosineSimilarities,
 } = await import(
   '../../../src/mappings/mappingTerms/embeddingsCosineSimilarities'
+);
+
+const { default: createOpenAIClient } = await import(
+  '../../../src/lib/openaiClient'
+);
+const { default: similarity } = await import('compute-cosine-similarity');
+
+jest.unstable_unmockModule('compute-cosine-similarity');
+const { default: originalSimilarity } = await import(
+  'compute-cosine-similarity'
 );
 
 describe('embedTerms', () => {
@@ -172,7 +188,156 @@ describe('getTopMatches', () => {
 });
 
 describe('embeddingCosineSimilarities', () => {
-  test('the stub fn', () => {
-    expect(() => embeddingCosineSimilarities({}, [])).toThrow();
+  let mockClient;
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockClient = { embeddings: { create: jest.fn() } };
+    similarity.mockImplementation((a, b) => originalSimilarity(a, b));
+    createOpenAIClient.mockReturnValue(mockClient);
+    // Provide a stub implementation that returns an empty embedding.
+    // Otherwise, will run into undefined error for some tests where
+    // implementation not otherwise required.
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map(() => ({ embedding: [0] })),
+    }));
+  });
+
+  test('returns correct top matches and transformed flags', async () => {
+    const someMappingTerms = { ...simpleMappingTerms };
+    someMappingTerms.terms.canonical = ['apple', 'grapple'];
+    const slotPermissibleVals = ['apple', 'banana', 'grape'];
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({
+        embedding: [...term].map((char) => char.charCodeAt(0)).slice(0, 3),
+      })),
+    }));
+    const result = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      2,
+      'fake-api-key'
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results[0]).toEqual({
+      input: 'apple',
+      output: ['apple', 'banana'],
+      transformed: false,
+    });
+    expect(results[1]).toEqual({
+      input: 'grapple',
+      output: ['grape', 'apple'],
+      transformed: true,
+    });
+  });
+
+  test('handles multiple categories with separate term sets', async () => {
+    const someMappingTerms = { ...simpleMappingTerms };
+    someMappingTerms.terms.canonical = ['apple', 'banana'];
+    someMappingTerms.terms.synonyms = ['grape', 'melon'];
+    const slotPermissibleVals = ['apple', 'banana', 'grape', 'melon'];
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({
+        embedding: [term.length, term.length, term.length],
+      })),
+    }));
+    const result = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      2,
+      'fake-api-key'
+    );
+    expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
+    const { results: canonicalResults } = result.find(
+      (r) => r.category === 'canonical'
+    );
+    const { results: synonymsResults } = result.find(
+      (r) => r.category === 'synonyms'
+    );
+    expect(canonicalResults).toHaveLength(2);
+    expect(synonymsResults).toHaveLength(2);
+  });
+
+  test('handles empty terms', async () => {
+    const someMappingTerms = { ...simpleMappingTerms };
+    someMappingTerms.terms.canonical = [];
+    const slotPermissibleVals = ['apple', 'banana'];
+    const result = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      20,
+      'fake-api-key'
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results).toEqual([]);
+  });
+
+  test('handles empty permissible values', async () => {
+    const someMappingTerms = { ...simpleMappingTerms };
+    someMappingTerms.terms.canonical = ['apple'];
+    const slotPermissibleVals = [];
+    const result = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      99,
+      'fake-api-key'
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results[0].output).toEqual(['apple']);
+  });
+
+  test('propagates embedTerms errors', async () => {
+    mockClient.embeddings.create.mockImplementation(() => {
+      throw new Error('embedding failed');
+    });
+    await expect(
+      embeddingCosineSimilarities(
+        simpleMappingTerms,
+        ['apple'],
+        0,
+        'fake-api-key'
+      )
+    ).rejects.toThrow('embedding failed');
+  });
+
+  test('handles computeSimilarities throwing for a single term', async () => {
+    const someMappingTerms = { ...simpleMappingTerms };
+    someMappingTerms.terms.canonical = ['apple', 'banana'];
+    const slotPermissibleVals = ['apple', 'banana'];
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({
+        embedding: [term.length, term.length + 1, term.length + 2],
+      })),
+    }));
+    similarity.mockImplementation((a, b) => {
+      if (a[0] === 'banana'.length) {
+        throw new Error('fail');
+      }
+      return originalSimilarity(a, b);
+    });
+    const result = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      1,
+      'fake-api-key'
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results[0].error).toBeUndefined();
+    expect(results[1].error).toBe('fail');
+  });
+
+  test('handles topN = 0', async () => {
+    const someMappingTerms = { ...simpleMappingTerms };
+    someMappingTerms.terms.canonical = ['apple'];
+    const slotPermissibleVals = ['apple', 'banana'];
+    const result = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      0,
+      'fake-api-key'
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results).toHaveLength(1);
+    expect(results[0].output).toEqual(['apple']);
   });
 });
