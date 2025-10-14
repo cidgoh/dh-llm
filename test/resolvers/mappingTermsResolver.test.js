@@ -1,6 +1,6 @@
 import { jest } from '@jest/globals';
 import fc from 'fast-check';
-import OpenAI from 'openai';
+import { OpenAI } from 'openai';
 import {
   arbDHSchemaSchemaFixture,
   actualMappingTermsFixture,
@@ -146,11 +146,14 @@ describe('MappingTermsResolverConstructor', () => {
 describe('MappingTermsResolver wrappers called correctly', () => {
   let instance;
   let slotPermissibleVals;
+  let client;
 
   beforeEach(() => {
     jest.clearAllMocks();
+    jest.spyOn(OpenAI.prototype, 'constructor').mockReturnValue({});
     instance = new MappingTermsResolver(simpleMappingTerms, simpleDHSchema);
     slotPermissibleVals = instance.slotPermissibleVals;
+    client = instance.client;
   });
 
   test('normalizedExactMap', () => {
@@ -180,8 +183,8 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
       simpleMappingTerms,
       slotPermissibleVals,
-      10,
-      'fake-api-key'
+      client,
+      10
     );
     expect(result).toBe('mockResult');
   });

@@ -92,19 +92,14 @@ export default class MappingTermsResolver {
    * {@link embeddingCosineSimilarities}. Closure provides additional variables.
    * @param {number} [topN]
    *  See {@link embeddingCosineSimilarities} `topN` parameter.
-   * @param {string} [apiKey]
-   *  See {@link embeddingCosineSimilarities} `apiKey` parameter.
    * @returns {Types.MappingTermsResults}
    *  Embedding cosine similarity mapped results.
    */
-  embeddingCosineSimilarities = (
-    topN = 5,
-    apiKey = process.env.OPENAI_API_KEY
-  ) =>
+  embeddingCosineSimilarities = (topN = 5) =>
     embeddingCosineSimilarities(
       this.mappingTerms,
       this.slotPermissibleVals,
-      topN,
-      apiKey
+      this.client,
+      topN
     );
 }
