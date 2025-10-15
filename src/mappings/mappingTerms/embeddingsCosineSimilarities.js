@@ -176,6 +176,7 @@ function bucketizeSimilarities(similarities, tolerance, topN) {
  *  {@link createOpenAIClient}.
  * @param {number} [topN] - The maximum number of top similar values to return
  *  for each term.
+ * @param {number} tolerance - TODO
  * @returns {Types.MappingTermsResults} Mapping results validated against the
  *  schema.
  * @throws {z.ZodError} Throws if the final results do not conform to the
@@ -185,8 +186,8 @@ const embeddingCosineSimilarities = async (
   mappingTerms,
   slotPermissibleVals,
   client,
-  topN = 3
-  // TODO new parameter tolerance
+  topN = 3,
+  tolerance = 0.2
 ) => {
   const normalizedSlotPermissibleVals = slotPermissibleVals.map(preprocessStr);
   const slotPermissibleValsEmbeddings = await embedTerms(
@@ -214,7 +215,11 @@ const embeddingCosineSimilarities = async (
             // TODO remove
             // const topMatches = getTopMatches(similarities, topN);
             // TODO new branch to test
-            const topMatches = bucketizeSimilarities(similarities, 0.2, topN);
+            const topMatches = bucketizeSimilarities(
+              similarities,
+              tolerance,
+              topN
+            );
 
             const output = topMatches.length > 0 ? topMatches : [term];
 
