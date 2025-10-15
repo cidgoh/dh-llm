@@ -1,5 +1,595 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`canada-covid19 geo_loc_name-(country) embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Canada",
+        "output": [
+          "Canada",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "India",
+        "output": [
+          "India",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Germany",
+        "output": [
+          "Germany",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Brazil",
+        "output": [
+          "Brazil",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "South Africa",
+        "output": [
+          "South Africa",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "China",
+        "output": [
+          "China",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Cnada",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Inda",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Germony",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Brazill",
+        "output": [
+          "Brazil",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Sout Africa",
+        "output": [
+          "South Africa",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Chnia",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "123",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Earth",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "@@@",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "foo",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "lorem ipsum",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "planet9",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "abc123",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "<country>",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "-",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Maple country",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Land of Gandhi",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "The Reich",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Amazon nation",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Mandela's homeland",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Great Wall place",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "CA",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "IN",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "GER",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "BR",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "RSA",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "CN",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "canada",
+        "output": [
+          "Canada",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "INDIA",
+        "output": [
+          "India",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "germany",
+        "output": [
+          "Germany",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Brazil",
+        "output": [
+          "Brazil",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "south  africa",
+        "output": [
+          "South Africa",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "china",
+        "output": [
+          "China",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
 exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
 [
   {
@@ -892,6 +1482,519 @@ exports[`canada-covid19 geo_loc_name-(country) normalizedExactMap 1`] = `
 ]
 `;
 
+exports[`canada-covid19 organism embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Severe acute respiratory syndrome coronavirus 2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "RaTG13",
+        "output": [
+          "RaTG13",
+          "RmYN02",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "RmYN02",
+        "output": [
+          "RmYN02",
+          "RaTG13",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Sevear acute respiratory syndrome coronavirus 2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Sever acute respiratory syndrome coronavirus",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SARS cornovirus 2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SARS-COV2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "RmYNO2",
+        "output": [
+          "RmYN02",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "123",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "<organism>",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "influenza virus",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "computer virus",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Missing",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Missing",
+          "Not Applicable",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "RaTG13",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "RaTG13",
+          "RmYN02",
+          "Not Applicable",
+          "Missing",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "-",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "RaTG13",
+          "RmYN02",
+          "Not Applicable",
+          "Missing",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Virus responsible for COVID-19",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Coronavirus causing pandemic",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Wuhan coronavirus",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Human coronavirus 2019",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Pandemic SARS virus",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "SARS-CoV-2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SARS2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "COVID-19 virus",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "novel coronavirus",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "nCoV-2019",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "severe acute respiratory syndrome coronavirus 2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Severe Acute Respiratory Syndrome Coronavirus 2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Severe acute respiratory syndrome coronavirus-2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SARS coronavirus 2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SARS-CoV-2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
 exports[`canada-covid19 organism fuzzyMap 1`] = `
 [
   {
@@ -1570,6 +2673,574 @@ exports[`canada-covid19 organism normalizedExactMap 1`] = `
           "SpongeBob",
         ],
         "transformed": false,
+      },
+    ],
+  },
+]
+`;
+
+exports[`canada-covid19 sample-collected-by embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Alberta Precision Labs (APL)",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "BCCDC Public Health Laboratory",
+        "output": [
+          "BCCDC Public Health Laboratory",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "Dynacare",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Dynacare",
+        "output": [
+          "Dynacare",
+          "Dynacare (Brampton)",
+          "Dynacare (Manitoba)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Public Health Ontario (PHO)",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "National Microbiology Laboratory (NML)",
+        "output": [
+          "National Microbiology Laboratory (NML)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Sunnybrook Health Sciences Centre",
+        "output": [
+          "Sunnybrook Health Sciences Centre",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Albrta Precision Labs",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Dynacrae",
+        "output": [
+          "Dynacare",
+          "Dynacare (Brampton)",
+          "Dynacare (Manitoba)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Pubic Health Ontario",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "National Micobiology Lab",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Sunybroke Health Centre",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Ontario Publich Health",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "123",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "<lab>",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "hospitality services",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "healthcare.com",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "N",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "-",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Canadian public health lab",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Hospital in Toronto",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "COVID testing lab in BC",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Health agency in Ontario",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Microbiology research facility",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "APL",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "PHO",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "NML",
+        "output": [
+          "National Microbiology Laboratory (NML)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Sunnybrook",
+        "output": [
+          "St. John's Rehab at Sunnybrook Hospital",
+          "Sunnybrook Health Sciences Centre",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Dynacare Labs",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Public Health Ont.",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "alberta precision labs (apl)",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "BCCDC public health laboratory",
+        "output": [
+          "BCCDC Public Health Laboratory",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Dynacare (brampton)",
+        "output": [
+          "Dynacare (Brampton)",
+          "Dynacare",
+          "Dynacare (Manitoba)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "  Public Health Ontario",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "national microbiology laboratory",
+        "output": [
+          "National Microbiology Laboratory (NML)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "sunnybrook health sciences center",
+        "output": [
+          "Sunnybrook Health Sciences Centre",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+        ],
+        "transformed": true,
       },
     ],
   },
@@ -2394,6 +4065,585 @@ exports[`canada-covid19 sample-collected-by normalizedExactMap 1`] = `
           "N",
         ],
         "transformed": false,
+      },
+    ],
+  },
+]
+`;
+
+exports[`grdi environmental-site embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Hospital [ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Laboratory facility [ENVO:01001406]",
+        "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Abattoir [ENVO:01000925]",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Retail environment [ENVO:01001448]",
+        "output": [
+          "Retail environment [ENVO:01001448]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Broiler barn [ENVO:03501386]",
+        "output": [
+          "Broiler barn [ENVO:03501386]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Zoo [ENVO:00010625]",
+        "output": [
+          "Zoo [ENVO:00010625]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Hospitel",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Laboratary facilty",
+        "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Abatoir",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Broler barn",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Z0o",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Retale enviroment",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "123",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "<location>",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "dungeon",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "time travel portal",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Minecraft base",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+          "Aquarium [ENVO:00002196]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "-",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+          "Aquarium [ENVO:00002196]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Place where animals are killed",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Building used for scientific experiments",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Healthcare facility",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Store selling meat",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Place with live animals for public viewing",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Scientific testing location",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "slaughterhouse",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "wet market",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "livestock barn",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "research lab",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "city hospital",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "grocery store",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "hospital [envo:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Hospital[ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": " laboratory facility [ENVO:01001406]",
+        "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "abattoir",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Zoo[ ENVO:00010625]",
+        "output": [
+          "Zoo [ENVO:00010625]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Air intake [ENVO:03501380]",
+          "Alluvial fan [ENVO:00000314]",
+        ],
+        "transformed": true,
       },
     ],
   },
@@ -3238,6 +5488,596 @@ exports[`grdi environmental-site normalizedExactMap 1`] = `
 ]
 `;
 
+exports[`grdi presampling-activity embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Addition of substances to food/water [GENEPIO:0100536]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Certified animal husbandry practices [GENEPIO:0100538]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Cleaning/disinfection [GENEPIO:0100541]",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Vaccination [NCIT:C15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Wastewater microbial treatment [GENEPIO:0100883]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Additon of substances to food/water",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Antimicrbial pre-treatment",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "certfied organic farming",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Cleanin/disenfection",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Vacinaton",
+        "output": [
+          "Vaccination [NCIT:C15346]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "microbial pretretment",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "123",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "<activity>",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "eating lunch",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "DNA sequencer",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SpongeBob mode",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "-",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Activity before sample was taken",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Intentional food modification",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Lab-induced bacterial exposure",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Animal was vaccinated",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Changes before sampling",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Farm intervention step",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "animal care protocol",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "water chlorination",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "food additive trial",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "farm antibiotic treatment",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "immunization",
+        "output": [
+          "Vaccination [NCIT:C15346]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "wastewater filtering step",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "addition of substances to food/water",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": " Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "certified animal husbandry practices",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Cleaning / disinfection",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "vaccination [ncit:c15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "wastewater microbial treatment",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
 exports[`grdi presampling-activity fuzzyMap 1`] = `
 [
   {
@@ -4070,6 +6910,695 @@ exports[`grdi presampling-activity normalizedExactMap 1`] = `
           "SpongeBob mode",
         ],
         "transformed": false,
+      },
+    ],
+  },
+]
+`;
+
+exports[`grdi purpose-of-sampling embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Cluster/Outbreak investigation [GENEPIO:0100001]",
+        "output": [
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Diagnostic testing [GENEPIO:0100002]",
+        "output": [
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Environmental testing [GENEPIO:0100548]",
+        "output": [
+          "Environmental testing [GENEPIO:0100548]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Research [GENEPIO:0100003]",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Clinical trial [GENEPIO:0100549]",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Field experiment [GENEPIO:0100550]",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Survey study [GENEPIO:0100582]",
+        "output": [
+          "Survey study [GENEPIO:0100582]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Surveillance [GENEPIO:0100004]",
+        "output": [
+          "Surveillance [GENEPIO:0100004]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Cluser/outbreak investgation",
+        "output": [
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Dianostic testng",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "environmnetal tesing",
+        "output": [
+          "Environmental testing [GENEPIO:0100548]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Reserch",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Clinical trail",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Filed experiment",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "survay study",
+        "output": [
+          "Survey study [GENEPIO:0100582]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "survelance",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "tree",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "9999",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "???",
+        "output": [
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Research [GENEPIO:0100003]",
+          "Clinical trial [GENEPIO:0100549]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "sampled for fun",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "why not",
+        "output": [
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Research [GENEPIO:0100003]",
+          "Clinical trial [GENEPIO:0100549]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "testing mic",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "abcd123",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "covid LOL",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "none of ur business",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "",
+        "output": [
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Research [GENEPIO:0100003]",
+          "Clinical trial [GENEPIO:0100549]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "–",
+        "output": [
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Research [GENEPIO:0100003]",
+          "Clinical trial [GENEPIO:0100549]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Testing for disease",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Environmental sampling",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Scientific analysis",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Epidemiological study",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Public health monitoring",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Medical research purpose",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Trial recruitment",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "outbreak response",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "diagnosis",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "env monitoring",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "scientific study",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "RCT",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "pilot experiment",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "sample survey",
+        "output": [
+          "Survey study [GENEPIO:0100582]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "monitoring program",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "cluster/outbreak investigation",
+        "output": [
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "diagnostic Testing",
+        "output": [
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "environmental-testing",
+        "output": [
+          "Environmental testing [GENEPIO:0100548]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "RESEARCH",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "clinical trial [genepio:0100549]",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Field  experiment",
+        "output": [
+          "Field experiment [GENEPIO:0100550]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "survey study",
+        "output": [
+          "Survey study [GENEPIO:0100582]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "surveillance [GENEPIO:0100004]",
+        "output": [
+          "Surveillance [GENEPIO:0100004]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+        ],
+        "transformed": true,
       },
     ],
   },
@@ -5028,6 +8557,1069 @@ exports[`grdi purpose-of-sampling normalizedExactMap 1`] = `
           "XXX",
         ],
         "transformed": false,
+      },
+    ],
+  },
+]
+`;
+
+exports[`pha4ge anatomical-part embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Anus [UBERON:0001245]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Buccal mucosa [UBERON:0006956]",
+        "output": [
+          "Buccal mucosa [UBERON:0006956]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Duodenum [UBERON:0002114]",
+        "output": [
+          "Duodenum [UBERON:0002114]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Eye [UBERON:0000970]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Intestine [UBERON:0000160]",
+        "output": [
+          "Intestine [UBERON:0000160]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Lower respiratory tract [UBERON:0001558]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Bronchus [UBERON:0002185]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Lung [UBERON:0002048]",
+        "output": [
+          "Lung [UBERON:0002048]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Bronchiole [UBERON:0002186]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Alveolar sac [UBERON:0002169]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Pleural sac [UBERON:0009778]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Pleural cavity [UBERON:0002402]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Trachea [UBERON:0003126]",
+        "output": [
+          "Trachea [UBERON:0003126]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Rectum [UBERON:0001052]",
+        "output": [
+          "Rectum [UBERON:0001052]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Skin [UBERON:0001003]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Stomach [UBERON:0000945]",
+        "output": [
+          "Stomach [UBERON:0000945]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Upper respiratory tract [UBERON:0001557]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Anterior Nares [UBERON:2001427]",
+        "output": [
+          "Anterior Nares [UBERON:2001427]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Esophagus [UBERON:0001043]",
+        "output": [
+          "Esophagus [UBERON:0001043]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Ethmoid sinus [UBERON:0002453]",
+        "output": [
+          "Ethmoid sinus [UBERON:0002453]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Nasal Cavity [UBERON:0001707]",
+        "output": [
+          "Nasal Cavity [UBERON:0001707]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Middle Nasal Turbinate [UBERON:0005921]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Inferior Nasal Turbinate [UBERON:0005922]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Nasopharynx (NP) [UBERON:0001728]",
+        "output": [
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Oropharynx (OP) [UBERON:0001729]",
+        "output": [
+          "Oropharynx (OP) [UBERON:0001729]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Anuz",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Bucal mucsoa",
+        "output": [
+          "Buccal mucosa [UBERON:0006956]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Duodnem",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Eie",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "intestene",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Lower respirtory tract",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Brochus",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Lunggs",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Bronchiol",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Alveolar sack",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Pleaural cavity",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Tracheeah",
+        "output": [
+          "Trachea [UBERON:0003126]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Rectm",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Skinn",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Stomak",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Nasel cavity",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Nasofarynx",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Oropharinks",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "car",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "987654",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "what is this",
+        "output": [
+          "Anus [UBERON:0001245]",
+          "Buccal mucosa [UBERON:0006956]",
+          "Duodenum [UBERON:0002114]",
+          "Eye [UBERON:0000970]",
+          "Intestine [UBERON:0000160]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "banana peel",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "leftover",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "abcdefg",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "??!!",
+        "output": [
+          "Anus [UBERON:0001245]",
+          "Buccal mucosa [UBERON:0006956]",
+          "Duodenum [UBERON:0002114]",
+          "Eye [UBERON:0000970]",
+          "Intestine [UBERON:0000160]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "asap",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "freezer",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "",
+        "output": [
+          "Anus [UBERON:0001245]",
+          "Buccal mucosa [UBERON:0006956]",
+          "Duodenum [UBERON:0002114]",
+          "Eye [UBERON:0000970]",
+          "Intestine [UBERON:0000160]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "–",
+        "output": [
+          "Anus [UBERON:0001245]",
+          "Buccal mucosa [UBERON:0006956]",
+          "Duodenum [UBERON:0002114]",
+          "Eye [UBERON:0000970]",
+          "Intestine [UBERON:0000160]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "digestive tract",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "respiratory tract",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "throat",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "airway",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "bowel",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "facial cavity",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "body surface",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "mouth",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "abdominal region",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "mouth lining",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "gut",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "LRT",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "URT",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "nose",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "nostrils",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "bronchial tubes",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "lungs",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "rear throat",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "intestinal tract",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "mucosal membrane",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "anus",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Buccal Mucosa",
+        "output": [
+          "Buccal mucosa [UBERON:0006956]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "DUODENUM",
+        "output": [
+          "Duodenum [UBERON:0002114]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "eye [uberon:0000970]",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "lower respiratory tract",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "pleural-sac",
+        "output": [
+          "Alveolar sac [UBERON:0002169]",
+          "Pleural cavity [UBERON:0002402]",
+          "Pleural sac [UBERON:0009778]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "nasal cavity",
+        "output": [
+          "Nasal Cavity [UBERON:0001707]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "nasopharynx (np)",
+        "output": [
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "oropharynx (OP)",
+        "output": [
+          "Oropharynx (OP) [UBERON:0001729]",
+          "Alveolar sac [UBERON:0002169]",
+          "Anterior Nares [UBERON:2001427]",
+          "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
+        ],
+        "transformed": true,
       },
     ],
   },
@@ -6576,6 +11168,519 @@ exports[`pha4ge anatomical-part normalizedExactMap 1`] = `
 ]
 `;
 
+exports[`pha4ge prior-sarscov2-antiviral-treatment embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Prior infection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "No prior infection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Prior infecton",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "No prior infectoin",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "No prior infectoin reported",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Previous covid infection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Prev. infection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Prioor infection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "banana",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown status",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "42",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "maybe",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "???",
+        "output": [
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "--",
+        "output": [
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "none of your business",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "x",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "prior flu",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Tested positive previously",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "History of COVID-19",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Evidence of past infection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "COVID antibodies present",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Confirmed previous case",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "Previously infected",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Recovered from COVID",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Had COVID before",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Past SARS-CoV-2 infection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Tested positive before",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "COVID survivor",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "History of SARS-CoV-2",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "COVID-positive in past",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "prior infection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "NoPriorInfection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "no prior Infection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "prior-infection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "No_prior_infection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "PRIOR INFECTION",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "noPriorInfection",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
 exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
 [
   {
@@ -7267,6 +12372,530 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment normalizedExactMap 1`] = `
           "prior flu",
         ],
         "transformed": false,
+      },
+    ],
+  },
+]
+`;
+
+exports[`pha4ge signs-and-symptoms embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Cough [HP:0012735]",
+        "output": [
+          "Cough [HP:0012735]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Fever [HP:0001945]",
+        "output": [
+          "Fever [HP:0001945]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Fatigue (tiredness) [HP:0012378]",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Loss of speech [HP:0002371]",
+        "output": [
+          "Loss of speech [HP:0002371]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Nausea [HP:0002018]",
+        "output": [
+          "Nausea [HP:0002018]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Couhg",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Feever",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Fatige",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Disnpnea",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Loss of speach",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Nasea",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Banana",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "123",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "<symptom>",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Apple",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "xyz",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "none",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "???",
+        "output": [
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Ageusia (complete loss of taste) [HP:0041051]",
+          "Parageusia (distorted sense of taste) [HP:0031249]",
+          "Hypogeusia (reduced sense of taste) [HP:0000224]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Respiratory symptom",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "General malaise",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Difficulty breathing",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Speech disorder",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Gastrointestinal symptom",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Viral symptom",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "Dry cough",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "High temperature",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Tiredness",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Shortness of breath",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Speech impairment",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Queasiness",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "cough [hp:0012735]",
+        "output": [
+          "Cough [HP:0012735]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "FEVER",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "fatigue (Tiredness)",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "dyspnea - breathing difficulty",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Loss of Speech",
+        "output": [
+          "Loss of speech [HP:0002371]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "nausea",
+        "output": [
+          "Nausea [HP:0002018]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+        ],
+        "transformed": true,
       },
     ],
   },

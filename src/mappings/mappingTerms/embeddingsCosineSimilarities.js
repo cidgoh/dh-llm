@@ -112,12 +112,53 @@ const computeSimilarities = (
  *  {@link computeSimilarities} return value.
  * @param {number} topN - Number of top results to return.
  * @returns {string[]} Array of values corresponding to the N highest scores.
+ * // TODO possibly remove
  */
 const getTopMatches = (similarities, topN) =>
   similarities
-    .sort((a, b) => b.score - a.score)
+    .sort((a, b) => b.score - a.score || a.value.localeCompare(b.value))
     .slice(0, topN)
     .map(({ value }) => value);
+
+/**
+ * TODO write tests for fn (maybe use getTopMatches tests as base?)
+ * @param {{value: string, score: number}[]} similarities - Array of objects
+ *  containing values and their similarity scores. See
+ *  {@link computeSimilarities} return value.
+ * @param {number} tolerance - TODO
+ * @param {number} topN - Number of top results to return.
+ * @returns {string[]} TODO
+ */
+function bucketizeSimilarities(similarities, tolerance, topN) {
+  // Sort descending by score first
+  const sorted = [...similarities].sort((a, b) => b.score - a.score);
+
+  let prevScore = null;
+
+  const buckets = sorted.reduce((acc, item) => {
+    if (prevScore === null || Math.abs(prevScore - item.score) <= tolerance) {
+      // add to current bucket
+      const lastIdx = acc.length - 1;
+      if (lastIdx >= 0) {
+        acc[lastIdx] = [...acc[lastIdx], item];
+      } else {
+        acc.push([item]);
+      }
+    } else {
+      // start new bucket
+      acc.push([item]);
+    }
+    prevScore = item.score;
+    return acc;
+  }, []);
+
+  // Deterministic sort within each bucket and flatten
+  return buckets
+    .map((bucket) => [...bucket].sort((a, b) => a.value.localeCompare(b.value)))
+    .flat()
+    .slice(0, topN)
+    .map(({ value }) => value);
+}
 
 /**
  *  Maps a set of terms to their most similar values from a list of permissible
@@ -145,6 +186,7 @@ const embeddingCosineSimilarities = async (
   slotPermissibleVals,
   client,
   topN = 3
+  // TODO new parameter tolerance
 ) => {
   const normalizedSlotPermissibleVals = slotPermissibleVals.map(preprocessStr);
   const slotPermissibleValsEmbeddings = await embedTerms(
@@ -153,40 +195,46 @@ const embeddingCosineSimilarities = async (
   );
 
   const results = await Promise.all(
-    Object.entries(mappingTerms.terms).map(async ([category, terms]) => {
-      const normalizedTerms = terms.map(preprocessStr);
-      const termEmbeddings = await embedTerms(normalizedTerms, client);
+    Object.keys(mappingTerms.terms)
+      .sort()
+      .map(async (category) => {
+        const terms = mappingTerms.terms[category];
+        const normalizedTerms = terms.map(preprocessStr);
+        const termEmbeddings = await embedTerms(normalizedTerms, client);
 
-      const categoryResults = terms.map((term, i) => {
-        // TODO similar try/catch to mapBatch. Abstract if done a third time.
-        try {
-          const similarities = computeSimilarities(
-            termEmbeddings[i],
-            slotPermissibleVals,
-            slotPermissibleValsEmbeddings
-          );
+        const categoryResults = terms.map((term, i) => {
+          // TODO similar try/catch to mapBatch. Abstract if done a third time.
+          try {
+            const similarities = computeSimilarities(
+              termEmbeddings[i],
+              slotPermissibleVals,
+              slotPermissibleValsEmbeddings
+            );
 
-          const topMatches = getTopMatches(similarities, topN);
+            // TODO remove
+            // const topMatches = getTopMatches(similarities, topN);
+            // TODO new branch to test
+            const topMatches = bucketizeSimilarities(similarities, 0.2, topN);
 
-          const output = topMatches.length > 0 ? topMatches : [term];
+            const output = topMatches.length > 0 ? topMatches : [term];
 
-          return {
-            input: term,
-            output,
-            transformed: topMatches[0] !== term,
-          };
-        } catch (err) {
-          return {
-            input: term,
-            output: [term],
-            transformed: false,
-            error: err instanceof Error ? err.message : String(err),
-          };
-        }
-      });
+            return {
+              input: term,
+              output,
+              transformed: topMatches[0] !== term,
+            };
+          } catch (err) {
+            return {
+              input: term,
+              output: [term],
+              transformed: false,
+              error: err instanceof Error ? err.message : String(err),
+            };
+          }
+        });
 
-      return { category, results: categoryResults };
-    })
+        return { category, results: categoryResults };
+      })
   );
 
   return MappingTermsResultsSchema.parse(results);

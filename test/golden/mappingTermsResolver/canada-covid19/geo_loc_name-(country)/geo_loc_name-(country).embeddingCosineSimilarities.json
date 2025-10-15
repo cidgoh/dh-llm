@@ -1,0 +1,587 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Canada",
+        "output": [
+          "Canada",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "India",
+        "output": [
+          "India",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Germany",
+        "output": [
+          "Germany",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Brazil",
+        "output": [
+          "Brazil",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "South Africa",
+        "output": [
+          "South Africa",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "China",
+        "output": [
+          "China",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Cnada",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Inda",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Germony",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Brazill",
+        "output": [
+          "Brazil",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Sout Africa",
+        "output": [
+          "South Africa",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Chnia",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "123",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Earth",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "@@@",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "foo",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "lorem ipsum",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "planet9",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "abc123",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "<country>",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "null",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "-",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Maple country",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Land of Gandhi",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "The Reich",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Amazon nation",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Mandela's homeland",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Great Wall place",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "CA",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "IN",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "GER",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "BR",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "RSA",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "CN",
+        "output": [
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa",
+          "Andorra"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "canada",
+        "output": [
+          "Canada",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "INDIA",
+        "output": [
+          "India",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "germany",
+        "output": [
+          "Germany",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Brazil",
+        "output": [
+          "Brazil",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "south  africa",
+        "output": [
+          "South Africa",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "china",
+        "output": [
+          "China",
+          "Afghanistan",
+          "Albania",
+          "Algeria",
+          "American Samoa"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

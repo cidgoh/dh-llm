@@ -60,21 +60,29 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
     Object.entries(mappingTermsMap).forEach(([slot, mappingTerms]) => {
       describe(slot, () => {
         MappingTermsResolver.mappingFns.forEach((mappingFnName) => {
-          test(mappingFnName, async () => {
-            const instance = new MappingTermsResolver(mappingTerms, dhSchema);
-            const output = await instance[mappingFnName]();
+          let timeout = 5000;
+          if (mappingFnName === 'embeddingCosineSimilarities') {
+            timeout = 60000;
+          }
+          test(
+            mappingFnName,
+            async () => {
+              const instance = new MappingTermsResolver(mappingTerms, dhSchema);
+              const output = await instance[mappingFnName]();
 
-            const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName, slot);
-            if (!fs.existsSync(goldenDirPath)) {
-              fs.mkdirSync(goldenDirPath, { recursive: true });
-            }
-            fs.writeFileSync(
-              path.join(goldenDirPath, `${slot}.${mappingFnName}.json`),
-              JSON.stringify(output, null, 2)
-            );
+              const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName, slot);
+              if (!fs.existsSync(goldenDirPath)) {
+                fs.mkdirSync(goldenDirPath, { recursive: true });
+              }
+              fs.writeFileSync(
+                path.join(goldenDirPath, `${slot}.${mappingFnName}.json`),
+                JSON.stringify(output, null, 2)
+              );
 
-            expect(output).toMatchSnapshot();
-          });
+              expect(output).toMatchSnapshot();
+            },
+            timeout
+          );
         });
       });
     });

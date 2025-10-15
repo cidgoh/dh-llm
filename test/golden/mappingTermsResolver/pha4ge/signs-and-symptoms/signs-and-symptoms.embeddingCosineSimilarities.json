@@ -1,0 +1,521 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Cough [HP:0012735]",
+        "output": [
+          "Cough [HP:0012735]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Fever [HP:0001945]",
+        "output": [
+          "Fever [HP:0001945]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Fatigue (tiredness) [HP:0012378]",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Loss of speech [HP:0002371]",
+        "output": [
+          "Loss of speech [HP:0002371]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Nausea [HP:0002018]",
+        "output": [
+          "Nausea [HP:0002018]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Couhg",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Feever",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Fatige",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Disnpnea",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Loss of speach",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Nasea",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Banana",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "123",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "<symptom>",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Apple",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "xyz",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "none",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "???",
+        "output": [
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Ageusia (complete loss of taste) [HP:0041051]",
+          "Parageusia (distorted sense of taste) [HP:0031249]",
+          "Hypogeusia (reduced sense of taste) [HP:0000224]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Respiratory symptom",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "General malaise",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Difficulty breathing",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Speech disorder",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Gastrointestinal symptom",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Viral symptom",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "Dry cough",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "High temperature",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Tiredness",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Shortness of breath",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Speech impairment",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Queasiness",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "cough [hp:0012735]",
+        "output": [
+          "Cough [HP:0012735]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "FEVER",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "fatigue (Tiredness)",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "dyspnea - breathing difficulty",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Loss of Speech",
+        "output": [
+          "Loss of speech [HP:0002371]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "nausea",
+        "output": [
+          "Nausea [HP:0002018]",
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]
