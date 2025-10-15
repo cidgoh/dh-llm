@@ -8,19 +8,59 @@ import createOpenAIClient from '../../lib/openaiClient';
 import preprocessStr from '../../utils/preprocessing';
 
 /**
- * Generate embeddings for a list of terms using the OpenAI embeddings API.
- * @param {string[]} terms - The terms or text strings to embed.
+ * Generates vector embeddings for terms using the OpenAI embeddings API.
+ *
+ * This function safely handles empty or whitespace-only terms by skipping them
+ * during API calls and inserting zero-vector placeholders in their original
+ * positions so that the returned array of embeddings always aligns with the
+ * input `terms` array.
+ *
+ * Embeddings are processed in batches to optimize API throughput. The
+ * embedding dimensionality is inferred from the first successful API response,
+ * with a default fallback (1536 dimensions for `text-embedding-3-small`).
+ * @async
+ * @param {string[]} terms - Array of text strings to embed. Empty strings are
+ * skipped, but preserved in output alignment with zero-vector placeholders.
  * @param {OpenAI} client - A configured OpenAI client instance.
- * @param {number} [batchSize] - The number of terms to embed in each batch.
+ * @param {number} [batchSize] - Number of terms to send in each batch request.
  * @returns {Promise<number[][]>}
- * A promise that resolves to a 2D array of embeddings.
+ *  A promise that resolves to a 2D array of embeddings, where each element
+ *  corresponds positionally to an input term. Empty or invalid terms are
+ *  represented by zero vectors of the appropriate length.
  */
 const embedTerms = async (terms, client, batchSize = 100) => {
-  const allEmbeddings = [];
+  const allEmbeddings = new Array(terms.length).fill(null);
+  // OpenAI text-embedding-3-large
+  const defaultEmbeddingLength = 1536;
+
+  const nonEmptyTermStrIndices = terms
+    .map((t, i) => (t && t.trim().length > 0 ? i : null))
+    .filter((i) => i !== null);
+
+  if (nonEmptyTermStrIndices.length < terms.length) {
+    // eslint-disable-next-line no-console
+    console.warn(
+      '[embedTerms] Skipped ' +
+        `${terms.length - nonEmptyTermStrIndices.length} empty terms.`
+    );
+  }
+
+  if (nonEmptyTermStrIndices.length === 0) {
+    return allEmbeddings.map(() => Array(defaultEmbeddingLength).fill(0));
+  }
+
+  const nonEmptyStrTerms = nonEmptyTermStrIndices.map((i) => terms[i]);
 
   /* eslint-disable no-await-in-loop */
-  for (let i = 0; i < terms.length; i += batchSize) {
-    const batch = terms.slice(i, i + batchSize);
+  for (let i = 0; i < nonEmptyStrTerms.length; i += batchSize) {
+    const batch = nonEmptyStrTerms.slice(i, i + batchSize);
+
+    // eslint-disable-next-line no-console
+    console.log(
+      `[embedTerms] Embedding batch ${i / batchSize + 1} of ` +
+        `${Math.ceil(nonEmptyStrTerms.length / batchSize)} ` +
+        `(size ${batch.length})`
+    );
 
     const response = await client.embeddings.create({
       model: 'text-embedding-3-small',
@@ -28,10 +68,18 @@ const embedTerms = async (terms, client, batchSize = 100) => {
     });
 
     const embeddings = response.data.map((d) => d.embedding);
-    allEmbeddings.push(...embeddings);
+
+    // Place embedding in correct location
+    for (let j = 0; j < embeddings.length; j += 1) {
+      const originalIndex = nonEmptyTermStrIndices[i + j];
+      allEmbeddings[originalIndex] = embeddings[j];
+    }
   }
 
-  return allEmbeddings;
+  // May be different from default; use first created embedding len if possible
+  const embeddingLen =
+    allEmbeddings.find((e) => e !== null)?.length || defaultEmbeddingLength;
+  return allEmbeddings.map((e) => e ?? Array(embeddingLen).fill(0));
 };
 
 /**
