@@ -282,7 +282,8 @@ describe('embeddingCosineSimilarities', () => {
       someMappingTerms,
       slotPermissibleVals,
       mockClient,
-      2
+      2,
+      0
     );
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results[0]).toEqual({
