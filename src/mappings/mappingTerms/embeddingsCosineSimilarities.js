@@ -121,13 +121,20 @@ const getTopMatches = (similarities, topN) =>
     .map(({ value }) => value);
 
 /**
- * TODO write tests for fn (maybe use getTopMatches tests as base?)
+ * Groups similarity scores into buckets based on a given tolerance and returns
+ * the top N values in descending order of similarity. Items within the same
+ * bucket are sorted lexicographically by their value.
+ *
+ * This function is useful when you want to treat values with very similar
+ * scores as equivalent and ensure deterministic ordering within those groups.
  * @param {{value: string, score: number}[]} similarities - Array of objects
- *  containing values and their similarity scores. See
- *  {@link computeSimilarities} return value.
- * @param {number} tolerance - TODO
- * @param {number} topN - Number of top results to return.
- * @returns {string[]} TODO
+ *  containing values and their similarity scores. Typically the output of
+ *  {@link computeSimilarities}.
+ * @param {number} tolerance - Maximum allowed difference between scores for
+ *  values to be considered in the same bucket.
+ * @param {number} topN - Maximum number of top results to return.
+ * @returns {string[]} Array of values corresponding to the top N results,
+ *  bucketed by tolerance and sorted lexicographically within buckets.
  */
 function bucketizeSimilarities(similarities, tolerance, topN) {
   // Sort descending by score first
@@ -159,20 +166,27 @@ function bucketizeSimilarities(similarities, tolerance, topN) {
 /**
  *  Maps a set of terms to their most similar values from a list of permissible
  *  values using OpenAI embeddings and cosine similarity.
+ *
  *  For each category in `mappingTerms`, each term is embedded and compared to
  *  the embeddings of the `slotPermissibleVals`. The top N most similar values
- *  are returned for each term. If no matches are found, the original term is
- *  returned. If an error occurs while computing similarities for a term, the
- *  error is captured in the result object for that term.
+ *  are returned for each term, with values grouped by similarity using the
+ *  `tolerance` parameter. Items within the same similarity bucket are sorted
+ *  lexicographically.
+ *
+ *  If no matches are found for a term, the original term is returned.
+ *
+ *  If an error occurs while computing similarities for a term, the error is
+ *  captured in the result object for that term.
  * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
  * @param {string[]} slotPermissibleVals - A list of valid target strings to
  *  compare the input terms against. Each term will be mapped to the closest
  *  matches in this list. See {@link MappingTermsResolver#slotPermissibleVals}.
  * @param {OpenAI} client - Configured OpenAI client. See
  *  {@link createOpenAIClient}.
- * @param {number} [topN] - The maximum number of top similar values to return
+ * @param {number} [topN] - Maximum number of top similar values to return
  *  for each term.
- * @param {number} tolerance - TODO
+ * @param {number} tolerance - Maximum allowed difference between scores
+ *  for values to be considered in the same similarity bucket.
  * @returns {Types.MappingTermsResults} Mapping results validated against the
  *  schema.
  * @throws {z.ZodError} Throws if the final results do not conform to the
