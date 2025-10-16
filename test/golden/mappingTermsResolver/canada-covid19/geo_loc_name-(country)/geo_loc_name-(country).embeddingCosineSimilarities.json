@@ -147,11 +147,11 @@
       {
         "input": "Dog",
         "output": [
+          "Oman",
           "Afghanistan",
           "Albania",
           "Algeria",
-          "American Samoa",
-          "Andorra"
+          "American Samoa"
         ],
         "transformed": true
       },
@@ -307,10 +307,10 @@
         "input": "Restricted Access",
         "output": [
           "Restricted Access",
+          "Not Provided",
           "Afghanistan",
           "Albania",
-          "Algeria",
-          "American Samoa"
+          "Algeria"
         ],
         "transformed": false
       },

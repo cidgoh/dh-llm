@@ -66,10 +66,10 @@
         "input": "SARS cornovirus 2",
         "output": [
           "Severe acute respiratory syndrome coronavirus 2",
+          "RmYN02",
           "Missing",
           "Not Applicable",
-          "Not Collected",
-          "Not Provided"
+          "Not Collected"
         ],
         "transformed": true
       },
@@ -158,11 +158,11 @@
       {
         "input": "influenza virus",
         "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
           "Missing",
           "Not Applicable",
           "Not Collected",
-          "Not Provided",
-          "RaTG13"
+          "Not Provided"
         ],
         "transformed": true
       },
@@ -180,11 +180,11 @@
       {
         "input": "XYZ123",
         "output": [
+          "RaTG13",
+          "RmYN02",
           "Missing",
           "Not Applicable",
-          "Not Collected",
-          "Not Provided",
-          "RaTG13"
+          "Not Collected"
         ],
         "transformed": true
       },
@@ -405,10 +405,10 @@
         "input": "SARS2",
         "output": [
           "Severe acute respiratory syndrome coronavirus 2",
+          "RmYN02",
           "Missing",
           "Not Applicable",
-          "Not Collected",
-          "Not Provided"
+          "Not Collected"
         ],
         "transformed": true
       },
@@ -487,10 +487,10 @@
         "input": "SARS coronavirus 2",
         "output": [
           "Severe acute respiratory syndrome coronavirus 2",
+          "RmYN02",
           "Missing",
           "Not Applicable",
-          "Not Collected",
-          "Not Provided"
+          "Not Collected"
         ],
         "transformed": true
       },

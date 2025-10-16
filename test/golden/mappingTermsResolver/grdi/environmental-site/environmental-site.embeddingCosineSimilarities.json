@@ -120,22 +120,22 @@
       {
         "input": "Z0o",
         "output": [
+          "Zoo [ENVO:00010625]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
           "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Alluvial fan [ENVO:00000314]"
         ],
         "transformed": true
       },
       {
         "input": "Retale enviroment",
         "output": [
+          "Retail environment [ENVO:01001448]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
           "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Alluvial fan [ENVO:00000314]"
         ],
         "transformed": true
       }
@@ -273,11 +273,11 @@
       {
         "input": "Missing",
         "output": [
+          "Missing [GENEPIO:0001618]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
           "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Alluvial fan [ENVO:00000314]"
         ],
         "transformed": true
       },
@@ -481,11 +481,11 @@
       {
         "input": "research lab",
         "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Research farm [ENVO:03501417]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Air intake [ENVO:03501380]"
         ],
         "transformed": true
       },
@@ -503,11 +503,11 @@
       {
         "input": "grocery store",
         "output": [
+          "Supermarket [ENVO:01000984]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
           "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Alluvial fan [ENVO:00000314]"
         ],
         "transformed": true
       }

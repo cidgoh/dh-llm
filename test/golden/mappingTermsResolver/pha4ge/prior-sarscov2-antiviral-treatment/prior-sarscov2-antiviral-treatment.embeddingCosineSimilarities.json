@@ -5,22 +5,22 @@
       {
         "input": "Prior infection",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
       {
         "input": "No prior infection",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       }
@@ -32,22 +32,22 @@
       {
         "input": "Prior infecton",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
       {
         "input": "No prior infectoin",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
@@ -65,33 +65,33 @@
       {
         "input": "Previous covid infection",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
       {
         "input": "Prev. infection",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
       {
         "input": "Prioor infection",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       }
@@ -202,11 +202,11 @@
       {
         "input": "prior flu",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       }
@@ -300,11 +300,11 @@
       {
         "input": "Evidence of past infection",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
@@ -338,11 +338,11 @@
       {
         "input": "Previously infected",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
@@ -431,77 +431,77 @@
       {
         "input": "prior infection",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
       {
         "input": "NoPriorInfection",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
       {
         "input": "no prior Infection",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
       {
         "input": "prior-infection",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
       {
         "input": "No_prior_infection",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
       {
         "input": "PRIOR INFECTION",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
       {
         "input": "noPriorInfection",
         "output": [
-          "Missing [GENEPIO:0001618]",
           "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Missing [GENEPIO:0001618]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       }
