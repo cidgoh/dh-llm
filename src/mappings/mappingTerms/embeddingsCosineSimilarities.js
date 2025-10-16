@@ -241,6 +241,12 @@ const embeddingCosineSimilarities = async (
   return MappingTermsResultsSchema.parse(results);
 };
 
-export { embedTerms, computeSimilarities, getTopMatches };
+export {
+  embedTerms,
+  computeSimilarities,
+  bucketizeSimilarities,
+  // TODO remove
+  getTopMatches,
+};
 
 export default embeddingCosineSimilarities;

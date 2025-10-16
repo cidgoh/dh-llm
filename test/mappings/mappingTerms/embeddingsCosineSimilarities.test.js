@@ -12,6 +12,8 @@ jest.unstable_mockModule('../../../src/lib/openaiClient', () => ({
 const {
   computeSimilarities,
   embedTerms,
+  bucketizeSimilarities,
+  // TODO remove
   getTopMatches,
   default: embeddingCosineSimilarities,
 } = await import(
@@ -251,6 +253,73 @@ describe('getTopMatches', () => {
     ];
     const result = getTopMatches(similarities, 0);
     expect(result).toEqual([]);
+  });
+});
+
+describe('bucketizeSimilarities', () => {
+  test('buckets within tolerance and sorts lexicographically', () => {
+    const similarities = [
+      { value: 'b', score: 0.95 },
+      { value: 'a', score: 0.96 },
+      { value: 'c', score: 0.94 },
+    ];
+    const tolerance = 0.02;
+    const topN = 10;
+    const result = bucketizeSimilarities(similarities, tolerance, topN);
+    expect(result).toEqual(['a', 'b', 'c']);
+  });
+
+  test('splits items into separate buckets when outside tolerance', () => {
+    const similarities = [
+      { value: 'b', score: 0.9 },
+      { value: 'a', score: 0.8 },
+      { value: 'c', score: 0.7 },
+    ];
+    const tolerance = 0.05;
+    const topN = 10;
+    const result = bucketizeSimilarities(similarities, tolerance, topN);
+    expect(result).toEqual(['b', 'a', 'c']);
+  });
+
+  test('truncates results to topN after flattening buckets', () => {
+    const similarities = [
+      { value: 'a', score: 0.95 },
+      { value: 'b', score: 0.94 },
+      { value: 'c', score: 0.93 },
+      { value: 'd', score: 0.92 },
+    ];
+    const tolerance = 0.05;
+    const topN = 2;
+    const result = bucketizeSimilarities(similarities, tolerance, topN);
+    expect(result).toEqual(['a', 'b']);
+  });
+
+  test('handles empty input gracefully', () => {
+    const result = bucketizeSimilarities([], 0.1, 5);
+    expect(result).toEqual([]);
+  });
+
+  test('works when all scores are equal', () => {
+    const similarities = [
+      { value: 'b', score: 0.5 },
+      { value: 'a', score: 0.5 },
+      { value: 'c', score: 0.5 },
+    ];
+    const tolerance = 0.1;
+    const topN = 10;
+    const result = bucketizeSimilarities(similarities, tolerance, topN);
+    expect(result).toEqual(['a', 'b', 'c']);
+  });
+
+  test('returns fewer than topN if fewer items are available', () => {
+    const similarities = [
+      { value: 'a', score: 0.9 },
+      { value: 'b', score: 0.85 },
+    ];
+    const tolerance = 0.1;
+    const topN = 5;
+    const result = bucketizeSimilarities(similarities, tolerance, topN);
+    expect(result).toEqual(['a', 'b']);
   });
 });
 
