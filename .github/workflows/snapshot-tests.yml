@@ -1,6 +1,7 @@
 name: Snapshot tests
 
 on:
+  pull_request:
   workflow_dispatch:
 
 jobs:
