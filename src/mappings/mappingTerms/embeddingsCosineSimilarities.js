@@ -134,27 +134,23 @@ function bucketizeSimilarities(similarities, tolerance, topN) {
   const sorted = [...similarities].sort((a, b) => b.score - a.score);
 
   let prevScore = null;
+  const buckets = [];
 
-  const buckets = sorted.reduce((acc, item) => {
+  sorted.forEach((item) => {
     if (prevScore === null || Math.abs(prevScore - item.score) <= tolerance) {
       // add to current bucket
-      const lastIdx = acc.length - 1;
-      if (lastIdx >= 0) {
-        acc[lastIdx] = [...acc[lastIdx], item];
-      } else {
-        acc.push([item]);
-      }
+      if (buckets.length === 0) buckets.push([]);
+      buckets[buckets.length - 1].push(item);
     } else {
       // start new bucket
-      acc.push([item]);
+      buckets.push([item]);
     }
     prevScore = item.score;
-    return acc;
-  }, []);
+  });
 
   // Deterministic sort within each bucket and flatten
   return buckets
-    .map((bucket) => [...bucket].sort((a, b) => a.value.localeCompare(b.value)))
+    .map((bucket) => bucket.sort((a, b) => a.value.localeCompare(b.value)))
     .flat()
     .slice(0, topN)
     .map(({ value }) => value);
