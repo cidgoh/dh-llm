@@ -457,6 +457,7 @@ describe('embeddingCosineSimilarities', () => {
     expect(results[1].error).toBe('fail');
   });
 
+  // TODO remove
   test('handles topN = 0', async () => {
     const someMappingTerms = { ...simpleMappingTerms };
     someMappingTerms.terms.canonical = ['apple'];
@@ -470,5 +471,40 @@ describe('embeddingCosineSimilarities', () => {
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results).toHaveLength(1);
     expect(results[0].output).toEqual(['apple']);
+  });
+
+  test('bucketizeSimilarities groups values within tolerance', async () => {
+    const someMappingTerms = {
+      terms: {
+        canonical: ['apple'],
+      },
+    };
+    const slotPermissibleVals = ['apple', 'applf', 'applg', 'banana'];
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({
+        embedding: [...term].map((c) => c.charCodeAt(0)),
+      })),
+    }));
+    similarity.mockImplementation((a, b) => {
+      const bStr = String.fromCharCode(...b);
+      if (bStr.startsWith('appl')) {
+        // All within small range -> same bucket
+        return 0.95 + Math.random() * 0.002;
+      }
+      if (bStr === 'banana') return 0.7;
+      return 0.5;
+    });
+    const result = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      mockClient,
+      3,
+      0.02
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    const { output } = results[0];
+    expect(output).toEqual(['apple', 'applf', 'applg'].sort());
+    expect(mockClient.embeddings.create).toHaveBeenCalled();
+    expect(similarity).toHaveBeenCalled();
   });
 });
