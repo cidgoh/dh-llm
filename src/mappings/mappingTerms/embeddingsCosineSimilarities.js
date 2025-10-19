@@ -106,21 +106,6 @@ const computeSimilarities = (
   }));
 
 /**
- * Returns the top N values based on their similarity scores.
- * @param {{value: string, score: number}[]} similarities - Array of objects
- *  containing values and their similarity scores. See
- *  {@link computeSimilarities} return value.
- * @param {number} topN - Number of top results to return.
- * @returns {string[]} Array of values corresponding to the N highest scores.
- * // TODO possibly remove
- */
-const getTopMatches = (similarities, topN) =>
-  similarities
-    .sort((a, b) => b.score - a.score || a.value.localeCompare(b.value))
-    .slice(0, topN)
-    .map(({ value }) => value);
-
-/**
  * Groups similarity scores into buckets based on a given tolerance and returns
  * the top N values in descending order of similarity. Items within the same
  * bucket are sorted lexicographically by their value.
@@ -222,9 +207,6 @@ const embeddingCosineSimilarities = async (
               slotPermissibleValsEmbeddings
             );
 
-            // TODO remove
-            // const topMatches = getTopMatches(similarities, topN);
-            // TODO new branch to test
             const topMatches = bucketizeSimilarities(
               similarities,
               tolerance,
@@ -255,12 +237,6 @@ const embeddingCosineSimilarities = async (
   return MappingTermsResultsSchema.parse(results);
 };
 
-export {
-  embedTerms,
-  computeSimilarities,
-  bucketizeSimilarities,
-  // TODO remove
-  getTopMatches,
-};
+export { embedTerms, computeSimilarities, bucketizeSimilarities };
 
 export default embeddingCosineSimilarities;
