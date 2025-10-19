@@ -170,7 +170,7 @@ function bucketizeSimilarities(similarities, tolerance, topN) {
  *  {@link createOpenAIClient}.
  * @param {number} [topN] - Maximum number of top similar values to return
  *  for each term.
- * @param {number} tolerance - Maximum allowed difference between scores
+ * @param {number} [tolerance] - Maximum allowed difference between scores
  *  for values to be considered in the same similarity bucket.
  * @returns {Types.MappingTermsResults} Mapping results validated against the
  *  schema.

@@ -410,7 +410,6 @@ describe('embeddingCosineSimilarities', () => {
     expect(results[1].error).toBe('fail');
   });
 
-  // TODO remove
   test('handles topN = 0', async () => {
     const someMappingTerms = { ...simpleMappingTerms };
     someMappingTerms.terms.canonical = ['apple'];

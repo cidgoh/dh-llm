@@ -97,15 +97,18 @@ export default class MappingTermsResolver {
    * @param {number} [topN]
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
    *  `topN` parameter.
+   * @param {number} [tolerance]
+   *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
+   *  `tolerance` parameter.
    * @returns {Types.MappingTermsResults}
    *  Embedding cosine similarity mapped results.
    */
-  embeddingCosineSimilarities = (topN = 5) =>
+  embeddingCosineSimilarities = (topN = 5, tolerance = 0.1) =>
     embeddingCosineSimilaritiesFn(
       this.mappingTerms,
       this.slotPermissibleVals,
       this.client,
-      topN
-      // TODO new parameter for tolerance
+      topN,
+      tolerance
     );
 }
