@@ -13,7 +13,8 @@
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint --fix .",
     "prepare": "husky",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:index": "node --experimental-vm-modules node_modules/jest/bin/jest.js test/index.test.js --coverage=false --testPathIgnorePatterns=[]"
   },
   "lint-staged": {
     "*.js": [
@@ -31,6 +32,12 @@
         "statements": 80
       }
     },
+    "setupFilesAfterEnv": [
+      "<rootDir>/test/setup-jest.js"
+    ],
+    "testPathIgnorePatterns": [
+      "<rootDir>/test/index.test.js"
+    ],
     "transform": {}
   },
   "repository": {
@@ -61,8 +68,10 @@
     "prettier": "^3.6.2"
   },
   "dependencies": {
+    "compute-cosine-similarity": "^1.1.0",
     "fuse.js": "^7.1.0",
     "js-yaml": "^4.1.0",
+    "openai": "^6.1.0",
     "zod": "^4.0.17"
   }
 }

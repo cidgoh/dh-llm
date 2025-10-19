@@ -4,32 +4,61 @@
     "results": [
       {
         "input": "Cough [HP:0012735]",
-        "output": "Cough [HP:0012735]",
+        "output": [
+          "Cough [HP:0012735]",
+          "Coma [HP:0001259]",
+          "Pain [HP:0012531]",
+          "Seizure [HP:0001250]",
+          "Sneezing [HP:0025095]"
+        ],
         "transformed": false
       },
       {
         "input": "Fever [HP:0001945]",
-        "output": "Fever [HP:0001945]",
+        "output": [
+          "Fever [HP:0001945]",
+          "Seizure [HP:0001250]",
+          "Coma [HP:0001259]",
+          "Stroke [HP:0001297]",
+          "Headache [HP:0002315]"
+        ],
         "transformed": false
       },
       {
         "input": "Fatigue (tiredness) [HP:0012378]",
-        "output": "Fatigue (tiredness) [HP:0012378]",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]",
+          "Vertigo (dizziness) [HP:0002321]"
+        ],
         "transformed": false
       },
       {
         "input": "Dyspnea (breathing difficulty) [HP:0002094]",
-        "output": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]"
+        ],
         "transformed": false
       },
       {
         "input": "Loss of speech [HP:0002371]",
-        "output": "Loss of speech [HP:0002371]",
+        "output": [
+          "Loss of speech [HP:0002371]",
+          "Slurred speech [HP:0001350]",
+          "Nose bleed [HP:0000421]",
+          "Headache [HP:0002315]",
+          "Nausea [HP:0002018]"
+        ],
         "transformed": false
       },
       {
         "input": "Nausea [HP:0002018]",
-        "output": "Nausea [HP:0002018]",
+        "output": [
+          "Nausea [HP:0002018]",
+          "Rash [HP:0000988]",
+          "Headache [HP:0002315]",
+          "Pneumonia [HP:0002090]",
+          "Confusion [HP:0001289]"
+        ],
         "transformed": false
       }
     ]
@@ -39,32 +68,57 @@
     "results": [
       {
         "input": "cough [hp:0012735]",
-        "output": "Cough [HP:0012735]",
+        "output": [
+          "Cough [HP:0012735]",
+          "Coma [HP:0001259]",
+          "Pain [HP:0012531]",
+          "Seizure [HP:0001250]",
+          "Sneezing [HP:0025095]"
+        ],
         "transformed": true
       },
       {
         "input": "FEVER",
-        "output": "Fever [HP:0001945]",
+        "output": [
+          "Fever [HP:0001945]",
+          "Fever (>=38°C) [GENEPIO:0100066]",
+          "Rigors (fever shakes) [HP:0025145]",
+          "Vertigo (dizziness) [HP:0002321]",
+          "Delirium (sudden severe confusion) [HP:0031258]"
+        ],
         "transformed": true
       },
       {
         "input": "fatigue (Tiredness)",
-        "output": "Fatigue (tiredness) [HP:0012378]",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]",
+          "Vertigo (dizziness) [HP:0002321]"
+        ],
         "transformed": true
       },
       {
         "input": "dyspnea - breathing difficulty",
-        "output": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]"
+        ],
         "transformed": true
       },
       {
         "input": "Loss of Speech",
-        "output": "Loss of speech [HP:0002371]",
+        "output": [
+          "Loss of speech [HP:0002371]",
+          "Slurred speech [HP:0001350]",
+          "Loss of Fine Movements [NCIT:C121416]"
+        ],
         "transformed": true
       },
       {
         "input": "nausea",
-        "output": "Nausea [HP:0002018]",
+        "output": [
+          "Nausea [HP:0002018]",
+          "Nasal obstruction (stuffy nose) [HP:0001742]",
+          "Nose bleed [HP:0000421]"
+        ],
         "transformed": true
       }
     ]
@@ -74,32 +128,49 @@
     "results": [
       {
         "input": "Dry cough",
-        "output": "Nonproductive cough (dry cough) [HP:0031246]",
+        "output": [
+          "Nonproductive cough (dry cough) [HP:0031246]",
+          "Cough [HP:0012735]",
+          "Hemoptysis (coughing up blood) [HP:0002105]",
+          "Dry gangrene [MP:0031127]",
+          "Productive cough (wet cough) [HP:0031245]"
+        ],
         "transformed": true
       },
       {
         "input": "High temperature",
-        "output": "High temperature",
+        "output": [
+          "High temperature"
+        ],
         "transformed": false
       },
       {
         "input": "Tiredness",
-        "output": "Fatigue (tiredness) [HP:0012378]",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]",
+          "Chest tightness or pressure [HP:0031352]"
+        ],
         "transformed": true
       },
       {
         "input": "Shortness of breath",
-        "output": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]"
+        ],
         "transformed": true
       },
       {
         "input": "Speech impairment",
-        "output": "Cognitive impairment [HP:0100543]",
+        "output": [
+          "Cognitive impairment [HP:0100543]"
+        ],
         "transformed": true
       },
       {
         "input": "Queasiness",
-        "output": "Muscle weakness [HP:0001324]",
+        "output": [
+          "Muscle weakness [HP:0001324]"
+        ],
         "transformed": true
       }
     ]
@@ -109,32 +180,61 @@
     "results": [
       {
         "input": "Couhg",
-        "output": "Cough [HP:0012735]",
+        "output": [
+          "Cough [HP:0012735]",
+          "Hemoptysis (coughing up blood) [HP:0002105]",
+          "Productive cough (wet cough) [HP:0031245]",
+          "Cognitive impairment [HP:0100543]",
+          "Nonproductive cough (dry cough) [HP:0031246]"
+        ],
         "transformed": true
       },
       {
         "input": "Feever",
-        "output": "Fever [HP:0001945]",
+        "output": [
+          "Fever [HP:0001945]",
+          "Fever (>=38°C) [GENEPIO:0100066]",
+          "Rigors (fever shakes) [HP:0025145]",
+          "Vertigo (dizziness) [HP:0002321]",
+          "Delirium (sudden severe confusion) [HP:0031258]"
+        ],
         "transformed": true
       },
       {
         "input": "Fatige",
-        "output": "Fatigue (tiredness) [HP:0012378]",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]",
+          "Ageusia (complete loss of taste) [HP:0041051]",
+          "Parageusia (distorted sense of taste) [HP:0031249]"
+        ],
         "transformed": true
       },
       {
         "input": "Disnpnea",
-        "output": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]",
+          "Diarrhea (watery stool) [HP:0002014]"
+        ],
         "transformed": true
       },
       {
         "input": "Loss of speach",
-        "output": "Loss of speech [HP:0002371]",
+        "output": [
+          "Loss of speech [HP:0002371]",
+          "Slurred speech [HP:0001350]",
+          "Ground Glass Opacities (GGO) [GENEPIO:0100067]"
+        ],
         "transformed": true
       },
       {
         "input": "Nasea",
-        "output": "Nausea [HP:0002018]",
+        "output": [
+          "Nausea [HP:0002018]",
+          "Nasal obstruction (stuffy nose) [HP:0001742]",
+          "Nose bleed [HP:0000421]",
+          "Pharyngeal exudate [GENEPIO:0100070]",
+          "Dyspnea (breathing difficulty) [HP:0002094]"
+        ],
         "transformed": true
       }
     ]
@@ -144,32 +244,45 @@
     "results": [
       {
         "input": "Respiratory symptom",
-        "output": "Acute Respiratory Distress Syndrome [HP:0033677]",
+        "output": [
+          "Acute Respiratory Distress Syndrome [HP:0033677]"
+        ],
         "transformed": true
       },
       {
         "input": "General malaise",
-        "output": "Malaise (general discomfort/unease) [HP:0033834]",
+        "output": [
+          "Malaise (general discomfort/unease) [HP:0033834]",
+          "Asthenia (generalized weakness) [HP:0025406]"
+        ],
         "transformed": true
       },
       {
         "input": "Difficulty breathing",
-        "output": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]"
+        ],
         "transformed": true
       },
       {
         "input": "Speech disorder",
-        "output": "Speech disorder",
+        "output": [
+          "Speech disorder"
+        ],
         "transformed": false
       },
       {
         "input": "Gastrointestinal symptom",
-        "output": "Gastrointestinal symptom",
+        "output": [
+          "Gastrointestinal symptom"
+        ],
         "transformed": false
       },
       {
         "input": "Viral symptom",
-        "output": "Viral symptom",
+        "output": [
+          "Viral symptom"
+        ],
         "transformed": false
       }
     ]
@@ -179,27 +292,41 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable [GENEPIO:0001619]",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
         "transformed": true
       },
       {
         "input": "Missing",
-        "output": "Missing [GENEPIO:0001618]",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "Vomiting (throwing up) [HP:0002013]",
+          "Meningismus/nuchal rigidity [HP:0031179]",
+          "Glossitis (inflammation of the tongue) [HP:0000206]"
+        ],
         "transformed": true
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected [GENEPIO:0001620]",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
         "transformed": true
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided [GENEPIO:0001668]",
+        "output": [
+          "Not Provided [GENEPIO:0001668]",
+          "Productive cough (wet cough) [HP:0031245]"
+        ],
         "transformed": true
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access [GENEPIO:0001810]",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
         "transformed": true
       }
     ]
@@ -209,47 +336,78 @@
     "results": [
       {
         "input": "Banana",
-        "output": "Nasal obstruction (stuffy nose) [HP:0001742]",
+        "output": [
+          "Nasal obstruction (stuffy nose) [HP:0001742]"
+        ],
         "transformed": true
       },
       {
         "input": "123",
-        "output": "Fatigue (tiredness) [HP:0012378]",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]",
+          "Pain [HP:0012531]",
+          "Coma [HP:0001259]",
+          "Cough [HP:0012735]",
+          "Stroke [HP:0001297]"
+        ],
         "transformed": true
       },
       {
         "input": "asdf",
-        "output": "Abdominal pain [HP:0002027]",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Asthenia (generalized weakness) [HP:0025406]"
+        ],
         "transformed": true
       },
       {
         "input": "<symptom>",
-        "output": "<symptom>",
+        "output": [
+          "<symptom>"
+        ],
         "transformed": false
       },
       {
         "input": "Apple",
-        "output": "Not Applicable [GENEPIO:0001619]",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Low appetite [HP:0004396]",
+          "Pleural effusion [HP:0002202]",
+          "Pleuritic chest pain [HP:0033771]",
+          "Ageusia (complete loss of taste) [HP:0041051]"
+        ],
         "transformed": true
       },
       {
         "input": "xyz",
-        "output": "Coryza (rhinitis) [MP:0001867]",
+        "output": [
+          "Coryza (rhinitis) [MP:0001867]"
+        ],
         "transformed": true
       },
       {
         "input": "unknown",
-        "output": "unknown",
+        "output": [
+          "unknown"
+        ],
         "transformed": false
       },
       {
         "input": "none",
-        "output": "Nose bleed [HP:0000421]",
+        "output": [
+          "Nose bleed [HP:0000421]",
+          "Nonproductive cough (dry cough) [HP:0031246]",
+          "Swollen Lymph Nodes [HP:0002716]",
+          "Confusion [HP:0001289]",
+          "Pneumonia [HP:0002090]"
+        ],
         "transformed": true
       },
       {
         "input": "???",
-        "output": "???",
+        "output": [
+          "???"
+        ],
         "transformed": false
       }
     ]

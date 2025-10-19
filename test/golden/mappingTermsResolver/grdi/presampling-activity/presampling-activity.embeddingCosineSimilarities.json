@@ -1,0 +1,587 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Addition of substances to food/water [GENEPIO:0100536]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Certified animal husbandry practices [GENEPIO:0100538]",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Cleaning/disinfection [GENEPIO:0100541]",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Vaccination [NCIT:C15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Wastewater microbial treatment [GENEPIO:0100883]",
+        "output": [
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Additon of substances to food/water",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Antimicrbial pre-treatment",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Certified animal husbandry practices [GENEPIO:0100538]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "certfied organic farming",
+        "output": [
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Addition of substances to food/water [GENEPIO:0100536]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Cleanin/disenfection",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Vacinaton",
+        "output": [
+          "Vaccination [NCIT:C15346]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "microbial pretretment",
+        "output": [
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "123",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "<activity>",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "eating lunch",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "DNA sequencer",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Vaccination [NCIT:C15346]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "SpongeBob mode",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "null",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "-",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Activity before sample was taken",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Intentional food modification",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Lab-induced bacterial exposure",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Animal was vaccinated",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Changes before sampling",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Farm intervention step",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "animal care protocol",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "water chlorination",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "food additive trial",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "farm antibiotic treatment",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "immunization",
+        "output": [
+          "Vaccination [NCIT:C15346]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "wastewater filtering step",
+        "output": [
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]",
+          "Wastewater secondary sedimentation [GENEPIO:0100885]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "addition of substances to food/water",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": " Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "certified animal husbandry practices",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Cleaning / disinfection",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "vaccination [ncit:c15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "wastewater microbial treatment",
+        "output": [
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater treatment process [ENVO:06105300]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

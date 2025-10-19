@@ -1,5 +1,5 @@
 import fc from 'fast-check';
-import arbDHSchemaSchemaFixture from '../schemas/dhSchemaSchema.zod.test';
+import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures';
 import parsePermissibleVals from '../../src/parsers/permissibleValsParser';
 
 test('single slot, single enum', () => {

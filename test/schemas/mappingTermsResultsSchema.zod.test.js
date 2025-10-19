@@ -1,5 +1,6 @@
 import fc from 'fast-check';
-import MappingResultsSchema from '../../src/schemas/mappingResultsSchema.zod';
+// eslint-disable-next-line max-len
+import MappingTermsResultsSchema from '../../src/schemas/mappingTermsResultsSchema.zod';
 
 const arbMappingResults = fc.array(
   fc.record({
@@ -7,7 +8,7 @@ const arbMappingResults = fc.array(
     results: fc.array(
       fc.record({
         input: fc.string(),
-        output: fc.string(),
+        output: fc.array(fc.string(), { minLength: 1 }),
         transformed: fc.boolean(),
         error: fc.option(fc.string()),
       })
@@ -15,10 +16,10 @@ const arbMappingResults = fc.array(
   })
 );
 
-test('Valid MappingResults shape', () => {
+test('Valid MappingTermsResults shape', () => {
   fc.assert(
     fc.property(arbMappingResults, (fixture) => {
-      expect(() => MappingResultsSchema.parse(fixture)).not.toThrow();
+      expect(() => MappingTermsResultsSchema.parse(fixture)).not.toThrow();
     }),
     { verbose: 1 }
   );

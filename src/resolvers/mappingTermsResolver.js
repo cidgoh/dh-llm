@@ -1,25 +1,41 @@
-import BaseResolver from './baseResolver';
+import { OpenAI } from 'openai';
 import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
-import MappingResultsSchema from '../schemas/mappingResultsSchema.zod';
 import Types from '../types';
+import createOpenAIClient from '../lib/openaiClient';
+// eslint-disable-next-line max-len
+import embeddingCosineSimilaritiesFn from '../mappings/mappingTerms/embeddingsCosineSimilarities';
+import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping';
+import mapBatch from '../mappings/mappingTerms/mapBatch';
+// eslint-disable-next-line max-len
+import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping';
 import parsePermissibleVals from '../parsers/permissibleValsParser';
 
 /**
  * Resolves MappingTerms data against DHSchema target vocabularies.
  * Inherits from BaseResolver.
  */
-export default class MappingTermsResolver extends BaseResolver {
+export default class MappingTermsResolver {
+  /**
+   * Names of mapping functions available for this resolver.
+   * @type {string[]}
+   */
+  static mappingFns = [
+    'normalizedExactMap',
+    'fuzzyMap',
+    'embeddingCosineSimilarities',
+  ];
+
   /**
    * Initializes a MappingTerms resolver.
    * @param {Types.MappingTerms} mappingTerms - MappingTerms to resolve.
    * @param {Types.DHSchema} dhSchema - DHSchema containing MappingTerms slot
    *  data to resolve against.
+   * @param {string} [apiKey] - Optional OpenAI key, falls back to
+   *  `process.env.OPENAI_API_KEY`.
    */
-  constructor(mappingTerms, dhSchema) {
+  constructor(mappingTerms, dhSchema, apiKey = process.env.OPENAI_API_KEY) {
     const parsedMappingTerms = MappingTermsSchema.parse(mappingTerms);
     const permissibleVals = parsePermissibleVals(dhSchema);
-
-    super();
 
     /**
      * MappingTerms to resolve.
@@ -29,7 +45,7 @@ export default class MappingTermsResolver extends BaseResolver {
     this.mappingTerms = parsedMappingTerms;
 
     /**
-     * Permissible values for the current slot.
+     * Permissible values for the slot referenced by {@link this.mappingTerms}.
      * @type {Array|string[]}
      */
     this.slotPermissibleVals = permissibleVals[parsedMappingTerms.slot];
@@ -40,54 +56,59 @@ export default class MappingTermsResolver extends BaseResolver {
           'to enums in schema'
       );
     }
+
+    /**
+     * Configured OpenAI client.
+     * @type {OpenAI}
+     * @public
+     */
+    this.client = createOpenAIClient(apiKey);
   }
 
   /**
-   * Maps all terms in `mappingTerms` using a single-term mapping function.
-   *
-   * Each input term is processed with `singleInputTermFn`, and the result
-   * indicates whether it was transformed. Errors are captured per term.
-   * @param {(term: string, targetVocabulary: any) => string} singleInputTermFn
-   *   Function that maps a single input term to the target vocabulary.
-   * @returns {Types.MappingResults} Mapping results validated against the
-   *  schema.
+   * Call inherited [normalizedExactMap]{@link normalizedExactMapFn} using
+   * {@link mapBatch}. Closure provides additional variables.
+   * @returns {Types.MappingTermsResults} Normalized exact matched results.
    */
-  mapBatch = (singleInputTermFn) =>
-    MappingResultsSchema.parse(
-      Object.entries(this.mappingTerms.terms).map(([category, inputTerms]) => ({
-        category,
-        results: inputTerms.map((inputTerm) => {
-          try {
-            const rawOutputTerm = singleInputTermFn(
-              inputTerm,
-              this.slotPermissibleVals
-            );
-            // If singleInputTermFn returns null/undefined, return inputTerm
-            const outputTerm = rawOutputTerm ?? inputTerm;
-            return {
-              input: inputTerm,
-              output: outputTerm,
-              transformed: outputTerm !== inputTerm,
-            };
-          } catch (err) {
-            // If singleInputTermFn throws err on failure to map
-            return {
-              input: inputTerm,
-              output: inputTerm,
-              transformed: false,
-              error: err.message,
-            };
-          }
-        }),
-      }))
+  normalizedExactMap = () =>
+    mapBatch(
+      (inputTerm) => [
+        normalizedExactMapFn(inputTerm, this.slotPermissibleVals),
+      ],
+      this.mappingTerms
     );
 
   /**
-   * Maps arbitrary input data using a generic mapping function.
-   * @param {(input: *, target: *) => *} mapperFn - Function that maps the input
-   *   data against the target vocabulary.
-   * @returns {*} Mapping output.
+   * Call inherited [fuzzyMap]{@link fuzzyMapFn} using {@link mapBatch}. Closure
+   * provides additional variables.
+   * @param {number} [topN] See {@link fuzzyMapFn} `topN` parameter.
+   * @returns {Types.MappingTermsResults} Fuzzy matched results.
    */
-  mapTerms = (mapperFn) =>
-    mapperFn(this.mappingTerms, this.slotPermissibleVals);
+  fuzzyMap = (topN = 5) =>
+    mapBatch(
+      (inputTerm) => fuzzyMapFn(inputTerm, this.slotPermissibleVals, topN),
+      this.mappingTerms
+    );
+
+  /**
+   * Call inherited
+   * [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}. Closure
+   * provides additional variables.
+   * @param {number} [topN]
+   *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
+   *  `topN` parameter.
+   * @param {number} [tolerance]
+   *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
+   *  `tolerance` parameter.
+   * @returns {Types.MappingTermsResults}
+   *  Embedding cosine similarity mapped results.
+   */
+  embeddingCosineSimilarities = (topN = 5, tolerance = 0.1) =>
+    embeddingCosineSimilaritiesFn(
+      this.mappingTerms,
+      this.slotPermissibleVals,
+      this.client,
+      topN,
+      tolerance
+    );
 }

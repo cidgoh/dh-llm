@@ -1,20 +1,6 @@
 import fc from 'fast-check';
+import { arbMappingTermsFixture } from '../fixtures/sharedFixtures';
 import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
-
-const arbMappingTermsFixture = fc.record({
-  slot: fc.string(),
-  terms: fc.record({
-    canonical: fc.array(fc.string()),
-    variantSpellingsCaseSpacing: fc.array(fc.string()),
-    synonymsAbbreviations: fc.array(fc.string()),
-    humanErrorsTyposPhonetics: fc.array(fc.string()),
-    semanticallyRelated: fc.array(fc.string()),
-    nullLikeValues: fc.array(fc.string()),
-    invalidUnrelatedJunk: fc.array(fc.string()),
-  }),
-});
-
-export default arbMappingTermsFixture;
 
 test('Valid MappingTermsFixture shape', () => {
   fc.assert(

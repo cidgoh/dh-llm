@@ -1,19 +1,40 @@
-import fc from 'fast-check';
 import { jest } from '@jest/globals';
-import arbDHSchemaFixture from '../schemas/dhSchemaSchema.zod.test';
-import arbMappingTermsFixture from '../schemas/mappingTermsSchema.zod.test';
-import MappingTermsResolver from '../../src/resolvers/mappingTermsResolver';
+import fc from 'fast-check';
+import { OpenAI } from 'openai';
+import {
+  arbDHSchemaSchemaFixture,
+  actualMappingTermsFixture,
+  arbMappingTermsFixture,
+  simpleMappingTerms,
+} from '../fixtures/sharedFixtures';
 import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
-import MappingResultsSchema from '../../src/schemas/mappingResultsSchema.zod';
+import fuzzyMapFn from '../../src/mappings/singleInputTerm/fuzzyMapping';
+// eslint-disable-next-line max-len
+import normalizedExactMapFn from '../../src/mappings/singleInputTerm/normalizedExactMapping';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
-import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser';
+
+jest.unstable_mockModule('../../src/mappings/mappingTerms/mapBatch', () => ({
+  default: jest.fn(),
+}));
+jest.unstable_mockModule(
+  '../../src/mappings/mappingTerms/embeddingsCosineSimilarities',
+  () => ({
+    default: jest.fn(() => 'mockResult'),
+  })
+);
+
+const { default: mapBatch } = await import(
+  '../../src/mappings/mappingTerms/mapBatch'
+);
+const { default: embeddingCosineSimilarities } = await import(
+  '../../src/mappings/mappingTerms/embeddingsCosineSimilarities'
+);
+const { default: MappingTermsResolver } = await import(
+  '../../src/resolvers/mappingTermsResolver'
+);
 
 const actualDHSchemaFixture = parseDHSchemaYaml(
   'test/fixtures/dh-schemas/canada-covid19.yaml'
-);
-
-const actualMappingTermsFixture = parseMappingTermsYaml(
-  'test/fixtures/mapping-terms/canada-covid19/organism.yaml'
 );
 
 const simpleDHSchema = {
@@ -25,14 +46,9 @@ const simpleDHSchema = {
   },
 };
 
-const simpleMappingTerms = {
-  ...actualMappingTermsFixture,
-  slot: 'someSlot',
-};
-
 // We need to generate arbitrary slot-linked MappingTerms and DHSchema fixtures
 const arbLinkedFixtures = fc.string().chain((slotName) => {
-  const dhSchemaWithSlot = arbDHSchemaFixture.map((dhSchema) => ({
+  const dhSchemaWithSlot = arbDHSchemaSchemaFixture.map((dhSchema) => ({
     ...dhSchema,
     slots: {
       ...dhSchema.slots,
@@ -116,122 +132,61 @@ describe('MappingTermsResolverConstructor', () => {
       { verbose: 1 }
     );
   });
-});
 
-describe('mapBatch', () => {
-  test('Wraps single term function correctly', () => {
-    // eslint-disable-next-line no-unused-vars
-    const singleFn = jest.fn((term, _) => `${term}_mapped`);
-    fc.assert(
-      fc.property(
-        arbLinkedFixtures,
-        ([mappingTermsFixture, dhSchemaFixture]) => {
-          const instance = new MappingTermsResolver(
-            mappingTermsFixture,
-            dhSchemaFixture
-          );
-          const result = instance.mapBatch(singleFn);
-          // 0. MappingResultsSchema
-          expect(() => MappingResultsSchema.parse(result)).not.toThrow();
-          // 1. categories match
-          expect(result.map((r) => r.category)).toEqual(
-            Object.keys(instance.mappingTerms.terms)
-          );
-          // 2. results length match
-          result.forEach(({ category, results }) => {
-            expect(results.length).toBe(
-              instance.mappingTerms.terms[category].length
-            );
-            // 3. each result matches singleFn(term, vocab)
-            results.forEach((outputTerm, i) => {
-              const inputTerm = instance.mappingTerms.terms[category][i];
-              expect(outputTerm).toEqual({
-                input: inputTerm,
-                output: `${inputTerm}_mapped`,
-                transformed: true,
-              });
-            });
-          });
-        }
-      )
+  test('Constructor sets client correctly', () => {
+    const instance = new MappingTermsResolver(
+      simpleMappingTerms,
+      simpleDHSchema
     );
-  });
-
-  test('Defaults output to input when mapper returns undefined or null', () => {
-    const someMappingTerms = {
-      ...simpleMappingTerms,
-    };
-    someMappingTerms.terms.canonical = ['foo', 'bar', 'baz'];
-    // eslint-disable-next-line no-unused-vars
-    const singleFn = jest.fn((term, _) => {
-      if (term === 'bar') return undefined;
-      if (term === 'baz') return null;
-      return `${term}_mapped`;
-    });
-    const instance = new MappingTermsResolver(someMappingTerms, simpleDHSchema);
-    const result = instance.mapBatch(singleFn);
-    const { results } = result.find((r) => r.category === 'canonical');
-    const [foo, bar, baz] = results;
-    expect(foo).toEqual({
-      input: 'foo',
-      output: 'foo_mapped',
-      transformed: true,
-    });
-    expect(bar).toEqual({
-      input: 'bar',
-      output: 'bar',
-      transformed: false,
-    });
-    expect(baz).toEqual({
-      input: 'baz',
-      output: 'baz',
-      transformed: false,
-    });
-  });
-
-  test('Sets transformed flag correctly', () => {
-    const someMappingTerms = { ...simpleMappingTerms };
-    someMappingTerms.terms.canonical = ['red', 'blue'];
-    // eslint-disable-next-line no-unused-vars
-    const singleFn = jest.fn((term, _) => (term === 'red' ? 'rouge' : term));
-    const instance = new MappingTermsResolver(someMappingTerms, simpleDHSchema);
-    const result = instance.mapBatch(singleFn);
-    const { results } = result.find((r) => r.category === 'canonical');
-    expect(results).toEqual([
-      { input: 'red', output: 'rouge', transformed: true },
-      { input: 'blue', output: 'blue', transformed: false },
-    ]);
-  });
-
-  test('catches errors and records them', () => {
-    const someMappingTerms = { ...simpleMappingTerms };
-    someMappingTerms.terms.canonical = ['cat', 'dog', 'fish'];
-    const singleFn = jest.fn((term) => {
-      if (term === 'dog') throw new Error('No mapping found');
-      return `${term}_mapped`;
-    });
-    const instance = new MappingTermsResolver(someMappingTerms, simpleDHSchema);
-    const result = instance.mapBatch(singleFn);
-    const { results } = result.find((r) => r.category === 'canonical');
-    expect(results).toEqual([
-      { input: 'cat', output: 'cat_mapped', transformed: true },
-      {
-        input: 'dog',
-        output: 'dog',
-        transformed: false,
-        error: 'No mapping found',
-      },
-      { input: 'fish', output: 'fish_mapped', transformed: true },
-    ]);
+    expect(instance.client).toBeInstanceOf(OpenAI);
+    expect(typeof instance.client.embeddings.create).toBe('function');
   });
 });
 
-test('mapTerms calls mapperFn with correct arguments', () => {
-  // eslint-disable-next-line no-unused-vars
-  const mapperFn = jest.fn((mappingTerms, dhSchema) => 'single return value');
-  const instance = new MappingTermsResolver(simpleMappingTerms, simpleDHSchema);
-  const result = instance.mapTerms(mapperFn);
-  expect(mapperFn).toHaveBeenCalledTimes(1);
-  expect(mapperFn).toHaveBeenCalledWith(simpleMappingTerms, ['foo', 'bar']);
-  expect(result).toEqual('single return value');
+describe('MappingTermsResolver wrappers called correctly', () => {
+  let instance;
+  let slotPermissibleVals;
+  let client;
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    jest.spyOn(OpenAI.prototype, 'constructor').mockReturnValue({});
+    instance = new MappingTermsResolver(simpleMappingTerms, simpleDHSchema);
+    slotPermissibleVals = instance.slotPermissibleVals;
+    client = instance.client;
+  });
+
+  test('normalizedExactMap', () => {
+    instance.normalizedExactMap();
+    expect(mapBatch).toHaveBeenCalledWith(
+      expect.any(Function),
+      simpleMappingTerms
+    );
+    const output = mapBatch.mock.calls[0][0]('someInput');
+    expect(output).toEqual([
+      normalizedExactMapFn('someInput', slotPermissibleVals),
+    ]);
+  });
+
+  test('fuzzyMap', () => {
+    instance.fuzzyMap();
+    expect(mapBatch).toHaveBeenCalledWith(
+      expect.any(Function),
+      simpleMappingTerms
+    );
+    const output = mapBatch.mock.calls[0][0]('someInput');
+    expect(output).toEqual(fuzzyMapFn('someInput', slotPermissibleVals));
+  });
+
+  test('embeddingCosineSimilarities', () => {
+    const result = instance.embeddingCosineSimilarities(10);
+    expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
+      simpleMappingTerms,
+      slotPermissibleVals,
+      client,
+      10,
+      0.1
+    );
+    expect(result).toBe('mockResult');
+  });
 });

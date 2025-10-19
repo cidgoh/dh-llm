@@ -57,7 +57,9 @@
 /**
  * @typedef {object} MappingResult
  * @property {string} input - The raw input term.
- * @property {string} output - The resolved output term.
+ * @property {string[]} output - Array of resolved output terms. First one
+ *  should be the best match. For unsuccessful mappings, this will be an
+ *  one-item array containing the inputTerm.
  * @property {boolean} [success] - Whether mapping was successful.
  * @typedef {object} CategoryMapping
  * @property {string} category - Name of the category.
@@ -69,7 +71,7 @@
  *   {
  *     category: "canonical",
  *     results: [
- *       { input: "Canada", output: "Canada", success: true }
+ *       { input: "Canada", output: ["Canada"], success: true }
  *     ]
  *   }
  * ]
@@ -99,7 +101,7 @@ Types.DHSchema = null;
 Types.MappingTerms = null;
 
 /** @type {MappingResults} */
-Types.MappingResults = null;
+Types.MappingTermsResults = null;
 
 /** @type {PermissibleVals} */
 Types.PermissibleVals = null;

@@ -1,10 +1,7 @@
-// TODO will need to refactor this somewhat when not using singleInputTerm fns
 import fs from 'fs';
 import path from 'path';
 import {
   MappingTermsResolver,
-  fuzzyMap,
-  normalizedExactMap,
   parseDHSchemaYaml,
   parseMappingTermsYaml,
 } from '../src/index';
@@ -12,8 +9,6 @@ import {
 const DH_SCHEMA_DIR = path.join('test', 'fixtures', 'dh-schemas');
 const GOLDEN_DIR = path.join('test', 'golden', 'mappingTermsResolver');
 const MAPPING_TERMS_DIR = path.join('test', 'fixtures', 'mapping-terms');
-
-const MAPPING_FNS_ARRAY = [normalizedExactMap, fuzzyMap];
 
 // eslint-disable-next-line jsdoc/require-jsdoc
 const buildTestTbl = () => {
@@ -64,22 +59,30 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
   describe(dhSchemaName, () => {
     Object.entries(mappingTermsMap).forEach(([slot, mappingTerms]) => {
       describe(slot, () => {
-        const instance = new MappingTermsResolver(mappingTerms, dhSchema);
-        MAPPING_FNS_ARRAY.forEach((mappingFn) => {
-          test(mappingFn.name, () => {
-            const output = instance.mapBatch(mappingFn);
+        MappingTermsResolver.mappingFns.forEach((mappingFnName) => {
+          let timeout = 5000;
+          if (mappingFnName === 'embeddingCosineSimilarities') {
+            timeout = 60000;
+          }
+          test(
+            mappingFnName,
+            async () => {
+              const instance = new MappingTermsResolver(mappingTerms, dhSchema);
+              const output = await instance[mappingFnName]();
 
-            const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName, slot);
-            if (!fs.existsSync(goldenDirPath)) {
-              fs.mkdirSync(goldenDirPath, { recursive: true });
-            }
-            fs.writeFileSync(
-              path.join(goldenDirPath, `${slot}.${mappingFn.name}.json`),
-              JSON.stringify(output, null, 2)
-            );
+              const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName, slot);
+              if (!fs.existsSync(goldenDirPath)) {
+                fs.mkdirSync(goldenDirPath, { recursive: true });
+              }
+              fs.writeFileSync(
+                path.join(goldenDirPath, `${slot}.${mappingFnName}.json`),
+                JSON.stringify(output, null, 2)
+              );
 
-            expect(output).toMatchSnapshot();
-          });
+              expect(output).toMatchSnapshot();
+            },
+            timeout
+          );
         });
       });
     });

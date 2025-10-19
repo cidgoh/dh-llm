@@ -4,32 +4,68 @@
     "results": [
       {
         "input": "Hospital [ENVO:00002173]",
-        "output": "Hospital [ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Shop [ENVO:00002221]",
+          "Ditch [ENVO:00000037]",
+          "Stream [ENVO:00000023]",
+          "Aquarium [ENVO:00002196]"
+        ],
         "transformed": false
       },
       {
         "input": "Laboratory facility [ENVO:01001406]",
-        "output": "Laboratory facility [ENVO:01001406]",
+        "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Poultry hatchery [ENVO:01001874]",
+          "Manure digester facility [ENVO:03501422]",
+          "Water surface [ENVO:01001191]",
+          "Dairy farm [ENVO:03501416]"
+        ],
         "transformed": false
       },
       {
         "input": "Abattoir [ENVO:01000925]",
-        "output": "Abattoir [ENVO:01000925]",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Reservoir [ENVO:00000025]",
+          "Feedlot [ENVO:01000627]",
+          "Tributary [ENVO:00000495]",
+          "Supermarket [ENVO:01000984]"
+        ],
         "transformed": false
       },
       {
         "input": "Retail environment [ENVO:01001448]",
-        "output": "Retail environment [ENVO:01001448]",
+        "output": [
+          "Retail environment [ENVO:01001448]",
+          "Marine environment [ENVO:01000320]",
+          "Freshwater environment [ENVO:01000306]",
+          "Benthic zone [ENVO:03501440]",
+          "Breeding ground [ENVO:03501441]"
+        ],
         "transformed": false
       },
       {
         "input": "Broiler barn [ENVO:03501386]",
-        "output": "Broiler barn [ENVO:03501386]",
+        "output": [
+          "Broiler barn [ENVO:03501386]",
+          "Breeder barn [ENVO:03501383]",
+          "Breeder farm [ENVO:03501384]",
+          "Sheep barn [ENVO:03501385]",
+          "Trailer [ENVO:03501394]"
+        ],
         "transformed": false
       },
       {
         "input": "Zoo [ENVO:00010625]",
-        "output": "Zoo [ENVO:00010625]",
+        "output": [
+          "Zoo [ENVO:00010625]",
+          "Shop [ENVO:00002221]",
+          "Feedlot [ENVO:01000627]",
+          "Reservoir [ENVO:00000025]",
+          "Lake [ENVO:00000020]"
+        ],
         "transformed": false
       }
     ]
@@ -39,27 +75,53 @@
     "results": [
       {
         "input": "hospital [envo:00002173]",
-        "output": "Hospital [ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Shop [ENVO:00002221]",
+          "Ditch [ENVO:00000037]",
+          "Stream [ENVO:00000023]",
+          "Aquarium [ENVO:00002196]"
+        ],
         "transformed": true
       },
       {
         "input": "Hospital[ENVO:00002173]",
-        "output": "Hospital [ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Shop [ENVO:00002221]",
+          "Ditch [ENVO:00000037]",
+          "Stream [ENVO:00000023]",
+          "Aquarium [ENVO:00002196]"
+        ],
         "transformed": true
       },
       {
         "input": " laboratory facility [ENVO:01001406]",
-        "output": "Laboratory facility [ENVO:01001406]",
+        "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Poultry hatchery [ENVO:01001874]",
+          "Manure digester facility [ENVO:03501422]",
+          "Water surface [ENVO:01001191]",
+          "Dairy farm [ENVO:03501416]"
+        ],
         "transformed": true
       },
       {
         "input": "abattoir",
-        "output": "Abattoir [ENVO:01000925]",
+        "output": [
+          "Abattoir [ENVO:01000925]"
+        ],
         "transformed": true
       },
       {
         "input": "Zoo[ ENVO:00010625]",
-        "output": "Zoo [ENVO:00010625]",
+        "output": [
+          "Zoo [ENVO:00010625]",
+          "Shop [ENVO:00002221]",
+          "Feedlot [ENVO:01000627]",
+          "Reservoir [ENVO:00000025]",
+          "Lake [ENVO:00000020]"
+        ],
         "transformed": true
       }
     ]
@@ -69,32 +131,44 @@
     "results": [
       {
         "input": "slaughterhouse",
-        "output": "Slough [ENVO:03501438]",
+        "output": [
+          "Slough [ENVO:03501438]"
+        ],
         "transformed": true
       },
       {
         "input": "wet market",
-        "output": "Supermarket [ENVO:01000984]",
+        "output": [
+          "Supermarket [ENVO:01000984]"
+        ],
         "transformed": true
       },
       {
         "input": "livestock barn",
-        "output": "livestock barn",
+        "output": [
+          "livestock barn"
+        ],
         "transformed": false
       },
       {
         "input": "research lab",
-        "output": "Research farm [ENVO:03501417]",
+        "output": [
+          "Research farm [ENVO:03501417]"
+        ],
         "transformed": true
       },
       {
         "input": "city hospital",
-        "output": "Hospital [ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]"
+        ],
         "transformed": true
       },
       {
         "input": "grocery store",
-        "output": "Pet store [ENVO:03501395]",
+        "output": [
+          "Pet store [ENVO:03501395]"
+        ],
         "transformed": true
       }
     ]
@@ -104,32 +178,53 @@
     "results": [
       {
         "input": "Hospitel",
-        "output": "Hospital [ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]"
+        ],
         "transformed": true
       },
       {
         "input": "Laboratary facilty",
-        "output": "Laboratory facility [ENVO:01001406]",
+        "output": [
+          "Laboratory facility [ENVO:01001406]"
+        ],
         "transformed": true
       },
       {
         "input": "Abatoir",
-        "output": "Abattoir [ENVO:01000925]",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Laboratory facility [ENVO:01001406]"
+        ],
         "transformed": true
       },
       {
         "input": "Broler barn",
-        "output": "Broiler barn [ENVO:03501386]",
+        "output": [
+          "Broiler barn [ENVO:03501386]",
+          "Breeder barn [ENVO:03501383]",
+          "Sheep barn [ENVO:03501385]",
+          "Breeder farm [ENVO:03501384]"
+        ],
         "transformed": true
       },
       {
         "input": "Z0o",
-        "output": "Zoo [ENVO:00010625]",
+        "output": [
+          "Zoo [ENVO:00010625]",
+          "Benthic zone [ENVO:03501440]",
+          "Pelagic zone [ENVO:00000208]"
+        ],
         "transformed": true
       },
       {
         "input": "Retale enviroment",
-        "output": "Retail environment [ENVO:01001448]",
+        "output": [
+          "Retail environment [ENVO:01001448]",
+          "Marine environment [ENVO:01000320]",
+          "Freshwater environment [ENVO:01000306]",
+          "Central Experimental Farm [GAZ:00004603]"
+        ],
         "transformed": true
       }
     ]
@@ -139,32 +234,45 @@
     "results": [
       {
         "input": "Place where animals are killed",
-        "output": "Place where animals are killed",
+        "output": [
+          "Place where animals are killed"
+        ],
         "transformed": false
       },
       {
         "input": "Building used for scientific experiments",
-        "output": "Building used for scientific experiments",
+        "output": [
+          "Building used for scientific experiments"
+        ],
         "transformed": false
       },
       {
         "input": "Healthcare facility",
-        "output": "Laboratory facility [ENVO:01001406]",
+        "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Manure digester facility [ENVO:03501422]"
+        ],
         "transformed": true
       },
       {
         "input": "Store selling meat",
-        "output": "Store selling meat",
+        "output": [
+          "Store selling meat"
+        ],
         "transformed": false
       },
       {
         "input": "Place with live animals for public viewing",
-        "output": "Place with live animals for public viewing",
+        "output": [
+          "Place with live animals for public viewing"
+        ],
         "transformed": false
       },
       {
         "input": "Scientific testing location",
-        "output": "Scientific testing location",
+        "output": [
+          "Scientific testing location"
+        ],
         "transformed": false
       }
     ]
@@ -174,52 +282,85 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable [GENEPIO:0001619]",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
         "transformed": true
       },
       {
         "input": "Missing",
-        "output": "Missing [GENEPIO:0001618]",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "Building [ENVO:00000073]",
+          "Building part (organizational term)",
+          "Building floor [ENVO:01000486]",
+          "Building wall [ENVO:01000465]"
+        ],
         "transformed": true
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected [GENEPIO:0001620]",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
         "transformed": true
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided [GENEPIO:0001668]",
+        "output": [
+          "Not Provided [GENEPIO:0001668]",
+          "Broiler barn [ENVO:03501386]"
+        ],
         "transformed": true
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access [GENEPIO:0001810]",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
         "transformed": true
       },
       {
         "input": "",
-        "output": "",
+        "output": [
+          ""
+        ],
         "transformed": false
       },
       {
         "input": "N/A",
-        "output": "Animal cage [ENVO:01000922]",
+        "output": [
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]",
+          "Pond [ENVO:00000033]",
+          "Barn [ENVO:03501257]",
+          "Countertop [ENVO:03501404]"
+        ],
         "transformed": true
       },
       {
         "input": "null",
-        "output": "Building [ENVO:00000073]",
+        "output": [
+          "Building [ENVO:00000073]",
+          "Not Collected [GENEPIO:0001620]",
+          "Alluvial fan [ENVO:00000314]",
+          "Building part (organizational term)",
+          "Building floor [ENVO:01000486]"
+        ],
         "transformed": true
       },
       {
         "input": "-",
-        "output": "-",
+        "output": [
+          "-"
+        ],
         "transformed": false
       },
       {
         "input": "unknown",
-        "output": "unknown",
+        "output": [
+          "unknown"
+        ],
         "transformed": false
       }
     ]
@@ -229,52 +370,81 @@
     "results": [
       {
         "input": "Dog",
-        "output": "Biodome [ENVO:03501397]",
+        "output": [
+          "Biodome [ENVO:03501397]",
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+          "Window sill [ENVO:03501381]",
+          "Manure digester facility [ENVO:03501422]"
+        ],
         "transformed": true
       },
       {
         "input": "123",
-        "output": "Barn [ENVO:03501257]",
+        "output": [
+          "Barn [ENVO:03501257]",
+          "Slough [ENVO:03501438]"
+        ],
         "transformed": true
       },
       {
         "input": "asdf",
-        "output": "asdf",
+        "output": [
+          "asdf"
+        ],
         "transformed": false
       },
       {
         "input": "<location>",
-        "output": "<location>",
+        "output": [
+          "<location>"
+        ],
         "transformed": false
       },
       {
         "input": "apple",
-        "output": "Not Applicable [GENEPIO:0001619]",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Trailer [ENVO:03501394]",
+          "Beef cattle feedlot [ENVO:03501444]"
+        ],
         "transformed": true
       },
       {
         "input": "dungeon",
-        "output": "Building [ENVO:00000073]",
+        "output": [
+          "Building [ENVO:00000073]",
+          "Not Provided [GENEPIO:0001668]"
+        ],
         "transformed": true
       },
       {
         "input": "time travel portal",
-        "output": "time travel portal",
+        "output": [
+          "time travel portal"
+        ],
         "transformed": false
       },
       {
         "input": "XYZ123",
-        "output": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
         "transformed": false
       },
       {
         "input": "NaCl",
-        "output": "Alluvial fan [ENVO:00000314]",
+        "output": [
+          "Alluvial fan [ENVO:00000314]",
+          "Building part (organizational term)"
+        ],
         "transformed": true
       },
       {
         "input": "Minecraft base",
-        "output": "Minecraft base",
+        "output": [
+          "Minecraft base"
+        ],
         "transformed": false
       }
     ]

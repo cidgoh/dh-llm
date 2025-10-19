@@ -1,0 +1,565 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Alberta Precision Labs (APL)",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "BCCDC Public Health Laboratory",
+        "output": [
+          "BCCDC Public Health Laboratory",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "Dynacare"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Dynacare",
+        "output": [
+          "Dynacare",
+          "Dynacare (Brampton)",
+          "Dynacare (Manitoba)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Public Health Ontario (PHO)",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "National Microbiology Laboratory (NML)",
+        "output": [
+          "National Microbiology Laboratory (NML)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Sunnybrook Health Sciences Centre",
+        "output": [
+          "Sunnybrook Health Sciences Centre",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Albrta Precision Labs",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Dynacrae",
+        "output": [
+          "Dynacare",
+          "Dynacare (Brampton)",
+          "Dynacare (Manitoba)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Pubic Health Ontario",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "National Micobiology Lab",
+        "output": [
+          "National Microbiology Laboratory (NML)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Sunybroke Health Centre",
+        "output": [
+          "Sunnybrook Health Sciences Centre",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Ontario Publich Health",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "123",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "<lab>",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "hospitality services",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "healthcare.com",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "N",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "null",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "-",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Missing",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Canadian public health lab",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Hospital in Toronto",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "COVID testing lab in BC",
+        "output": [
+          "BCCDC Public Health Laboratory",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Health agency in Ontario",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Microbiology research facility",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "APL",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "PHO",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "NML",
+        "output": [
+          "National Microbiology Laboratory (NML)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Sunnybrook",
+        "output": [
+          "Sunnybrook Health Sciences Centre",
+          "St. John's Rehab at Sunnybrook Hospital",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Dynacare Labs",
+        "output": [
+          "Dynacare",
+          "Dynacare (Brampton)",
+          "Dynacare (Manitoba)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Public Health Ont.",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "alberta precision labs (apl)",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "BCCDC public health laboratory",
+        "output": [
+          "BCCDC Public Health Laboratory",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Dynacare (brampton)",
+        "output": [
+          "Dynacare (Brampton)",
+          "Dynacare",
+          "Dynacare (Manitoba)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "  Public Health Ontario",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "national microbiology laboratory",
+        "output": [
+          "National Microbiology Laboratory (NML)",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "sunnybrook health sciences center",
+        "output": [
+          "Sunnybrook Health Sciences Centre",
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

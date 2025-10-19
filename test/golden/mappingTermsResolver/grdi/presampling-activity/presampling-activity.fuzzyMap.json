@@ -4,32 +4,64 @@
     "results": [
       {
         "input": "Addition of substances to food/water [GENEPIO:0100536]",
-        "output": "Addition of substances to food/water [GENEPIO:0100536]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Logistic slaughter [GENEPIO:0100545]",
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Change in storage conditions [GENEPIO:0100540]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]"
+        ],
         "transformed": false
       },
       {
         "input": "Antimicrobial pre-treatment [GENEPIO:0100537]",
-        "output": "Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Wastewater microbial treatment [GENEPIO:0100883]"
+        ],
         "transformed": false
       },
       {
         "input": "Certified animal husbandry practices [GENEPIO:0100538]",
-        "output": "Certified animal husbandry practices [GENEPIO:0100538]",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Addition of substances to food/water [GENEPIO:0100536]"
+        ],
         "transformed": false
       },
       {
         "input": "Cleaning/disinfection [GENEPIO:0100541]",
-        "output": "Cleaning/disinfection [GENEPIO:0100541]",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Genetic mutation [GENEPIO:0100544]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Change in storage conditions [GENEPIO:0100540]"
+        ],
         "transformed": false
       },
       {
         "input": "Vaccination [NCIT:C15346]",
-        "output": "Vaccination [NCIT:C15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
         "transformed": false
       },
       {
         "input": "Wastewater microbial treatment [GENEPIO:0100883]",
-        "output": "Wastewater microbial treatment [GENEPIO:0100883]",
+        "output": [
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Microbial pre-treatment [GENEPIO:0100546]"
+        ],
         "transformed": false
       }
     ]
@@ -39,32 +71,54 @@
     "results": [
       {
         "input": "addition of substances to food/water",
-        "output": "Addition of substances to food/water [GENEPIO:0100536]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]"
+        ],
         "transformed": true
       },
       {
         "input": " Antimicrobial pre-treatment [GENEPIO:0100537]",
-        "output": "Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Wastewater microbial treatment [GENEPIO:0100883]"
+        ],
         "transformed": true
       },
       {
         "input": "certified animal husbandry practices",
-        "output": "Certified animal husbandry practices [GENEPIO:0100538]",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
         "transformed": true
       },
       {
         "input": "Cleaning / disinfection",
-        "output": "Cleaning/disinfection [GENEPIO:0100541]",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]"
+        ],
         "transformed": true
       },
       {
         "input": "vaccination [ncit:c15346]",
-        "output": "Vaccination [NCIT:C15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
         "transformed": true
       },
       {
         "input": "wastewater microbial treatment",
-        "output": "Wastewater microbial treatment [GENEPIO:0100883]",
+        "output": [
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater treatment process [ENVO:06105300]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater secondary sedimentation [GENEPIO:0100885]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]"
+        ],
         "transformed": true
       }
     ]
@@ -74,32 +128,52 @@
     "results": [
       {
         "input": "animal care protocol",
-        "output": "animal care protocol",
+        "output": [
+          "animal care protocol"
+        ],
         "transformed": false
       },
       {
         "input": "water chlorination",
-        "output": "Wastewater filtration [GENEPIO:0100881]",
+        "output": [
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Vaccination [NCIT:C15346]",
+          "Wastewater treatment process [ENVO:06105300]"
+        ],
         "transformed": true
       },
       {
         "input": "food additive trial",
-        "output": "food additive trial",
+        "output": [
+          "food additive trial"
+        ],
         "transformed": false
       },
       {
         "input": "farm antibiotic treatment",
-        "output": "Probiotic pre-treatment [GENEPIO:0100547]",
+        "output": [
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Wastewater treatment process [ENVO:06105300]"
+        ],
         "transformed": true
       },
       {
         "input": "immunization",
-        "output": "Vaccination [NCIT:C15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]",
+          "Genetic mutation [GENEPIO:0100544]"
+        ],
         "transformed": true
       },
       {
         "input": "wastewater filtering step",
-        "output": "Wastewater filtration [GENEPIO:0100881]",
+        "output": [
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]",
+          "Wastewater treatment process [ENVO:06105300]"
+        ],
         "transformed": true
       }
     ]
@@ -109,32 +183,54 @@
     "results": [
       {
         "input": "Additon of substances to food/water",
-        "output": "Addition of substances to food/water [GENEPIO:0100536]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]"
+        ],
         "transformed": true
       },
       {
         "input": "Antimicrbial pre-treatment",
-        "output": "Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Wastewater microbial treatment [GENEPIO:0100883]"
+        ],
         "transformed": true
       },
       {
         "input": "certfied organic farming",
-        "output": "Certified organic farming practices [GENEPIO:0100539]",
+        "output": [
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified animal husbandry practices [GENEPIO:0100538]"
+        ],
         "transformed": true
       },
       {
         "input": "Cleanin/disenfection",
-        "output": "Cleaning/disinfection [GENEPIO:0100541]",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]"
+        ],
         "transformed": true
       },
       {
         "input": "Vacinaton",
-        "output": "Vaccination [NCIT:C15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
         "transformed": true
       },
       {
         "input": "microbial pretretment",
-        "output": "Microbial pre-treatment [GENEPIO:0100546]",
+        "output": [
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Probiotic pre-treatment [GENEPIO:0100547]"
+        ],
         "transformed": true
       }
     ]
@@ -144,32 +240,44 @@
     "results": [
       {
         "input": "Activity before sample was taken",
-        "output": "Activity before sample was taken",
+        "output": [
+          "Activity before sample was taken"
+        ],
         "transformed": false
       },
       {
         "input": "Intentional food modification",
-        "output": "Intentional food modification",
+        "output": [
+          "Intentional food modification"
+        ],
         "transformed": false
       },
       {
         "input": "Lab-induced bacterial exposure",
-        "output": "Lab-induced bacterial exposure",
+        "output": [
+          "Lab-induced bacterial exposure"
+        ],
         "transformed": false
       },
       {
         "input": "Animal was vaccinated",
-        "output": "Animal was vaccinated",
+        "output": [
+          "Animal was vaccinated"
+        ],
         "transformed": false
       },
       {
         "input": "Changes before sampling",
-        "output": "Change in storage conditions [GENEPIO:0100540]",
+        "output": [
+          "Change in storage conditions [GENEPIO:0100540]"
+        ],
         "transformed": true
       },
       {
         "input": "Farm intervention step",
-        "output": "Farm intervention step",
+        "output": [
+          "Farm intervention step"
+        ],
         "transformed": false
       }
     ]
@@ -179,52 +287,77 @@
     "results": [
       {
         "input": "Not Applicable",
-        "output": "Not Applicable [GENEPIO:0001619]",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
         "transformed": true
       },
       {
         "input": "Missing",
-        "output": "Missing [GENEPIO:0001618]",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
         "transformed": true
       },
       {
         "input": "Not Collected",
-        "output": "Not Collected [GENEPIO:0001620]",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
         "transformed": true
       },
       {
         "input": "Not Provided",
-        "output": "Not Provided [GENEPIO:0001668]",
+        "output": [
+          "Not Provided [GENEPIO:0001668]",
+          "Probiotic pre-treatment [GENEPIO:0100547]"
+        ],
         "transformed": true
       },
       {
         "input": "Restricted Access",
-        "output": "Restricted Access [GENEPIO:0001810]",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
         "transformed": true
       },
       {
         "input": "",
-        "output": "",
+        "output": [
+          ""
+        ],
         "transformed": false
       },
       {
         "input": "N/A",
-        "output": "Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Genetic mutation [GENEPIO:0100544]",
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Vaccination [NCIT:C15346]",
+          "Missing [GENEPIO:0001618]"
+        ],
         "transformed": true
       },
       {
         "input": "null",
-        "output": "Not Collected [GENEPIO:0001620]",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
         "transformed": true
       },
       {
         "input": "-",
-        "output": "-",
+        "output": [
+          "-"
+        ],
         "transformed": false
       },
       {
         "input": "unknown",
-        "output": "unknown",
+        "output": [
+          "unknown"
+        ],
         "transformed": false
       }
     ]
@@ -234,52 +367,77 @@
     "results": [
       {
         "input": "Dog",
-        "output": "Logistic slaughter [GENEPIO:0100545]",
+        "output": [
+          "Logistic slaughter [GENEPIO:0100545]",
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+          "Extended downtime between activities [GENEPIO:0100542]"
+        ],
         "transformed": true
       },
       {
         "input": "123",
-        "output": "123",
+        "output": [
+          "123"
+        ],
         "transformed": false
       },
       {
         "input": "asdf",
-        "output": "Addition of substances to food/water [GENEPIO:0100536]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]"
+        ],
         "transformed": true
       },
       {
         "input": "<activity>",
-        "output": "Extended downtime between activities [GENEPIO:0100542]",
+        "output": [
+          "Extended downtime between activities [GENEPIO:0100542]"
+        ],
         "transformed": true
       },
       {
         "input": "apple",
-        "output": "Not Applicable [GENEPIO:0001619]",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
         "transformed": true
       },
       {
         "input": "eating lunch",
-        "output": "eating lunch",
+        "output": [
+          "eating lunch"
+        ],
         "transformed": false
       },
       {
         "input": "DNA sequencer",
-        "output": "DNA sequencer",
+        "output": [
+          "DNA sequencer"
+        ],
         "transformed": false
       },
       {
         "input": "XYZ123",
-        "output": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
         "transformed": false
       },
       {
         "input": "NaCl",
-        "output": "Conventional farming practices [GENEPIO:0100895]",
+        "output": [
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Vaccination [NCIT:C15346]",
+          "Cleaning/disinfection [GENEPIO:0100541]"
+        ],
         "transformed": true
       },
       {
         "input": "SpongeBob mode",
-        "output": "SpongeBob mode",
+        "output": [
+          "SpongeBob mode"
+        ],
         "transformed": false
       }
     ]

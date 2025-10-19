@@ -1,0 +1,510 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Severe acute respiratory syndrome coronavirus 2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "RaTG13",
+        "output": [
+          "RaTG13",
+          "RmYN02",
+          "Missing",
+          "Not Applicable",
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "RmYN02",
+        "output": [
+          "RmYN02",
+          "RaTG13",
+          "Missing",
+          "Not Applicable",
+          "Not Collected"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Sevear acute respiratory syndrome coronavirus 2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Sever acute respiratory syndrome coronavirus",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "SARS cornovirus 2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "RmYN02",
+          "Missing",
+          "Not Applicable",
+          "Not Collected"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "SARS-COV2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "RmYNO2",
+        "output": [
+          "RmYN02",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "123",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "<organism>",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "influenza virus",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "computer virus",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "RaTG13",
+          "RmYN02",
+          "Missing",
+          "Not Applicable",
+          "Not Collected"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Missing",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Missing",
+          "Not Applicable",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "RaTG13"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "RaTG13",
+          "RmYN02",
+          "Not Applicable",
+          "Missing"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "null",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "-",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "RaTG13",
+          "RmYN02",
+          "Not Applicable",
+          "Missing"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "RaTG13"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Virus responsible for COVID-19",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Coronavirus causing pandemic",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Wuhan coronavirus",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Human coronavirus 2019",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Pandemic SARS virus",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "SARS-CoV-2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "SARS2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "RmYN02",
+          "Missing",
+          "Not Applicable",
+          "Not Collected"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "COVID-19 virus",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "novel coronavirus",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "nCoV-2019",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "severe acute respiratory syndrome coronavirus 2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Severe Acute Respiratory Syndrome Coronavirus 2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Severe acute respiratory syndrome coronavirus-2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "SARS coronavirus 2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "RmYN02",
+          "Missing",
+          "Not Applicable",
+          "Not Collected"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "SARS-CoV-2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2",
+          "Missing",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

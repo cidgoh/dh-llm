@@ -3,7 +3,7 @@ import path from 'path';
 import fc from 'fast-check';
 import { jest } from '@jest/globals';
 import yaml from 'js-yaml';
-import arbDHSchemaSchemaFixture from '../schemas/dhSchemaSchema.zod.test';
+import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
 
 afterEach(() => {
