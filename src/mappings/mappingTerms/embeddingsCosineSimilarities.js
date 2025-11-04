@@ -106,7 +106,7 @@ const computeSimilarities = (
   }));
 
 /**
- * Groups similarity scores into buckets based on a given tolerance and returns
+ * Groups similarity scores into buckets based on a given margin and returns
  * the top N values in descending order of similarity. Items within the same
  * bucket are sorted lexicographically by their value.
  *
@@ -115,13 +115,13 @@ const computeSimilarities = (
  * @param {{value: string, score: number}[]} similarities - Array of objects
  *  containing values and their similarity scores. Typically the output of
  *  {@link computeSimilarities}.
- * @param {number} tolerance - Maximum allowed difference between scores for
+ * @param {number} margin - Maximum allowed difference between scores for
  *  values to be considered in the same bucket.
  * @param {number} topN - Maximum number of top results to return.
  * @returns {string[]} Array of values corresponding to the top N results,
- *  bucketed by tolerance and sorted lexicographically within buckets.
+ *  bucketed by margin and sorted lexicographically within buckets.
  */
-function bucketizeSimilarities(similarities, tolerance, topN) {
+function bucketizeSimilarities(similarities, margin, topN) {
   // Sort descending by score first
   const sorted = [...similarities].sort((a, b) => b.score - a.score);
 
@@ -129,7 +129,7 @@ function bucketizeSimilarities(similarities, tolerance, topN) {
   const buckets = [];
 
   sorted.forEach((item) => {
-    if (prevScore === null || Math.abs(prevScore - item.score) <= tolerance) {
+    if (prevScore === null || Math.abs(prevScore - item.score) <= margin) {
       // add to current bucket
       if (buckets.length === 0) buckets.push([]);
       buckets[buckets.length - 1].push(item);
@@ -149,19 +149,21 @@ function bucketizeSimilarities(similarities, tolerance, topN) {
 }
 
 /**
- *  Maps a set of terms to their most similar values from a list of permissible
- *  values using OpenAI embeddings and cosine similarity.
+ * Maps a set of terms to their most similar values from a list of permissible
+ * values using OpenAI embeddings and cosine similarity.
  *
- *  For each category in `mappingTerms`, each term is embedded and compared to
- *  the embeddings of the `slotPermissibleVals`. The top N most similar values
- *  are returned for each term, with values grouped by similarity using the
- *  `tolerance` parameter. Items within the same similarity bucket are sorted
- *  lexicographically.
+ * For each category in `mappingTerms`, each term is embedded and compared to
+ * the embeddings of the `slotPermissibleVals`. The top N most similar values
+ * are returned for each term, with values grouped by similarity using the
+ * `bucketMargin` parameter. Items within the same similarity bucket are sorted
+ * lexicographically.
  *
- *  If no matches are found for a term, the original term is returned.
+ * Terms with similarity scores below `minSimilarity` are filtered out. If no
+ * matches meet this minimum threshold for a term, the original term is
+ * returned.
  *
- *  If an error occurs while computing similarities for a term, the error is
- *  captured in the result object for that term.
+ * If an error occurs while computing similarities for a term, the error is
+ * captured in the result object for that term.
  * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
  * @param {string[]} slotPermissibleVals - A list of valid target strings to
  *  compare the input terms against. Each term will be mapped to the closest
@@ -170,8 +172,10 @@ function bucketizeSimilarities(similarities, tolerance, topN) {
  *  {@link createOpenAIClient}.
  * @param {number} [topN] - Maximum number of top similar values to return
  *  for each term.
- * @param {number} [tolerance] - Maximum allowed difference between scores
+ * @param {number} [bucketMargin] - Maximum allowed difference between scores
  *  for values to be considered in the same similarity bucket.
+ * @param {number} [minSimilarity] - Minimum similarity score required for a
+ *  value to be included in the output. Values below this threshold are ignored.
  * @returns {Types.MappingTermsResults} Mapping results validated against the
  *  schema.
  * @throws {z.ZodError} Throws if the final results do not conform to the
@@ -182,7 +186,8 @@ const embeddingCosineSimilarities = async (
   slotPermissibleVals,
   client,
   topN = 3,
-  tolerance = 0.1
+  bucketMargin = 0.1,
+  minSimilarity = 0.8
 ) => {
   const normalizedSlotPermissibleVals = slotPermissibleVals.map(preprocessStr);
   const slotPermissibleValsEmbeddings = await embedTerms(
@@ -207,11 +212,18 @@ const embeddingCosineSimilarities = async (
               slotPermissibleValsEmbeddings
             );
 
-            const topMatches = bucketizeSimilarities(
-              similarities,
-              tolerance,
-              topN
+            const filteredSimilarities = similarities.filter(
+              (s) => s.score >= minSimilarity
             );
+
+            const topMatches =
+              filteredSimilarities.length > 0
+                ? bucketizeSimilarities(
+                    filteredSimilarities,
+                    bucketMargin,
+                    topN
+                  )
+                : [];
 
             const output = topMatches.length > 0 ? topMatches : [term];
 
