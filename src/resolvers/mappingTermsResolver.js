@@ -109,7 +109,7 @@ export default class MappingTermsResolver {
   embeddingCosineSimilarities = (
     topN = 5,
     bucketMargin = 0.1,
-    minSimilarity = 0.8
+    minSimilarity = 0.5
   ) =>
     embeddingCosineSimilaritiesFn(
       this.mappingTerms,

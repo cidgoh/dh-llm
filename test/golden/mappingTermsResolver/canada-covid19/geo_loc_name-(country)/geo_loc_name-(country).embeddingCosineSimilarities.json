@@ -6,10 +6,9 @@
         "input": "Canada",
         "output": [
           "Canada",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Australia",
+          "Mexico",
+          "Norway"
         ],
         "transformed": false
       },
@@ -17,10 +16,10 @@
         "input": "India",
         "output": [
           "India",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Bassas da India",
+          "Indonesia",
+          "Ireland",
+          "Japan"
         ],
         "transformed": false
       },
@@ -28,10 +27,10 @@
         "input": "Germany",
         "output": [
           "Germany",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Austria",
+          "Denmark",
+          "France",
+          "Greece"
         ],
         "transformed": false
       },
@@ -39,10 +38,9 @@
         "input": "Brazil",
         "output": [
           "Brazil",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Colombia",
+          "Portugal",
+          "Russia"
         ],
         "transformed": false
       },
@@ -50,10 +48,10 @@
         "input": "South Africa",
         "output": [
           "South Africa",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Angola",
+          "Botswana",
+          "Mozambique",
+          "Namibia"
         ],
         "transformed": false
       },
@@ -61,10 +59,8 @@
         "input": "China",
         "output": [
           "China",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Japan",
+          "Taiwan"
         ],
         "transformed": false
       }
@@ -76,44 +72,28 @@
       {
         "input": "Cnada",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "Cnada"
         ],
         "transformed": true
       },
       {
         "input": "Inda",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "Inda"
         ],
         "transformed": true
       },
       {
         "input": "Germony",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "Germony"
         ],
         "transformed": true
       },
       {
         "input": "Brazill",
         "output": [
-          "Brazil",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Brazil"
         ],
         "transformed": true
       },
@@ -121,21 +101,17 @@
         "input": "Sout Africa",
         "output": [
           "South Africa",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Angola",
+          "Lesotho",
+          "Mozambique",
+          "Namibia"
         ],
         "transformed": true
       },
       {
         "input": "Chnia",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "Chnia"
         ],
         "transformed": true
       }
@@ -147,110 +123,70 @@
       {
         "input": "Dog",
         "output": [
-          "Oman",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Dog"
         ],
         "transformed": true
       },
       {
         "input": "123",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "123"
         ],
         "transformed": true
       },
       {
         "input": "Earth",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "Earth"
         ],
         "transformed": true
       },
       {
         "input": "@@@",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "@@@"
         ],
         "transformed": true
       },
       {
         "input": "asdf",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "asdf"
         ],
         "transformed": true
       },
       {
         "input": "foo",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "foo"
         ],
         "transformed": true
       },
       {
         "input": "lorem ipsum",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "lorem ipsum"
         ],
         "transformed": true
       },
       {
         "input": "planet9",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "planet9"
         ],
         "transformed": true
       },
       {
         "input": "abc123",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "abc123"
         ],
         "transformed": true
       },
       {
         "input": "<country>",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "<country>"
         ],
         "transformed": true
       }
@@ -262,110 +198,70 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Not Applicable"
         ],
         "transformed": false
       },
       {
         "input": "Missing",
         "output": [
-          "Missing",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Missing"
         ],
         "transformed": false
       },
       {
         "input": "Not Collected",
         "output": [
-          "Not Collected",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Not Collected"
         ],
         "transformed": false
       },
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Not Provided"
         ],
         "transformed": false
       },
       {
         "input": "Restricted Access",
         "output": [
-          "Restricted Access",
-          "Not Provided",
-          "Afghanistan",
-          "Albania",
-          "Algeria"
+          "Restricted Access"
         ],
         "transformed": false
       },
       {
         "input": "",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          ""
         ],
         "transformed": true
       },
       {
         "input": "N/A",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "N/A"
         ],
         "transformed": true
       },
       {
         "input": "null",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "null"
         ],
         "transformed": true
       },
       {
         "input": "-",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "-"
         ],
         "transformed": true
       },
       {
         "input": "unknown",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "unknown"
         ],
         "transformed": true
       }
@@ -377,66 +273,44 @@
       {
         "input": "Maple country",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "Canada"
         ],
         "transformed": true
       },
       {
         "input": "Land of Gandhi",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "Land of Gandhi"
         ],
         "transformed": true
       },
       {
         "input": "The Reich",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "The Reich"
         ],
         "transformed": true
       },
       {
         "input": "Amazon nation",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "Amazon nation"
         ],
         "transformed": true
       },
       {
         "input": "Mandela's homeland",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "Malawi",
+          "Namibia",
+          "South Africa"
         ],
         "transformed": true
       },
       {
         "input": "Great Wall place",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "Great Wall place"
         ],
         "transformed": true
       }
@@ -448,66 +322,42 @@
       {
         "input": "CA",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "CA"
         ],
         "transformed": true
       },
       {
         "input": "IN",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "IN"
         ],
         "transformed": true
       },
       {
         "input": "GER",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "GER"
         ],
         "transformed": true
       },
       {
         "input": "BR",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "BR"
         ],
         "transformed": true
       },
       {
         "input": "RSA",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "RSA"
         ],
         "transformed": true
       },
       {
         "input": "CN",
         "output": [
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa",
-          "Andorra"
+          "CN"
         ],
         "transformed": true
       }
@@ -520,10 +370,9 @@
         "input": "canada",
         "output": [
           "Canada",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Australia",
+          "Mexico",
+          "Norway"
         ],
         "transformed": true
       },
@@ -531,10 +380,10 @@
         "input": "INDIA",
         "output": [
           "India",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Bassas da India",
+          "Indonesia",
+          "Ireland",
+          "Japan"
         ],
         "transformed": true
       },
@@ -542,10 +391,10 @@
         "input": "germany",
         "output": [
           "Germany",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Austria",
+          "Denmark",
+          "France",
+          "Greece"
         ],
         "transformed": true
       },
@@ -553,10 +402,9 @@
         "input": "Brazil",
         "output": [
           "Brazil",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Colombia",
+          "Portugal",
+          "Russia"
         ],
         "transformed": false
       },
@@ -564,10 +412,10 @@
         "input": "south  africa",
         "output": [
           "South Africa",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Angola",
+          "Botswana",
+          "Mozambique",
+          "Namibia"
         ],
         "transformed": true
       },
@@ -575,10 +423,8 @@
         "input": "china",
         "output": [
           "China",
-          "Afghanistan",
-          "Albania",
-          "Algeria",
-          "American Samoa"
+          "Japan",
+          "Taiwan"
         ],
         "transformed": true
       }

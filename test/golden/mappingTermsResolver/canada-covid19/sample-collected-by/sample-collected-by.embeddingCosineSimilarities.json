@@ -8,8 +8,8 @@
           "Alberta Precision Labs (APL)",
           "Alberta ProvLab North (APLN)",
           "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "Eastern Ontario Regional Laboratory Association",
+          "LifeLabs"
         ],
         "transformed": false
       },
@@ -17,10 +17,10 @@
         "input": "BCCDC Public Health Laboratory",
         "output": [
           "BCCDC Public Health Laboratory",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "Dynacare"
+          "Laboratoire de santé publique du Québec (LSPQ)",
+          "Manitoba Cadham Provincial Laboratory",
+          "National Microbiology Laboratory (NML)",
+          "Shared Hospital Laboratory"
         ],
         "transformed": false
       },
@@ -29,9 +29,7 @@
         "output": [
           "Dynacare",
           "Dynacare (Brampton)",
-          "Dynacare (Manitoba)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)"
+          "Dynacare (Manitoba)"
         ],
         "transformed": false
       },
@@ -39,10 +37,10 @@
         "input": "Public Health Ontario (PHO)",
         "output": [
           "Public Health Ontario (PHO)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Kingston Health Sciences Centre",
+          "LifeLabs (Ontario)",
+          "Nova Scotia Health Authority",
+          "Ontario Institute for Cancer Research (OICR)"
         ],
         "transformed": false
       },
@@ -50,9 +48,6 @@
         "input": "National Microbiology Laboratory (NML)",
         "output": [
           "National Microbiology Laboratory (NML)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
           "BCCDC Public Health Laboratory"
         ],
         "transformed": false
@@ -61,10 +56,10 @@
         "input": "Sunnybrook Health Sciences Centre",
         "output": [
           "Sunnybrook Health Sciences Centre",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Hamilton Health Sciences",
+          "Kingston Health Sciences Centre",
+          "Queen's University / Kingston Health Sciences Centre",
+          "St. John's Rehab at Sunnybrook Hospital"
         ],
         "transformed": false
       }
@@ -79,8 +74,8 @@
           "Alberta Precision Labs (APL)",
           "Alberta ProvLab North (APLN)",
           "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "LifeLabs",
+          "LifeLabs (Ontario)"
         ],
         "transformed": true
       },
@@ -89,9 +84,7 @@
         "output": [
           "Dynacare",
           "Dynacare (Brampton)",
-          "Dynacare (Manitoba)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)"
+          "Dynacare (Manitoba)"
         ],
         "transformed": true
       },
@@ -99,10 +92,10 @@
         "input": "Pubic Health Ontario",
         "output": [
           "Public Health Ontario (PHO)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Kingston Health Sciences Centre",
+          "Lake of the Woods District Hospital - Ontario",
+          "LifeLabs (Ontario)",
+          "Nova Scotia Health Authority"
         ],
         "transformed": true
       },
@@ -110,9 +103,6 @@
         "input": "National Micobiology Lab",
         "output": [
           "National Microbiology Laboratory (NML)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
           "BCCDC Public Health Laboratory"
         ],
         "transformed": true
@@ -121,10 +111,10 @@
         "input": "Sunybroke Health Centre",
         "output": [
           "Sunnybrook Health Sciences Centre",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Hamilton Health Sciences",
+          "Kingston Health Sciences Centre",
+          "Queen's University / Kingston Health Sciences Centre",
+          "St. John's Rehab at Sunnybrook Hospital"
         ],
         "transformed": true
       },
@@ -132,10 +122,10 @@
         "input": "Ontario Publich Health",
         "output": [
           "Public Health Ontario (PHO)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Eastern Ontario Regional Laboratory Association",
+          "Kingston Health Sciences Centre",
+          "Lake of the Woods District Hospital - Ontario",
+          "LifeLabs (Ontario)"
         ],
         "transformed": true
       }
@@ -147,99 +137,63 @@
       {
         "input": "Dog",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "Dog"
         ],
         "transformed": true
       },
       {
         "input": "123",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "123"
         ],
         "transformed": true
       },
       {
         "input": "asdf",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "asdf"
         ],
         "transformed": true
       },
       {
         "input": "<lab>",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "LifeLabs"
         ],
         "transformed": true
       },
       {
         "input": "apple",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "apple"
         ],
         "transformed": true
       },
       {
         "input": "hospitality services",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "hospitality services"
         ],
         "transformed": true
       },
       {
         "input": "healthcare.com",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "healthcare.com"
         ],
         "transformed": true
       },
       {
         "input": "XYZ123",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "XYZ123"
         ],
         "transformed": true
       },
       {
         "input": "N",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "N"
         ],
         "transformed": true
       }
@@ -251,110 +205,70 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Not Applicable"
         ],
         "transformed": false
       },
       {
         "input": "Missing",
         "output": [
-          "Missing",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Missing"
         ],
         "transformed": false
       },
       {
         "input": "Not Collected",
         "output": [
-          "Not Collected",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Not Collected"
         ],
         "transformed": false
       },
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Not Provided"
         ],
         "transformed": false
       },
       {
         "input": "Restricted Access",
         "output": [
-          "Restricted Access",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Restricted Access"
         ],
         "transformed": false
       },
       {
         "input": "",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          ""
         ],
         "transformed": true
       },
       {
         "input": "N/A",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "N/A"
         ],
         "transformed": true
       },
       {
         "input": "null",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "null"
         ],
         "transformed": true
       },
       {
         "input": "-",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "-"
         ],
         "transformed": true
       },
       {
         "input": "unknown",
         "output": [
-          "Missing",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "unknown"
         ],
         "transformed": true
       }
@@ -367,21 +281,21 @@
         "input": "Canadian public health lab",
         "output": [
           "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
           "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "Eastern Ontario Regional Laboratory Association",
+          "Kingston Health Sciences Centre",
+          "Laboratoire de santé publique du Québec (LSPQ)"
         ],
         "transformed": true
       },
       {
         "input": "Hospital in Toronto",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "Hamilton Health Sciences",
+          "Kingston Health Sciences Centre",
+          "Lake of the Woods District Hospital - Ontario",
+          "Queen's University / Kingston Health Sciences Centre",
+          "Sunnybrook Health Sciences Centre"
         ],
         "transformed": true
       },
@@ -389,10 +303,10 @@
         "input": "COVID testing lab in BC",
         "output": [
           "BCCDC Public Health Laboratory",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "Dynacare"
+          "LifeLabs",
+          "LifeLabs (Ontario)",
+          "Manitoba Cadham Provincial Laboratory",
+          "Shared Hospital Laboratory"
         ],
         "transformed": true
       },
@@ -400,21 +314,17 @@
         "input": "Health agency in Ontario",
         "output": [
           "Public Health Ontario (PHO)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Eastern Ontario Regional Laboratory Association",
+          "Kingston Health Sciences Centre",
+          "Lake of the Woods District Hospital - Ontario",
+          "LifeLabs (Ontario)"
         ],
         "transformed": true
       },
       {
         "input": "Microbiology research facility",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "National Microbiology Laboratory (NML)"
         ],
         "transformed": true
       }
@@ -426,33 +336,21 @@
       {
         "input": "APL",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "APL"
         ],
         "transformed": true
       },
       {
         "input": "PHO",
         "output": [
-          "Public Health Ontario (PHO)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "PHO"
         ],
         "transformed": true
       },
       {
         "input": "NML",
         "output": [
-          "National Microbiology Laboratory (NML)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "National Microbiology Laboratory (NML)"
         ],
         "transformed": true
       },
@@ -460,10 +358,7 @@
         "input": "Sunnybrook",
         "output": [
           "Sunnybrook Health Sciences Centre",
-          "St. John's Rehab at Sunnybrook Hospital",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)"
+          "St. John's Rehab at Sunnybrook Hospital"
         ],
         "transformed": true
       },
@@ -473,19 +368,14 @@
           "Dynacare",
           "Dynacare (Brampton)",
           "Dynacare (Manitoba)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)"
+          "LifeLabs"
         ],
         "transformed": true
       },
       {
         "input": "Public Health Ont.",
         "output": [
-          "Public Health Ontario (PHO)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Public Health Ontario (PHO)"
         ],
         "transformed": true
       }
@@ -500,8 +390,8 @@
           "Alberta Precision Labs (APL)",
           "Alberta ProvLab North (APLN)",
           "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory",
-          "Dynacare"
+          "Eastern Ontario Regional Laboratory Association",
+          "LifeLabs"
         ],
         "transformed": true
       },
@@ -509,10 +399,10 @@
         "input": "BCCDC public health laboratory",
         "output": [
           "BCCDC Public Health Laboratory",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "Dynacare"
+          "Laboratoire de santé publique du Québec (LSPQ)",
+          "Manitoba Cadham Provincial Laboratory",
+          "National Microbiology Laboratory (NML)",
+          "Shared Hospital Laboratory"
         ],
         "transformed": true
       },
@@ -522,8 +412,7 @@
           "Dynacare (Brampton)",
           "Dynacare",
           "Dynacare (Manitoba)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)"
+          "LifeLabs (Ontario)"
         ],
         "transformed": true
       },
@@ -531,10 +420,10 @@
         "input": "  Public Health Ontario",
         "output": [
           "Public Health Ontario (PHO)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Eastern Ontario Regional Laboratory Association",
+          "Hamilton Health Sciences",
+          "Kingston Health Sciences Centre",
+          "Lake of the Woods District Hospital - Ontario"
         ],
         "transformed": true
       },
@@ -542,10 +431,8 @@
         "input": "national microbiology laboratory",
         "output": [
           "National Microbiology Laboratory (NML)",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "BCCDC Public Health Laboratory",
+          "Shared Hospital Laboratory"
         ],
         "transformed": true
       },
@@ -553,10 +440,10 @@
         "input": "sunnybrook health sciences center",
         "output": [
           "Sunnybrook Health Sciences Centre",
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "BCCDC Public Health Laboratory"
+          "Hamilton Health Sciences",
+          "Kingston Health Sciences Centre",
+          "Queen's University / Kingston Health Sciences Centre",
+          "St. John's Rehab at Sunnybrook Hospital"
         ],
         "transformed": true
       }

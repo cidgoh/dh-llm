@@ -187,7 +187,7 @@ const embeddingCosineSimilarities = async (
   client,
   topN = 3,
   bucketMargin = 0.1,
-  minSimilarity = 0.8
+  minSimilarity = 0.5
 ) => {
   const normalizedSlotPermissibleVals = slotPermissibleVals.map(preprocessStr);
   const slotPermissibleValsEmbeddings = await embedTerms(

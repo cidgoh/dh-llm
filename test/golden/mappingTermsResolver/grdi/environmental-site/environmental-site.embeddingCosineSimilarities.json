@@ -8,8 +8,8 @@
           "Hospital [ENVO:00002173]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Aquarium [ENVO:00002196]",
+          "Building [ENVO:00000073]"
         ],
         "transformed": false
       },
@@ -20,7 +20,7 @@
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
           "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Animal cage [ENVO:01000922]"
         ],
         "transformed": false
       },
@@ -29,9 +29,9 @@
         "output": [
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]",
+          "Aquarium [ENVO:00002196]"
         ],
         "transformed": false
       },
@@ -39,10 +39,10 @@
         "input": "Retail environment [ENVO:01001448]",
         "output": [
           "Retail environment [ENVO:01001448]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Building floor [ENVO:01000486]",
+          "Butcher shop [ENVO:03501396]",
+          "Countertop [ENVO:03501404]",
+          "Feedlot [ENVO:01000627]"
         ],
         "transformed": false
       },
@@ -51,9 +51,9 @@
         "output": [
           "Broiler barn [ENVO:03501386]",
           "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
           "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]"
         ],
         "transformed": false
       },
@@ -63,8 +63,8 @@
           "Zoo [ENVO:00010625]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]"
         ],
         "transformed": false
       }
@@ -76,66 +76,42 @@
       {
         "input": "Hospitel",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Hospitel"
         ],
         "transformed": true
       },
       {
         "input": "Laboratary facilty",
         "output": [
-          "Laboratory facility [ENVO:01001406]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Laboratory facility [ENVO:01001406]"
         ],
         "transformed": true
       },
       {
         "input": "Abatoir",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Abattoir [ENVO:01000925]"
         ],
         "transformed": true
       },
       {
         "input": "Broler barn",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Broler barn"
         ],
         "transformed": true
       },
       {
         "input": "Z0o",
         "output": [
-          "Zoo [ENVO:00010625]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Z0o"
         ],
         "transformed": true
       },
       {
         "input": "Retale enviroment",
         "output": [
-          "Retail environment [ENVO:01001448]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Retail environment [ENVO:01001448]"
         ],
         "transformed": true
       }
@@ -147,110 +123,70 @@
       {
         "input": "Dog",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Dog"
         ],
         "transformed": true
       },
       {
         "input": "123",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "123"
         ],
         "transformed": true
       },
       {
         "input": "asdf",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "asdf"
         ],
         "transformed": true
       },
       {
         "input": "<location>",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "<location>"
         ],
         "transformed": true
       },
       {
         "input": "apple",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "apple"
         ],
         "transformed": true
       },
       {
         "input": "dungeon",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "dungeon"
         ],
         "transformed": true
       },
       {
         "input": "time travel portal",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "time travel portal"
         ],
         "transformed": true
       },
       {
         "input": "XYZ123",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "XYZ123"
         ],
         "transformed": true
       },
       {
         "input": "NaCl",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "NaCl"
         ],
         "transformed": true
       },
       {
         "input": "Minecraft base",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Minecraft base"
         ],
         "transformed": true
       }
@@ -262,110 +198,70 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable [GENEPIO:0001619]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Not Applicable [GENEPIO:0001619]"
         ],
         "transformed": true
       },
       {
         "input": "Missing",
         "output": [
-          "Missing [GENEPIO:0001618]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Missing"
         ],
         "transformed": true
       },
       {
         "input": "Not Collected",
         "output": [
-          "Not Collected [GENEPIO:0001620]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
       {
         "input": "Not Provided",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Not Provided"
         ],
         "transformed": true
       },
       {
         "input": "Restricted Access",
         "output": [
-          "Restricted Access [GENEPIO:0001810]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Restricted Access [GENEPIO:0001810]"
         ],
         "transformed": true
       },
       {
         "input": "",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]",
-          "Aquarium [ENVO:00002196]"
+          ""
         ],
         "transformed": true
       },
       {
         "input": "N/A",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "N/A"
         ],
         "transformed": true
       },
       {
         "input": "null",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "null"
         ],
         "transformed": true
       },
       {
         "input": "-",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]",
-          "Aquarium [ENVO:00002196]"
+          "-"
         ],
         "transformed": true
       },
       {
         "input": "unknown",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "unknown"
         ],
         "transformed": true
       }
@@ -377,66 +273,42 @@
       {
         "input": "Place where animals are killed",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Place where animals are killed"
         ],
         "transformed": true
       },
       {
         "input": "Building used for scientific experiments",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Building used for scientific experiments"
         ],
         "transformed": true
       },
       {
         "input": "Healthcare facility",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Healthcare facility"
         ],
         "transformed": true
       },
       {
         "input": "Store selling meat",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Butcher shop [ENVO:03501396]"
         ],
         "transformed": true
       },
       {
         "input": "Place with live animals for public viewing",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Place with live animals for public viewing"
         ],
         "transformed": true
       },
       {
         "input": "Scientific testing location",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Scientific testing location"
         ],
         "transformed": true
       }
@@ -448,66 +320,44 @@
       {
         "input": "slaughterhouse",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "slaughterhouse"
         ],
         "transformed": true
       },
       {
         "input": "wet market",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "wet market"
         ],
         "transformed": true
       },
       {
         "input": "livestock barn",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Beef cattle feedlot [ENVO:03501444]",
+          "Breeder barn [ENVO:03501383]",
+          "Sheep barn [ENVO:03501385]"
         ],
         "transformed": true
       },
       {
         "input": "research lab",
         "output": [
-          "Laboratory facility [ENVO:01001406]",
-          "Research farm [ENVO:03501417]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]"
+          "Research farm [ENVO:03501417]"
         ],
         "transformed": true
       },
       {
         "input": "city hospital",
         "output": [
-          "Hospital [ENVO:00002173]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Hospital [ENVO:00002173]"
         ],
         "transformed": true
       },
       {
         "input": "grocery store",
         "output": [
-          "Supermarket [ENVO:01000984]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "grocery store"
         ],
         "transformed": true
       }
@@ -522,8 +372,8 @@
           "Hospital [ENVO:00002173]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Aquarium [ENVO:00002196]",
+          "Building [ENVO:00000073]"
         ],
         "transformed": true
       },
@@ -533,8 +383,8 @@
           "Hospital [ENVO:00002173]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Aquarium [ENVO:00002196]",
+          "Building [ENVO:00000073]"
         ],
         "transformed": true
       },
@@ -545,18 +395,14 @@
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
           "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Animal cage [ENVO:01000922]"
         ],
         "transformed": true
       },
       {
         "input": "abattoir",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]",
-          "Animal cage [ENVO:01000922]"
+          "Abattoir [ENVO:01000925]"
         ],
         "transformed": true
       },
@@ -566,8 +412,8 @@
           "Zoo [ENVO:00010625]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Alluvial fan [ENVO:00000314]"
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]"
         ],
         "transformed": true
       }
