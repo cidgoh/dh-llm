@@ -97,18 +97,26 @@ export default class MappingTermsResolver {
    * @param {number} [topN]
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
    *  `topN` parameter.
-   * @param {number} [tolerance]
+   * @param {number} [bucketMargin]
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
-   *  `tolerance` parameter.
+   *  `bucketMargin` parameter.
+   * @param {number} minSimilarity
+   *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
+   *  `minSimilarity` parameter.
    * @returns {Types.MappingTermsResults}
    *  Embedding cosine similarity mapped results.
    */
-  embeddingCosineSimilarities = (topN = 5, tolerance = 0.1) =>
+  embeddingCosineSimilarities = (
+    topN = 5,
+    bucketMargin = 0.1,
+    minSimilarity = 0.5
+  ) =>
     embeddingCosineSimilaritiesFn(
       this.mappingTerms,
       this.slotPermissibleVals,
       this.client,
       topN,
-      tolerance
+      bucketMargin,
+      minSimilarity
     );
 }

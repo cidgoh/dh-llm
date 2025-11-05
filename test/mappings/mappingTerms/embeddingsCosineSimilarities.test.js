@@ -210,27 +210,27 @@ describe('computeSimilarities', () => {
 });
 
 describe('bucketizeSimilarities', () => {
-  test('buckets within tolerance and sorts lexicographically', () => {
+  test('buckets within margin and sorts lexicographically', () => {
     const similarities = [
       { value: 'b', score: 0.95 },
       { value: 'a', score: 0.96 },
       { value: 'c', score: 0.94 },
     ];
-    const tolerance = 0.02;
+    const bucketMargin = 0.02;
     const topN = 10;
-    const result = bucketizeSimilarities(similarities, tolerance, topN);
+    const result = bucketizeSimilarities(similarities, bucketMargin, topN);
     expect(result).toEqual(['a', 'b', 'c']);
   });
 
-  test('splits items into separate buckets when outside tolerance', () => {
+  test('splits items into separate buckets when outside margin', () => {
     const similarities = [
       { value: 'b', score: 0.9 },
       { value: 'a', score: 0.8 },
       { value: 'c', score: 0.7 },
     ];
-    const tolerance = 0.05;
+    const bucketMargin = 0.05;
     const topN = 10;
-    const result = bucketizeSimilarities(similarities, tolerance, topN);
+    const result = bucketizeSimilarities(similarities, bucketMargin, topN);
     expect(result).toEqual(['b', 'a', 'c']);
   });
 
@@ -241,9 +241,9 @@ describe('bucketizeSimilarities', () => {
       { value: 'c', score: 0.93 },
       { value: 'd', score: 0.92 },
     ];
-    const tolerance = 0.05;
+    const bucketMargin = 0.05;
     const topN = 2;
-    const result = bucketizeSimilarities(similarities, tolerance, topN);
+    const result = bucketizeSimilarities(similarities, bucketMargin, topN);
     expect(result).toEqual(['a', 'b']);
   });
 
@@ -258,9 +258,9 @@ describe('bucketizeSimilarities', () => {
       { value: 'a', score: 0.5 },
       { value: 'c', score: 0.5 },
     ];
-    const tolerance = 0.1;
+    const bucketMargin = 0.1;
     const topN = 10;
-    const result = bucketizeSimilarities(similarities, tolerance, topN);
+    const result = bucketizeSimilarities(similarities, bucketMargin, topN);
     expect(result).toEqual(['a', 'b', 'c']);
   });
 
@@ -269,9 +269,9 @@ describe('bucketizeSimilarities', () => {
       { value: 'a', score: 0.9 },
       { value: 'b', score: 0.85 },
     ];
-    const tolerance = 0.1;
+    const bucketMargin = 0.1;
     const topN = 5;
-    const result = bucketizeSimilarities(similarities, tolerance, topN);
+    const result = bucketizeSimilarities(similarities, bucketMargin, topN);
     expect(result).toEqual(['a', 'b']);
   });
 });
@@ -425,7 +425,7 @@ describe('embeddingCosineSimilarities', () => {
     expect(results[0].output).toEqual(['apple']);
   });
 
-  test('bucketizeSimilarities groups values within tolerance', async () => {
+  test('bucketizeSimilarities groups values within margin', async () => {
     const someMappingTerms = {
       terms: {
         canonical: ['apple'],
@@ -458,5 +458,76 @@ describe('embeddingCosineSimilarities', () => {
     expect(output).toEqual(['apple', 'applf', 'applg'].sort());
     expect(mockClient.embeddings.create).toHaveBeenCalled();
     expect(similarity).toHaveBeenCalled();
+  });
+
+  test('filters out values below the min similarity', async () => {
+    const someMappingTerms = { terms: { canonical: ['apple'] } };
+    const slotPermissibleVals = ['apple', 'banana', 'grape'];
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({ embedding: term === 'apple' ? [0] : [1] })),
+    }));
+    similarity.mockImplementation((a, b) => (b[0] === 0 ? 0.9 : 0.5));
+    const result = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      mockClient,
+      3,
+      0.01,
+      0.8
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results[0].output).toEqual(['apple']);
+  });
+
+  test('returns original term if all values below min similarity', async () => {
+    const someMappingTerms = { terms: { canonical: ['pear'] } };
+    const slotPermissibleVals = ['apple', 'banana'];
+    similarity.mockReturnValue(0.5);
+    const result = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      mockClient,
+      3,
+      0.01,
+      0.8
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results[0].output).toEqual(['pear']);
+  });
+
+  test('respects min similarity for multiple terms', async () => {
+    const someMappingTerms = { terms: { canonical: ['apple', 'grape'] } };
+    const slotPermissibleVals = ['apple', 'banana', 'grape'];
+    const termEmbeddingsObj = {
+      apple: [0],
+      banana: [1],
+      grape: [2],
+    };
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({ embedding: termEmbeddingsObj[term] })),
+    }));
+    similarity.mockImplementation((a, b) => {
+      // apple and apple
+      if (a[0] === 0 && b[0] === 0) return 0.9;
+      // apple and grape
+      if (a[0] === 0 && b[0] === 2) return 0.85;
+      // grape and apple
+      if (a[0] === 2 && b[0] === 0) return 0.85;
+      // grape and grape
+      if (a[0] === 2 && b[0] === 2) return 0.87;
+      // others
+      return 0.4;
+    });
+    const result = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      mockClient,
+      3,
+      0.01,
+      0.8
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results[0].output).toEqual(['apple', 'grape']);
+    expect(results[1].output).toEqual(['grape', 'apple']);
   });
 });
