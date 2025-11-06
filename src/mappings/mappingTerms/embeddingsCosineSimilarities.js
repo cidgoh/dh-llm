@@ -168,6 +168,11 @@ function bucketizeSimilarities(similarities, margin, topN) {
  * @param {string[]} slotPermissibleVals - A list of valid target strings to
  *  compare the input terms against. Each term will be mapped to the closest
  *  matches in this list. See {@link MappingTermsResolver#slotPermissibleVals}.
+ * @param {string} slotDescription - A human-readable description of the slot or
+ *  column corresponding to `slotPermissibleVals`. This text provides additional
+ *  context to the embedding model, helping it disambiguate terms when computing
+ *  cosine similarity. Typically, this is the same description used in the
+ *  DHSchema for the slot. See {@link MappingTermsResolver#slotDescription}.
  * @param {OpenAI} client - Configured OpenAI client. See
  *  {@link createOpenAIClient}.
  * @param {number} [topN] - Maximum number of top similar values to return
@@ -184,6 +189,7 @@ function bucketizeSimilarities(similarities, margin, topN) {
 const embeddingCosineSimilarities = async (
   mappingTerms,
   slotPermissibleVals,
+  slotDescription,
   client,
   topN = 3,
   bucketMargin = 0.1,

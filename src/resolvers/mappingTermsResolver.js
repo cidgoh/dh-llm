@@ -122,6 +122,7 @@ export default class MappingTermsResolver {
     embeddingCosineSimilaritiesFn(
       this.mappingTerms,
       this.slotPermissibleVals,
+      this.slotDescription,
       this.client,
       topN,
       bucketMargin,
