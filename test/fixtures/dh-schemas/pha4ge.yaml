@@ -3,7 +3,7 @@ name: PHA4GE
 description: ''
 version: 1.0.2
 imports:
-- linkml:types
+  - linkml:types
 prefixes:
   linkml: https://w3id.org/linkml/
   GENEPIO: http://purl.obolibrary.org/obo/GENEPIO_
@@ -18,152 +18,152 @@ classes:
     is_a: dh_interface
     see_also: templates/pha4ge/SOP.pdf
     slots:
-    - specimen_collector_sample_id
-    - umbrella_bioproject_accession
-    - bioproject_accession
-    - biosample_accession
-    - sra_accession
-    - genbank_ena_ddbj_accession
-    - gisaid_accession
-    - gisaid_virus_name
-    - host_specimen_voucher
-    - sample_collected_by
-    - sample_collector_contact_email
-    - sample_collector_contact_address
-    - sequence_submitted_by
-    - sequence_submitter_contact_email
-    - sequence_submitter_contact_address
-    - sample_collection_date
-    - sample_received_date
-    - geo_loc_name_country
-    - geo_loc_name_state_province_territory
-    - geo_loc_name_county_region
-    - geo_loc_name_city
-    - geo_loc_latitude
-    - geo_loc_longitude
-    - organism
-    - isolate
-    - culture_collection
-    - purpose_of_sampling
-    - purpose_of_sampling_details
-    - sample_plan_name
-    - sample_collected_in_quarantine
-    - anatomical_material
-    - anatomical_part
-    - body_product
-    - environmental_material
-    - environmental_site
-    - collection_device
-    - collection_method
-    - collection_protocol
-    - specimen_processing
-    - specimen_processing_details
-    - lab_host
-    - passage_number
-    - passage_method
-    - biomaterial_extracted
-    - data_abstraction_details
-    - host_common_name
-    - host_scientific_name
-    - host_health_state
-    - host_health_status_details
-    - host_disease
-    - host_health_outcome
-    - host_age
-    - host_age_unit
-    - host_age_bin
-    - host_gender
-    - host_residence_geo_loc_name_country
-    - host_ethnicity
-    - host_subject_id
-    - case_id
-    - symptom_onset_date
-    - signs_and_symptoms
-    - preexisting_conditions_and_risk_factors
-    - complications
-    - host_vaccination_status
-    - number_of_vaccine_doses_received
-    - vaccination_dose_1_vaccine_name
-    - vaccination_dose_1_vaccination_date
-    - vaccination_dose_2_vaccine_name
-    - vaccination_dose_2_vaccination_date
-    - vaccination_dose_3_vaccine_name
-    - vaccination_dose_3_vaccination_date
-    - vaccination_dose_4_vaccine_name
-    - vaccination_dose_4_vaccination_date
-    - vaccination_history
-    - location_of_exposure_geo_loc_name_country
-    - destination_of_most_recent_travel_city
-    - destination_of_most_recent_travel_state_province_territory
-    - destination_of_most_recent_travel_country
-    - most_recent_travel_departure_date
-    - most_recent_travel_return_date
-    - travel_history
-    - exposure_event
-    - exposure_contact_level
-    - host_role
-    - exposure_setting
-    - exposure_details
-    - prior_sarscov2_infection
-    - prior_sarscov2_infection_isolate
-    - prior_sarscov2_infection_date
-    - prior_sarscov2_antiviral_treatment
-    - prior_sarscov2_antiviral_treatment_agent
-    - prior_sarscov2_antiviral_treatment_date
-    - purpose_of_sequencing
-    - purpose_of_sequencing_details
-    - sequencing_date
-    - library_id
-    - amplicon_size
-    - library_preparation_kit
-    - flow_cell_barcode
-    - sequencing_instrument
-    - sequencing_protocol_name
-    - sequencing_protocol
-    - sequencing_kit_number
-    - amplicon_pcr_primer_scheme
-    - raw_sequence_data_processing_method
-    - dehosting_method
-    - consensus_sequence_name
-    - consensus_sequence_filename
-    - consensus_sequence_filepath
-    - consensus_sequence_software_name
-    - consensus_sequence_software_version
-    - breadth_of_coverage_value
-    - depth_of_coverage_value
-    - depth_of_coverage_threshold
-    - r1_fastq_filename
-    - r2_fastq_filename
-    - r1_fastq_filepath
-    - r2_fastq_filepath
-    - fast5_filename
-    - fast5_filepath
-    - number_of_base_pairs_sequenced
-    - consensus_genome_length
-    - ns_per_100_kbp
-    - reference_genome_accession
-    - bioinformatics_protocol
-    - lineage_clade_name
-    - lineage_clade_analysis_software_name
-    - lineage_clade_analysis_software_version
-    - variant_designation
-    - variant_evidence_details
-    - gene_name_1
-    - diagnostic_pcr_protocol_1
-    - diagnostic_pcr_ct_value_1
-    - gene_name_2
-    - diagnostic_pcr_protocol_2
-    - diagnostic_pcr_ct_value_2
-    - title
-    - library_strategy
-    - library_source
-    - library_selection
-    - library_layout
-    - filetype
-    - filename
-    - filename2
-    - authors
-    - dataharmonizer_provenance
+      - specimen_collector_sample_id
+      - umbrella_bioproject_accession
+      - bioproject_accession
+      - biosample_accession
+      - sra_accession
+      - genbank_ena_ddbj_accession
+      - gisaid_accession
+      - gisaid_virus_name
+      - host_specimen_voucher
+      - sample_collected_by
+      - sample_collector_contact_email
+      - sample_collector_contact_address
+      - sequence_submitted_by
+      - sequence_submitter_contact_email
+      - sequence_submitter_contact_address
+      - sample_collection_date
+      - sample_received_date
+      - geo_loc_name_country
+      - geo_loc_name_state_province_territory
+      - geo_loc_name_county_region
+      - geo_loc_name_city
+      - geo_loc_latitude
+      - geo_loc_longitude
+      - organism
+      - isolate_id
+      - culture_collection
+      - purpose_of_sampling
+      - purpose_of_sampling_details
+      - sample_plan_name
+      - sample_collected_in_quarantine
+      - anatomical_material
+      - anatomical_part
+      - body_product
+      - environmental_material
+      - environmental_site
+      - collection_device
+      - collection_method
+      - collection_protocol
+      - specimen_processing
+      - specimen_processing_details
+      - lab_host
+      - passage_number
+      - passage_method
+      - biomaterial_extracted
+      - data_abstraction_details
+      - host_common_name
+      - host_scientific_name
+      - host_health_state
+      - host_health_status_details
+      - host_disease
+      - host_health_outcome
+      - host_age
+      - host_age_unit
+      - host_age_bin
+      - host_gender
+      - host_residence_geo_loc_name_country
+      - host_ethnicity
+      - host_subject_id
+      - case_id
+      - symptom_onset_date
+      - signs_and_symptoms
+      - preexisting_conditions_and_risk_factors
+      - complications
+      - host_vaccination_status
+      - number_of_vaccine_doses_received
+      - vaccination_dose_1_vaccine_name
+      - vaccination_dose_1_vaccination_date
+      - vaccination_dose_2_vaccine_name
+      - vaccination_dose_2_vaccination_date
+      - vaccination_dose_3_vaccine_name
+      - vaccination_dose_3_vaccination_date
+      - vaccination_dose_4_vaccine_name
+      - vaccination_dose_4_vaccination_date
+      - vaccination_history
+      - location_of_exposure_geo_loc_name_country
+      - destination_of_most_recent_travel_city
+      - destination_of_most_recent_travel_state_province_territory
+      - destination_of_most_recent_travel_country
+      - most_recent_travel_departure_date
+      - most_recent_travel_return_date
+      - travel_history
+      - exposure_event
+      - exposure_contact_level
+      - host_role
+      - exposure_setting
+      - exposure_details
+      - prior_sarscov2_infection
+      - prior_sarscov2_infection_isolate
+      - prior_sarscov2_infection_date
+      - prior_sarscov2_antiviral_treatment
+      - prior_sarscov2_antiviral_treatment_agent
+      - prior_sarscov2_antiviral_treatment_date
+      - purpose_of_sequencing
+      - purpose_of_sequencing_details
+      - sequencing_date
+      - library_id
+      - amplicon_size
+      - library_preparation_kit
+      - flow_cell_barcode
+      - sequencing_instrument
+      - sequencing_protocol_name
+      - sequencing_protocol
+      - sequencing_kit_number
+      - amplicon_pcr_primer_scheme
+      - raw_sequence_data_processing_method
+      - dehosting_method
+      - consensus_sequence_name
+      - consensus_sequence_filename
+      - consensus_sequence_filepath
+      - consensus_sequence_software_name
+      - consensus_sequence_software_version
+      - breadth_of_coverage_value
+      - depth_of_coverage_value
+      - depth_of_coverage_threshold
+      - r1_fastq_filename
+      - r2_fastq_filename
+      - r1_fastq_filepath
+      - r2_fastq_filepath
+      - fast5_filename
+      - fast5_filepath
+      - number_of_base_pairs_sequenced
+      - consensus_genome_length
+      - ns_per_100_kbp
+      - reference_genome_accession
+      - bioinformatics_protocol
+      - lineage_clade_name
+      - lineage_clade_analysis_software_name
+      - lineage_clade_analysis_software_version
+      - variant_designation
+      - variant_evidence_details
+      - gene_name_1
+      - diagnostic_pcr_protocol_1
+      - diagnostic_pcr_ct_value_1
+      - gene_name_2
+      - diagnostic_pcr_protocol_2
+      - diagnostic_pcr_ct_value_2
+      - title
+      - library_strategy
+      - library_source
+      - library_selection
+      - library_layout
+      - filetype
+      - filename
+      - filename2
+      - authors
+      - dataharmonizer_provenance
     slot_usage:
       specimen_collector_sample_id:
         rank: 1
@@ -237,7 +237,7 @@ classes:
       organism:
         rank: 24
         slot_group: Sample collection and processing
-      isolate:
+      isolate_id:
         rank: 25
         slot_group: Sample collection and processing
       culture_collection:
@@ -612,17 +612,17 @@ slots:
       any format, but we suggest that you make it concise, unique and consistent within
       your lab, and as informative as possible.
     slot_uri: GENEPIO:0001123
-    range: WhitespaceMinimizedString
     required: true
+    range: WhitespaceMinimizedString
     examples:
-    - value: prov_rona_99
+      - value: prov_rona_99
     exact_mappings:
-    - GISAID:Sample%20ID%20given%20by%20the%20sample%20provider
-    - GISAID:Sample%20ID%20given%20by%20the%20submitting%20laboratory
-    - NCBI_BIOSAMPLE:sample_name
-    - NCBI_SRA:sample_name
-    - NCBI_Genbank:sample_name
-    - NCBI_Genbank_source_modifiers:Sequence_ID
+      - GISAID:Sample%20ID%20given%20by%20the%20sample%20provider
+      - GISAID:Sample%20ID%20given%20by%20the%20submitting%20laboratory
+      - NCBI_BIOSAMPLE:sample_name
+      - NCBI_SRA:sample_name
+      - NCBI_Genbank:sample_name
+      - NCBI_Genbank_source_modifiers:Sequence_ID
   umbrella_bioproject_accession:
     name: umbrella_bioproject_accession
     title: umbrella bioproject accession
@@ -638,7 +638,7 @@ slots:
       partial_match: false
       interpolated: true
     examples:
-    - value: PRJNA623807
+      - value: PRJNA623807
   bioproject_accession:
     name: bioproject_accession
     title: bioproject accession
@@ -656,11 +656,11 @@ slots:
       partial_match: false
       interpolated: true
     examples:
-    - value: PRJNA12345
+      - value: PRJNA12345
     exact_mappings:
-    - NCBI_BIOSAMPLE:bioproject_accession
-    - NCBI_SRA:bioproject_accession
-    - NCBI_Genbank_source_modifiers:BioProject
+      - NCBI_BIOSAMPLE:bioproject_accession
+      - NCBI_SRA:bioproject_accession
+      - NCBI_Genbank_source_modifiers:BioProject
   biosample_accession:
     name: biosample_accession
     title: biosample accession
@@ -668,18 +668,18 @@ slots:
     comments: Store the accession returned from the BioSample submission. NCBI BioSamples
       will have the prefix SAMN, while ENA BioSamples will have the prefix SAMEA.
     slot_uri: GENEPIO:0001139
-    range: WhitespaceMinimizedString
     recommended: true
+    range: WhitespaceMinimizedString
     structured_pattern:
       syntax: '{UPPER_CASE}'
       partial_match: false
       interpolated: true
     examples:
-    - value: SAMN14180202
+      - value: SAMN14180202
     exact_mappings:
-    - NCBI_SRA:biosample_accession
-    - NCBI_Genbank:biosample_accession
-    - NCBI_Genbank_source_modifiers:BioSample
+      - NCBI_SRA:biosample_accession
+      - NCBI_Genbank:biosample_accession
+      - NCBI_Genbank_source_modifiers:BioSample
   sra_accession:
     name: sra_accession
     title: SRA accession
@@ -695,7 +695,7 @@ slots:
       partial_match: false
       interpolated: true
     examples:
-    - value: SRR11177792
+      - value: SRR11177792
   genbank_ena_ddbj_accession:
     name: genbank_ena_ddbj_accession
     title: GenBank/ENA/DDBJ accession
@@ -710,7 +710,7 @@ slots:
       partial_match: false
       interpolated: true
     examples:
-    - value: MN908947.3
+      - value: MN908947.3
   gisaid_accession:
     name: gisaid_accession
     title: GISAID accession
@@ -723,9 +723,9 @@ slots:
       partial_match: false
       interpolated: true
     examples:
-    - value: EPI_ISL_123456
+      - value: EPI_ISL_123456
     exact_mappings:
-    - NCBI_BIOSAMPLE:gisaid_accession
+      - NCBI_BIOSAMPLE:gisaid_accession
   gisaid_virus_name:
     name: gisaid_virus_name
     title: GISAID virus name
@@ -738,10 +738,10 @@ slots:
       partial_match: false
       interpolated: true
     examples:
-    - value: hCoV-19/Canada/prov_rona_99/2020
+      - value: hCoV-19/Canada/prov_rona_99/2020
     exact_mappings:
-    - GISAID:Virus%20name
-    - NCBI_BIOSAMPLE:gisaid_virus_name
+      - GISAID:Virus%20name
+      - NCBI_BIOSAMPLE:gisaid_virus_name
   host_specimen_voucher:
     name: host_specimen_voucher
     title: host specimen voucher
@@ -761,10 +761,10 @@ slots:
       partial_match: false
       interpolated: true
     examples:
-    - value: 'URI example: http://portal.vertnet.org/o/fmnh/mammals?id=33e55cfe-330b-40d9-aaae-8d042cba7542,
+      - value: 'URI example: http://portal.vertnet.org/o/fmnh/mammals?id=33e55cfe-330b-40d9-aaae-8d042cba7542,
         INSDC triplet example: UAM:Mamm:52179'
     exact_mappings:
-    - NCBI_BIOSAMPLE:host_specimen_voucher
+      - NCBI_BIOSAMPLE:host_specimen_voucher
   sample_collected_by:
     name: sample_collected_by
     title: sample collected by
@@ -772,15 +772,15 @@ slots:
     comments: The name of the agency should be written out in full, (with minor exceptions)
       and be consistent across multiple submissions.
     slot_uri: GENEPIO:0001153
-    any_of:
-    - range: WhitespaceMinimizedString
-    - range: NullValueMenu
     required: true
+    any_of:
+      - range: WhitespaceMinimizedString
+      - range: NullValueMenu
     examples:
-    - value: Public Health Agency of Canada
+      - value: Public Health Agency of Canada
     exact_mappings:
-    - GISAID:Originating%20lab
-    - NCBI_BIOSAMPLE:collected_by
+      - GISAID:Originating%20lab
+      - NCBI_BIOSAMPLE:collected_by
   sample_collector_contact_email:
     name: sample_collector_contact_email
     title: sample collector contact email
@@ -790,7 +790,7 @@ slots:
     slot_uri: GENEPIO:0001156
     range: WhitespaceMinimizedString
     examples:
-    - value: johnnyblogs@lab.ca
+      - value: johnnyblogs@lab.ca
   sample_collector_contact_address:
     name: sample_collector_contact_address
     title: sample collector contact address
@@ -800,9 +800,9 @@ slots:
     slot_uri: GENEPIO:0001158
     range: WhitespaceMinimizedString
     examples:
-    - value: 655 Lab St, Vancouver, British Columbia, V5N 2A2, Canada
+      - value: 655 Lab St, Vancouver, British Columbia, V5N 2A2, Canada
     exact_mappings:
-    - GISAID:Address
+      - GISAID:Address
   sequence_submitted_by:
     name: sequence_submitted_by
     title: sequence submitted by
@@ -810,15 +810,15 @@ slots:
     comments: The name of the agency should be written out in full, (with minor exceptions)
       and be consistent across multiple submissions.
     slot_uri: GENEPIO:0001159
-    any_of:
-    - range: WhitespaceMinimizedString
-    - range: NullValueMenu
     required: true
+    any_of:
+      - range: WhitespaceMinimizedString
+      - range: NullValueMenu
     examples:
-    - value: Centers for Disease Control and Prevention
+      - value: Centers for Disease Control and Prevention
     exact_mappings:
-    - GISAID:Submitting%20lab
-    - NCBI_BIOSAMPLE:sequenced_by
+      - GISAID:Submitting%20lab
+      - NCBI_BIOSAMPLE:sequenced_by
   sequence_submitter_contact_email:
     name: sequence_submitter_contact_email
     title: sequence submitter contact email
@@ -828,9 +828,9 @@ slots:
     slot_uri: GENEPIO:0001165
     range: WhitespaceMinimizedString
     examples:
-    - value: RespLab@lab.ca
+      - value: RespLab@lab.ca
     exact_mappings:
-    - NCBI_SRA:sequence_submitter_contact_email
+      - NCBI_SRA:sequence_submitter_contact_email
   sequence_submitter_contact_address:
     name: sequence_submitter_contact_address
     title: sequence submitter contact address
@@ -840,9 +840,9 @@ slots:
     slot_uri: GENEPIO:0001167
     range: WhitespaceMinimizedString
     examples:
-    - value: 123 Sunnybrooke St, Toronto, Ontario, M4P 1L6, Canada
+      - value: 123 Sunnybrooke St, Toronto, Ontario, M4P 1L6, Canada
     exact_mappings:
-    - GISAID:Address
+      - GISAID:Address
   sample_collection_date:
     name: sample_collection_date
     title: sample collection date
@@ -856,16 +856,16 @@ slots:
       \ data you share. The date should be provided in ISO 8601 standard format \"\
       YYYY-MM-DD\"."
     slot_uri: GENEPIO:0001174
-    any_of:
-    - range: date
-    - range: NullValueMenu
     required: true
+    any_of:
+      - range: date
+      - range: NullValueMenu
     examples:
-    - value: '2020-03-19'
+      - value: '2020-03-19'
     exact_mappings:
-    - GISAID:Collection%20date
-    - NCBI_BIOSAMPLE:collection_date
-    - NCBI_Genbank_source_modifiers:collection-date
+      - GISAID:Collection%20date
+      - NCBI_BIOSAMPLE:collection_date
+      - NCBI_Genbank_source_modifiers:collection-date
   sample_received_date:
     name: sample_received_date
     title: sample received date
@@ -874,26 +874,26 @@ slots:
       collection. ISO 8601 standard "YYYY-MM-DD".
     slot_uri: GENEPIO:0001179
     any_of:
-    - range: date
-    - range: NullValueMenu
+      - range: date
+      - range: NullValueMenu
     examples:
-    - value: '2020-03-20'
+      - value: '2020-03-20'
   geo_loc_name_country:
     name: geo_loc_name_country
     title: geo_loc name (country)
     description: The country of origin of the sample.
     comments: Provide the country name from the pick list in the template
     slot_uri: GENEPIO:0001181
-    any_of:
-    - range: GeoLocNameCountryMenu
-    - range: NullValueMenu
     required: true
+    any_of:
+      - range: GeoLocNameCountryMenu
+      - range: NullValueMenu
     examples:
-    - value: South Africa [GAZ:00001094]
+      - value: South Africa [GAZ:00001094]
     exact_mappings:
-    - GISAID:Location
-    - NCBI_BIOSAMPLE:geo_loc_name
-    - NCBI_Genbank_source_modifiers:country
+      - GISAID:Location
+      - NCBI_BIOSAMPLE:geo_loc_name
+      - NCBI_Genbank_source_modifiers:country
   geo_loc_name_state_province_territory:
     name: geo_loc_name_state_province_territory
     title: geo_loc name (state/province/territory)
@@ -901,14 +901,14 @@ slots:
     comments: 'Provide the state/province/territory name from the GAZ geography ontology.
       Search for geography terms here: https://www.ebi.ac.uk/ols/ontologies/gaz'
     slot_uri: GENEPIO:0001185
-    any_of:
-    - range: WhitespaceMinimizedString
-    - range: NullValueMenu
     required: true
+    any_of:
+      - range: WhitespaceMinimizedString
+      - range: NullValueMenu
     examples:
-    - value: Western Cape
+      - value: Western Cape
     exact_mappings:
-    - NCBI_BIOSAMPLE:geo_loc_name
+      - NCBI_BIOSAMPLE:geo_loc_name
   geo_loc_name_county_region:
     name: geo_loc_name_county_region
     title: geo_loc name (county/region)
@@ -918,9 +918,9 @@ slots:
     slot_uri: GENEPIO:0100280
     range: WhitespaceMinimizedString
     examples:
-    - value: Derbyshire
+      - value: Derbyshire
     exact_mappings:
-    - NCBI_BIOSAMPLE:geo_loc_name
+      - NCBI_BIOSAMPLE:geo_loc_name
   geo_loc_name_city:
     name: geo_loc_name_city
     title: geo_loc name (city)
@@ -930,9 +930,9 @@ slots:
     slot_uri: GENEPIO:0001189
     range: WhitespaceMinimizedString
     examples:
-    - value: Vancouver
+      - value: Vancouver
     exact_mappings:
-    - NCBI_BIOSAMPLE:geo_loc_name
+      - NCBI_BIOSAMPLE:geo_loc_name
   geo_loc_latitude:
     name: geo_loc_latitude
     title: geo_loc latitude
@@ -944,9 +944,9 @@ slots:
     slot_uri: GENEPIO:0100309
     range: WhitespaceMinimizedString
     examples:
-    - value: 38.98 N
+      - value: 38.98 N
     exact_mappings:
-    - NCBI_BIOSAMPLE:lat_lon
+      - NCBI_BIOSAMPLE:lat_lon
   geo_loc_longitude:
     name: geo_loc_longitude
     title: geo_loc longitude
@@ -959,9 +959,9 @@ slots:
     slot_uri: GENEPIO:0100310
     range: WhitespaceMinimizedString
     examples:
-    - value: 77.11 W
+      - value: 77.11 W
     exact_mappings:
-    - NCBI_BIOSAMPLE:lat_lon
+      - NCBI_BIOSAMPLE:lat_lon
   organism:
     name: organism
     title: organism
@@ -970,16 +970,16 @@ slots:
       SARS-CoV-2. If another Coronaviridae is being sequenced, provide the taxonomic
       name from NCBITaxon. Search for taxonomy terms at https://www.ebi.ac.uk/ols/ontologies/ncbitaxon.
     slot_uri: GENEPIO:0001191
-    any_of:
-    - range: OrganismMenu
-    - range: NullValueMenu
     required: true
+    any_of:
+      - range: OrganismMenu
+      - range: NullValueMenu
     examples:
-    - value: Severe acute respiratory syndrome coronavirus 2 [NCBITaxon:2697049]
+      - value: Severe acute respiratory syndrome coronavirus 2 [NCBITaxon:2697049]
     exact_mappings:
-    - NCBI_BIOSAMPLE:organism
-  isolate:
-    name: isolate
+      - NCBI_BIOSAMPLE:organism
+  isolate_id:
+    name: isolate_id
     title: isolate
     description: Identifier of the specific isolate.
     comments: 'This identifier should be an unique, indexed, alpha-numeric ID within
@@ -987,15 +987,15 @@ slots:
       throughtout different databases. As such, structure the "isolate" name to be
       ICTV/INSDC compliant in the following format: "SARS-CoV-2/host/country/sampleID/date".'
     slot_uri: GENEPIO:0001644
-    any_of:
-    - range: WhitespaceMinimizedString
-    - range: NullValueMenu
     required: true
+    any_of:
+      - range: WhitespaceMinimizedString
+      - range: NullValueMenu
     examples:
-    - value: SARS-CoV-2/human/USA/CA-CDPH-001/2020
+      - value: SARS-CoV-2/human/USA/CA-CDPH-001/2020
     exact_mappings:
-    - NCBI_BIOSAMPLE:isolate
-    - NCBI_Genbank_source_modifiers:isolate
+      - NCBI_BIOSAMPLE:isolate
+      - NCBI_Genbank_source_modifiers:isolate
   culture_collection:
     name: culture_collection
     title: culture collection
@@ -1005,21 +1005,21 @@ slots:
     slot_uri: GENEPIO:0100284
     range: WhitespaceMinimizedString
     examples:
-    - value: /culture_collection="ATCC:26370"
+      - value: /culture_collection="ATCC:26370"
   purpose_of_sampling:
     name: purpose_of_sampling
     title: purpose of sampling
     description: The reason that the sample was collected.
     comments: Select a value from the pick list in the template.
     slot_uri: GENEPIO:0001198
-    any_of:
-    - range: PurposeOfSamplingMenu
-    - range: NullValueMenu
     recommended: true
+    any_of:
+      - range: PurposeOfSamplingMenu
+      - range: NullValueMenu
     examples:
-    - value: Diagnostic testing [GENEPIO:0100002]
+      - value: Diagnostic testing [GENEPIO:0100002]
     exact_mappings:
-    - NCBI_BIOSAMPLE:purpose_of_sampling
+      - NCBI_BIOSAMPLE:purpose_of_sampling
   purpose_of_sampling_details:
     name: purpose_of_sampling_details
     title: purpose of sampling details
@@ -1029,7 +1029,7 @@ slots:
     slot_uri: GENEPIO:0001200
     range: WhitespaceMinimizedString
     examples:
-    - value: Screening of bat specimens in museum collections.
+      - value: Screening of bat specimens in museum collections.
   sample_plan_name:
     name: sample_plan_name
     title: sample plan name
@@ -1039,7 +1039,7 @@ slots:
     slot_uri: GENEPIO:0100285
     range: WhitespaceMinimizedString
     examples:
-    - value: CanCOGeN Sampling Strategy 1.0
+      - value: CanCOGeN Sampling Strategy 1.0
   sample_collected_in_quarantine:
     name: sample_collected_in_quarantine
     title: sample collected in quarantine
@@ -1049,10 +1049,10 @@ slots:
       measure assessments. Use the picklist provided in the template.
     slot_uri: GENEPIO:0100277
     any_of:
-    - range: SampleCollectedInQuarantineMenu
-    - range: NullValueMenu
+      - range: SampleCollectedInQuarantineMenu
+      - range: NullValueMenu
     examples:
-    - value: Yes [NCIT:C49488]
+      - value: Yes [NCIT:C49488]
   anatomical_material:
     name: anatomical_material
     title: anatomical material
@@ -1063,17 +1063,17 @@ slots:
       list, use this look-up service to identify a standardized term: https://www.ebi.ac.uk/ols/ontologies/uberon.
       If not applicable, leave blank.'
     slot_uri: GENEPIO:0001211
-    any_of:
-    - range: AnatomicalMaterialMenu
-    - range: NullValueMenu
     multivalued: true
+    any_of:
+      - range: AnatomicalMaterialMenu
+      - range: NullValueMenu
     examples:
-    - value: Blood [UBERON:0000178]
+      - value: Blood [UBERON:0000178]
     exact_mappings:
-    - GISAID:Specimen%20source
-    - NCBI_BIOSAMPLE:isolation_source
-    - NCBI_BIOSAMPLE:host_anatomical_material
-    - NCBI_Genbank_source_modifiers:isolation-source
+      - GISAID:Specimen%20source
+      - NCBI_BIOSAMPLE:isolation_source
+      - NCBI_BIOSAMPLE:host_anatomical_material
+      - NCBI_Genbank_source_modifiers:isolation-source
   anatomical_part:
     name: anatomical_part
     title: anatomical part
@@ -1083,17 +1083,17 @@ slots:
       use this look-up service to identify a standardized term: https://www.ebi.ac.uk/ols/ontologies/uberon.
       If not applicable, leave blank.'
     slot_uri: GENEPIO:0001214
-    any_of:
-    - range: AnatomicalPartMenu
-    - range: NullValueMenu
     multivalued: true
+    any_of:
+      - range: AnatomicalPartMenu
+      - range: NullValueMenu
     examples:
-    - value: Nasopharynx (NP) [UBERON:0001728]
+      - value: Nasopharynx (NP) [UBERON:0001728]
     exact_mappings:
-    - GISAID:Specimen%20source
-    - NCBI_BIOSAMPLE:isolation_source
-    - NCBI_BIOSAMPLE:host_anatomical_part
-    - NCBI_Genbank_source_modifiers:isolation-source
+      - GISAID:Specimen%20source
+      - NCBI_BIOSAMPLE:isolation_source
+      - NCBI_BIOSAMPLE:host_anatomical_part
+      - NCBI_Genbank_source_modifiers:isolation-source
   body_product:
     name: body_product
     title: body product
@@ -1104,17 +1104,17 @@ slots:
       this look-up service to identify a standardized term: https://www.ebi.ac.uk/ols/ontologies/uberon.
       If not applicable, leave blank.'
     slot_uri: GENEPIO:0001216
-    any_of:
-    - range: BodyProductMenu
-    - range: NullValueMenu
     multivalued: true
+    any_of:
+      - range: BodyProductMenu
+      - range: NullValueMenu
     examples:
-    - value: Feces [UBERON:0001988]
+      - value: Feces [UBERON:0001988]
     exact_mappings:
-    - GISAID:Specimen%20source
-    - NCBI_BIOSAMPLE:isolation_source
-    - NCBI_BIOSAMPLE:host_body_product
-    - NCBI_Genbank_source_modifiers:isolation-source
+      - GISAID:Specimen%20source
+      - NCBI_BIOSAMPLE:isolation_source
+      - NCBI_BIOSAMPLE:host_body_product
+      - NCBI_Genbank_source_modifiers:isolation-source
   environmental_material:
     name: environmental_material
     title: environmental material
@@ -1125,17 +1125,17 @@ slots:
       pick list, use this look-up service to identify a standardized term: https://www.ebi.ac.uk/ols/ontologies/envo.
       If not applicable, leave blank.'
     slot_uri: GENEPIO:0001223
-    any_of:
-    - range: EnvironmentalMaterialMenu
-    - range: NullValueMenu
     multivalued: true
+    any_of:
+      - range: EnvironmentalMaterialMenu
+      - range: NullValueMenu
     examples:
-    - value: Face mask [OBI:0002787]
+      - value: Face mask [OBI:0002787]
     exact_mappings:
-    - GISAID:Specimen%20source
-    - NCBI_BIOSAMPLE:isolation_source
-    - NCBI_BIOSAMPLE:environmental_material
-    - NCBI_Genbank_source_modifiers:isolation-source
+      - GISAID:Specimen%20source
+      - NCBI_BIOSAMPLE:isolation_source
+      - NCBI_BIOSAMPLE:environmental_material
+      - NCBI_Genbank_source_modifiers:isolation-source
   environmental_site:
     name: environmental_site
     title: environmental site
@@ -1146,17 +1146,17 @@ slots:
       list, use this look-up service to identify a standardized term: https://www.ebi.ac.uk/ols/ontologies/envo.
       If not applicable, leave blank.'
     slot_uri: GENEPIO:0001232
-    any_of:
-    - range: EnvironmentalSiteMenu
-    - range: NullValueMenu
     multivalued: true
+    any_of:
+      - range: EnvironmentalSiteMenu
+      - range: NullValueMenu
     examples:
-    - value: Hospital [ENVO:00002173]
+      - value: Hospital [ENVO:00002173]
     exact_mappings:
-    - GISAID:Specimen%20source
-    - NCBI_BIOSAMPLE:isolation_source
-    - NCBI_BIOSAMPLE:environmental_site
-    - NCBI_Genbank_source_modifiers:isolation-source
+      - GISAID:Specimen%20source
+      - NCBI_BIOSAMPLE:isolation_source
+      - NCBI_BIOSAMPLE:environmental_site
+      - NCBI_Genbank_source_modifiers:isolation-source
   collection_device:
     name: collection_device
     title: collection device
@@ -1166,17 +1166,17 @@ slots:
       the pick list, use this look-up service to identify a standardized term: https://www.ebi.ac.uk/ols/ontologies/obi.
       If not applicable, leave blank.'
     slot_uri: GENEPIO:0001234
-    any_of:
-    - range: CollectionDeviceMenu
-    - range: NullValueMenu
     multivalued: true
+    any_of:
+      - range: CollectionDeviceMenu
+      - range: NullValueMenu
     examples:
-    - value: Swab [GENEPIO:0100027]
+      - value: Swab [GENEPIO:0100027]
     exact_mappings:
-    - GISAID:Specimen%20source
-    - NCBI_BIOSAMPLE:isolation_source
-    - NCBI_BIOSAMPLE:collection_device
-    - NCBI_Genbank_source_modifiers:isolation-source
+      - GISAID:Specimen%20source
+      - NCBI_BIOSAMPLE:isolation_source
+      - NCBI_BIOSAMPLE:collection_device
+      - NCBI_Genbank_source_modifiers:isolation-source
   collection_method:
     name: collection_method
     title: collection method
@@ -1186,17 +1186,17 @@ slots:
       the pick list, use this look-up service to identify a standardized term: https://www.ebi.ac.uk/ols/ontologies/obi.
       If not applicable, leave blank.'
     slot_uri: GENEPIO:0001241
-    any_of:
-    - range: CollectionMethodMenu
-    - range: NullValueMenu
     multivalued: true
+    any_of:
+      - range: CollectionMethodMenu
+      - range: NullValueMenu
     examples:
-    - value: Bronchoalveolar lavage (BAL) [GENEPIO:0100032]
+      - value: Bronchoalveolar lavage (BAL) [GENEPIO:0100032]
     exact_mappings:
-    - GISAID:Specimen%20source
-    - NCBI_BIOSAMPLE:isolation_source
-    - NCBI_BIOSAMPLE:collection_method
-    - NCBI_Genbank_source_modifiers:isolation-source
+      - GISAID:Specimen%20source
+      - NCBI_BIOSAMPLE:isolation_source
+      - NCBI_BIOSAMPLE:collection_method
+      - NCBI_Genbank_source_modifiers:isolation-source
   collection_protocol:
     name: collection_protocol
     title: collection protocol
@@ -1205,7 +1205,7 @@ slots:
     slot_uri: GENEPIO:0001243
     range: WhitespaceMinimizedString
     examples:
-    - value: SC2SamplingProtocol 1.2
+      - value: SC2SamplingProtocol 1.2
   specimen_processing:
     name: specimen_processing
     title: specimen processing
@@ -1216,13 +1216,13 @@ slots:
       "passage number", and "passage method" fields. If none of the processes in the
       pick list apply, put "not applicable".
     slot_uri: GENEPIO:0001253
-    any_of:
-    - range: SpecimenProcessingMenu
-    - range: NullValueMenu
     multivalued: true
     recommended: true
+    any_of:
+      - range: SpecimenProcessingMenu
+      - range: NullValueMenu
     examples:
-    - value: Virus passage [GENEPIO:0100039]
+      - value: Virus passage [GENEPIO:0100039]
   specimen_processing_details:
     name: specimen_processing_details
     title: specimen processing details
@@ -1233,8 +1233,8 @@ slots:
     slot_uri: GENEPIO:0100311
     range: WhitespaceMinimizedString
     examples:
-    - value: 25 swabs were pooled and further prepared as a single sample during library
-        prep.
+      - value: 25 swabs were pooled and further prepared as a single sample during library
+          prep.
   lab_host:
     name: lab_host
     title: lab host
@@ -1244,10 +1244,10 @@ slots:
       list. If not passaged, put "not applicable".
     slot_uri: GENEPIO:0001255
     any_of:
-    - range: LabHostMenu
-    - range: NullValueMenu
+      - range: LabHostMenu
+      - range: NullValueMenu
     examples:
-    - value: Vero E6 cell line [BTO:0004755]
+      - value: Vero E6 cell line [BTO:0004755]
   passage_number:
     name: passage_number
     title: passage number
@@ -1257,9 +1257,9 @@ slots:
     range: integer
     minimum_value: 0
     examples:
-    - value: '3'
+      - value: '3'
     exact_mappings:
-    - NCBI_BIOSAMPLE:passage_number
+      - NCBI_BIOSAMPLE:passage_number
   passage_method:
     name: passage_method
     title: passage method
@@ -1267,14 +1267,14 @@ slots:
     comments: Free text. Provide a short description. If not passaged, put "not applicable".
     slot_uri: GENEPIO:0001264
     any_of:
-    - range: WhitespaceMinimizedString
-    - range: NullValueMenu
+      - range: WhitespaceMinimizedString
+      - range: NullValueMenu
     examples:
-    - value: AVL buffer+30%EtOH lysate received from Respiratory Lab. P3 passage in
-        Vero-1 via bioreactor large-scale batch passage. P3 batch derived from the
-        SP-2/reference lab strain.
+      - value: AVL buffer+30%EtOH lysate received from Respiratory Lab. P3 passage in
+          Vero-1 via bioreactor large-scale batch passage. P3 batch derived from the
+          SP-2/reference lab strain.
     exact_mappings:
-    - NCBI_BIOSAMPLE:passage_method
+      - NCBI_BIOSAMPLE:passage_method
   biomaterial_extracted:
     name: biomaterial_extracted
     title: biomaterial extracted
@@ -1282,10 +1282,10 @@ slots:
     comments: Provide the biomaterial extracted from the pick list in the template.
     slot_uri: GENEPIO:0001266
     any_of:
-    - range: BiomaterialExtractedMenu
-    - range: NullValueMenu
+      - range: BiomaterialExtractedMenu
+      - range: NullValueMenu
     examples:
-    - value: RNA (Total) [OBI:0000895]
+      - value: RNA (Total) [OBI:0000895]
   data_abstraction_details:
     name: data_abstraction_details
     title: data abstraction details
@@ -1295,7 +1295,7 @@ slots:
     slot_uri: GENEPIO:0100278
     range: WhitespaceMinimizedString
     examples:
-    - value: Jitter added to publicly shared collection dates to prevent re-identifiability.
+      - value: Jitter added to publicly shared collection dates to prevent re-identifiability.
   host_common_name:
     name: host_common_name
     title: host (common name)
@@ -1305,10 +1305,10 @@ slots:
       was environmental, put "not applicable".
     slot_uri: GENEPIO:0001386
     any_of:
-    - range: HostCommonNameMenu
-    - range: NullValueMenu
+      - range: HostCommonNameMenu
+      - range: NullValueMenu
     examples:
-    - value: Human [NCBITaxon:9606]
+      - value: Human [NCBITaxon:9606]
   host_scientific_name:
     name: host_scientific_name
     title: host (scientific name)
@@ -1317,16 +1317,16 @@ slots:
       name examples e.g. Homo sapiens. Select a value from the pick list. If the sample
       was environmental, put "not applicable".
     slot_uri: GENEPIO:0001387
-    any_of:
-    - range: HostScientificNameMenu
-    - range: NullValueMenu
     required: true
+    any_of:
+      - range: HostScientificNameMenu
+      - range: NullValueMenu
     examples:
-    - value: Homo sapiens [NCBITaxon:9606]
+      - value: Homo sapiens [NCBITaxon:9606]
     exact_mappings:
-    - GISAID:Host
-    - NCBI_BIOSAMPLE:host
-    - NCBI_Genbank_source_modifiers:host
+      - GISAID:Host
+      - NCBI_BIOSAMPLE:host
+      - NCBI_Genbank_source_modifiers:host
   host_health_state:
     name: host_health_state
     title: host health state
@@ -1334,13 +1334,13 @@ slots:
     comments: If known, select a value from the pick list.
     slot_uri: GENEPIO:0001388
     any_of:
-    - range: HostHealthStateMenu
-    - range: NullValueMenu
+      - range: HostHealthStateMenu
+      - range: NullValueMenu
     examples:
-    - value: Asymptomatic [NCIT:C3833]
+      - value: Asymptomatic [NCIT:C3833]
     exact_mappings:
-    - GISAID:Patient%20status
-    - NCBI_BIOSAMPLE:host_health_state
+      - GISAID:Patient%20status
+      - NCBI_BIOSAMPLE:host_health_state
   host_health_status_details:
     name: host_health_status_details
     title: host health status details
@@ -1349,10 +1349,10 @@ slots:
     comments: If known, select a value from the pick list.
     slot_uri: GENEPIO:0001389
     any_of:
-    - range: HostHealthStatusDetailsMenu
-    - range: NullValueMenu
+      - range: HostHealthStatusDetailsMenu
+      - range: NullValueMenu
     examples:
-    - value: Hospitalized (ICU) [GENEPIO:0100046]
+      - value: Hospitalized (ICU) [GENEPIO:0100046]
   host_disease:
     name: host_disease
     title: host disease
@@ -1364,14 +1364,14 @@ slots:
       \ and the disease state is not known or the host appears healthy, put \u201C\
       not applicable\u201D."
     slot_uri: GENEPIO:0001391
-    any_of:
-    - range: HostDiseaseMenu
-    - range: NullValueMenu
     required: true
+    any_of:
+      - range: HostDiseaseMenu
+      - range: NullValueMenu
     examples:
-    - value: COVID-19 [MONDO:0100096]
+      - value: COVID-19 [MONDO:0100096]
     exact_mappings:
-    - NCBI_BIOSAMPLE:host_disease
+      - NCBI_BIOSAMPLE:host_disease
   host_health_outcome:
     name: host_health_outcome
     title: host health outcome
@@ -1379,28 +1379,28 @@ slots:
     comments: If known, select a value from the pick list.
     slot_uri: GENEPIO:0001390
     any_of:
-    - range: HostHealthOutcomeMenu
-    - range: NullValueMenu
+      - range: HostHealthOutcomeMenu
+      - range: NullValueMenu
     examples:
-    - value: Recovered [NCIT:C49498]
+      - value: Recovered [NCIT:C49498]
     exact_mappings:
-    - NCBI_BIOSAMPLE:host_disease_outcome
+      - NCBI_BIOSAMPLE:host_disease_outcome
   host_age:
     name: host_age
     title: host age
     description: Age of host at the time of sampling.
     comments: If known, provide age. Age-binning is also acceptable.
     slot_uri: GENEPIO:0001392
-    any_of:
-    - range: decimal
-    - range: NullValueMenu
-    maximum_value: 130
     recommended: true
+    any_of:
+      - range: decimal
+      - range: NullValueMenu
+    maximum_value: 130
     examples:
-    - value: '79'
+      - value: '79'
     exact_mappings:
-    - GISAID:Patient%20age
-    - NCBI_BIOSAMPLE:host_age
+      - GISAID:Patient%20age
+      - NCBI_BIOSAMPLE:host_age
   host_age_unit:
     name: host_age_unit
     title: host age unit
@@ -1408,12 +1408,12 @@ slots:
     comments: If known, provide the age units used to measure the host's age from
       the pick list.
     slot_uri: GENEPIO:0001393
-    any_of:
-    - range: HostAgeUnitMenu
-    - range: NullValueMenu
     recommended: true
+    any_of:
+      - range: HostAgeUnitMenu
+      - range: NullValueMenu
     examples:
-    - value: year [UO:0000036]
+      - value: year [UO:0000036]
   host_age_bin:
     name: host_age_bin
     title: host age bin
@@ -1421,27 +1421,27 @@ slots:
     comments: Age bins in 10 year intervals have been provided. If a host's age cannot
       be specified due to provacy concerns, an age bin can be used as an alternative.
     slot_uri: GENEPIO:0001394
-    any_of:
-    - range: HostAgeBinMenu
-    - range: NullValueMenu
     recommended: true
+    any_of:
+      - range: HostAgeBinMenu
+      - range: NullValueMenu
     examples:
-    - value: 50 - 59 [GENEPIO:0100054]
+      - value: 50 - 59 [GENEPIO:0100054]
   host_gender:
     name: host_gender
     title: host gender
     description: The gender of the host at the time of sample collection.
     comments: If known, select a value from the pick list.
     slot_uri: GENEPIO:0001395
-    any_of:
-    - range: HostGenderMenu
-    - range: NullValueMenu
     recommended: true
+    any_of:
+      - range: HostGenderMenu
+      - range: NullValueMenu
     examples:
-    - value: Male [NCIT:C46109]
+      - value: Male [NCIT:C46109]
     exact_mappings:
-    - GISAID:Gender
-    - NCBI_BIOSAMPLE:host_sex
+      - GISAID:Gender
+      - NCBI_BIOSAMPLE:host_sex
   host_residence_geo_loc_name_country:
     name: host_residence_geo_loc_name_country
     title: host residence geo_loc name (country)
@@ -1449,10 +1449,10 @@ slots:
     comments: If known, select a value from the pick list.
     slot_uri: GENEPIO:0001396
     any_of:
-    - range: HostResidenceGeoLocNameCountryMenu
-    - range: NullValueMenu
+      - range: HostResidenceGeoLocNameCountryMenu
+      - range: NullValueMenu
     examples:
-    - value: South Africa [GAZ:00001094]
+      - value: South Africa [GAZ:00001094]
   host_ethnicity:
     name: host_ethnicity
     title: host ethnicity
@@ -1465,7 +1465,7 @@ slots:
     slot_uri: GENEPIO:0100312
     range: WhitespaceMinimizedString
     examples:
-    - value: Indigenous, European
+      - value: Indigenous, European
   host_subject_id:
     name: host_subject_id
     title: host subject ID
@@ -1476,9 +1476,9 @@ slots:
     slot_uri: GENEPIO:0001398
     range: WhitespaceMinimizedString
     examples:
-    - value: BCxy123
+      - value: BCxy123
     exact_mappings:
-    - NCBI_BIOSAMPLE:host_subject_id
+      - NCBI_BIOSAMPLE:host_subject_id
   case_id:
     name: case_id
     title: case ID
@@ -1490,7 +1490,7 @@ slots:
     slot_uri: GENEPIO:0100281
     range: WhitespaceMinimizedString
     examples:
-    - value: ABCD1234
+      - value: ABCD1234
   symptom_onset_date:
     name: symptom_onset_date
     title: symptom onset date
@@ -1499,10 +1499,10 @@ slots:
       "YYYY-MM-DD".
     slot_uri: GENEPIO:0001399
     any_of:
-    - range: date
-    - range: NullValueMenu
+      - range: date
+      - range: NullValueMenu
     examples:
-    - value: '2020-03-16'
+      - value: '2020-03-16'
   signs_and_symptoms:
     name: signs_and_symptoms
     title: signs and symptoms
@@ -1510,12 +1510,12 @@ slots:
       appearance) indicative of a disease, reported by a patient.
     comments: Select all of the symptoms experienced by the host from the pick list.
     slot_uri: GENEPIO:0001400
-    any_of:
-    - range: SignsAndSymptomsMenu
-    - range: NullValueMenu
     multivalued: true
+    any_of:
+      - range: SignsAndSymptomsMenu
+      - range: NullValueMenu
     examples:
-    - value: Cough [HP:0012735], Fever [HP:0001945],  Rigors (fever shakes) [HP:0025145]
+      - value: Cough [HP:0012735], Fever [HP:0001945],  Rigors (fever shakes) [HP:0025145]
   preexisting_conditions_and_risk_factors:
     name: preexisting_conditions_and_risk_factors
     title: pre-existing conditions and risk factors
@@ -1529,12 +1529,12 @@ slots:
       by the host from the pick list. If the desired term is missing, contact the
       curation team.
     slot_uri: GENEPIO:0001401
-    any_of:
-    - range: PreExistingConditionsAndRiskFactorsMenu
-    - range: NullValueMenu
     multivalued: true
+    any_of:
+      - range: PreExistingConditionsAndRiskFactorsMenu
+      - range: NullValueMenu
     examples:
-    - value: Asthma [HP:0002099]
+      - value: Asthma [HP:0002099]
   complications:
     name: complications
     title: complications
@@ -1543,12 +1543,12 @@ slots:
     comments: Select all of the complications experienced by the host from the pick
       list.
     slot_uri: GENEPIO:0001402
-    any_of:
-    - range: ComplicationsMenu
-    - range: NullValueMenu
     multivalued: true
+    any_of:
+      - range: ComplicationsMenu
+      - range: NullValueMenu
     examples:
-    - value: Acute respiratory failure [MONDO:0001208]
+      - value: Acute respiratory failure [MONDO:0001208]
   host_vaccination_status:
     name: host_vaccination_status
     title: host vaccination status
@@ -1557,12 +1557,12 @@ slots:
     comments: Select the vaccination status of the host from the pick list.
     slot_uri: GENEPIO:0001404
     any_of:
-    - range: HostVaccinationStatusMenu
-    - range: NullValueMenu
+      - range: HostVaccinationStatusMenu
+      - range: NullValueMenu
     examples:
-    - value: Fully Vaccinated [GENEPIO:0100100]
+      - value: Fully Vaccinated [GENEPIO:0100100]
     exact_mappings:
-    - NCBI_BIOSAMPLE:prior_sars_cov_2_vaccination
+      - NCBI_BIOSAMPLE:prior_sars_cov_2_vaccination
   number_of_vaccine_doses_received:
     name: number_of_vaccine_doses_received
     title: number of vaccine doses received
@@ -1572,7 +1572,7 @@ slots:
     range: integer
     minimum_value: 0
     examples:
-    - value: '2'
+      - value: '2'
   vaccination_dose_1_vaccine_name:
     name: vaccination_dose_1_vaccine_name
     title: vaccination dose 1 vaccine name
@@ -1583,7 +1583,7 @@ slots:
     slot_uri: GENEPIO:0100313
     range: WhitespaceMinimizedString
     examples:
-    - value: Pfizer-BioNTech (Comirnaty)
+      - value: Pfizer-BioNTech (Comirnaty)
   vaccination_dose_1_vaccination_date:
     name: vaccination_dose_1_vaccination_date
     title: vaccination dose 1 vaccination date
@@ -1593,7 +1593,7 @@ slots:
     slot_uri: GENEPIO:0100314
     range: date
     examples:
-    - value: '2021-03-01'
+      - value: '2021-03-01'
   vaccination_dose_2_vaccine_name:
     name: vaccination_dose_2_vaccine_name
     title: vaccination dose 2 vaccine name
@@ -1604,7 +1604,7 @@ slots:
     slot_uri: GENEPIO:0100315
     range: WhitespaceMinimizedString
     examples:
-    - value: Pfizer-BioNTech (Comirnaty)
+      - value: Pfizer-BioNTech (Comirnaty)
   vaccination_dose_2_vaccination_date:
     name: vaccination_dose_2_vaccination_date
     title: vaccination dose 2 vaccination date
@@ -1614,7 +1614,7 @@ slots:
     slot_uri: GENEPIO:0100316
     range: date
     examples:
-    - value: '2021-09-01'
+      - value: '2021-09-01'
   vaccination_dose_3_vaccine_name:
     name: vaccination_dose_3_vaccine_name
     title: vaccination dose 3 vaccine name
@@ -1625,7 +1625,7 @@ slots:
     slot_uri: GENEPIO:0100317
     range: WhitespaceMinimizedString
     examples:
-    - value: Pfizer-BioNTech (Comirnaty)
+      - value: Pfizer-BioNTech (Comirnaty)
   vaccination_dose_3_vaccination_date:
     name: vaccination_dose_3_vaccination_date
     title: vaccination dose 3 vaccination date
@@ -1635,9 +1635,9 @@ slots:
     slot_uri: GENEPIO:0100318
     range: date
     examples:
-    - value: '2021-12-30'
+      - value: '2021-12-30'
     exact_mappings:
-    - NCBI_BIOSAMPLE:date_of_sars_cov_2_vaccination
+      - NCBI_BIOSAMPLE:date_of_sars_cov_2_vaccination
   vaccination_dose_4_vaccine_name:
     name: vaccination_dose_4_vaccine_name
     title: vaccination dose 4 vaccine name
@@ -1648,7 +1648,7 @@ slots:
     slot_uri: GENEPIO:0100319
     range: WhitespaceMinimizedString
     examples:
-    - value: Pfizer-BioNTech (Comirnaty)
+      - value: Pfizer-BioNTech (Comirnaty)
   vaccination_dose_4_vaccination_date:
     name: vaccination_dose_4_vaccination_date
     title: vaccination dose 4 vaccination date
@@ -1658,7 +1658,7 @@ slots:
     slot_uri: GENEPIO:0100320
     range: date
     examples:
-    - value: '2022-01-15'
+      - value: '2022-01-15'
   vaccination_history:
     name: vaccination_history
     title: vaccination history
@@ -1670,12 +1670,12 @@ slots:
     slot_uri: GENEPIO:0100321
     range: WhitespaceMinimizedString
     examples:
-    - value: Pfizer-BioNTech (Comirnaty)
-    - value: '2021-03-01'
-    - value: Pfizer-BioNTech (Comirnaty)
-    - value: '2022-01-15'
+      - value: Pfizer-BioNTech (Comirnaty)
+      - value: '2021-03-01'
+      - value: Pfizer-BioNTech (Comirnaty)
+      - value: '2022-01-15'
     exact_mappings:
-    - GISAID:Last%20vaccinated
+      - GISAID:Last%20vaccinated
   location_of_exposure_geo_loc_name_country:
     name: location_of_exposure_geo_loc_name_country
     title: location of exposure geo_loc name (country)
@@ -1686,12 +1686,12 @@ slots:
       the country name from the pick list.
     slot_uri: GENEPIO:0001410
     any_of:
-    - range: LocationOfExposureGeoLocNameCountryMenu
-    - range: NullValueMenu
+      - range: LocationOfExposureGeoLocNameCountryMenu
+      - range: NullValueMenu
     examples:
-    - value: South Africa [GAZ:00001094]
+      - value: South Africa [GAZ:00001094]
     exact_mappings:
-    - NCBI_BIOSAMPLE:geo_loc_exposure
+      - NCBI_BIOSAMPLE:geo_loc_exposure
   destination_of_most_recent_travel_city:
     name: destination_of_most_recent_travel_city
     title: destination of most recent travel (city)
@@ -1701,9 +1701,9 @@ slots:
     slot_uri: GENEPIO:0001411
     range: WhitespaceMinimizedString
     examples:
-    - value: New York City
+      - value: New York City
     exact_mappings:
-    - NCBI_BIOSAMPLE:host_recent_travel_loc
+      - NCBI_BIOSAMPLE:host_recent_travel_loc
   destination_of_most_recent_travel_state_province_territory:
     name: destination_of_most_recent_travel_state_province_territory
     title: destination of most recent travel (state/province/territory)
@@ -1714,9 +1714,9 @@ slots:
     slot_uri: GENEPIO:0001412
     range: WhitespaceMinimizedString
     examples:
-    - value: California
+      - value: California
     exact_mappings:
-    - NCBI_BIOSAMPLE:host_recent_travel_loc
+      - NCBI_BIOSAMPLE:host_recent_travel_loc
   destination_of_most_recent_travel_country:
     name: destination_of_most_recent_travel_country
     title: destination of most recent travel (country)
@@ -1725,12 +1725,12 @@ slots:
       look-up service to identify the standardized term: https://www.ebi.ac.uk/ols/ontologies/gaz'
     slot_uri: GENEPIO:0001413
     any_of:
-    - range: DestinationOfMostRecentTravelCountryMenu
-    - range: NullValueMenu
+      - range: DestinationOfMostRecentTravelCountryMenu
+      - range: NullValueMenu
     examples:
-    - value: United Kingdom [GAZ:00002637]
+      - value: United Kingdom [GAZ:00002637]
     exact_mappings:
-    - NCBI_BIOSAMPLE:host_recent_travel_loc
+      - NCBI_BIOSAMPLE:host_recent_travel_loc
   most_recent_travel_departure_date:
     name: most_recent_travel_departure_date
     title: most recent travel departure date
@@ -1739,10 +1739,10 @@ slots:
     comments: Provide the travel departure date in ISO 8601 standard format "YYYY-MM-DD".
     slot_uri: GENEPIO:0001414
     any_of:
-    - range: date
-    - range: NullValueMenu
+      - range: date
+      - range: NullValueMenu
     examples:
-    - value: '2020-03-16'
+      - value: '2020-03-16'
   most_recent_travel_return_date:
     name: most_recent_travel_return_date
     title: most recent travel return date
@@ -1751,12 +1751,12 @@ slots:
     comments: Provide the travel return date in ISO 8601 standard format "YYYY-MM-DD".
     slot_uri: GENEPIO:0001415
     any_of:
-    - range: date
-    - range: NullValueMenu
+      - range: date
+      - range: NullValueMenu
     examples:
-    - value: '2020-04-26'
+      - value: '2020-04-26'
     exact_mappings:
-    - NCBI_BIOSAMPLE:host_recent_travel_return_date
+      - NCBI_BIOSAMPLE:host_recent_travel_return_date
   travel_history:
     name: travel_history
     title: travel history
@@ -1767,9 +1767,9 @@ slots:
     slot_uri: GENEPIO:0001416
     range: WhitespaceMinimizedString
     examples:
-    - value: Canada, Vancouver
-    - value: USA, Seattle
-    - value: Italy, Milan
+      - value: Canada, Vancouver
+      - value: USA, Seattle
+      - value: Italy, Milan
   exposure_event:
     name: exposure_event
     title: exposure event
@@ -1777,13 +1777,13 @@ slots:
     comments: If known, select the exposure event from the pick list.
     slot_uri: GENEPIO:0001417
     any_of:
-    - range: ExposureEventMenu
-    - range: NullValueMenu
+      - range: ExposureEventMenu
+      - range: NullValueMenu
     examples:
-    - value: Mass Gathering [GENEPIO:0100237]
+      - value: Mass Gathering [GENEPIO:0100237]
     exact_mappings:
-    - GISAID:Additional%20location%20information
-    - NCBI_BIOSAMPLE:exposure_event
+      - GISAID:Additional%20location%20information
+      - NCBI_BIOSAMPLE:exposure_event
   exposure_contact_level:
     name: exposure_contact_level
     title: exposure contact level
@@ -1791,10 +1791,10 @@ slots:
     comments: Select direct or indirect exposure from the pick list.
     slot_uri: GENEPIO:0001418
     any_of:
-    - range: ExposureContactLevelMenu
-    - range: NullValueMenu
+      - range: ExposureContactLevelMenu
+      - range: NullValueMenu
     examples:
-    - value: Direct (human-to-human contact) [TRANS:0000001]
+      - value: Direct (human-to-human contact) [TRANS:0000001]
   host_role:
     name: host_role
     title: host role
@@ -1802,12 +1802,12 @@ slots:
     comments: Select the host's personal role(s) from the pick list provided in the
       template. If the desired term is missing, contact the curation team.
     slot_uri: GENEPIO:0001419
-    range: HostRoleMenu
     multivalued: true
+    range: HostRoleMenu
     examples:
-    - value: Patient [OMRSE:00000030]
+      - value: Patient [OMRSE:00000030]
     exact_mappings:
-    - GISAID:Additional%20host%20information
+      - GISAID:Additional%20host%20information
   exposure_setting:
     name: exposure_setting
     title: exposure setting
@@ -1815,12 +1815,12 @@ slots:
     comments: Select the host exposure setting(s) from the pick list provided in the
       template. If a desired term is missing, contact the curation team.
     slot_uri: GENEPIO:0001428
-    range: ExposureSettingMenu
     multivalued: true
+    range: ExposureSettingMenu
     examples:
-    - value: Healthcare Setting [GENEPIO:0100201]
+      - value: Healthcare Setting [GENEPIO:0100201]
     exact_mappings:
-    - GISAID:Additional%20host%20information
+      - GISAID:Additional%20host%20information
   exposure_details:
     name: exposure_details
     title: exposure details
@@ -1829,7 +1829,7 @@ slots:
     slot_uri: GENEPIO:0001431
     range: WhitespaceMinimizedString
     examples:
-    - value: 'Host role - Other: Bus Driver'
+      - value: 'Host role - Other: Bus Driver'
   prior_sarscov2_infection:
     name: prior_sarscov2_infection
     title: prior SARS-CoV-2 infection
@@ -1838,12 +1838,12 @@ slots:
       SARS-CoV-2 infection. Select a value from the pick list.
     slot_uri: GENEPIO:0001435
     any_of:
-    - range: PriorSarsCov2InfectionMenu
-    - range: NullValueMenu
+      - range: PriorSarsCov2InfectionMenu
+      - range: NullValueMenu
     examples:
-    - value: Prior infection [GENEPIO:0100234]
+      - value: Prior infection [GENEPIO:0100234]
     exact_mappings:
-    - NCBI_BIOSAMPLE:prior_sars_cov_2_infection
+      - NCBI_BIOSAMPLE:prior_sars_cov_2_infection
   prior_sarscov2_infection_isolate:
     name: prior_sarscov2_infection_isolate
     title: prior SARS-CoV-2 infection isolate
@@ -1853,9 +1853,9 @@ slots:
     slot_uri: GENEPIO:0001436
     range: WhitespaceMinimizedString
     examples:
-    - value: SARS-CoV-2/human/USA/CA-CDPH-001/2020
+      - value: SARS-CoV-2/human/USA/CA-CDPH-001/2020
     exact_mappings:
-    - NCBI_BIOSAMPLE:virus_isolate_of_prior_infection
+      - NCBI_BIOSAMPLE:virus_isolate_of_prior_infection
   prior_sarscov2_infection_date:
     name: prior_sarscov2_infection_date
     title: prior SARS-CoV-2 infection date
@@ -1865,9 +1865,9 @@ slots:
     slot_uri: GENEPIO:0001437
     range: date
     examples:
-    - value: '2021-01-23'
+      - value: '2021-01-23'
     exact_mappings:
-    - NCBI_BIOSAMPLE:date_of_prior_sars_cov_2_infection
+      - NCBI_BIOSAMPLE:date_of_prior_sars_cov_2_infection
   prior_sarscov2_antiviral_treatment:
     name: prior_sarscov2_antiviral_treatment
     title: prior SARS-CoV-2 antiviral treatment
@@ -1876,12 +1876,12 @@ slots:
       SARS-CoV-2 antiviral treatment. Select a value from the pick list.
     slot_uri: GENEPIO:0001438
     any_of:
-    - range: PriorSarsCov2AntiviralTreatmentMenu
-    - range: NullValueMenu
+      - range: PriorSarsCov2AntiviralTreatmentMenu
+      - range: NullValueMenu
     examples:
-    - value: Prior antiviral treatment [GENEPIO:0100037]
+      - value: Prior antiviral treatment [GENEPIO:0100037]
     exact_mappings:
-    - NCBI_BIOSAMPLE:prior_sars_cov_2_antiviral_treat
+      - NCBI_BIOSAMPLE:prior_sars_cov_2_antiviral_treat
   prior_sarscov2_antiviral_treatment_agent:
     name: prior_sarscov2_antiviral_treatment_agent
     title: prior SARS-CoV-2 antiviral treatment agent
@@ -1893,9 +1893,9 @@ slots:
     slot_uri: GENEPIO:0001439
     range: WhitespaceMinimizedString
     examples:
-    - value: Remdesivir
+      - value: Remdesivir
     exact_mappings:
-    - NCBI_BIOSAMPLE:antiviral_treatment_agent
+      - NCBI_BIOSAMPLE:antiviral_treatment_agent
   prior_sarscov2_antiviral_treatment_date:
     name: prior_sarscov2_antiviral_treatment_date
     title: prior SARS-CoV-2 antiviral treatment date
@@ -1907,9 +1907,9 @@ slots:
     slot_uri: GENEPIO:0001440
     range: date
     examples:
-    - value: '2021-01-28'
+      - value: '2021-01-28'
     exact_mappings:
-    - NCBI_BIOSAMPLE:date_of_prior_antiviral_treat
+      - NCBI_BIOSAMPLE:date_of_prior_antiviral_treat
   purpose_of_sequencing:
     name: purpose_of_sequencing
     title: purpose of sequencing
@@ -1920,16 +1920,16 @@ slots:
       the purpose of sequencing from the picklist in the template. The reason for
       sample collection should be indicated in the "purpose of sampling" field.
     slot_uri: GENEPIO:0001445
-    any_of:
-    - range: PurposeOfSequencingMenu
-    - range: NullValueMenu
     multivalued: true
     required: true
+    any_of:
+      - range: PurposeOfSequencingMenu
+      - range: NullValueMenu
     examples:
-    - value: Baseline surveillance (random sampling) [GENEPIO:0100005]
+      - value: Baseline surveillance (random sampling) [GENEPIO:0100005]
     exact_mappings:
-    - GISAID:Sampling%20Strategy
-    - NCBI_BIOSAMPLE:purpose_of_sequencing
+      - GISAID:Sampling%20Strategy
+      - NCBI_BIOSAMPLE:purpose_of_sequencing
   purpose_of_sequencing_details:
     name: purpose_of_sequencing_details
     title: purpose of sequencing details
@@ -1947,12 +1947,12 @@ slots:
       remote regions, Investigating health care workers, Investigating schools/universities,
       Investigating reinfection.'
     slot_uri: GENEPIO:0001446
-    any_of:
-    - range: WhitespaceMinimizedString
-    - range: NullValueMenu
     required: true
+    any_of:
+      - range: WhitespaceMinimizedString
+      - range: NullValueMenu
     examples:
-    - value: Screened for S gene target failure (S dropout)
+      - value: Screened for S gene target failure (S dropout)
   sequencing_date:
     name: sequencing_date
     title: sequencing date
@@ -1960,12 +1960,12 @@ slots:
     comments: Provide the sequencing date in ISO 8601 standard format "YYYY-MM-DD".
     slot_uri: GENEPIO:0001447
     any_of:
-    - range: date
-    - range: NullValueMenu
+      - range: date
+      - range: NullValueMenu
     todos:
-    - <={today}
+      - <={today}
     examples:
-    - value: '2021-04-26'
+      - value: '2021-04-26'
   library_id:
     name: library_id
     title: library ID
@@ -1973,12 +1973,12 @@ slots:
     comments: The library name should be unique, and can be an autogenerated ID from
       your LIMS, or modification of the isolate ID.
     slot_uri: GENEPIO:0001448
-    range: WhitespaceMinimizedString
     recommended: true
+    range: WhitespaceMinimizedString
     examples:
-    - value: XYZ_123345
+      - value: XYZ_123345
     exact_mappings:
-    - NCBI_SRA:library_ID
+      - NCBI_SRA:library_ID
   amplicon_size:
     name: amplicon_size
     title: amplicon size
@@ -1987,9 +1987,9 @@ slots:
     slot_uri: GENEPIO:0001449
     range: WhitespaceMinimizedString
     examples:
-    - value: 300bp
+      - value: 300bp
     exact_mappings:
-    - NCBI_SRA:amplicon_size
+      - NCBI_SRA:amplicon_size
   library_preparation_kit:
     name: library_preparation_kit
     title: library preparation kit
@@ -1999,7 +1999,7 @@ slots:
     slot_uri: GENEPIO:0001450
     range: WhitespaceMinimizedString
     examples:
-    - value: Nextera XT
+      - value: Nextera XT
   flow_cell_barcode:
     name: flow_cell_barcode
     title: flow cell barcode
@@ -2008,37 +2008,37 @@ slots:
     slot_uri: GENEPIO:0001451
     range: WhitespaceMinimizedString
     examples:
-    - value: FAB06069
+      - value: FAB06069
   sequencing_instrument:
     name: sequencing_instrument
     title: sequencing instrument
     description: The model of the sequencing instrument used.
     comments: Select the sequencing instrument from the pick list.
     slot_uri: GENEPIO:0001452
-    any_of:
-    - range: SequencingInstrumentMenu
-    - range: NullValueMenu
     multivalued: true
     required: true
+    any_of:
+      - range: SequencingInstrumentMenu
+      - range: NullValueMenu
     examples:
-    - value: Oxford Nanopore MinION [GENEPIO:0100142]
+      - value: Oxford Nanopore MinION [GENEPIO:0100142]
     exact_mappings:
-    - GISAID:Sequencing%20technology
-    - NCBI_SRA:platform
-    - NCBI_SRA:instrument_model
-    - NCBI_Genbank:sequencing_technology
+      - GISAID:Sequencing%20technology
+      - NCBI_SRA:platform
+      - NCBI_SRA:instrument_model
+      - NCBI_Genbank:sequencing_technology
   sequencing_protocol_name:
     name: sequencing_protocol_name
     title: sequencing protocol name
     description: The name and version number of the sequencing protocol used.
     comments: Provide the name and version of the sequencing protocol.
     slot_uri: GENEPIO:0001453
-    range: WhitespaceMinimizedString
     recommended: true
+    range: WhitespaceMinimizedString
     examples:
-    - value: 1D_DNA_MinION, ARTIC Network Protocol V3
+      - value: 1D_DNA_MinION, ARTIC Network Protocol V3
     exact_mappings:
-    - NCBI_SRA:sequencing_protocol_name
+      - NCBI_SRA:sequencing_protocol_name
   sequencing_protocol:
     name: sequencing_protocol
     title: sequencing protocol
@@ -2051,12 +2051,12 @@ slots:
     slot_uri: GENEPIO:0001454
     range: WhitespaceMinimizedString
     examples:
-    - value: Genomes were generated through amplicon sequencing of 1200 bp amplicons
-        with Freed schema primers. Libraries were created using Illumina DNA Prep
-        kits, and sequence data was produced using Miseq Micro v2 (500 cycles) sequencing
-        kits.
+      - value: Genomes were generated through amplicon sequencing of 1200 bp amplicons
+          with Freed schema primers. Libraries were created using Illumina DNA Prep
+          kits, and sequence data was produced using Miseq Micro v2 (500 cycles) sequencing
+          kits.
     exact_mappings:
-    - NCBI_SRA:design_description
+      - NCBI_SRA:design_description
   sequencing_kit_number:
     name: sequencing_kit_number
     title: sequencing kit number
@@ -2065,7 +2065,7 @@ slots:
     slot_uri: GENEPIO:0001455
     range: WhitespaceMinimizedString
     examples:
-    - value: AB456XYZ789
+      - value: AB456XYZ789
   amplicon_pcr_primer_scheme:
     name: amplicon_pcr_primer_scheme
     title: amplicon pcr primer scheme
@@ -2076,139 +2076,231 @@ slots:
     slot_uri: GENEPIO:0001456
     range: WhitespaceMinimizedString
     examples:
-    - value: https://github.com/joshquick/artic-ncov2019/blob/master/primer_schemes/nCoV-2019/V3/nCoV-2019.tsv
+      - value: https://github.com/joshquick/artic-ncov2019/blob/master/primer_schemes/nCoV-2019/V3/nCoV-2019.tsv
     exact_mappings:
-    - NCBI_SRA:amplicon_pcr_primer_scheme
+      - NCBI_SRA:amplicon_pcr_primer_scheme
   raw_sequence_data_processing_method:
     name: raw_sequence_data_processing_method
     title: raw sequence data processing method
-    description: '#REF!'
+    description: The method used for raw data processing such as removing barcodes,
+      adapter trimming, filtering etc.
+    comments: Provide the name and version numbers of the software used to process
+      the raw data.
     slot_uri: GENEPIO:0001458
-    range: WhitespaceMinimizedString
     recommended: true
+    range: WhitespaceMinimizedString
+    examples:
+      - value: Porechop 0.2.3
     exact_mappings:
-    - NCBI_SRA:raw_sequence_data_processing_method
+      - NCBI_SRA:raw_sequence_data_processing_method
   dehosting_method:
     name: dehosting_method
     title: dehosting method
+    description: The method used to remove host reads from the pathogen sequence.
+    comments: Provide the name and version number of the software used to remove host
+      reads.
     slot_uri: GENEPIO:0001459
-    range: WhitespaceMinimizedString
     recommended: true
+    range: WhitespaceMinimizedString
+    examples:
+      - value: Nanostripper 1.2.3
     exact_mappings:
-    - NCBI_SRA:dehosting_method
+      - NCBI_SRA:dehosting_method
   consensus_sequence_name:
     name: consensus_sequence_name
     title: consensus sequence name
+    description: The name of the consensus sequence.
+    comments: Provide the name and version number of the consensus sequence.
     slot_uri: GENEPIO:0001460
     range: WhitespaceMinimizedString
+    examples:
+      - value: ncov123assembly3
   consensus_sequence_filename:
     name: consensus_sequence_filename
     title: consensus sequence filename
+    description: The name of the consensus sequence file.
+    comments: Provide the name and version number of the consensus sequence FASTA
+      file.
     slot_uri: GENEPIO:0001461
     range: WhitespaceMinimizedString
+    examples:
+      - value: ncov123assembly.fasta
     exact_mappings:
-    - NCBI_Genbank:filename
+      - NCBI_Genbank:filename
   consensus_sequence_filepath:
     name: consensus_sequence_filepath
     title: consensus sequence filepath
     description: The filepath of the consensus sequence file.
+    comments: Provide the filepath of the consensus sequence FASTA file.
     slot_uri: GENEPIO:0001462
     range: WhitespaceMinimizedString
+    examples:
+      - value: /User/Documents/RespLab/Data/ncov123assembly.fasta
   consensus_sequence_software_name:
     name: consensus_sequence_software_name
     title: consensus sequence software name
+    description: The name of software used to generate the consensus sequence.
+    comments: Provide the name of the software used to generate the consensus sequence.
     slot_uri: GENEPIO:0001463
-    range: WhitespaceMinimizedString
     required: true
+    range: WhitespaceMinimizedString
+    examples:
+      - value: Ivar
     exact_mappings:
-    - GISAID:Assembly%20method
-    - NCBI_Genbank:assembly_method
+      - GISAID:Assembly%20method
+      - NCBI_Genbank:assembly_method
   consensus_sequence_software_version:
     name: consensus_sequence_software_version
     title: consensus sequence software version
+    description: The version of the software used to generate the consensus sequence.
+    comments: Provide the version of the software used to generate the consensus sequence.
     slot_uri: GENEPIO:0001469
-    range: decimal
     required: true
+    range: decimal
+    examples:
+      - value: '1.3'
     exact_mappings:
-    - GISAID:Assembly%20method
-    - NCBI_Genbank:assembly_method_version
+      - GISAID:Assembly%20method
+      - NCBI_Genbank:assembly_method_version
   breadth_of_coverage_value:
     name: breadth_of_coverage_value
     title: breadth of coverage value
+    description: The percentage of the reference genome covered by the sequenced data,
+      to a prescribed depth.
+    comments: Provide value as a percent.
     slot_uri: GENEPIO:0001472
     range: WhitespaceMinimizedString
+    examples:
+      - value: 95%
   depth_of_coverage_value:
     name: depth_of_coverage_value
     title: depth of coverage value
+    description: The average number of reads representing a given nucleotide in the
+      reconstructed sequence.
+    comments: Provide value as a fold of coverage.
     slot_uri: GENEPIO:0001474
     range: WhitespaceMinimizedString
+    examples:
+      - value: 400x
     exact_mappings:
-    - GISAID:Depth%20of%20coverage
-    - NCBI_Genbank:genome_coverage
+      - GISAID:Depth%20of%20coverage
+      - NCBI_Genbank:genome_coverage
   depth_of_coverage_threshold:
     name: depth_of_coverage_threshold
     title: depth of coverage threshold
+    description: The threshold used as a cut-off for the depth of coverage.
+    comments: Provide the threshold fold coverage.
     slot_uri: GENEPIO:0001475
     range: WhitespaceMinimizedString
+    examples:
+      - value: 100x
   r1_fastq_filename:
     name: r1_fastq_filename
     title: r1 fastq filename
+    description: The user-specified filename of the r1 FASTQ file.
+    comments: Provide the r1 FASTQ filename.
     slot_uri: GENEPIO:0001476
     range: WhitespaceMinimizedString
+    examples:
+      - value: ABC123_S1_L001_R1_001.fastq.gz
   r2_fastq_filename:
     name: r2_fastq_filename
     title: r2 fastq filename
+    description: The user-specified filename of the r2 FASTQ file.
+    comments: Provide the r2 FASTQ filename.
     slot_uri: GENEPIO:0001477
     range: WhitespaceMinimizedString
+    examples:
+      - value: ABC123_S1_L001_R2_001.fastq.gz
   r1_fastq_filepath:
     name: r1_fastq_filepath
     title: r1 fastq filepath
+    description: The filepath of the r1 FASTQ file.
+    comments: Provide the filepath of the r1 FASTQ file.
     slot_uri: GENEPIO:0001478
     range: WhitespaceMinimizedString
+    examples:
+      - value: /User/Documents/RespLab/Data/ABC123_S1_L001_R1_001.fastq.gz
   r2_fastq_filepath:
     name: r2_fastq_filepath
     title: r2 fastq filepath
+    description: The filepath of the r2 FASTQ file.
+    comments: Provide the filepath of the r2 FASTQ file.
     slot_uri: GENEPIO:0001479
     range: WhitespaceMinimizedString
+    examples:
+      - value: /User/Documents/RespLab/Data/ABC123_S1_L001_R2_001.fastq.gz
   fast5_filename:
     name: fast5_filename
     title: fast5 filename
+    description: The user-specified filename of the FAST5 file.
+    comments: Provide the FAST5 filename.
     slot_uri: GENEPIO:0001480
     range: WhitespaceMinimizedString
+    examples:
+      - value: batch1a_sequences.fast5
   fast5_filepath:
     name: fast5_filepath
     title: fast5 filepath
+    description: The filepath of the FAST5 file.
+    comments: Provide the filepath of the FAST5 file.
     slot_uri: GENEPIO:0001481
     range: WhitespaceMinimizedString
+    examples:
+      - value: /User/Documents/RespLab/Data/batch1a_sequences.fast5
   number_of_base_pairs_sequenced:
     name: number_of_base_pairs_sequenced
     title: number of base pairs sequenced
+    description: The number of total base pairs generated by the sequencing process.
+    comments: Provide a numerical value (no need to include units).
     slot_uri: GENEPIO:0001482
     range: integer
     minimum_value: 0
+    examples:
+      - value: '387566'
   consensus_genome_length:
     name: consensus_genome_length
     title: consensus genome length
+    description: Size of the assembled genome described as the number of base pairs.
+    comments: Provide a numerical value (no need to include units).
     slot_uri: GENEPIO:0001483
     range: integer
     minimum_value: 0
+    examples:
+      - value: '38677'
   ns_per_100_kbp:
     name: ns_per_100_kbp
     title: Ns per 100 kbp
+    description: The number of N symbols present in the consensus fasta sequence,
+      per 100kbp of sequence.
+    comments: Provide a numerical value (no need to include units).
     slot_uri: GENEPIO:0001484
     range: decimal
+    examples:
+      - value: '300'
   reference_genome_accession:
     name: reference_genome_accession
     title: reference genome accession
+    description: A persistent, unique identifier of a genome database entry.
+    comments: Provide the accession number of the reference genome.
     slot_uri: GENEPIO:0001485
     range: WhitespaceMinimizedString
+    examples:
+      - value: NC_045512.2
     exact_mappings:
-    - NCBI_Genbank:reference_genome
+      - NCBI_Genbank:reference_genome
   bioinformatics_protocol:
     name: bioinformatics_protocol
     title: bioinformatics protocol
+    description: The name and version number of the bioinformatics protocol used.
+    comments: Further details regarding the methods used to process raw data, and/or
+      generate assemblies, and/or generate consensus sequences can be provided in
+      an SOP or protocol. Provide the name and version number of the protocol, or
+      a link if deposited in a protocol repository.
     slot_uri: GENEPIO:0001489
     range: WhitespaceMinimizedString
+    examples:
+      - value: https://www.protocols.io/groups/cphln-sarscov2-sequencing-consortium/members
   lineage_clade_name:
     name: lineage_clade_name
     title: lineage/clade name
@@ -2216,8 +2308,6 @@ slots:
     comments: Provide the Pangolin or Nextstrain lineage/clade name.
     slot_uri: GENEPIO:0001500
     range: WhitespaceMinimizedString
-    examples:
-    - value: B.1.1.7
   lineage_clade_analysis_software_name:
     name: lineage_clade_analysis_software_name
     title: lineage/clade analysis software name
@@ -2225,8 +2315,6 @@ slots:
     comments: Provide the name of the software used to determine the lineage/clade.
     slot_uri: GENEPIO:0001501
     range: WhitespaceMinimizedString
-    examples:
-    - value: Pangolin
   lineage_clade_analysis_software_version:
     name: lineage_clade_analysis_software_version
     title: lineage/clade analysis software version
@@ -2234,8 +2322,6 @@ slots:
     comments: Provide the version of the software used ot determine the lineage/clade.
     slot_uri: GENEPIO:0001502
     range: WhitespaceMinimizedString
-    examples:
-    - value: 2.1.10
   variant_designation:
     name: variant_designation
     title: variant designation
@@ -2248,10 +2334,8 @@ slots:
       does not contain mutations of concern, leave blank.
     slot_uri: GENEPIO:0001503
     any_of:
-    - range: VariantDesignationMenu
-    - range: NullValueMenu
-    examples:
-    - value: Variant of Concern (VOC) [GENEPIO:0100083]
+      - range: VariantDesignationMenu
+      - range: NullValueMenu
   variant_evidence_details:
     name: variant_evidence_details
     title: variant evidence details
@@ -2261,8 +2345,6 @@ slots:
       to lineage-defining mutations, describe those here.
     slot_uri: GENEPIO:0001505
     range: WhitespaceMinimizedString
-    examples:
-    - value: 'RT-qPCR TaqPath assay: S gene target failure'
   gene_name_1:
     name: gene_name_1
     title: gene name 1
@@ -2273,12 +2355,12 @@ slots:
       using this look-up service: https://bit.ly/2Sq1LbI'
     slot_uri: GENEPIO:0001507
     any_of:
-    - range: GeneNameMenu
-    - range: NullValueMenu
+      - range: GeneNameMenu
+      - range: NullValueMenu
     examples:
-    - value: E gene (orf4) [GENEPIO:0100151]
+      - value: E gene (orf4) [GENEPIO:0100151]
     exact_mappings:
-    - NCBI_BIOSAMPLE:sars_cov_2_diag_gene_name_1
+      - NCBI_BIOSAMPLE:sars_cov_2_diag_gene_name_1
   diagnostic_pcr_protocol_1:
     name: diagnostic_pcr_protocol_1
     title: diagnostic pcr protocol 1
@@ -2290,7 +2372,7 @@ slots:
     slot_uri: GENEPIO:0001508
     range: WhitespaceMinimizedString
     examples:
-    - value: PCREGene 2.0
+      - value: PCREGene 2.0
   diagnostic_pcr_ct_value_1:
     name: diagnostic_pcr_ct_value_1
     title: diagnostic pcr Ct value 1
@@ -2301,9 +2383,9 @@ slots:
     slot_uri: GENEPIO:0001509
     range: WhitespaceMinimizedString
     examples:
-    - value: '21'
+      - value: '21'
     exact_mappings:
-    - NCBI_BIOSAMPLE:sars_cov_2_diag_pcr_ct_value_1
+      - NCBI_BIOSAMPLE:sars_cov_2_diag_pcr_ct_value_1
   gene_name_2:
     name: gene_name_2
     title: gene name 2
@@ -2314,12 +2396,12 @@ slots:
       using this look-up service: https://bit.ly/2Sq1LbI'
     slot_uri: GENEPIO:0001510
     any_of:
-    - range: GeneNameMenu
-    - range: NullValueMenu
+      - range: GeneNameMenu
+      - range: NullValueMenu
     examples:
-    - value: RdRp gene (nsp12) [GENEPIO:0100168]
+      - value: RdRp gene (nsp12) [GENEPIO:0100168]
     exact_mappings:
-    - NCBI_BIOSAMPLE:sars_cov_2_diag_gene_name_2
+      - NCBI_BIOSAMPLE:sars_cov_2_diag_gene_name_2
   diagnostic_pcr_protocol_2:
     name: diagnostic_pcr_protocol_2
     title: diagnostic pcr protocol 2
@@ -2331,7 +2413,7 @@ slots:
     slot_uri: GENEPIO:0001511
     range: WhitespaceMinimizedString
     examples:
-    - value: PCRRdRpGene 3.0
+      - value: PCRRdRpGene 3.0
   diagnostic_pcr_ct_value_2:
     name: diagnostic_pcr_ct_value_2
     title: diagnostic pcr Ct value 2
@@ -2342,9 +2424,9 @@ slots:
     slot_uri: GENEPIO:0001512
     range: WhitespaceMinimizedString
     examples:
-    - value: '36'
+      - value: '36'
     exact_mappings:
-    - NCBI_BIOSAMPLE:sars_cov_2_diag_pcr_ct_value_2
+      - NCBI_BIOSAMPLE:sars_cov_2_diag_pcr_ct_value_2
   title:
     name: title
     title: title
@@ -2353,9 +2435,9 @@ slots:
     slot_uri: GENEPIO:0100323
     range: WhitespaceMinimizedString
     examples:
-    - value: 'Genomic sequencing of SARS-CoV-2: Nasopharynx (NP), Swab'
+      - value: 'Genomic sequencing of SARS-CoV-2: Nasopharynx (NP), Swab'
     exact_mappings:
-    - NCBI_SRA:title
+      - NCBI_SRA:title
   library_strategy:
     name: library_strategy
     title: library_strategy
@@ -2365,7 +2447,7 @@ slots:
     slot_uri: GENEPIO:0100324
     range: LibraryStrategyMenu
     exact_mappings:
-    - NCBI_SRA:library_strategy
+      - NCBI_SRA:library_strategy
   library_source:
     name: library_source
     title: library_source
@@ -2375,7 +2457,7 @@ slots:
     slot_uri: GENEPIO:0100325
     range: LibrarySourceMenu
     exact_mappings:
-    - NCBI_SRA:library_source
+      - NCBI_SRA:library_source
   library_selection:
     name: library_selection
     title: library_selection
@@ -2385,7 +2467,7 @@ slots:
     slot_uri: GENEPIO:0100326
     range: LibrarySelectionMenu
     exact_mappings:
-    - NCBI_SRA:library_selection
+      - NCBI_SRA:library_selection
   library_layout:
     name: library_layout
     title: library_layout
@@ -2396,7 +2478,7 @@ slots:
     slot_uri: GENEPIO:0100327
     range: LibraryLayoutMenu
     exact_mappings:
-    - NCBI_SRA:library_layout
+      - NCBI_SRA:library_layout
   filetype:
     name: filetype
     title: filetype
@@ -2405,7 +2487,7 @@ slots:
     slot_uri: GENEPIO:0100328
     range: FiletypeMenu
     exact_mappings:
-    - NCBI_SRA:filetype
+      - NCBI_SRA:filetype
   filename:
     name: filename
     title: filename
@@ -2416,7 +2498,7 @@ slots:
     slot_uri: GENEPIO:0100329
     range: WhitespaceMinimizedString
     exact_mappings:
-    - NCBI_SRA:filename
+      - NCBI_SRA:filename
   filename2:
     name: filename2
     title: filename2
@@ -2426,7 +2508,7 @@ slots:
     slot_uri: GENEPIO:0100330
     range: WhitespaceMinimizedString
     exact_mappings:
-    - NCBI_SRA:filename2
+      - NCBI_SRA:filename2
   authors:
     name: authors
     title: authors
@@ -2435,12 +2517,12 @@ slots:
     comments: Include the first and last names of all individuals that should be attributed,
       separated by a comma.
     slot_uri: GENEPIO:0001517
-    range: WhitespaceMinimizedString
     recommended: true
+    range: WhitespaceMinimizedString
     examples:
-    - value: Tejinder Singh, Fei Hu, Johnny Blogs
+      - value: Tejinder Singh, Fei Hu, Johnny Blogs
     exact_mappings:
-    - GISAID:Authors
+      - GISAID:Authors
   dataharmonizer_provenance:
     name: dataharmonizer_provenance
     title: DataHarmonizer provenance
@@ -2451,7 +2533,7 @@ slots:
     slot_uri: GENEPIO:0001518
     range: Provenance
     examples:
-    - value: DataHarmonizer v1.4.3, PHA4GE v1.0.0
+      - value: DataHarmonizer v1.4.3, PHA4GE v1.0.0
 enums:
   NullValueMenu:
     name: NullValueMenu
@@ -2805,17 +2887,17 @@ enums:
         text: Fully Vaccinated [GENEPIO:0100100]
         meaning: GENEPIO:0100100
         exact_mappings:
-        - NCBI_BIOSAMPLE:prior_sars_cov_2_vaccination%3AYes
+          - NCBI_BIOSAMPLE:prior_sars_cov_2_vaccination%3AYes
       Partially Vaccinated [GENEPIO:0100101]:
         text: Partially Vaccinated [GENEPIO:0100101]
         meaning: GENEPIO:0100101
         exact_mappings:
-        - NCBI_BIOSAMPLE:prior_sars_cov_2_vaccination%3AYes
+          - NCBI_BIOSAMPLE:prior_sars_cov_2_vaccination%3AYes
       Not Vaccinated [GENEPIO:0100102]:
         text: Not Vaccinated [GENEPIO:0100102]
         meaning: GENEPIO:0100102
         exact_mappings:
-        - NCBI_BIOSAMPLE:prior_sars_cov_2_vaccination%3ANo
+          - NCBI_BIOSAMPLE:prior_sars_cov_2_vaccination%3ANo
   PriorSarsCov2AntiviralTreatmentMenu:
     name: PriorSarsCov2AntiviralTreatmentMenu
     title: prior SARS-CoV-2 antiviral treatment menu
@@ -2824,12 +2906,12 @@ enums:
         text: Prior antiviral treatment [GENEPIO:0100037]
         meaning: GENEPIO:0100237
         exact_mappings:
-        - NCBI_BIOSAMPLE:prior_sars_cov_2_antiviral_treatment%3AYes
+          - NCBI_BIOSAMPLE:prior_sars_cov_2_antiviral_treatment%3AYes
       No prior antiviral treatment [GENEPIO:0100233]:
         text: No prior antiviral treatment [GENEPIO:0100233]
         meaning: GENEPIO:0100233
         exact_mappings:
-        - NCBI_BIOSAMPLE:prior_sars_cov_2_antiviral_treatment%3ANo
+          - NCBI_BIOSAMPLE:prior_sars_cov_2_antiviral_treatment%3ANo
   PreExistingConditionsAndRiskFactorsMenu:
     name: PreExistingConditionsAndRiskFactorsMenu
     title: pre-existing conditions and risk factors menu
@@ -4841,155 +4923,155 @@ enums:
         text: Illumina sequencing instrument [GENEPIO:0100105]
         meaning: GENEPIO:0100105
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
       Illumina Genome Analyzer [GENEPIO:0100106]:
         text: Illumina Genome Analyzer [GENEPIO:0100106]
         meaning: GENEPIO:0100106
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
-        - NCBI_SRA:instrument_model%3AIllumina%20Genome%20Analyzer
+          - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:instrument_model%3AIllumina%20Genome%20Analyzer
         is_a: Illumina sequencing instrument [GENEPIO:0100105]
       Illumina Genome Analyzer II [GENEPIO:0100107]:
         text: Illumina Genome Analyzer II [GENEPIO:0100107]
         meaning: GENEPIO:0100107
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
-        - NCBI_SRA:instrument_model%3AIllumina%20Genome%20Analyzer%20II
+          - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:instrument_model%3AIllumina%20Genome%20Analyzer%20II
         is_a: Illumina Genome Analyzer [GENEPIO:0100106]
       Illumina Genome Analyzer IIx [GENEPIO:0100108]:
         text: Illumina Genome Analyzer IIx [GENEPIO:0100108]
         meaning: GENEPIO:0100108
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
-        - NCBI_SRA:instrument_model%3AIllumina%20Genome%20Analyzer%20IIx
+          - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:instrument_model%3AIllumina%20Genome%20Analyzer%20IIx
         is_a: Illumina Genome Analyzer [GENEPIO:0100106]
       Illumina HiScanSQ [GENEPIO:0100109]:
         text: Illumina HiScanSQ [GENEPIO:0100109]
         meaning: GENEPIO:0100109
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
-        - NCBI_SRA:instrument_model%3AIllumina%20HiScanSQ
+          - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:instrument_model%3AIllumina%20HiScanSQ
         is_a: Illumina sequencing instrument [GENEPIO:0100105]
       Illumina HiSeq [GENEPIO:0100110]:
         text: Illumina HiSeq [GENEPIO:0100110]
         meaning: GENEPIO:0100110
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
         is_a: Illumina sequencing instrument [GENEPIO:0100105]
       Illumina HiSeq X [GENEPIO:0100111]:
         text: Illumina HiSeq X [GENEPIO:0100111]
         meaning: GENEPIO:0100111
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
         is_a: Illumina HiSeq [GENEPIO:0100110]
       Illumina HiSeq X Five [GENEPIO:0100112]:
         text: Illumina HiSeq X Five [GENEPIO:0100112]
         meaning: GENEPIO:0100112
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
-        - NCBI_SRA:instrument_model%3A%20Illumina%20HiSeq%20X%20Five
+          - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:instrument_model%3A%20Illumina%20HiSeq%20X%20Five
         is_a: Illumina HiSeq X [GENEPIO:0100111]
       Illumina HiSeq X Ten [GENEPIO:0100113]:
         text: Illumina HiSeq X Ten [GENEPIO:0100113]
         meaning: GENEPIO:0100113
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
-        - NCBI_SRA:instrument_model%3AIllumina%20HiSeq%20X%20Ten
+          - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:instrument_model%3AIllumina%20HiSeq%20X%20Ten
         is_a: Illumina HiSeq X [GENEPIO:0100111]
       Illumina HiSeq 1000 [GENEPIO:0100114]:
         text: Illumina HiSeq 1000 [GENEPIO:0100114]
         meaning: GENEPIO:0100114
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
-        - NCBI_SRA:instrument_model%3AIllumina%20HiSeq%201000
+          - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:instrument_model%3AIllumina%20HiSeq%201000
         is_a: Illumina HiSeq [GENEPIO:0100110]
       Illumina HiSeq 1500 [GENEPIO:0100115]:
         text: Illumina HiSeq 1500 [GENEPIO:0100115]
         meaning: GENEPIO:0100115
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
         is_a: Illumina HiSeq [GENEPIO:0100110]
       Illumina HiSeq 2000 [GENEPIO:0100116]:
         text: Illumina HiSeq 2000 [GENEPIO:0100116]
         meaning: GENEPIO:0100116
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
-        - NCBI_SRA:instrument_model%3AIllumina%20HiSeq%202000
+          - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:instrument_model%3AIllumina%20HiSeq%202000
         is_a: Illumina HiSeq [GENEPIO:0100110]
       Illumina HiSeq 2500 [GENEPIO:0100117]:
         text: Illumina HiSeq 2500 [GENEPIO:0100117]
         meaning: GENEPIO:0100117
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
-        - NCBI_SRA:instrument_model%3AIllumina%20HiSeq%202500
+          - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:instrument_model%3AIllumina%20HiSeq%202500
         is_a: Illumina HiSeq [GENEPIO:0100110]
       Illumina HiSeq 3000 [GENEPIO:0100118]:
         text: Illumina HiSeq 3000 [GENEPIO:0100118]
         meaning: GENEPIO:0100118
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
         is_a: Illumina HiSeq [GENEPIO:0100110]
       Illumina HiSeq 4000 [GENEPIO:0100119]:
         text: Illumina HiSeq 4000 [GENEPIO:0100119]
         meaning: GENEPIO:0100119
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
         is_a: Illumina HiSeq [GENEPIO:0100110]
       Illumina iSeq [GENEPIO:0100120]:
         text: Illumina iSeq [GENEPIO:0100120]
         meaning: GENEPIO:0100120
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
         is_a: Illumina sequencing instrument [GENEPIO:0100105]
       Illumina iSeq 100 [GENEPIO:0100121]:
         text: Illumina iSeq 100 [GENEPIO:0100121]
         meaning: GENEPIO:0100121
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
         is_a: Illumina iSeq [GENEPIO:0100120]
       Illumina NovaSeq [GENEPIO:0100122]:
         text: Illumina NovaSeq [GENEPIO:0100122]
         meaning: GENEPIO:0100122
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
         is_a: Illumina sequencing instrument [GENEPIO:0100105]
       Illumina NovaSeq 6000 [GENEPIO:0100123]:
         text: Illumina NovaSeq 6000 [GENEPIO:0100123]
         meaning: GENEPIO:0100123
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
         is_a: Illumina NovaSeq [GENEPIO:0100122]
       Illumina MiniSeq [GENEPIO:0100124]:
         text: Illumina MiniSeq [GENEPIO:0100124]
         meaning: GENEPIO:0100124
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
         is_a: Illumina sequencing instrument [GENEPIO:0100105]
       Illumina MiSeq [GENEPIO:0100125]:
         text: Illumina MiSeq [GENEPIO:0100125]
         meaning: GENEPIO:0100125
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
-        - NCBI_SRA:instrument_model%3AIllumina%20MiSeq
+          - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:instrument_model%3AIllumina%20MiSeq
         is_a: Illumina sequencing instrument [GENEPIO:0100105]
       Illumina NextSeq [GENEPIO:0100126]:
         text: Illumina NextSeq [GENEPIO:0100126]
         meaning: GENEPIO:0100126
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
         is_a: Illumina sequencing instrument [GENEPIO:0100105]
       Illumina NextSeq 500 [GENEPIO:0100127]:
         text: Illumina NextSeq 500 [GENEPIO:0100127]
         meaning: GENEPIO:0100127
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
-        - NCBI_SRA:instrument_model%3AIllumina%20NextSeq%20500
+          - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:instrument_model%3AIllumina%20NextSeq%20500
         is_a: Illumina NextSeq [GENEPIO:0100126]
       Illumina NextSeq 550 [GENEPIO:0100128]:
         text: Illumina NextSeq 550 [GENEPIO:0100128]
         meaning: GENEPIO:0100128
         exact_mappings:
-        - NCBI_SRA:platform%3AILLUMINA
+          - NCBI_SRA:platform%3AILLUMINA
         is_a: Illumina NextSeq [GENEPIO:0100126]
       Illumina NextSeq 2000 [GENEPIO:0100129]:
         text: Illumina NextSeq 2000 [GENEPIO:0100129]
@@ -4999,88 +5081,88 @@ enums:
         text: Pacific Biosciences sequencing instrument [GENEPIO:0100130]
         meaning: GENEPIO:0100130
         exact_mappings:
-        - NCBI_SRA:platform%3APACBIO_SMRT
+          - NCBI_SRA:platform%3APACBIO_SMRT
       PacBio RS [GENEPIO:0100131]:
         text: PacBio RS [GENEPIO:0100131]
         meaning: GENEPIO:0100131
         exact_mappings:
-        - NCBI_SRA:platform%3APACBIO_SMRT
-        - NCBI_SRA:instrument_model%3APacBio%20RS
+          - NCBI_SRA:platform%3APACBIO_SMRT
+          - NCBI_SRA:instrument_model%3APacBio%20RS
         is_a: Pacific Biosciences sequencing instrument [GENEPIO:0100130]
       PacBio RS II [GENEPIO:0100132]:
         text: PacBio RS II [GENEPIO:0100132]
         meaning: GENEPIO:0100132
         exact_mappings:
-        - NCBI_SRA:platform%3APACBIO_SMRT
-        - NCBI_SRA:instrument_model%3APacBio%20RS%20II
+          - NCBI_SRA:platform%3APACBIO_SMRT
+          - NCBI_SRA:instrument_model%3APacBio%20RS%20II
         is_a: Pacific Biosciences sequencing instrument [GENEPIO:0100130]
       PacBio Sequel [GENEPIO:0100133]:
         text: PacBio Sequel [GENEPIO:0100133]
         meaning: GENEPIO:0100133
         exact_mappings:
-        - NCBI_SRA:platform%3APACBIO_SMRT
+          - NCBI_SRA:platform%3APACBIO_SMRT
         is_a: Pacific Biosciences sequencing instrument [GENEPIO:0100130]
       PacBio Sequel II [GENEPIO:0100134]:
         text: PacBio Sequel II [GENEPIO:0100134]
         meaning: GENEPIO:0100134
         exact_mappings:
-        - NCBI_SRA:platform%3APACBIO_SMRT
+          - NCBI_SRA:platform%3APACBIO_SMRT
         is_a: Pacific Biosciences sequencing instrument [GENEPIO:0100130]
       Ion Torrent sequencing instrument [GENEPIO:0100135]:
         text: Ion Torrent sequencing instrument [GENEPIO:0100135]
         meaning: GENEPIO:0100135
         exact_mappings:
-        - NCBI_SRA:platform%3AION_TORRENT
+          - NCBI_SRA:platform%3AION_TORRENT
       Ion Torrent PGM [GENEPIO:0100136]:
         text: Ion Torrent PGM [GENEPIO:0100136]
         meaning: GENEPIO:0100136
         exact_mappings:
-        - NCBI_SRA:platform%3AION_TORRENT
-        - NCBI_SRA:instrument_model%3AIon%20Torrent%20PGM
+          - NCBI_SRA:platform%3AION_TORRENT
+          - NCBI_SRA:instrument_model%3AIon%20Torrent%20PGM
         is_a: Ion Torrent sequencing instrument [GENEPIO:0100135]
       Ion Torrent Proton [GENEPIO:0100137]:
         text: Ion Torrent Proton [GENEPIO:0100137]
         meaning: GENEPIO:0100137
         exact_mappings:
-        - NCBI_SRA:platform%3AION_TORRENT
-        - NCBI_SRA:instrument_model%3AIon%20Torrent%20Proton
+          - NCBI_SRA:platform%3AION_TORRENT
+          - NCBI_SRA:instrument_model%3AIon%20Torrent%20Proton
         is_a: Ion Torrent sequencing instrument [GENEPIO:0100135]
       Ion Torrent S5 XL [GENEPIO:0100138]:
         text: Ion Torrent S5 XL [GENEPIO:0100138]
         meaning: GENEPIO:0100138
         exact_mappings:
-        - NCBI_SRA:platform%3AION_TORRENT
+          - NCBI_SRA:platform%3AION_TORRENT
         is_a: Ion Torrent sequencing instrument [GENEPIO:0100135]
       Ion Torrent S5 [GENEPIO:0100139]:
         text: Ion Torrent S5 [GENEPIO:0100139]
         meaning: GENEPIO:0100139
         exact_mappings:
-        - NCBI_SRA:platform%3AION_TORRENT
+          - NCBI_SRA:platform%3AION_TORRENT
         is_a: Ion Torrent sequencing instrument [GENEPIO:0100135]
       Oxford Nanopore sequencing instrument [GENEPIO:0100140]:
         text: Oxford Nanopore sequencing instrument [GENEPIO:0100140]
         meaning: GENEPIO:0100140
         exact_mappings:
-        - NCBI_SRA:platform%3AOXFORD_NANOPORE
+          - NCBI_SRA:platform%3AOXFORD_NANOPORE
       Oxford Nanopore GridION [GENEPIO:0100141]:
         text: Oxford Nanopore GridION [GENEPIO:0100141]
         meaning: GENEPIO:0100141
         exact_mappings:
-        - NCBI_SRA:platform%3AOXFORD_NANOPORE
-        - NCBI_SRA:instrument_model%3AGridION
+          - NCBI_SRA:platform%3AOXFORD_NANOPORE
+          - NCBI_SRA:instrument_model%3AGridION
         is_a: Oxford Nanopore sequencing instrument [GENEPIO:0100140]
       Oxford Nanopore MinION [GENEPIO:0100142]:
         text: Oxford Nanopore MinION [GENEPIO:0100142]
         meaning: GENEPIO:0100142
         exact_mappings:
-        - NCBI_SRA:platform%3AOXFORD_NANOPORE
-        - NCBI_SRA:instrument_model%3AMinION
+          - NCBI_SRA:platform%3AOXFORD_NANOPORE
+          - NCBI_SRA:instrument_model%3AMinION
         is_a: Oxford Nanopore sequencing instrument [GENEPIO:0100140]
       Oxford Nanopore PromethION [GENEPIO:0100143]:
         text: Oxford Nanopore PromethION [GENEPIO:0100143]
         meaning: GENEPIO:0100143
         exact_mappings:
-        - NCBI_SRA:platform%3AOXFORD_NANOPORE
+          - NCBI_SRA:platform%3AOXFORD_NANOPORE
         is_a: Oxford Nanopore sequencing instrument [GENEPIO:0100140]
       BGI Genomics sequencing instrument [GENEPIO:0100144]:
         text: BGI Genomics sequencing instrument [GENEPIO:0100144]
