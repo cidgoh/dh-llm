@@ -278,6 +278,7 @@ describe('bucketizeSimilarities', () => {
 
 describe('embeddingCosineSimilarities', () => {
   let mockClient;
+  const simpleDescription = 'A simple description';
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -303,6 +304,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       2,
       0
@@ -333,6 +335,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       2
     );
@@ -354,6 +357,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       20
     );
@@ -368,6 +372,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       99
     );
@@ -380,7 +385,13 @@ describe('embeddingCosineSimilarities', () => {
       throw new Error('embedding failed');
     });
     await expect(
-      embeddingCosineSimilarities(simpleMappingTerms, ['apple'], mockClient, 0)
+      embeddingCosineSimilarities(
+        simpleMappingTerms,
+        ['apple'],
+        simpleDescription,
+        mockClient,
+        0
+      )
     ).rejects.toThrow('embedding failed');
   });
 
@@ -402,6 +413,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       1
     );
@@ -417,6 +429,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       0
     );
@@ -449,6 +462,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       3,
       0.02
@@ -470,6 +484,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       3,
       0.01,
@@ -486,6 +501,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       3,
       0.01,
@@ -521,6 +537,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       3,
       0.01,
