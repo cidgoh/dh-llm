@@ -4,6 +4,7 @@ const DHSchemaSchema = z.object({
   slots: z.record(
     z.string(),
     z.object({
+      description: z.string(),
       any_of: z.array(z.object({ range: z.string() })).optional(),
     })
   ),

@@ -1,10 +1,12 @@
 /**
  * @typedef {object} DHSchema
  * @property {{[key: string]: {
+ *   description: string,
  *   any_of?: {range: string}[]
- * }}} slots - Mapping of slot names to their definitions. Each slot may specify
- *   an `any_of` array of `range` objects, where each `range` string should
- *   match to some type ultimately referenced by DataHarmonizer.
+ * }}} slots - Mapping of slot names to their definitions. Each slot includes a
+ *  human-readable `description` string and may specify an `any_of` array of
+ *  `range` objects, where each `range` string should match a type defined
+ *  elsewhere in DataHarmonizer.
  * @property {{[key: string]: {
  *   permissible_values: {[key: string]: any}
  * }}} enums - Mapping of enum names to their definitions. Each enum contains a
@@ -15,6 +17,7 @@
  * {
  *   'slots': {
  *     'prior_sarscov2_infection': {
+ *       'description': 'Whether there was prior SARS-CoV-2 infection.'
  *       'any_of': [
  *         { 'range': 'PriorSarsCov2InfectionMenu' },
  *         { 'range': 'NullValueMenu' },
