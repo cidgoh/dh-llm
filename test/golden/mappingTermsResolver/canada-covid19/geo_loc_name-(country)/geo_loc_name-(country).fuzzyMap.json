@@ -257,6 +257,7 @@
           "South Africa",
           "Costa Rica",
           "South Korea",
+          "Not Applicable",
           "Central African Republic"
         ],
         "transformed": true
@@ -332,7 +333,8 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable"
+          "Not Applicable",
+          "Not Collected"
         ],
         "transformed": false
       },
@@ -355,7 +357,7 @@
         "input": "Not Provided",
         "output": [
           "Not Provided",
-          "Trinidad and Tobago"
+          "Not Collected"
         ],
         "transformed": false
       },
@@ -388,7 +390,6 @@
         "input": "null",
         "output": [
           "Bulgaria",
-          "Not Collected",
           "Wallis and Futuna"
         ],
         "transformed": true

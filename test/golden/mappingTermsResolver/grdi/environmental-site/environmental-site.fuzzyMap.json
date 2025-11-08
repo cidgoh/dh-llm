@@ -283,7 +283,8 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable [GENEPIO:0001619]"
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
@@ -309,7 +310,7 @@
         "input": "Not Provided",
         "output": [
           "Not Provided [GENEPIO:0001668]",
-          "Broiler barn [ENVO:03501386]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
@@ -330,11 +331,11 @@
       {
         "input": "N/A",
         "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
           "Animal cage [ENVO:01000922]",
-          "Animal pen [ENVO:03501387]",
-          "Pond [ENVO:00000033]",
-          "Barn [ENVO:03501257]",
-          "Countertop [ENVO:03501404]"
+          "Animal pen [ENVO:03501387]"
         ],
         "transformed": true
       },
@@ -342,10 +343,10 @@
         "input": "null",
         "output": [
           "Building [ENVO:00000073]",
-          "Not Collected [GENEPIO:0001620]",
           "Alluvial fan [ENVO:00000314]",
           "Building part (organizational term)",
-          "Building floor [ENVO:01000486]"
+          "Building floor [ENVO:01000486]",
+          "Building wall [ENVO:01000465]"
         ],
         "transformed": true
       },
@@ -372,10 +373,10 @@
         "input": "Dog",
         "output": [
           "Biodome [ENVO:03501397]",
-          "Not Provided [GENEPIO:0001668]",
-          "Not Collected [GENEPIO:0001620]",
           "Window sill [ENVO:03501381]",
-          "Manure digester facility [ENVO:03501422]"
+          "Not Provided [GENEPIO:0001668]",
+          "Manure digester facility [ENVO:03501422]",
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
@@ -413,8 +414,7 @@
       {
         "input": "dungeon",
         "output": [
-          "Building [ENVO:00000073]",
-          "Not Provided [GENEPIO:0001668]"
+          "Building [ENVO:00000073]"
         ],
         "transformed": true
       },

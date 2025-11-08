@@ -121,10 +121,10 @@
       {
         "input": "APL",
         "output": [
-          "Not Applicable",
           "Alberta ProvLab North (APLN)",
           "Alberta ProvLab South (APLS)",
           "Alberta Precision Labs (APL)",
+          "Not Applicable",
           "Switch Health"
         ],
         "transformed": true
@@ -132,8 +132,8 @@
       {
         "input": "PHO",
         "output": [
-          "Not Provided",
           "Public Health Ontario (PHO)",
+          "Not Provided",
           "The Hospital for Sick Children (SickKids)",
           "Dynacare (Brampton)",
           "Shared Hospital Laboratory"
@@ -289,7 +289,8 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable"
+          "Not Applicable",
+          "Not Collected"
         ],
         "transformed": false
       },
@@ -310,7 +311,8 @@
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided"
+          "Not Provided",
+          "Not Collected"
         ],
         "transformed": false
       },
@@ -332,10 +334,10 @@
         "input": "N/A",
         "output": [
           "Nunavut",
-          "Dynacare",
-          "National Microbiology Laboratory (NML)",
-          "Newfoundland and Labrador - Eastern Health",
-          "Nova Scotia Health Authority"
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "Dynacare"
         ],
         "transformed": true
       },
@@ -343,7 +345,6 @@
         "input": "null",
         "output": [
           "Nunavut",
-          "Not Collected",
           "Public Health Ontario (PHO)",
           "William Osler Health System"
         ],
@@ -433,10 +434,10 @@
         "input": "N",
         "output": [
           "Nunavut",
-          "Dynacare",
-          "National Microbiology Laboratory (NML)",
-          "Newfoundland and Labrador - Eastern Health",
-          "Nova Scotia Health Authority"
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "Dynacare"
         ],
         "transformed": true
       }

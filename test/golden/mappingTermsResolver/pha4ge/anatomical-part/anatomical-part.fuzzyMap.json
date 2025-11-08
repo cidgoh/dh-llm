@@ -402,7 +402,9 @@
         "output": [
           "Nasal Cavity [UBERON:0001707]",
           "Nasopharynx (NP) [UBERON:0001728]",
-          "Lower respiratory tract [UBERON:0001558]"
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       },
@@ -555,8 +557,8 @@
         "input": "Rectm",
         "output": [
           "Rectum [UBERON:0001052]",
-          "Not Collected [GENEPIO:0001620]",
-          "Restricted Access [GENEPIO:0001810]"
+          "Restricted Access [GENEPIO:0001810]",
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
@@ -679,7 +681,8 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable [GENEPIO:0001619]"
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
@@ -700,7 +703,8 @@
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided [GENEPIO:0001668]"
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
@@ -723,9 +727,9 @@
         "output": [
           "Nasal Cavity [UBERON:0001707]",
           "Nasopharynx (NP) [UBERON:0001728]",
-          "Anus [UBERON:0001245]",
-          "Intestine [UBERON:0000160]",
-          "Anterior Nares [UBERON:2001427]"
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       },
@@ -739,9 +743,9 @@
       {
         "input": "null",
         "output": [
-          "Not Collected [GENEPIO:0001620]"
+          "null"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "–",
@@ -758,11 +762,11 @@
       {
         "input": "car",
         "output": [
-          "Not Applicable [GENEPIO:0001619]",
           "Buccal mucosa [UBERON:0006956]",
           "Oropharynx (OP) [UBERON:0001729]",
           "Alveolar sac [UBERON:0002169]",
-          "Nasopharynx (NP) [UBERON:0001728]"
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Nasal Cavity [UBERON:0001707]"
         ],
         "transformed": true
       },
@@ -807,9 +811,9 @@
       {
         "input": "abcdefg",
         "output": [
-          "Not Applicable [GENEPIO:0001619]"
+          "abcdefg"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "??!!",

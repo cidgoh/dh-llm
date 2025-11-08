@@ -7,8 +7,9 @@
         "output": [
           "Canada",
           "Australia",
-          "Mexico",
-          "Norway"
+          "India",
+          "Japan",
+          "Mexico"
         ],
         "transformed": false
       },
@@ -17,9 +18,9 @@
         "output": [
           "India",
           "Bassas da India",
-          "Indonesia",
-          "Ireland",
-          "Japan"
+          "Canada",
+          "China",
+          "Indonesia"
         ],
         "transformed": false
       },
@@ -28,9 +29,9 @@
         "output": [
           "Germany",
           "Austria",
+          "Czech Republic",
           "Denmark",
-          "France",
-          "Greece"
+          "France"
         ],
         "transformed": false
       },
@@ -40,7 +41,8 @@
           "Brazil",
           "Colombia",
           "Portugal",
-          "Russia"
+          "Russia",
+          "Uruguay"
         ],
         "transformed": false
       },
@@ -50,8 +52,8 @@
           "South Africa",
           "Angola",
           "Botswana",
-          "Mozambique",
-          "Namibia"
+          "Malawi",
+          "Mozambique"
         ],
         "transformed": false
       },
@@ -59,6 +61,7 @@
         "input": "China",
         "output": [
           "China",
+          "India",
           "Japan",
           "Taiwan"
         ],
@@ -102,9 +105,9 @@
         "output": [
           "South Africa",
           "Angola",
+          "Botswana",
           "Lesotho",
-          "Mozambique",
-          "Namibia"
+          "Mozambique"
         ],
         "transformed": true
       },
@@ -198,7 +201,9 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable"
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
         ],
         "transformed": false
       },
@@ -212,14 +217,18 @@
       {
         "input": "Not Collected",
         "output": [
-          "Not Collected"
+          "Not Collected",
+          "Not Applicable",
+          "Not Provided"
         ],
         "transformed": false
       },
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided"
+          "Not Provided",
+          "Not Applicable",
+          "Not Collected"
         ],
         "transformed": false
       },
@@ -301,6 +310,7 @@
       {
         "input": "Mandela's homeland",
         "output": [
+          "Angola",
           "Malawi",
           "Namibia",
           "South Africa"
@@ -371,8 +381,9 @@
         "output": [
           "Canada",
           "Australia",
-          "Mexico",
-          "Norway"
+          "India",
+          "Japan",
+          "Mexico"
         ],
         "transformed": true
       },
@@ -381,9 +392,9 @@
         "output": [
           "India",
           "Bassas da India",
-          "Indonesia",
-          "Ireland",
-          "Japan"
+          "Canada",
+          "China",
+          "Indonesia"
         ],
         "transformed": true
       },
@@ -392,9 +403,9 @@
         "output": [
           "Germany",
           "Austria",
+          "Czech Republic",
           "Denmark",
-          "France",
-          "Greece"
+          "France"
         ],
         "transformed": true
       },
@@ -404,7 +415,8 @@
           "Brazil",
           "Colombia",
           "Portugal",
-          "Russia"
+          "Russia",
+          "Uruguay"
         ],
         "transformed": false
       },
@@ -414,8 +426,8 @@
           "South Africa",
           "Angola",
           "Botswana",
-          "Mozambique",
-          "Namibia"
+          "Malawi",
+          "Mozambique"
         ],
         "transformed": true
       },
@@ -423,6 +435,7 @@
         "input": "china",
         "output": [
           "China",
+          "India",
           "Japan",
           "Taiwan"
         ],

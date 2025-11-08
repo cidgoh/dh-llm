@@ -168,6 +168,11 @@ function bucketizeSimilarities(similarities, margin, topN) {
  * @param {string[]} slotPermissibleVals - A list of valid target strings to
  *  compare the input terms against. Each term will be mapped to the closest
  *  matches in this list. See {@link MappingTermsResolver#slotPermissibleVals}.
+ * @param {string} slotDescription - A human-readable description of the slot or
+ *  column corresponding to `slotPermissibleVals`. This text provides additional
+ *  context to the embedding model, helping it disambiguate terms when computing
+ *  cosine similarity. Typically, this is the same description used in the
+ *  DHSchema for the slot. See {@link MappingTermsResolver#slotDescription}.
  * @param {OpenAI} client - Configured OpenAI client. See
  *  {@link createOpenAIClient}.
  * @param {number} [topN] - Maximum number of top similar values to return
@@ -176,6 +181,9 @@ function bucketizeSimilarities(similarities, margin, topN) {
  *  for values to be considered in the same similarity bucket.
  * @param {number} [minSimilarity] - Minimum similarity score required for a
  *  value to be included in the output. Values below this threshold are ignored.
+ * @param {number} [contextWeight] - The weight of the slot description
+ *  (context) when combining it with the term embeddings. The contribution of
+ *  the term is implicitly (1 - contextWeight).
  * @returns {Types.MappingTermsResults} Mapping results validated against the
  *  schema.
  * @throws {z.ZodError} Throws if the final results do not conform to the
@@ -184,16 +192,20 @@ function bucketizeSimilarities(similarities, margin, topN) {
 const embeddingCosineSimilarities = async (
   mappingTerms,
   slotPermissibleVals,
+  slotDescription,
   client,
   topN = 3,
   bucketMargin = 0.1,
-  minSimilarity = 0.5
+  minSimilarity = 0.5,
+  contextWeight = 0.2
 ) => {
   const normalizedSlotPermissibleVals = slotPermissibleVals.map(preprocessStr);
   const slotPermissibleValsEmbeddings = await embedTerms(
     normalizedSlotPermissibleVals,
     client
   );
+
+  const slotEmbedding = await embedTerms([slotDescription], client);
 
   const results = await Promise.all(
     Object.keys(mappingTerms.terms)
@@ -202,12 +214,18 @@ const embeddingCosineSimilarities = async (
         const terms = mappingTerms.terms[category];
         const normalizedTerms = terms.map(preprocessStr);
         const termEmbeddings = await embedTerms(normalizedTerms, client);
+        const contextualizedTermEmbeddings = termEmbeddings.map((vec) =>
+          vec.map(
+            (v, i) =>
+              (1 - contextWeight) * v + contextWeight * slotEmbedding[0][i]
+          )
+        );
 
         const categoryResults = terms.map((term, i) => {
           // TODO similar try/catch to mapBatch. Abstract if done a third time.
           try {
             const similarities = computeSimilarities(
-              termEmbeddings[i],
+              contextualizedTermEmbeddings[i],
               slotPermissibleVals,
               slotPermissibleValsEmbeddings
             );

@@ -9,6 +9,7 @@ import mapBatch from '../mappings/mappingTerms/mapBatch';
 // eslint-disable-next-line max-len
 import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping';
 import parsePermissibleVals from '../parsers/permissibleValsParser';
+import parseSlotDescriptions from '../parsers/slotDescriptionsParser';
 
 /**
  * Resolves MappingTerms data against DHSchema target vocabularies.
@@ -35,6 +36,7 @@ export default class MappingTermsResolver {
    */
   constructor(mappingTerms, dhSchema, apiKey = process.env.OPENAI_API_KEY) {
     const parsedMappingTerms = MappingTermsSchema.parse(mappingTerms);
+    const slotDescriptions = parseSlotDescriptions(dhSchema);
     const permissibleVals = parsePermissibleVals(dhSchema);
 
     /**
@@ -43,6 +45,12 @@ export default class MappingTermsResolver {
      * @public
      */
     this.mappingTerms = parsedMappingTerms;
+
+    /**
+     * Description for the slot referenced by {@link this.mappingTerms}.
+     * @type {Array|string}
+     */
+    this.slotDescription = slotDescriptions[parsedMappingTerms.slot];
 
     /**
      * Permissible values for the slot referenced by {@link this.mappingTerms}.
@@ -103,20 +111,26 @@ export default class MappingTermsResolver {
    * @param {number} minSimilarity
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
    *  `minSimilarity` parameter.
+   * @param {number} contextWeight
+   *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
+   *  `contextWeight` parameter.
    * @returns {Types.MappingTermsResults}
    *  Embedding cosine similarity mapped results.
    */
   embeddingCosineSimilarities = (
     topN = 5,
     bucketMargin = 0.1,
-    minSimilarity = 0.5
+    minSimilarity = 0.5,
+    contextWeight = 0.2
   ) =>
     embeddingCosineSimilaritiesFn(
       this.mappingTerms,
       this.slotPermissibleVals,
+      this.slotDescription,
       this.client,
       topN,
       bucketMargin,
-      minSimilarity
+      minSimilarity,
+      contextWeight
     );
 }

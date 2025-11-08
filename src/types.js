@@ -1,10 +1,12 @@
 /**
  * @typedef {object} DHSchema
  * @property {{[key: string]: {
+ *   description: string,
  *   any_of?: {range: string}[]
- * }}} slots - Mapping of slot names to their definitions. Each slot may specify
- *   an `any_of` array of `range` objects, where each `range` string should
- *   match to some type ultimately referenced by DataHarmonizer.
+ * }}} slots - Mapping of slot names to their definitions. Each slot includes a
+ *  human-readable `description` string and may specify an `any_of` array of
+ *  `range` objects, where each `range` string should match a type defined
+ *  elsewhere in DataHarmonizer.
  * @property {{[key: string]: {
  *   permissible_values: {[key: string]: any}
  * }}} enums - Mapping of enum names to their definitions. Each enum contains a
@@ -15,6 +17,7 @@
  * {
  *   'slots': {
  *     'prior_sarscov2_infection': {
+ *       'description': 'Whether there was prior SARS-CoV-2 infection.'
  *       'any_of': [
  *         { 'range': 'PriorSarsCov2InfectionMenu' },
  *         { 'range': 'NullValueMenu' },
@@ -78,6 +81,21 @@
  */
 
 /**
+ * Creates a mapping from slot names to their human-readable descriptions
+ * as defined in {@link DHSchema.slots}. Each key corresponds to a slot name,
+ * and each value is the `description` string for that slot.
+ * @typedef {{[key: string]: string}} SlotDescriptions
+ * @example
+ * // Extracted from the DHSchema example:
+ * {
+ *   'prior_sarscov2_infection':
+ *    'Whether there was prior SARS-CoV-2 infection.',
+ *   'collection_date':
+ *    'Date when the specimen was collected.'
+ * }
+ */
+
+/**
  * Creates a mapping from slot names to the permissible values defined in their
  * associated enums. Only includes slots whose `range` refers to an enum in
  * {@link DHSchema.enums} that contains at least one permissible value.
@@ -102,6 +120,9 @@ Types.MappingTerms = null;
 
 /** @type {MappingResults} */
 Types.MappingTermsResults = null;
+
+/** @type {SlotDescriptions} */
+Types.SlotDescriptions = null;
 
 /** @type {PermissibleVals} */
 Types.PermissibleVals = null;

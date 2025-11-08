@@ -278,6 +278,7 @@ describe('bucketizeSimilarities', () => {
 
 describe('embeddingCosineSimilarities', () => {
   let mockClient;
+  const simpleDescription = 'A simple description';
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -303,8 +304,11 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       2,
+      0,
+      0,
       0
     );
     const { results } = result.find((r) => r.category === 'canonical');
@@ -333,6 +337,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       2
     );
@@ -354,6 +359,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       20
     );
@@ -368,6 +374,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       99
     );
@@ -380,7 +387,13 @@ describe('embeddingCosineSimilarities', () => {
       throw new Error('embedding failed');
     });
     await expect(
-      embeddingCosineSimilarities(simpleMappingTerms, ['apple'], mockClient, 0)
+      embeddingCosineSimilarities(
+        simpleMappingTerms,
+        ['apple'],
+        simpleDescription,
+        mockClient,
+        0
+      )
     ).rejects.toThrow('embedding failed');
   });
 
@@ -402,8 +415,12 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
-      1
+      1,
+      0,
+      0,
+      0
     );
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results[0].error).toBeUndefined();
@@ -417,6 +434,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       0
     );
@@ -449,6 +467,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       3,
       0.02
@@ -470,6 +489,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       3,
       0.01,
@@ -486,6 +506,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       3,
       0.01,
@@ -521,13 +542,105 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
       slotPermissibleVals,
+      simpleDescription,
       mockClient,
       3,
       0.01,
-      0.8
+      0.8,
+      0
     );
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results[0].output).toEqual(['apple', 'grape']);
     expect(results[1].output).toEqual(['grape', 'apple']);
+  });
+
+  test('contextWeight affects term ranking', async () => {
+    const someMappingTerms = { terms: { canonical: ['previous infection'] } };
+    const slotPermissibleVals = ['Prior infection', 'No prior infection'];
+    const embeddingMap = {
+      // Closer to 'prior infection'
+      'previous infection': [1, 0.5],
+      'prior infection': [1, 0],
+      'no prior infection': [0, 1],
+      // Slot description not normalized
+      // Should move 'previous infection' closer to 'no prior infection'
+      'Slot description': [0.1, 0.9],
+    };
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({ embedding: embeddingMap[term] })),
+    }));
+    const lowContext = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      'Slot description',
+      mockClient,
+      1,
+      0,
+      0,
+      0.1
+    );
+    const lowOutput = lowContext[0].results[0].output[0];
+    expect(lowOutput).toBe('Prior infection');
+    const highContext = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      'Slot description',
+      mockClient,
+      1,
+      0,
+      0,
+      0.9
+    );
+    const highOutput = highContext[0].results[0].output[0];
+    expect(highOutput).not.toBe('Prior infection');
+  });
+
+  test('contextWeight does not break empty term handling', async () => {
+    const someMappingTerms = { terms: { canonical: [''] } };
+    const slotPermissibleVals = ['apple', 'banana'];
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map(() => ({ embedding: [0] })),
+    }));
+    const result = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      'Slot description',
+      mockClient,
+      2,
+      0,
+      0,
+      0.5
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results[0].output).toEqual(['']);
+  });
+
+  test('Different terms == different outputs with contextWeight', async () => {
+    const someMappingTerms = { terms: { canonical: ['apple', 'banana'] } };
+    const slotPermissibleVals = ['apple', 'banana', 'grape'];
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => {
+        if (term === 'apple') {
+          return [1, 0];
+        }
+        if (term === 'banana') {
+          return [0, 1];
+        }
+        return [0, 0];
+      }),
+    }));
+    const result = await embeddingCosineSimilarities(
+      someMappingTerms,
+      slotPermissibleVals,
+      'Slot description',
+      mockClient,
+      2,
+      0,
+      0,
+      0.3
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results[0].output[0]).toBe('apple');
+    expect(results[1].output[0]).toBe('banana');
   });
 });

@@ -191,7 +191,8 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable"
+          "Not Applicable",
+          "Not Collected"
         ],
         "transformed": false
       },
@@ -212,7 +213,8 @@
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided"
+          "Not Provided",
+          "Not Collected"
         ],
         "transformed": false
       },
@@ -233,18 +235,20 @@
       {
         "input": "N/A",
         "output": [
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
           "RmYN02",
-          "Missing",
-          "Severe acute respiratory syndrome coronavirus 2"
+          "Missing"
         ],
         "transformed": true
       },
       {
         "input": "null",
         "output": [
-          "Not Collected"
+          "null"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "-",

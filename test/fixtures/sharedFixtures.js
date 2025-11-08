@@ -52,6 +52,7 @@ export const arbDHSchemaSchemaFixture = fc.record({
   slots: fc.dictionary(
     fc.string(),
     fc.record({
+      description: fc.string(),
       any_of: fc.array(
         fc.record({
           range: fc.string(),

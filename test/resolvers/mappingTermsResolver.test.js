@@ -39,7 +39,10 @@ const actualDHSchemaFixture = parseDHSchemaYaml(
 
 const simpleDHSchema = {
   slots: {
-    someSlot: { any_of: [{ range: 'someEnum' }] },
+    someSlot: {
+      description: 'Some description',
+      any_of: [{ range: 'someEnum' }],
+    },
   },
   enums: {
     someEnum: { permissible_values: { foo: {}, bar: {} } },
@@ -103,6 +106,14 @@ describe('MappingTermsResolverConstructor', () => {
     }).not.toThrow();
   });
 
+  test('Constructor sets slotDescription correctly', () => {
+    const instance = new MappingTermsResolver(
+      simpleMappingTerms,
+      simpleDHSchema
+    );
+    expect(instance.slotDescription).toEqual('Some description');
+  });
+
   test('Constructor sets slotPermissibleVals correctly', () => {
     const instance = new MappingTermsResolver(
       simpleMappingTerms,
@@ -145,6 +156,7 @@ describe('MappingTermsResolverConstructor', () => {
 
 describe('MappingTermsResolver wrappers called correctly', () => {
   let instance;
+  let slotDescription;
   let slotPermissibleVals;
   let client;
 
@@ -152,6 +164,7 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     jest.clearAllMocks();
     jest.spyOn(OpenAI.prototype, 'constructor').mockReturnValue({});
     instance = new MappingTermsResolver(simpleMappingTerms, simpleDHSchema);
+    slotDescription = instance.slotDescription;
     slotPermissibleVals = instance.slotPermissibleVals;
     client = instance.client;
   });
@@ -183,10 +196,12 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
       simpleMappingTerms,
       slotPermissibleVals,
+      slotDescription,
       client,
       10,
       0.1,
-      0.5
+      0.5,
+      0.2
     );
     expect(result).toBe('mockResult');
   });

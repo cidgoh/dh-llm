@@ -148,7 +148,8 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable"
+          "Not Applicable",
+          "Not Provided"
         ],
         "transformed": false
       },
@@ -162,14 +163,18 @@
       {
         "input": "Not Collected",
         "output": [
-          "Not Collected"
+          "Not Collected",
+          "Not Applicable",
+          "Not Provided"
         ],
         "transformed": false
       },
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided"
+          "Not Provided",
+          "Not Applicable",
+          "Not Collected"
         ],
         "transformed": false
       },
