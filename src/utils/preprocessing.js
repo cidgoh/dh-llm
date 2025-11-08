@@ -1,4 +1,5 @@
 // https://gist.github.com/sebleier/554280
+// I have gone through, and commented out words I think are useful to keep.
 const nltkStopWordsSet = new Set([
   'i',
   'me',
@@ -109,9 +110,9 @@ const nltkStopWordsSet = new Set([
   'other',
   'some',
   'such',
-  'no',
+  // 'no',
   'nor',
-  'not',
+  // 'not',
   'only',
   'own',
   'same',

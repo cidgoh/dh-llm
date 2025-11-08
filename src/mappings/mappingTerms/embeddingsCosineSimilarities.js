@@ -181,6 +181,9 @@ function bucketizeSimilarities(similarities, margin, topN) {
  *  for values to be considered in the same similarity bucket.
  * @param {number} [minSimilarity] - Minimum similarity score required for a
  *  value to be included in the output. Values below this threshold are ignored.
+ * @param {number} [contextWeight] - The weight of the slot description
+ *  (context) when combining it with the term embeddings. The contribution of
+ *  the term is implicitly (1 - contextWeight).
  * @returns {Types.MappingTermsResults} Mapping results validated against the
  *  schema.
  * @throws {z.ZodError} Throws if the final results do not conform to the
@@ -193,13 +196,16 @@ const embeddingCosineSimilarities = async (
   client,
   topN = 3,
   bucketMargin = 0.1,
-  minSimilarity = 0.5
+  minSimilarity = 0.5,
+  contextWeight = 0.2
 ) => {
   const normalizedSlotPermissibleVals = slotPermissibleVals.map(preprocessStr);
   const slotPermissibleValsEmbeddings = await embedTerms(
     normalizedSlotPermissibleVals,
     client
   );
+
+  const slotEmbedding = await embedTerms([slotDescription], client);
 
   const results = await Promise.all(
     Object.keys(mappingTerms.terms)
@@ -208,12 +214,18 @@ const embeddingCosineSimilarities = async (
         const terms = mappingTerms.terms[category];
         const normalizedTerms = terms.map(preprocessStr);
         const termEmbeddings = await embedTerms(normalizedTerms, client);
+        const contextualizedTermEmbeddings = termEmbeddings.map((vec) =>
+          vec.map(
+            (v, i) =>
+              (1 - contextWeight) * v + contextWeight * slotEmbedding[0][i]
+          )
+        );
 
         const categoryResults = terms.map((term, i) => {
           // TODO similar try/catch to mapBatch. Abstract if done a third time.
           try {
             const similarities = computeSimilarities(
-              termEmbeddings[i],
+              contextualizedTermEmbeddings[i],
               slotPermissibleVals,
               slotPermissibleValsEmbeddings
             );

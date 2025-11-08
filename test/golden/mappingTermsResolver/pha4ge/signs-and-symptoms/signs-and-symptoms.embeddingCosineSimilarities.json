@@ -30,8 +30,8 @@
           "Fatigue (tiredness) [HP:0012378]",
           "Abdominal pain [HP:0002027]",
           "Abnormality of taste sensation [HP:0000223]",
-          "Acute Respiratory Distress Syndrome [HP:0033677]",
-          "Ageusia (complete loss of taste) [HP:0041051]"
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acute Respiratory Distress Syndrome [HP:0033677]"
         ],
         "transformed": false
       },
@@ -51,9 +51,9 @@
         "output": [
           "Loss of speech [HP:0002371]",
           "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
           "Abnormality of taste sensation [HP:0000223]",
-          "Abnormality of the sense of smell [HP:0004408]",
-          "Ageusia (complete loss of taste) [HP:0041051]"
+          "Abnormality of the sense of smell [HP:0004408]"
         ],
         "transformed": false
       },
@@ -213,7 +213,7 @@
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided"
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       },
@@ -254,7 +254,7 @@
       {
         "input": "Speech disorder",
         "output": [
-          "Speech disorder"
+          "Slurred speech [HP:0001350]"
         ],
         "transformed": true
       },
@@ -302,7 +302,7 @@
       {
         "input": "Shortness of breath",
         "output": [
-          "Shortness of breath"
+          "Dyspnea (breathing difficulty) [HP:0002094]"
         ],
         "transformed": true
       },
@@ -316,7 +316,7 @@
       {
         "input": "Queasiness",
         "output": [
-          "Queasiness"
+          "Malaise (general discomfort/unease) [HP:0033834]"
         ],
         "transformed": true
       }

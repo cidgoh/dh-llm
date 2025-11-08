@@ -5,14 +5,16 @@
       {
         "input": "Prior infection",
         "output": [
-          "Prior infection"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
       {
         "input": "No prior infection",
         "output": [
-          "No prior infection"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       }
@@ -24,21 +26,24 @@
       {
         "input": "Prior infecton",
         "output": [
-          "Prior infecton"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
       {
         "input": "No prior infectoin",
         "output": [
-          "No prior infectoin"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
       {
         "input": "No prior infectoin reported",
         "output": [
-          "No prior infectoin reported"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
@@ -52,14 +57,16 @@
       {
         "input": "Prev. infection",
         "output": [
-          "Prev. infection"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
       {
         "input": "Prioor infection",
         "output": [
-          "Prioor infection"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       }
@@ -106,14 +113,16 @@
       {
         "input": "???",
         "output": [
-          "???"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
       {
         "input": "--",
         "output": [
-          "--"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
@@ -167,7 +176,8 @@
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided"
+          "Not Provided [GENEPIO:0001668]",
+          "Not Applicable [GENEPIO:0001619]"
         ],
         "transformed": true
       },
@@ -226,7 +236,7 @@
       {
         "input": "Previously infected",
         "output": [
-          "Previously infected"
+          "No prior antiviral treatment [GENEPIO:0100233]"
         ],
         "transformed": true
       },
@@ -287,49 +297,56 @@
       {
         "input": "prior infection",
         "output": [
-          "prior infection"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
       {
         "input": "NoPriorInfection",
         "output": [
-          "NoPriorInfection"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
       {
         "input": "no prior Infection",
         "output": [
-          "no prior Infection"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
       {
         "input": "prior-infection",
         "output": [
-          "prior-infection"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
       {
         "input": "No_prior_infection",
         "output": [
-          "No_prior_infection"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
       {
         "input": "PRIOR INFECTION",
         "output": [
-          "PRIOR INFECTION"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       },
       {
         "input": "noPriorInfection",
         "output": [
-          "noPriorInfection"
+          "No prior antiviral treatment [GENEPIO:0100233]",
+          "Prior antiviral treatment [GENEPIO:0100037]"
         ],
         "transformed": true
       }

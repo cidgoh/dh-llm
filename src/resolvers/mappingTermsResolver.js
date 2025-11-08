@@ -111,13 +111,17 @@ export default class MappingTermsResolver {
    * @param {number} minSimilarity
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
    *  `minSimilarity` parameter.
+   * @param {number} contextWeight
+   *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
+   *  `contextWeight` parameter.
    * @returns {Types.MappingTermsResults}
    *  Embedding cosine similarity mapped results.
    */
   embeddingCosineSimilarities = (
     topN = 5,
     bucketMargin = 0.1,
-    minSimilarity = 0.5
+    minSimilarity = 0.5,
+    contextWeight = 0.2
   ) =>
     embeddingCosineSimilaritiesFn(
       this.mappingTerms,
@@ -126,6 +130,7 @@ export default class MappingTermsResolver {
       this.client,
       topN,
       bucketMargin,
-      minSimilarity
+      minSimilarity,
+      contextWeight
     );
 }

@@ -288,7 +288,8 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable [GENEPIO:0001619]"
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
@@ -310,7 +311,7 @@
         "input": "Not Provided",
         "output": [
           "Not Provided [GENEPIO:0001668]",
-          "Probiotic pre-treatment [GENEPIO:0100547]"
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
@@ -331,20 +332,20 @@
       {
         "input": "N/A",
         "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
-          "Genetic mutation [GENEPIO:0100544]",
-          "Conventional farming practices [GENEPIO:0100895]",
-          "Vaccination [NCIT:C15346]",
-          "Missing [GENEPIO:0001618]"
+          "Genetic mutation [GENEPIO:0100544]"
         ],
         "transformed": true
       },
       {
         "input": "null",
         "output": [
-          "Not Collected [GENEPIO:0001620]"
+          "null"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "-",

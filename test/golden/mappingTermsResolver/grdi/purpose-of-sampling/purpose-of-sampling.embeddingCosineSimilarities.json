@@ -147,7 +147,7 @@
       {
         "input": "survelance",
         "output": [
-          "survelance"
+          "Surveillance [GENEPIO:0100004]"
         ],
         "transformed": true
       }
@@ -255,7 +255,7 @@
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided"
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       },
@@ -330,7 +330,7 @@
       {
         "input": "Epidemiological study",
         "output": [
-          "Epidemiological study"
+          "Survey study [GENEPIO:0100582]"
         ],
         "transformed": true
       },
@@ -370,14 +370,14 @@
       {
         "input": "diagnosis",
         "output": [
-          "diagnosis"
+          "Diagnostic testing [GENEPIO:0100002]"
         ],
         "transformed": true
       },
       {
         "input": "env monitoring",
         "output": [
-          "env monitoring"
+          "Surveillance [GENEPIO:0100004]"
         ],
         "transformed": true
       },

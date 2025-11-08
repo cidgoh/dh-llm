@@ -19,8 +19,8 @@
           "Laboratory facility [ENVO:01001406]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Animal cage [ENVO:01000922]"
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]"
         ],
         "transformed": false
       },
@@ -39,10 +39,10 @@
         "input": "Retail environment [ENVO:01001448]",
         "output": [
           "Retail environment [ENVO:01001448]",
+          "Benthic zone [ENVO:03501440]",
           "Building floor [ENVO:01000486]",
           "Butcher shop [ENVO:03501396]",
-          "Countertop [ENVO:03501404]",
-          "Feedlot [ENVO:01000627]"
+          "Countertop [ENVO:03501404]"
         ],
         "transformed": false
       },
@@ -63,8 +63,8 @@
           "Zoo [ENVO:00010625]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Animal cage [ENVO:01000922]",
-          "Animal pen [ENVO:03501387]"
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]"
         ],
         "transformed": false
       }
@@ -219,7 +219,7 @@
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided"
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       },
@@ -343,6 +343,7 @@
       {
         "input": "research lab",
         "output": [
+          "Laboratory facility [ENVO:01001406]",
           "Research farm [ENVO:03501417]"
         ],
         "transformed": true
@@ -394,8 +395,8 @@
           "Laboratory facility [ENVO:01001406]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Air intake [ENVO:03501380]",
-          "Animal cage [ENVO:01000922]"
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]"
         ],
         "transformed": true
       },
@@ -412,8 +413,8 @@
           "Zoo [ENVO:00010625]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Animal cage [ENVO:01000922]",
-          "Animal pen [ENVO:03501387]"
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]"
         ],
         "transformed": true
       }
