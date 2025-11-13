@@ -5,11 +5,19 @@ import MappingTermsResultsSchema from '../../schemas/mappingTermsResultsSchema.z
 
 /**
  * TODO
+ * @returns {string} TODO
+ */
+const zeroShotPrompt = () => '';
+
+/**
+ * TODO
  * @returns {Types.MappingTermsResults} Mapping results validated against the
  *  schema.
  * @throws {z.ZodError} Throws if the final results do not conform to the
  *  `MappingTermsResultsSchema`.
  */
 const llmMap = () => MappingTermsResultsSchema.parse({});
+
+export { zeroShotPrompt };
 
 export default llmMap;
