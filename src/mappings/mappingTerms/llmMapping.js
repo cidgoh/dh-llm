@@ -32,6 +32,37 @@ Output:
 `;
 
 /**
+ * Calls the LLM with a prompt and enforces JSON schema for top-N mappings.
+ * @param {string} prompt - The prompt to send to the LLM.
+ * @param {number} topN - Maximum number of matches per input term.
+ * @param {object} client - LLM client with chat.completions.create method.
+ * @returns {Promise<object>} - Parsed and validated JSON output from the LLM.
+ */
+const callLLM = async (prompt, topN, client) => {
+  const response = await client.responses.create({
+    model: 'gpt-5-mini',
+    input: prompt,
+    response_format: {
+      type: 'json_schema',
+      json_schema: {
+        name: 'llmMapping',
+        schema: {
+          type: 'object',
+          additionalProperties: {
+            type: 'array',
+            items: { type: 'string' },
+            minItems: 0,
+            maxItems: topN,
+          },
+        },
+      },
+    },
+  });
+
+  return response.output_parsed;
+};
+
+/**
  * Generates a Zod schema for validating LLM output for vocabulary mapping.
  *
  * The schema expects an object where each key is an input string from
@@ -61,6 +92,6 @@ const llmOutputSchema = (inputTerms, topN) =>
  */
 const llmMap = () => MappingTermsResultsSchema.parse({});
 
-export { llmOutputSchema, zeroShotPrompt };
+export { callLLM, llmOutputSchema, zeroShotPrompt };
 
 export default llmMap;

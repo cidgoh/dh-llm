@@ -1,4 +1,6 @@
+import { jest } from '@jest/globals';
 import llmMap, {
+  callLLM,
   llmOutputSchema,
   zeroShotPrompt,
 } from '../../../src/mappings/mappingTerms/llmMapping';
@@ -81,6 +83,74 @@ describe('llmOutputSchema', () => {
       unexpected: ['foo'],
     };
     expect(() => schema.parse(extraKeyData)).toThrow();
+  });
+});
+
+describe('callLLM', () => {
+  const mockClient = {
+    responses: {
+      create: jest.fn(),
+    },
+  };
+  const topN = 2;
+  const prompt = 'some prompt';
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test('returns output_parsed as-is from the LLM client', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_parsed: {
+        'blood sugar check': ['Glucose monitoring', 'Blood test'],
+        'cholesterol test': ['Lipid profile'],
+      },
+    });
+    const result = await callLLM(prompt, topN, mockClient);
+    expect(result).toEqual({
+      'blood sugar check': ['Glucose monitoring', 'Blood test'],
+      'cholesterol test': ['Lipid profile'],
+    });
+  });
+
+  test('throws if LLM client errors', async () => {
+    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+    await expect(callLLM(prompt, topN, mockClient)).rejects.toThrow('LLM down');
+  });
+
+  // llmOutputSchema validates that in llmMap
+  test('passes outputs even if they violate topN constraints', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_parsed: {
+        'blood sugar check': ['A', 'B', 'C', 'D'],
+        'cholesterol test': ['Lipid profile'],
+      },
+    });
+    const result = await callLLM(prompt, topN, mockClient);
+    expect(result).toEqual({
+      'blood sugar check': ['A', 'B', 'C', 'D'],
+      'cholesterol test': ['Lipid profile'],
+    });
+  });
+
+  test('handles empty input gracefully', async () => {
+    mockClient.responses.create.mockResolvedValue({ output_parsed: {} });
+    const result = await callLLM('', topN, mockClient);
+    expect(result).toEqual({});
+  });
+
+  test('passes arrays shorter than topN', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_parsed: {
+        'blood sugar check': ['Glucose monitoring'],
+        'cholesterol test': [],
+      },
+    });
+    const result = await callLLM(prompt, topN, mockClient);
+    expect(result).toEqual({
+      'blood sugar check': ['Glucose monitoring'],
+      'cholesterol test': [],
+    });
   });
 });
 
