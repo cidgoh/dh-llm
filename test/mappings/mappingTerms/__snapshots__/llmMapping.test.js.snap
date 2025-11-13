@@ -1,0 +1,81 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`zeroShotPrompt empty arrays still generate a valid string 1`] = `
+"
+You are a vocabulary alignment assistant.
+For each input string, choose the 2 most semantically relevant
+terms from the provided target vocabulary.
+
+Always return valid JSON where:
+- each key is an input string
+- each value is a list of exactly 2 terms, ordered by relevance
+  (most relevant first)
+- all terms must come from the target vocabulary exactly as written
+- if no good match exists, return an empty list for that input
+
+Input strings:
+[]
+
+Target vocabulary:
+[]
+
+Output:
+"
+`;
+
+exports[`zeroShotPrompt returns a string containing input terms and vocabulary terms 1`] = `
+"
+You are a vocabulary alignment assistant.
+For each input string, choose the 3 most semantically relevant
+terms from the provided target vocabulary.
+
+Always return valid JSON where:
+- each key is an input string
+- each value is a list of exactly 3 terms, ordered by relevance
+  (most relevant first)
+- all terms must come from the target vocabulary exactly as written
+- if no good match exists, return an empty list for that input
+
+Input strings:
+[
+  "blood sugar check",
+  "cholesterol test"
+]
+
+Target vocabulary:
+[
+  "Glucose monitoring",
+  "Lipid profile",
+  "Blood test"
+]
+
+Output:
+"
+`;
+
+exports[`zeroShotPrompt topN parameter is reflected correctly 1`] = `
+"
+You are a vocabulary alignment assistant.
+For each input string, choose the 5 most semantically relevant
+terms from the provided target vocabulary.
+
+Always return valid JSON where:
+- each key is an input string
+- each value is a list of exactly 5 terms, ordered by relevance
+  (most relevant first)
+- all terms must come from the target vocabulary exactly as written
+- if no good match exists, return an empty list for that input
+
+Input strings:
+[
+  "x"
+]
+
+Target vocabulary:
+[
+  "y"
+]
+
+Output:
+"
+`;
