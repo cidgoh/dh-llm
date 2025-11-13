@@ -32,6 +32,27 @@ Output:
 `;
 
 /**
+ * Generates a Zod schema for validating LLM output for vocabulary mapping.
+ *
+ * The schema expects an object where each key is an input string from
+ * `inputTerms`, and each value is an array of strings representing the top-N
+ * matches selected from a target vocabulary. Each array is constrained to
+ * maximum length of `topN`.
+ * @param {string[]} inputTerms
+ * List of input strings that will be mapped by the LLM.
+ * @param {number} topN
+ * Maximum number of top matches expected per input string.
+ * @returns {z.ZodObject}
+ * A Zod object schema for validating LLM output.
+ */
+const llmOutputSchema = (inputTerms, topN) =>
+  z.strictObject(
+    Object.fromEntries(
+      inputTerms.map((inputTerm) => [inputTerm, z.array(z.string()).max(topN)])
+    )
+  );
+
+/**
  * TODO
  * @returns {Types.MappingTermsResults} Mapping results validated against the
  *  schema.
@@ -40,6 +61,6 @@ Output:
  */
 const llmMap = () => MappingTermsResultsSchema.parse({});
 
-export { zeroShotPrompt };
+export { llmOutputSchema, zeroShotPrompt };
 
 export default llmMap;
