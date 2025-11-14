@@ -1,7 +1,9 @@
 import z from 'zod';
+import { OpenAI } from 'openai';
 import Types from '../../types';
 // eslint-disable-next-line max-len
 import MappingTermsResultsSchema from '../../schemas/mappingTermsResultsSchema.zod';
+import createOpenAIClient from '../../lib/openaiClient';
 
 /**
  * Generate a zero-shot prompt for LLM-based vocabulary mapping.
@@ -84,13 +86,66 @@ const llmOutputSchema = (inputTerms, topN) =>
   );
 
 /**
- * TODO
+ * Maps input terms from `mappingTerms` to the most semantically relevant
+ * terms in `slotPermissibleVals` using a zero-shot LLM prompt.
+ *
+ * Each term is mapped to up to `topN` matches returned by the LLM.
+ * If no matches are found for a term, it is returned as-is in the output.
+ * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
+ * @param {string[]} slotPermissibleVals - A list of valid target strings to
+ *  compare the input terms against. Each term will be mapped to the closest
+ *  matches in this list. See {@link MappingTermsResolver#slotPermissibleVals}.
+ * @param {OpenAI} client - Configured OpenAI client. See
+ *  {@link createOpenAIClient}.
+ * @param {number} [topN] - Maximum number of top similar values to return
+ *  for each term.
  * @returns {Types.MappingTermsResults} Mapping results validated against the
  *  schema.
  * @throws {z.ZodError} Throws if the final results do not conform to the
  *  `MappingTermsResultsSchema`.
+ * @throws {Error} Throws if the LLM call fails.
  */
-const llmMap = () => MappingTermsResultsSchema.parse({});
+const llmMap = async (mappingTerms, slotPermissibleVals, client, topN = 3) => {
+  const allInputTerms = Object.values(mappingTerms.terms).flat();
+  const prompt = zeroShotPrompt(allInputTerms, slotPermissibleVals, topN);
+  const llmResponse = await callLLM(prompt, topN, client);
+  const validatedLLMResponse = llmOutputSchema(allInputTerms, topN).parse(
+    llmResponse
+  );
+
+  // TODO test this
+
+  const results = Object.keys(mappingTerms.terms)
+    .sort()
+    .map((category) => {
+      const categoryInputTerms = mappingTerms.terms[category];
+
+      const categoryResults = categoryInputTerms.map((term) => {
+        // TODO time to abstract
+        try {
+          const topMatches = validatedLLMResponse[term] ?? [];
+          const output = topMatches.length > 0 ? topMatches : [term];
+
+          return {
+            input: term,
+            output,
+            transformed: output[0] !== term,
+          };
+        } catch (err) {
+          return {
+            input: term,
+            output: [term],
+            transformed: false,
+            error: err instanceof Error ? err.message : String(err),
+          };
+        }
+      });
+
+      return { category, results: categoryResults };
+    });
+
+  return MappingTermsResultsSchema.parse(results);
+};
 
 export { callLLM, llmOutputSchema, zeroShotPrompt };
 
