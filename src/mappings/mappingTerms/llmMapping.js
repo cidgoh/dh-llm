@@ -41,15 +41,20 @@ Output:
  * @returns {Promise<object>} - Parsed and validated JSON output from the LLM.
  */
 const callLLM = async (prompt, topN, client) => {
+  // TODO more meaningful, prompt-specific console log?
+  // eslint-disable-next-line no-console
+  console.log(`[llmMap] Calling LLM (model=gpt-5-mini, topN=${topN})`);
   const response = await client.responses.create({
     model: 'gpt-5-mini',
     input: prompt,
-    response_format: {
-      type: 'json_schema',
-      json_schema: {
+    text: {
+      format: {
+        // TODO more meaningful, prompt-specific name?
         name: 'llmMapping',
+        type: 'json_schema',
         schema: {
           type: 'object',
+          properties: {},
           additionalProperties: {
             type: 'array',
             items: { type: 'string' },
@@ -61,7 +66,8 @@ const callLLM = async (prompt, topN, client) => {
     },
   });
 
-  return response.output_parsed;
+  // TODO update tests?
+  return JSON.parse(response.output_text);
 };
 
 /**
