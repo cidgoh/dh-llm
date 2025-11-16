@@ -4,6 +4,9 @@ import llmMap, {
   llmOutputSchema,
   zeroShotPrompt,
 } from '../../../src/mappings/mappingTerms/llmMapping';
+import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
+// eslint-disable-next-line max-len
+import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
 
 describe('zeroShotPrompt', () => {
   test('returns a string containing input terms and vocabulary terms', () => {
@@ -155,7 +158,125 @@ describe('callLLM', () => {
 });
 
 describe('llmMap', () => {
-  test('stub', () => {
-    expect(() => llmMap()).toThrow();
+  const mockClient = {
+    responses: {
+      create: jest.fn(),
+    },
+  };
+  const someMappingTerms = { ...simpleMappingTerms };
+  Object.keys(someMappingTerms).forEach((key) => {
+    someMappingTerms[key] = [];
+  });
+  someMappingTerms.terms.canonical = ['blood sugar check', 'cholesterol test'];
+  someMappingTerms.terms.synonyms = ['BS check'];
+  const slotPermissibleVals = [
+    'Glucose monitoring',
+    'Lipid profile',
+    'Blood test',
+  ];
+  const topN = 2;
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test('returns correct results for valid LLM response', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_parsed: {
+        'blood sugar check': ['Glucose monitoring', 'Blood test'],
+        'cholesterol test': ['Lipid profile'],
+        'BS check': ['Blood test'],
+      },
+    });
+    const result = await llmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      mockClient,
+      topN
+    );
+    expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
+    expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
+    const { results: canonicalResults } = result.find(
+      (r) => r.category === 'canonical'
+    );
+    expect(canonicalResults).toEqual([
+      {
+        input: 'blood sugar check',
+        output: ['Glucose monitoring', 'Blood test'],
+        transformed: true,
+      },
+      {
+        input: 'cholesterol test',
+        output: ['Lipid profile'],
+        transformed: true,
+      },
+    ]);
+    const { results: synonymsResults } = result.find(
+      (r) => r.category === 'synonyms'
+    );
+    expect(synonymsResults).toEqual([
+      { input: 'BS check', output: ['Blood test'], transformed: true },
+    ]);
+  });
+
+  test('falls back to input term if LLM returns empty array', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_parsed: {
+        'blood sugar check': [],
+        'cholesterol test': [],
+        'BS check': [],
+      },
+    });
+    const result = await llmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      mockClient,
+      topN
+    );
+    const allResults = result.flatMap((r) => r.results);
+    allResults.forEach((res) => {
+      expect(res.output).toEqual([res.input]);
+      expect(res.transformed).toBe(false);
+    });
+  });
+
+  test('handles per-term errors gracefully', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_parsed: {
+        'blood sugar check': ['Glucose monitoring'],
+        'cholesterol test': ['Lipid profile'],
+        // missing key to trigger schema parse fallback
+      },
+    });
+    await expect(
+      llmMap(someMappingTerms, slotPermissibleVals, mockClient, topN)
+    ).rejects.toThrow();
+  });
+
+  test('transformed is false when top match equals input term', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_parsed: {
+        'blood sugar check': ['blood sugar check'],
+        'cholesterol test': ['cholesterol test'],
+        'BS check': ['BS check'],
+      },
+    });
+    const result = await llmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      mockClient,
+      topN
+    );
+    const allResults = result.flatMap((r) => r.results);
+    allResults.forEach((res) => {
+      expect(res.transformed).toBe(false);
+    });
+  });
+
+  test('throws if LLM client errors', async () => {
+    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+    await expect(
+      llmMap(someMappingTerms, slotPermissibleVals, mockClient, topN)
+    ).rejects.toThrow('LLM down');
   });
 });

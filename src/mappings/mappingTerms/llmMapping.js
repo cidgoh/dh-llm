@@ -113,32 +113,21 @@ const llmMap = async (mappingTerms, slotPermissibleVals, client, topN = 3) => {
     llmResponse
   );
 
-  // TODO test this
-
   const results = Object.keys(mappingTerms.terms)
     .sort()
     .map((category) => {
       const categoryInputTerms = mappingTerms.terms[category];
 
       const categoryResults = categoryInputTerms.map((term) => {
-        // TODO time to abstract
-        try {
-          const topMatches = validatedLLMResponse[term] ?? [];
-          const output = topMatches.length > 0 ? topMatches : [term];
+        // TODO time to abstract?
+        const topMatches = validatedLLMResponse[term] ?? [];
+        const output = topMatches.length > 0 ? topMatches : [term];
 
-          return {
-            input: term,
-            output,
-            transformed: output[0] !== term,
-          };
-        } catch (err) {
-          return {
-            input: term,
-            output: [term],
-            transformed: false,
-            error: err instanceof Error ? err.message : String(err),
-          };
-        }
+        return {
+          input: term,
+          output,
+          transformed: output[0] !== term,
+        };
       });
 
       return { category, results: categoryResults };
