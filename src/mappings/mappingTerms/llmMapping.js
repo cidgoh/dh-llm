@@ -41,9 +41,6 @@ Output:
  * @returns {Promise<object>} - Parsed and validated JSON output from the LLM.
  */
 const callLLM = async (prompt, topN, client) => {
-  // TODO more meaningful, prompt-specific console log?
-  // eslint-disable-next-line no-console
-  console.log(`[llmMap] Calling LLM (model=gpt-5-mini, topN=${topN})`);
   const response = await client.responses.create({
     model: 'gpt-5-mini',
     input: prompt,
@@ -113,6 +110,11 @@ const llmOutputSchema = (inputTerms, topN) =>
 const llmMap = async (mappingTerms, slotPermissibleVals, client, topN = 3) => {
   const allInputTerms = Object.values(mappingTerms.terms).flat();
   const prompt = zeroShotPrompt(allInputTerms, slotPermissibleVals, topN);
+  const slotName = mappingTerms.slot;
+  // eslint-disable-next-line no-console
+  console.log(
+    `[llmMap] Calling LLM (model=gpt-5-mini, topN=${topN}, slot=${slotName})`
+  );
   const llmResponse = await callLLM(prompt, topN, client);
   const validatedLLMResponse = llmOutputSchema(allInputTerms, topN).parse(
     llmResponse
