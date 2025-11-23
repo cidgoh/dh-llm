@@ -102,12 +102,12 @@ describe('callLLM', () => {
     jest.clearAllMocks();
   });
 
-  test('returns output_parsed as-is from the LLM client', async () => {
+  test('returns output_text as-is from the LLM client', async () => {
     mockClient.responses.create.mockResolvedValue({
-      output_parsed: {
+      output_text: JSON.stringify({
         'blood sugar check': ['Glucose monitoring', 'Blood test'],
         'cholesterol test': ['Lipid profile'],
-      },
+      }),
     });
     const result = await callLLM(prompt, topN, mockClient);
     expect(result).toEqual({
@@ -124,10 +124,10 @@ describe('callLLM', () => {
   // llmOutputSchema validates that in llmMap
   test('passes outputs even if they violate topN constraints', async () => {
     mockClient.responses.create.mockResolvedValue({
-      output_parsed: {
+      output_text: JSON.stringify({
         'blood sugar check': ['A', 'B', 'C', 'D'],
         'cholesterol test': ['Lipid profile'],
-      },
+      }),
     });
     const result = await callLLM(prompt, topN, mockClient);
     expect(result).toEqual({
@@ -137,17 +137,17 @@ describe('callLLM', () => {
   });
 
   test('handles empty input gracefully', async () => {
-    mockClient.responses.create.mockResolvedValue({ output_parsed: {} });
+    mockClient.responses.create.mockResolvedValue({ output_text: '{}' });
     const result = await callLLM('', topN, mockClient);
     expect(result).toEqual({});
   });
 
   test('passes arrays shorter than topN', async () => {
     mockClient.responses.create.mockResolvedValue({
-      output_parsed: {
+      output_text: JSON.stringify({
         'blood sugar check': ['Glucose monitoring'],
         'cholesterol test': [],
-      },
+      }),
     });
     const result = await callLLM(prompt, topN, mockClient);
     expect(result).toEqual({
@@ -182,11 +182,11 @@ describe('llmMap', () => {
 
   test('returns correct results for valid LLM response', async () => {
     mockClient.responses.create.mockResolvedValue({
-      output_parsed: {
+      output_text: JSON.stringify({
         'blood sugar check': ['Glucose monitoring', 'Blood test'],
         'cholesterol test': ['Lipid profile'],
         'BS check': ['Blood test'],
-      },
+      }),
     });
     const result = await llmMap(
       someMappingTerms,
@@ -221,11 +221,11 @@ describe('llmMap', () => {
 
   test('falls back to input term if LLM returns empty array', async () => {
     mockClient.responses.create.mockResolvedValue({
-      output_parsed: {
+      output_text: JSON.stringify({
         'blood sugar check': [],
         'cholesterol test': [],
         'BS check': [],
-      },
+      }),
     });
     const result = await llmMap(
       someMappingTerms,
@@ -242,11 +242,11 @@ describe('llmMap', () => {
 
   test('handles per-term errors gracefully', async () => {
     mockClient.responses.create.mockResolvedValue({
-      output_parsed: {
+      output_text: JSON.stringify({
         'blood sugar check': ['Glucose monitoring'],
         'cholesterol test': ['Lipid profile'],
         // missing key to trigger schema parse fallback
-      },
+      }),
     });
     await expect(
       llmMap(someMappingTerms, slotPermissibleVals, mockClient, topN)
@@ -255,11 +255,11 @@ describe('llmMap', () => {
 
   test('transformed is false when top match equals input term', async () => {
     mockClient.responses.create.mockResolvedValue({
-      output_parsed: {
+      output_text: JSON.stringify({
         'blood sugar check': ['blood sugar check'],
         'cholesterol test': ['cholesterol test'],
         'BS check': ['BS check'],
-      },
+      }),
     });
     const result = await llmMap(
       someMappingTerms,
