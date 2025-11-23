@@ -66,7 +66,6 @@ const callLLM = async (prompt, topN, client) => {
     },
   });
 
-  // TODO update tests?
   return JSON.parse(response.output_text);
 };
 
