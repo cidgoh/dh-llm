@@ -93,6 +93,10 @@ const llmOutputSchema = (inputTerms, topN) =>
  *
  * Each term is mapped to up to `topN` matches returned by the LLM.
  * If no matches are found for a term, it is returned as-is in the output.
+ *
+ * Schema validation is applied to the LLM output. If some mappings are
+ * missing or invalid, those terms will be returned as empty arrays and
+ * ultimately mapped to the original term.
  * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
  * @param {string[]} slotPermissibleVals - A list of valid target strings to
  *  compare the input terms against. Each term will be mapped to the closest
@@ -105,20 +109,40 @@ const llmOutputSchema = (inputTerms, topN) =>
  *  schema.
  * @throws {z.ZodError} Throws if the final results do not conform to the
  *  `MappingTermsResultsSchema`.
- * @throws {Error} Throws if the LLM call fails.
+ * @throws {Error} May throw if the LLM call fails or returns invalid JSON.
  */
 const llmMap = async (mappingTerms, slotPermissibleVals, client, topN = 3) => {
   const allInputTerms = Object.values(mappingTerms.terms).flat();
   const prompt = zeroShotPrompt(allInputTerms, slotPermissibleVals, topN);
   const slotName = mappingTerms.slot;
+
   // eslint-disable-next-line no-console
   console.log(
     `[llmMap] Calling LLM (model=gpt-5-mini, topN=${topN}, slot=${slotName})`
   );
+
   const llmResponse = await callLLM(prompt, topN, client);
-  const validatedLLMResponse = llmOutputSchema(allInputTerms, topN).parse(
-    llmResponse
-  );
+
+  let validatedLLMResponse;
+  try {
+    validatedLLMResponse = llmOutputSchema(allInputTerms, topN).parse(
+      llmResponse
+    );
+  } catch (schemaErr) {
+    // eslint-disable-next-line no-console
+    console.warn(
+      `[llmMap] Schema validation failed for slot "${slotName}",` +
+        `returning [] for missing mappings. Error: ${schemaErr.message}`
+    );
+    validatedLLMResponse = Object.fromEntries(
+      allInputTerms.map((term) => [
+        term,
+        Array.isArray(llmResponse[term])
+          ? llmResponse[term].slice(0, topN)
+          : [],
+      ])
+    );
+  }
 
   const results = Object.keys(mappingTerms.terms)
     .sort()

@@ -243,14 +243,27 @@ describe('llmMap', () => {
   test('handles per-term errors gracefully', async () => {
     mockClient.responses.create.mockResolvedValue({
       output_text: JSON.stringify({
-        'blood sugar check': ['Glucose monitoring'],
+        'blood sugar check': 'not-an-array',
         'cholesterol test': ['Lipid profile'],
-        // missing key to trigger schema parse fallback
+        'BS check': null,
       }),
     });
-    await expect(
-      llmMap(someMappingTerms, slotPermissibleVals, mockClient, topN)
-    ).rejects.toThrow();
+    const result = await llmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      mockClient,
+      topN
+    );
+    const allResults = result.flatMap((r) => r.results);
+    const bloodSugar = allResults.find((r) => r.input === 'blood sugar check');
+    expect(bloodSugar.output).toEqual(['blood sugar check']);
+    expect(bloodSugar.transformed).toBe(false);
+    const bsCheck = allResults.find((r) => r.input === 'BS check');
+    expect(bsCheck.output).toEqual(['BS check']);
+    expect(bsCheck.transformed).toBe(false);
+    const cholesterol = allResults.find((r) => r.input === 'cholesterol test');
+    expect(cholesterol.output).toEqual(['Lipid profile']);
+    expect(cholesterol.transformed).toBe(true);
   });
 
   test('transformed is false when top match equals input term', async () => {
