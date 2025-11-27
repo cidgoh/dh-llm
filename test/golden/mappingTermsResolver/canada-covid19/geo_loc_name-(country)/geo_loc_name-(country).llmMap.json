@@ -5,66 +5,42 @@
       {
         "input": "Canada",
         "output": [
-          "Canada",
-          "United States of America",
-          "Greenland",
-          "United Kingdom",
-          "Australia"
+          "Canada"
         ],
         "transformed": false
       },
       {
         "input": "India",
         "output": [
-          "India",
-          "Pakistan",
-          "Bangladesh",
-          "Sri Lanka",
-          "Nepal"
+          "India"
         ],
         "transformed": false
       },
       {
         "input": "Germany",
         "output": [
-          "Germany",
-          "Austria",
-          "Switzerland",
-          "Netherlands",
-          "France"
+          "Germany"
         ],
         "transformed": false
       },
       {
         "input": "Brazil",
         "output": [
-          "Brazil",
-          "Argentina",
-          "Colombia",
-          "Peru",
-          "Venezuela"
+          "Brazil"
         ],
         "transformed": false
       },
       {
         "input": "South Africa",
         "output": [
-          "South Africa",
-          "Lesotho",
-          "Eswatini",
-          "Namibia",
-          "Botswana"
+          "South Africa"
         ],
         "transformed": false
       },
       {
         "input": "China",
         "output": [
-          "China",
-          "Hong Kong",
-          "Macau",
-          "Taiwan",
-          "Mongolia"
+          "China"
         ],
         "transformed": false
       }
@@ -76,66 +52,42 @@
       {
         "input": "Cnada",
         "output": [
-          "Canada",
-          "United States of America",
-          "Greenland",
-          "United Kingdom",
-          "Australia"
+          "Canada"
         ],
         "transformed": true
       },
       {
         "input": "Inda",
         "output": [
-          "India",
-          "Pakistan",
-          "Bangladesh",
-          "Sri Lanka",
-          "Nepal"
+          "India"
         ],
         "transformed": true
       },
       {
         "input": "Germony",
         "output": [
-          "Germany",
-          "Austria",
-          "Switzerland",
-          "Netherlands",
-          "France"
+          "Germany"
         ],
         "transformed": true
       },
       {
         "input": "Brazill",
         "output": [
-          "Brazil",
-          "Argentina",
-          "Colombia",
-          "Peru",
-          "Venezuela"
+          "Brazil"
         ],
         "transformed": true
       },
       {
         "input": "Sout Africa",
         "output": [
-          "South Africa",
-          "Lesotho",
-          "Eswatini",
-          "Namibia",
-          "Botswana"
+          "South Africa"
         ],
         "transformed": true
       },
       {
         "input": "Chnia",
         "output": [
-          "China",
-          "Hong Kong",
-          "Macau",
-          "Taiwan",
-          "Mongolia"
+          "China"
         ],
         "transformed": true
       }
@@ -222,110 +174,70 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable",
-          "Missing",
-          "Not Collected",
-          "Not Provided",
-          "Restricted Access"
+          "Not Applicable"
         ],
         "transformed": false
       },
       {
         "input": "Missing",
         "output": [
-          "Missing",
-          "Not Applicable",
-          "Not Collected",
-          "Not Provided",
-          "Restricted Access"
+          "Missing"
         ],
         "transformed": false
       },
       {
         "input": "Not Collected",
         "output": [
-          "Not Collected",
-          "Not Applicable",
-          "Missing",
-          "Not Provided",
-          "Restricted Access"
+          "Not Collected"
         ],
         "transformed": false
       },
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided",
-          "Not Applicable",
-          "Missing",
-          "Not Collected",
-          "Restricted Access"
+          "Not Provided"
         ],
         "transformed": false
       },
       {
         "input": "Restricted Access",
         "output": [
-          "Restricted Access",
-          "Not Applicable",
-          "Missing",
-          "Not Collected",
-          "Not Provided"
+          "Restricted Access"
         ],
         "transformed": false
       },
       {
         "input": "",
         "output": [
-          "Not Collected",
-          "Not Applicable",
-          "Missing",
-          "Not Provided",
-          "Restricted Access"
+          ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "N/A",
         "output": [
-          "Not Applicable",
-          "Missing",
-          "Not Collected",
-          "Not Provided",
-          "Restricted Access"
+          "Not Applicable"
         ],
         "transformed": true
       },
       {
         "input": "null",
         "output": [
-          "Not Collected",
-          "Not Applicable",
-          "Missing",
-          "Not Provided",
-          "Restricted Access"
+          "Missing"
         ],
         "transformed": true
       },
       {
         "input": "-",
         "output": [
-          "Not Collected",
-          "Not Applicable",
-          "Missing",
-          "Not Provided",
-          "Restricted Access"
+          "Missing"
         ],
         "transformed": true
       },
       {
         "input": "unknown",
         "output": [
-          "Missing",
-          "Not Applicable",
-          "Not Collected",
-          "Not Provided",
-          "Restricted Access"
+          "Missing"
         ],
         "transformed": true
       }
@@ -337,66 +249,42 @@
       {
         "input": "Maple country",
         "output": [
-          "Canada",
-          "United States of America",
-          "Greenland",
-          "United Kingdom",
-          "Australia"
+          "Canada"
         ],
         "transformed": true
       },
       {
         "input": "Land of Gandhi",
         "output": [
-          "India",
-          "Pakistan",
-          "Bangladesh",
-          "Sri Lanka",
-          "Nepal"
+          "India"
         ],
         "transformed": true
       },
       {
         "input": "The Reich",
         "output": [
-          "Germany",
-          "Austria",
-          "Switzerland",
-          "Netherlands",
-          "France"
+          "Germany"
         ],
         "transformed": true
       },
       {
         "input": "Amazon nation",
         "output": [
-          "Brazil",
-          "Argentina",
-          "Colombia",
-          "Peru",
-          "Venezuela"
+          "Brazil"
         ],
         "transformed": true
       },
       {
         "input": "Mandela's homeland",
         "output": [
-          "South Africa",
-          "Lesotho",
-          "Eswatini",
-          "Namibia",
-          "Botswana"
+          "South Africa"
         ],
         "transformed": true
       },
       {
         "input": "Great Wall place",
         "output": [
-          "China",
-          "Hong Kong",
-          "Macau",
-          "Taiwan",
-          "Mongolia"
+          "China"
         ],
         "transformed": true
       }
@@ -408,66 +296,42 @@
       {
         "input": "CA",
         "output": [
-          "Canada",
-          "United States of America",
-          "Greenland",
-          "United Kingdom",
-          "Australia"
+          "Canada"
         ],
         "transformed": true
       },
       {
         "input": "IN",
         "output": [
-          "India",
-          "Pakistan",
-          "Bangladesh",
-          "Sri Lanka",
-          "Nepal"
+          "India"
         ],
         "transformed": true
       },
       {
         "input": "GER",
         "output": [
-          "Germany",
-          "Austria",
-          "Switzerland",
-          "Netherlands",
-          "France"
+          "Germany"
         ],
         "transformed": true
       },
       {
         "input": "BR",
         "output": [
-          "Brazil",
-          "Argentina",
-          "Colombia",
-          "Peru",
-          "Venezuela"
+          "Brazil"
         ],
         "transformed": true
       },
       {
         "input": "RSA",
         "output": [
-          "South Africa",
-          "Lesotho",
-          "Eswatini",
-          "Namibia",
-          "Botswana"
+          "South Africa"
         ],
         "transformed": true
       },
       {
         "input": "CN",
         "output": [
-          "China",
-          "Hong Kong",
-          "Macau",
-          "Taiwan",
-          "Mongolia"
+          "China"
         ],
         "transformed": true
       }
@@ -479,66 +343,42 @@
       {
         "input": "canada",
         "output": [
-          "Canada",
-          "United States of America",
-          "Greenland",
-          "United Kingdom",
-          "Australia"
+          "Canada"
         ],
         "transformed": true
       },
       {
         "input": "INDIA",
         "output": [
-          "India",
-          "Pakistan",
-          "Bangladesh",
-          "Sri Lanka",
-          "Nepal"
+          "India"
         ],
         "transformed": true
       },
       {
         "input": "germany",
         "output": [
-          "Germany",
-          "Austria",
-          "Switzerland",
-          "Netherlands",
-          "France"
+          "Germany"
         ],
         "transformed": true
       },
       {
         "input": "Brazil",
         "output": [
-          "Brazil",
-          "Argentina",
-          "Colombia",
-          "Peru",
-          "Venezuela"
+          "Brazil"
         ],
         "transformed": false
       },
       {
         "input": "south  africa",
         "output": [
-          "South Africa",
-          "Lesotho",
-          "Eswatini",
-          "Namibia",
-          "Botswana"
+          "South Africa"
         ],
         "transformed": true
       },
       {
         "input": "china",
         "output": [
-          "China",
-          "Hong Kong",
-          "Macau",
-          "Taiwan",
-          "Mongolia"
+          "China"
         ],
         "transformed": true
       }

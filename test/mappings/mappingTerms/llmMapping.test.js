@@ -20,7 +20,7 @@ describe('zeroShotPrompt', () => {
     vocab.forEach((term) => {
       expect(prompt).toContain(term);
     });
-    expect(prompt).toContain('list of exactly 3 terms');
+    expect(prompt).toContain('up to 3 results');
     expect(prompt).toMatchSnapshot();
   });
 
@@ -28,7 +28,7 @@ describe('zeroShotPrompt', () => {
     const inputs = ['x'];
     const vocab = ['y'];
     const prompt = zeroShotPrompt(inputs, vocab, 5);
-    expect(prompt).toContain('list of exactly 5 terms');
+    expect(prompt).toContain('up to 5 results');
     expect(prompt).toMatchSnapshot();
   });
 
@@ -37,7 +37,7 @@ describe('zeroShotPrompt', () => {
     expect(typeof prompt).toBe('string');
     expect(prompt).toContain('Input strings:');
     expect(prompt).toContain('Target vocabulary:');
-    expect(prompt).toContain('list of exactly 2 terms');
+    expect(prompt).toContain('up to 2 results');
     expect(prompt).toMatchSnapshot();
   });
 });

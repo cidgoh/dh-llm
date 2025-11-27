@@ -5,66 +5,42 @@
       {
         "input": "Alberta Precision Labs (APL)",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "Saskatchewan - Roy Romanow Provincial Laboratory (RRPL)",
-          "Manitoba Cadham Provincial Laboratory"
+          "Alberta Precision Labs (APL)"
         ],
         "transformed": false
       },
       {
         "input": "BCCDC Public Health Laboratory",
         "output": [
-          "BCCDC Public Health Laboratory",
-          "Public Health Ontario (PHO)",
-          "Laboratoire de santé publique du Québec (LSPQ)",
-          "National Microbiology Laboratory (NML)",
-          "Alberta Precision Labs (APL)"
+          "BCCDC Public Health Laboratory"
         ],
         "transformed": false
       },
       {
         "input": "Dynacare",
         "output": [
-          "Dynacare",
-          "Dynacare (Brampton)",
-          "Dynacare (Manitoba)",
-          "LifeLabs",
-          "Switch Health"
+          "Dynacare"
         ],
         "transformed": false
       },
       {
         "input": "Public Health Ontario (PHO)",
         "output": [
-          "Public Health Ontario (PHO)",
-          "Eastern Ontario Regional Laboratory Association",
-          "LifeLabs (Ontario)",
-          "Ontario Institute for Cancer Research (OICR)",
-          "National Microbiology Laboratory (NML)"
+          "Public Health Ontario (PHO)"
         ],
         "transformed": false
       },
       {
         "input": "National Microbiology Laboratory (NML)",
         "output": [
-          "National Microbiology Laboratory (NML)",
-          "Public Health Ontario (PHO)",
-          "BCCDC Public Health Laboratory",
-          "Laboratoire de santé publique du Québec (LSPQ)",
-          "Alberta Precision Labs (APL)"
+          "National Microbiology Laboratory (NML)"
         ],
         "transformed": false
       },
       {
         "input": "Sunnybrook Health Sciences Centre",
         "output": [
-          "Sunnybrook Health Sciences Centre",
-          "St. John's Rehab at Sunnybrook Hospital",
-          "Mount Sinai Hospital",
-          "The Hospital for Sick Children (SickKids)",
-          "Unity Health Toronto"
+          "Sunnybrook Health Sciences Centre"
         ],
         "transformed": false
       }
@@ -76,66 +52,42 @@
       {
         "input": "Albrta Precision Labs",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "Saskatchewan - Roy Romanow Provincial Laboratory (RRPL)",
-          "Manitoba Cadham Provincial Laboratory"
+          "Alberta Precision Labs (APL)"
         ],
         "transformed": true
       },
       {
         "input": "Dynacrae",
         "output": [
-          "Dynacare",
-          "Dynacare (Brampton)",
-          "Dynacare (Manitoba)",
-          "LifeLabs",
-          "Switch Health"
+          "Dynacare"
         ],
         "transformed": true
       },
       {
         "input": "Pubic Health Ontario",
         "output": [
-          "Public Health Ontario (PHO)",
-          "Eastern Ontario Regional Laboratory Association",
-          "LifeLabs (Ontario)",
-          "Ontario Institute for Cancer Research (OICR)",
-          "National Microbiology Laboratory (NML)"
+          "Public Health Ontario (PHO)"
         ],
         "transformed": true
       },
       {
         "input": "National Micobiology Lab",
         "output": [
-          "National Microbiology Laboratory (NML)",
-          "Public Health Ontario (PHO)",
-          "BCCDC Public Health Laboratory",
-          "Laboratoire de santé publique du Québec (LSPQ)",
-          "Alberta Precision Labs (APL)"
+          "National Microbiology Laboratory (NML)"
         ],
         "transformed": true
       },
       {
         "input": "Sunybroke Health Centre",
         "output": [
-          "Sunnybrook Health Sciences Centre",
-          "St. John's Rehab at Sunnybrook Hospital",
-          "Mount Sinai Hospital",
-          "The Hospital for Sick Children (SickKids)",
-          "Unity Health Toronto"
+          "Sunnybrook Health Sciences Centre"
         ],
         "transformed": true
       },
       {
         "input": "Ontario Publich Health",
         "output": [
-          "Public Health Ontario (PHO)",
-          "Eastern Ontario Regional Laboratory Association",
-          "LifeLabs (Ontario)",
-          "Ontario Institute for Cancer Research (OICR)",
-          "National Microbiology Laboratory (NML)"
+          "Public Health Ontario (PHO)"
         ],
         "transformed": true
       }
@@ -215,55 +167,35 @@
       {
         "input": "Not Applicable",
         "output": [
-          "Not Applicable",
-          "Missing",
-          "Not Collected",
-          "Not Provided",
-          "Restricted Access"
+          "Not Applicable"
         ],
         "transformed": false
       },
       {
         "input": "Missing",
         "output": [
-          "Missing",
-          "Not Collected",
-          "Not Provided",
-          "Not Applicable",
-          "Restricted Access"
+          "Missing"
         ],
         "transformed": false
       },
       {
         "input": "Not Collected",
         "output": [
-          "Not Collected",
-          "Missing",
-          "Not Provided",
-          "Not Applicable",
-          "Restricted Access"
+          "Not Collected"
         ],
         "transformed": false
       },
       {
         "input": "Not Provided",
         "output": [
-          "Not Provided",
-          "Not Collected",
-          "Missing",
-          "Not Applicable",
-          "Restricted Access"
+          "Not Provided"
         ],
         "transformed": false
       },
       {
         "input": "Restricted Access",
         "output": [
-          "Restricted Access",
-          "Not Provided",
-          "Not Collected",
-          "Missing",
-          "Not Applicable"
+          "Restricted Access"
         ],
         "transformed": false
       },
@@ -277,44 +209,28 @@
       {
         "input": "N/A",
         "output": [
-          "Not Applicable",
-          "Missing",
-          "Not Collected",
-          "Not Provided",
-          "Restricted Access"
+          "Not Applicable"
         ],
         "transformed": true
       },
       {
         "input": "null",
         "output": [
-          "Missing",
-          "Not Collected",
-          "Not Provided",
-          "Not Applicable",
-          "Restricted Access"
+          "Missing"
         ],
         "transformed": true
       },
       {
         "input": "-",
         "output": [
-          "Not Collected",
-          "Missing",
-          "Not Provided",
-          "Not Applicable",
-          "Restricted Access"
+          "Missing"
         ],
         "transformed": true
       },
       {
         "input": "unknown",
         "output": [
-          "Not Provided",
-          "Missing",
-          "Not Collected",
-          "Not Applicable",
-          "Restricted Access"
+          "Not Provided"
         ],
         "transformed": true
       }
@@ -326,55 +242,38 @@
       {
         "input": "Canadian public health lab",
         "output": [
-          "National Microbiology Laboratory (NML)",
-          "Public Health Ontario (PHO)",
-          "BCCDC Public Health Laboratory",
-          "Laboratoire de santé publique du Québec (LSPQ)",
-          "Alberta Precision Labs (APL)"
+          "National Microbiology Laboratory (NML)"
         ],
         "transformed": true
       },
       {
         "input": "Hospital in Toronto",
         "output": [
-          "Sunnybrook Health Sciences Centre",
           "Mount Sinai Hospital",
+          "Sunnybrook Health Sciences Centre",
           "The Hospital for Sick Children (SickKids)",
-          "Unity Health Toronto",
-          "William Osler Health System"
+          "Unity Health Toronto"
         ],
         "transformed": true
       },
       {
         "input": "COVID testing lab in BC",
         "output": [
-          "BCCDC Public Health Laboratory",
-          "Switch Health",
-          "LifeLabs",
-          "Public Health Ontario (PHO)",
-          "National Microbiology Laboratory (NML)"
+          "BCCDC Public Health Laboratory"
         ],
         "transformed": true
       },
       {
         "input": "Health agency in Ontario",
         "output": [
-          "Public Health Ontario (PHO)",
-          "LifeLabs (Ontario)",
-          "Eastern Ontario Regional Laboratory Association",
-          "Ontario Institute for Cancer Research (OICR)",
-          "Sunnybrook Health Sciences Centre"
+          "Public Health Ontario (PHO)"
         ],
         "transformed": true
       },
       {
         "input": "Microbiology research facility",
         "output": [
-          "National Microbiology Laboratory (NML)",
-          "McMaster University",
-          "Queen's University / Kingston Health Sciences Centre",
-          "Ontario Institute for Cancer Research (OICR)",
-          "Alberta Precision Labs (APL)"
+          "National Microbiology Laboratory (NML)"
         ],
         "transformed": true
       }
@@ -386,66 +285,42 @@
       {
         "input": "APL",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "Saskatchewan - Roy Romanow Provincial Laboratory (RRPL)",
-          "Manitoba Cadham Provincial Laboratory"
+          "Alberta Precision Labs (APL)"
         ],
         "transformed": true
       },
       {
         "input": "PHO",
         "output": [
-          "Public Health Ontario (PHO)",
-          "Eastern Ontario Regional Laboratory Association",
-          "LifeLabs (Ontario)",
-          "Ontario Institute for Cancer Research (OICR)",
-          "National Microbiology Laboratory (NML)"
+          "Public Health Ontario (PHO)"
         ],
         "transformed": true
       },
       {
         "input": "NML",
         "output": [
-          "National Microbiology Laboratory (NML)",
-          "Public Health Ontario (PHO)",
-          "BCCDC Public Health Laboratory",
-          "Laboratoire de santé publique du Québec (LSPQ)",
-          "Alberta Precision Labs (APL)"
+          "National Microbiology Laboratory (NML)"
         ],
         "transformed": true
       },
       {
         "input": "Sunnybrook",
         "output": [
-          "Sunnybrook Health Sciences Centre",
-          "St. John's Rehab at Sunnybrook Hospital",
-          "Mount Sinai Hospital",
-          "The Hospital for Sick Children (SickKids)",
-          "Unity Health Toronto"
+          "Sunnybrook Health Sciences Centre"
         ],
         "transformed": true
       },
       {
         "input": "Dynacare Labs",
         "output": [
-          "Dynacare",
-          "Dynacare (Brampton)",
-          "Dynacare (Manitoba)",
-          "LifeLabs",
-          "Switch Health"
+          "Dynacare"
         ],
         "transformed": true
       },
       {
         "input": "Public Health Ont.",
         "output": [
-          "Public Health Ontario (PHO)",
-          "Eastern Ontario Regional Laboratory Association",
-          "LifeLabs (Ontario)",
-          "Ontario Institute for Cancer Research (OICR)",
-          "National Microbiology Laboratory (NML)"
+          "Public Health Ontario (PHO)"
         ],
         "transformed": true
       }
@@ -457,66 +332,42 @@
       {
         "input": "alberta precision labs (apl)",
         "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "Saskatchewan - Roy Romanow Provincial Laboratory (RRPL)",
-          "Manitoba Cadham Provincial Laboratory"
+          "Alberta Precision Labs (APL)"
         ],
         "transformed": true
       },
       {
         "input": "BCCDC public health laboratory",
         "output": [
-          "BCCDC Public Health Laboratory",
-          "Public Health Ontario (PHO)",
-          "Laboratoire de santé publique du Québec (LSPQ)",
-          "National Microbiology Laboratory (NML)",
-          "Alberta Precision Labs (APL)"
+          "BCCDC Public Health Laboratory"
         ],
         "transformed": true
       },
       {
         "input": "Dynacare (brampton)",
         "output": [
-          "Dynacare (Brampton)",
-          "Dynacare",
-          "Dynacare (Manitoba)",
-          "LifeLabs",
-          "Switch Health"
+          "Dynacare (Brampton)"
         ],
         "transformed": true
       },
       {
         "input": "  Public Health Ontario",
         "output": [
-          "Public Health Ontario (PHO)",
-          "Eastern Ontario Regional Laboratory Association",
-          "LifeLabs (Ontario)",
-          "Ontario Institute for Cancer Research (OICR)",
-          "National Microbiology Laboratory (NML)"
+          "Public Health Ontario (PHO)"
         ],
         "transformed": true
       },
       {
         "input": "national microbiology laboratory",
         "output": [
-          "National Microbiology Laboratory (NML)",
-          "Public Health Ontario (PHO)",
-          "BCCDC Public Health Laboratory",
-          "Laboratoire de santé publique du Québec (LSPQ)",
-          "Alberta Precision Labs (APL)"
+          "National Microbiology Laboratory (NML)"
         ],
         "transformed": true
       },
       {
         "input": "sunnybrook health sciences center",
         "output": [
-          "Sunnybrook Health Sciences Centre",
-          "St. John's Rehab at Sunnybrook Hospital",
-          "Mount Sinai Hospital",
-          "The Hospital for Sick Children (SickKids)",
-          "Unity Health Toronto"
+          "Sunnybrook Health Sciences Centre"
         ],
         "transformed": true
       }

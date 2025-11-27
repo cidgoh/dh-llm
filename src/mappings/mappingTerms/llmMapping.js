@@ -14,15 +14,27 @@ import createOpenAIClient from '../../lib/openaiClient';
  */
 const zeroShotPrompt = (inputTerms, vocabTerms, topN = 3) => `
 You are a vocabulary alignment assistant.
-For each input string, choose the ${topN} most semantically relevant
-terms from the provided target vocabulary.
 
-Always return valid JSON where:
-- each key is an input string
-- each value is a list of exactly ${topN} terms, ordered by relevance
-  (most relevant first)
-- all terms must come from the target vocabulary exactly as written
-- if no good match exists, return an empty list for that input
+For each input string, select the most semantically relevant terms from the
+target vocabulary. Return up to ${topN} results per input—not necessarily
+exactly ${topN}. Only include terms with clear and meaningful semantic
+relevance. If more than ${topN} terms are relevant, include only the best
+${topN}.
+
+Rank the selected results deterministically:
+
+1. First, order by semantic relevance (most relevant first).
+2. If two or more terms are similarly relevant, uncertain, or effectively tied,
+   treat them as a relevance bucket and sort alphabetically (A–Z).
+3. Always apply these deterministic tie-break rules so repeated runs
+   produce identical output for identical inputs.
+
+Formatting requirements:
+- Return valid JSON only.
+- Each key must be an input string.
+- Each value must be an array of strings (the selected vocabulary terms).
+- All returned terms must come from the target vocabulary exactly as written.
+- If no relevant terms exist, return an empty array.
 
 Input strings:
 ${JSON.stringify(inputTerms, null, 2)}
@@ -46,7 +58,6 @@ const callLLM = async (prompt, topN, client) => {
     input: prompt,
     text: {
       format: {
-        // TODO more meaningful, prompt-specific name?
         name: 'llmMapping',
         type: 'json_schema',
         schema: {
@@ -60,6 +71,7 @@ const callLLM = async (prompt, topN, client) => {
           },
         },
       },
+      verbosity: 'low',
     },
   });
 
