@@ -78,7 +78,8 @@ export default class MappingTermsResolver {
   /**
    * Call inherited [normalizedExactMap]{@link normalizedExactMapFn} using
    * {@link mapBatch}. Closure provides additional variables.
-   * @returns {Types.MappingTermsResults} Normalized exact matched results.
+   * @returns {Promise<Types.MappingTermsResults>}
+   *  Normalized exact matched results.
    */
   normalizedExactMap = () =>
     mapBatch(
@@ -92,7 +93,7 @@ export default class MappingTermsResolver {
    * Call inherited [fuzzyMap]{@link fuzzyMapFn} using {@link mapBatch}. Closure
    * provides additional variables.
    * @param {number} [topN] See {@link fuzzyMapFn} `topN` parameter.
-   * @returns {Types.MappingTermsResults} Fuzzy matched results.
+   * @returns {Promise<Types.MappingTermsResults>} Fuzzy matched results.
    */
   fuzzyMap = (topN = 5) =>
     mapBatch(

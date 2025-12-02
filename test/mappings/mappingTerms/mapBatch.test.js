@@ -9,11 +9,11 @@ import mapBatch from '../../../src/mappings/mappingTerms/mapBatch';
 import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
 
 describe('mapBatch', () => {
-  test('Wraps single term function correctly', () => {
-    const singleFn = jest.fn((term) => [`${term}_mapped`]);
-    fc.assert(
-      fc.property(arbMappingTermsFixture, (mappingTerms) => {
-        const result = mapBatch(singleFn, mappingTerms);
+  test('Wraps single term function correctly', async () => {
+    const singleFn = jest.fn(async (term) => [`${term}_mapped`]);
+    await fc.assert(
+      fc.asyncProperty(arbMappingTermsFixture, async (mappingTerms) => {
+        const result = await mapBatch(singleFn, mappingTerms);
         // 0. MappingTermsResultsSchema
         expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
         // 1. categories match
@@ -37,17 +37,17 @@ describe('mapBatch', () => {
     );
   });
 
-  test('Defaults output to input when mapper returns undefined or null', () => {
+  test('Defaults output to input when map returns undefined/null', async () => {
     const someMappingTerms = {
       ...simpleMappingTerms,
     };
     someMappingTerms.terms.canonical = ['foo', 'bar', 'baz'];
-    const singleFn = jest.fn((term) => {
+    const singleFn = jest.fn(async (term) => {
       if (term === 'bar') return undefined;
       if (term === 'baz') return null;
       return [`${term}_mapped`];
     });
-    const result = mapBatch(singleFn, simpleMappingTerms);
+    const result = await mapBatch(singleFn, simpleMappingTerms);
     const { results } = result.find((r) => r.category === 'canonical');
     const [foo, bar, baz] = results;
     expect(foo).toEqual({
@@ -67,14 +67,14 @@ describe('mapBatch', () => {
     });
   });
 
-  test('Handles non-array return from singleFn gracefully', () => {
+  test('Handles non-array return from singleFn gracefully', async () => {
     const someMappingTerms = { ...simpleMappingTerms };
     someMappingTerms.terms.canonical = ['oops', 'ok'];
-    const singleFn = jest.fn((term) =>
+    const singleFn = jest.fn(async (term) =>
       term === 'oops' ? 'not-an-array' : [`${term}_mapped`]
     );
 
-    const result = mapBatch(singleFn, someMappingTerms);
+    const result = await mapBatch(singleFn, someMappingTerms);
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results).toEqual([
       { input: 'oops', output: ['oops'], transformed: false },
@@ -82,14 +82,14 @@ describe('mapBatch', () => {
     ]);
   });
 
-  test('Filters out non-string elements returned from singleFn', () => {
+  test('Filters out non-string elements returned from singleFn', async () => {
     const someMappingTerms = { ...simpleMappingTerms };
     someMappingTerms.terms.canonical = ['weird', 'fine'];
-    const singleFn = jest.fn((term) =>
+    const singleFn = jest.fn(async (term) =>
       term === 'weird' ? [42, 'ok', null] : [`${term}_mapped`]
     );
 
-    const result = mapBatch(singleFn, someMappingTerms);
+    const result = await mapBatch(singleFn, someMappingTerms);
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results).toEqual([
       { input: 'weird', output: ['ok'], transformed: true },
@@ -97,11 +97,13 @@ describe('mapBatch', () => {
     ]);
   });
 
-  test('Sets transformed flag correctly', () => {
+  test('Sets transformed flag correctly', async () => {
     const someMappingTerms = { ...simpleMappingTerms };
     someMappingTerms.terms.canonical = ['red', 'blue'];
-    const singleFn = jest.fn((term) => (term === 'red' ? ['rouge'] : [term]));
-    const result = mapBatch(singleFn, someMappingTerms);
+    const singleFn = jest.fn(async (term) =>
+      term === 'red' ? ['rouge'] : [term]
+    );
+    const result = await mapBatch(singleFn, someMappingTerms);
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results).toEqual([
       { input: 'red', output: ['rouge'], transformed: true },
@@ -109,14 +111,14 @@ describe('mapBatch', () => {
     ]);
   });
 
-  test('Catches errors and records them', () => {
+  test('Catches errors and records them', async () => {
     const someMappingTerms = { ...simpleMappingTerms };
     someMappingTerms.terms.canonical = ['cat', 'dog', 'fish'];
-    const singleFn = jest.fn((term) => {
+    const singleFn = jest.fn(async (term) => {
       if (term === 'dog') throw new Error('No mapping found');
       return [`${term}_mapped`];
     });
-    const result = mapBatch(singleFn, someMappingTerms);
+    const result = await mapBatch(singleFn, someMappingTerms);
     const { results } = result.find((r) => r.category === 'canonical');
     expect(results).toEqual([
       { input: 'cat', output: ['cat_mapped'], transformed: true },
