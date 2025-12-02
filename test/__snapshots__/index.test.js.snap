@@ -7754,13 +7754,13 @@ exports[`pha4ge anatomical-part embeddingCosineSimilarities 1`] = `
       {
         "input": "Bronchiole [UBERON:0002186]",
         "output": [
-          "Bronchiole [UBERON:0002186]",
           "Alveolar sac [UBERON:0002169]",
           "Anterior Nares [UBERON:2001427]",
           "Anus [UBERON:0001245]",
+          "Bronchiole [UBERON:0002186]",
           "Bronchus [UBERON:0002185]",
         ],
-        "transformed": false,
+        "transformed": true,
       },
       {
         "input": "Alveolar sac [UBERON:0002169]",
