@@ -142,21 +142,21 @@
         "output": [
           "Dog"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "123",
         "output": [
           "123"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "asdf",
         "output": [
           "asdf"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "<lab>",
@@ -170,35 +170,35 @@
         "output": [
           "apple"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "hospitality services",
         "output": [
           "hospitality services"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "healthcare.com",
         "output": [
           "healthcare.com"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "XYZ123",
         "output": [
           "XYZ123"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "N",
         "output": [
           "N"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -250,35 +250,35 @@
         "output": [
           ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "N/A",
         "output": [
           "N/A"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "null",
         "output": [
           "null"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "-",
         "output": [
           "-"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "unknown",
         "output": [
           "unknown"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -347,14 +347,14 @@
         "output": [
           "APL"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "PHO",
         "output": [
           "PHO"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "NML",

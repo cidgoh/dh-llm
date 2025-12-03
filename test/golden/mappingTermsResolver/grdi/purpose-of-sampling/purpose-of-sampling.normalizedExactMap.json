@@ -61,128 +61,6 @@
     ]
   },
   {
-    "category": "variantSpellingsCaseSpacing",
-    "results": [
-      {
-        "input": "cluster/outbreak investigation",
-        "output": [
-          "cluster/outbreak investigation"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "diagnostic Testing",
-        "output": [
-          "diagnostic Testing"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "environmental-testing",
-        "output": [
-          "environmental-testing"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "RESEARCH",
-        "output": [
-          "RESEARCH"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "clinical trial [genepio:0100549]",
-        "output": [
-          "Clinical trial [GENEPIO:0100549]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Field  experiment",
-        "output": [
-          "Field  experiment"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "survey study",
-        "output": [
-          "survey study"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "surveillance [GENEPIO:0100004]",
-        "output": [
-          "Surveillance [GENEPIO:0100004]"
-        ],
-        "transformed": true
-      }
-    ]
-  },
-  {
-    "category": "synonymsAbbreviations",
-    "results": [
-      {
-        "input": "outbreak response",
-        "output": [
-          "outbreak response"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "diagnosis",
-        "output": [
-          "diagnosis"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "env monitoring",
-        "output": [
-          "env monitoring"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "scientific study",
-        "output": [
-          "scientific study"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "RCT",
-        "output": [
-          "RCT"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "pilot experiment",
-        "output": [
-          "pilot experiment"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "sample survey",
-        "output": [
-          "sample survey"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "monitoring program",
-        "output": [
-          "monitoring program"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
     "category": "humanErrorsTyposPhonetics",
     "results": [
       {
@@ -244,54 +122,75 @@
     ]
   },
   {
-    "category": "semanticallyRelated",
+    "category": "invalidUnrelatedJunk",
     "results": [
       {
-        "input": "Testing for disease",
+        "input": "tree",
         "output": [
-          "Testing for disease"
+          "tree"
         ],
         "transformed": false
       },
       {
-        "input": "Environmental sampling",
+        "input": "9999",
         "output": [
-          "Environmental sampling"
+          "9999"
         ],
         "transformed": false
       },
       {
-        "input": "Scientific analysis",
+        "input": "???",
         "output": [
-          "Scientific analysis"
+          "???"
         ],
         "transformed": false
       },
       {
-        "input": "Epidemiological study",
+        "input": "sampled for fun",
         "output": [
-          "Epidemiological study"
+          "sampled for fun"
         ],
         "transformed": false
       },
       {
-        "input": "Public health monitoring",
+        "input": "why not",
         "output": [
-          "Public health monitoring"
+          "why not"
         ],
         "transformed": false
       },
       {
-        "input": "Medical research purpose",
+        "input": "testing mic",
         "output": [
-          "Medical research purpose"
+          "testing mic"
         ],
         "transformed": false
       },
       {
-        "input": "Trial recruitment",
+        "input": "abcd123",
         "output": [
-          "Trial recruitment"
+          "abcd123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "covid LOL",
+        "output": [
+          "covid LOL"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "none of ur business",
+        "output": [
+          "none of ur business"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "XXX"
         ],
         "transformed": false
       }
@@ -373,77 +272,178 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
+    "category": "semanticallyRelated",
     "results": [
       {
-        "input": "tree",
+        "input": "Testing for disease",
         "output": [
-          "tree"
+          "Testing for disease"
         ],
         "transformed": false
       },
       {
-        "input": "9999",
+        "input": "Environmental sampling",
         "output": [
-          "9999"
+          "Environmental sampling"
         ],
         "transformed": false
       },
       {
-        "input": "???",
+        "input": "Scientific analysis",
         "output": [
-          "???"
+          "Scientific analysis"
         ],
         "transformed": false
       },
       {
-        "input": "sampled for fun",
+        "input": "Epidemiological study",
         "output": [
-          "sampled for fun"
+          "Epidemiological study"
         ],
         "transformed": false
       },
       {
-        "input": "why not",
+        "input": "Public health monitoring",
         "output": [
-          "why not"
+          "Public health monitoring"
         ],
         "transformed": false
       },
       {
-        "input": "testing mic",
+        "input": "Medical research purpose",
         "output": [
-          "testing mic"
+          "Medical research purpose"
         ],
         "transformed": false
       },
       {
-        "input": "abcd123",
+        "input": "Trial recruitment",
         "output": [
-          "abcd123"
+          "Trial recruitment"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "outbreak response",
+        "output": [
+          "outbreak response"
         ],
         "transformed": false
       },
       {
-        "input": "covid LOL",
+        "input": "diagnosis",
         "output": [
-          "covid LOL"
+          "diagnosis"
         ],
         "transformed": false
       },
       {
-        "input": "none of ur business",
+        "input": "env monitoring",
         "output": [
-          "none of ur business"
+          "env monitoring"
         ],
         "transformed": false
       },
       {
-        "input": "XXX",
+        "input": "scientific study",
         "output": [
-          "XXX"
+          "scientific study"
         ],
         "transformed": false
+      },
+      {
+        "input": "RCT",
+        "output": [
+          "RCT"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "pilot experiment",
+        "output": [
+          "pilot experiment"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "sample survey",
+        "output": [
+          "sample survey"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "monitoring program",
+        "output": [
+          "monitoring program"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "cluster/outbreak investigation",
+        "output": [
+          "cluster/outbreak investigation"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "diagnostic Testing",
+        "output": [
+          "diagnostic Testing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "environmental-testing",
+        "output": [
+          "environmental-testing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "RESEARCH",
+        "output": [
+          "RESEARCH"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "clinical trial [genepio:0100549]",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Field  experiment",
+        "output": [
+          "Field  experiment"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "survey study",
+        "output": [
+          "survey study"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "surveillance [GENEPIO:0100004]",
+        "output": [
+          "Surveillance [GENEPIO:0100004]"
+        ],
+        "transformed": true
       }
     ]
   }

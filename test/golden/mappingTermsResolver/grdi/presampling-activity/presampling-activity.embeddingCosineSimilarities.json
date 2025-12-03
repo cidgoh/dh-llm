@@ -126,70 +126,70 @@
         "output": [
           "Dog"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "123",
         "output": [
           "123"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "asdf",
         "output": [
           "asdf"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "<activity>",
         "output": [
           "<activity>"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "apple",
         "output": [
           "apple"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "eating lunch",
         "output": [
           "eating lunch"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "DNA sequencer",
         "output": [
           "DNA sequencer"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "XYZ123",
         "output": [
           "XYZ123"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "NaCl",
         "output": [
           "NaCl"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "SpongeBob mode",
         "output": [
           "SpongeBob mode"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -208,7 +208,7 @@
         "output": [
           "Missing"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Not Collected",
@@ -236,35 +236,35 @@
         "output": [
           ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "N/A",
         "output": [
           "N/A"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "null",
         "output": [
           "null"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "-",
         "output": [
           "-"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "unknown",
         "output": [
           "unknown"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -276,42 +276,42 @@
         "output": [
           "Activity before sample was taken"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Intentional food modification",
         "output": [
           "Intentional food modification"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Lab-induced bacterial exposure",
         "output": [
           "Lab-induced bacterial exposure"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Animal was vaccinated",
         "output": [
           "Animal was vaccinated"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Changes before sampling",
         "output": [
           "Changes before sampling"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Farm intervention step",
         "output": [
           "Farm intervention step"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -331,14 +331,14 @@
         "output": [
           "water chlorination"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "food additive trial",
         "output": [
           "food additive trial"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "farm antibiotic treatment",

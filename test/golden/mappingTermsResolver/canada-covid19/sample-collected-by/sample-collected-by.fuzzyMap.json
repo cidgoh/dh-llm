@@ -58,128 +58,6 @@
     ]
   },
   {
-    "category": "variantSpellingsCaseSpacing",
-    "results": [
-      {
-        "input": "alberta precision labs (apl)",
-        "output": [
-          "Alberta Precision Labs (APL)",
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "BCCDC public health laboratory",
-        "output": [
-          "BCCDC Public Health Laboratory",
-          "Public Health Ontario (PHO)",
-          "Shared Hospital Laboratory"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Dynacare (brampton)",
-        "output": [
-          "Dynacare (Brampton)",
-          "Dynacare (Manitoba)"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "  Public Health Ontario",
-        "output": [
-          "Public Health Ontario (PHO)",
-          "BCCDC Public Health Laboratory",
-          "LifeLabs (Ontario)",
-          "Unity Health Toronto"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "national microbiology laboratory",
-        "output": [
-          "National Microbiology Laboratory (NML)"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "sunnybrook health sciences center",
-        "output": [
-          "Sunnybrook Health Sciences Centre",
-          "Kingston Health Sciences Centre",
-          "Hamilton Health Sciences",
-          "Queen's University / Kingston Health Sciences Centre"
-        ],
-        "transformed": true
-      }
-    ]
-  },
-  {
-    "category": "synonymsAbbreviations",
-    "results": [
-      {
-        "input": "APL",
-        "output": [
-          "Alberta ProvLab North (APLN)",
-          "Alberta ProvLab South (APLS)",
-          "Alberta Precision Labs (APL)",
-          "Not Applicable",
-          "Switch Health"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "PHO",
-        "output": [
-          "Public Health Ontario (PHO)",
-          "Not Provided",
-          "The Hospital for Sick Children (SickKids)",
-          "Dynacare (Brampton)",
-          "Shared Hospital Laboratory"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "NML",
-        "output": [
-          "National Microbiology Laboratory (NML)",
-          "Newfoundland and Labrador - Eastern Health",
-          "Newfoundland and Labrador - Newfoundland and Labrador Health Services",
-          "Alberta Precision Labs (APL)"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Sunnybrook",
-        "output": [
-          "Sunnybrook Health Sciences Centre",
-          "St. John's Rehab at Sunnybrook Hospital"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Dynacare Labs",
-        "output": [
-          "Dynacare (Manitoba)",
-          "Dynacare (Brampton)",
-          "Dynacare"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Public Health Ont.",
-        "output": [
-          "Public Health Ontario (PHO)",
-          "BCCDC Public Health Laboratory",
-          "Unity Health Toronto",
-          "Nova Scotia Health Authority"
-        ],
-        "transformed": true
-      }
-    ]
-  },
-  {
     "category": "humanErrorsTyposPhonetics",
     "results": [
       {
@@ -237,49 +115,79 @@
     ]
   },
   {
-    "category": "semanticallyRelated",
+    "category": "invalidUnrelatedJunk",
     "results": [
       {
-        "input": "Canadian public health lab",
+        "input": "Dog",
         "output": [
-          "BCCDC Public Health Laboratory",
-          "Public Health Ontario (PHO)",
-          "Nova Scotia Health Authority"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Hospital in Toronto",
-        "output": [
-          "Shared Hospital Laboratory",
-          "Unity Health Toronto",
-          "The Hospital for Sick Children (SickKids)",
-          "Lake of the Woods District Hospital - Ontario"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "COVID testing lab in BC",
-        "output": [
-          "COVID testing lab in BC"
+          "Dog"
         ],
         "transformed": false
       },
       {
-        "input": "Health agency in Ontario",
+        "input": "123",
         "output": [
+          "123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "<lab>",
+        "output": [
+          "LifeLabs",
           "LifeLabs (Ontario)",
-          "Public Health Ontario (PHO)",
-          "Eastern Ontario Regional Laboratory Association"
+          "Laboratoire de santé publique du Québec (LSPQ)"
         ],
         "transformed": true
       },
       {
-        "input": "Microbiology research facility",
+        "input": "apple",
         "output": [
-          "Microbiology research facility"
+          "Not Applicable",
+          "Alberta Precision Labs (APL)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "hospitality services",
+        "output": [
+          "The Hospital for Sick Children (SickKids)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "healthcare.com",
+        "output": [
+          "St. Joseph's Healthcare Hamilton",
+          "Unity Health Toronto",
+          "Public Health Ontario (PHO)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
         ],
         "transformed": false
+      },
+      {
+        "input": "N",
+        "output": [
+          "Nunavut",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "Dynacare"
+        ],
+        "transformed": true
       }
     ]
   },
@@ -367,77 +275,169 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
+    "category": "semanticallyRelated",
     "results": [
       {
-        "input": "Dog",
+        "input": "Canadian public health lab",
         "output": [
-          "Dog"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "123",
-        "output": [
-          "123"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "asdf",
-        "output": [
-          "asdf"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "<lab>",
-        "output": [
-          "LifeLabs",
-          "LifeLabs (Ontario)",
-          "Laboratoire de santé publique du Québec (LSPQ)"
+          "BCCDC Public Health Laboratory",
+          "Public Health Ontario (PHO)",
+          "Nova Scotia Health Authority"
         ],
         "transformed": true
       },
       {
-        "input": "apple",
+        "input": "Hospital in Toronto",
         "output": [
+          "Shared Hospital Laboratory",
+          "Unity Health Toronto",
+          "The Hospital for Sick Children (SickKids)",
+          "Lake of the Woods District Hospital - Ontario"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "COVID testing lab in BC",
+        "output": [
+          "COVID testing lab in BC"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Health agency in Ontario",
+        "output": [
+          "LifeLabs (Ontario)",
+          "Public Health Ontario (PHO)",
+          "Eastern Ontario Regional Laboratory Association"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Microbiology research facility",
+        "output": [
+          "Microbiology research facility"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "APL",
+        "output": [
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "Alberta Precision Labs (APL)",
           "Not Applicable",
+          "Switch Health"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "PHO",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Not Provided",
+          "The Hospital for Sick Children (SickKids)",
+          "Dynacare (Brampton)",
+          "Shared Hospital Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "NML",
+        "output": [
+          "National Microbiology Laboratory (NML)",
+          "Newfoundland and Labrador - Eastern Health",
+          "Newfoundland and Labrador - Newfoundland and Labrador Health Services",
           "Alberta Precision Labs (APL)"
         ],
         "transformed": true
       },
       {
-        "input": "hospitality services",
+        "input": "Sunnybrook",
         "output": [
-          "The Hospital for Sick Children (SickKids)"
+          "Sunnybrook Health Sciences Centre",
+          "St. John's Rehab at Sunnybrook Hospital"
         ],
         "transformed": true
       },
       {
-        "input": "healthcare.com",
+        "input": "Dynacare Labs",
         "output": [
-          "St. Joseph's Healthcare Hamilton",
-          "Unity Health Toronto",
-          "Public Health Ontario (PHO)"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "XYZ123",
-        "output": [
-          "XYZ123"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "N",
-        "output": [
-          "Nunavut",
-          "Not Applicable",
-          "Not Collected",
-          "Not Provided",
+          "Dynacare (Manitoba)",
+          "Dynacare (Brampton)",
           "Dynacare"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Public Health Ont.",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "BCCDC Public Health Laboratory",
+          "Unity Health Toronto",
+          "Nova Scotia Health Authority"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "alberta precision labs (apl)",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "BCCDC public health laboratory",
+        "output": [
+          "BCCDC Public Health Laboratory",
+          "Public Health Ontario (PHO)",
+          "Shared Hospital Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Dynacare (brampton)",
+        "output": [
+          "Dynacare (Brampton)",
+          "Dynacare (Manitoba)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "  Public Health Ontario",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "BCCDC Public Health Laboratory",
+          "LifeLabs (Ontario)",
+          "Unity Health Toronto"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "national microbiology laboratory",
+        "output": [
+          "National Microbiology Laboratory (NML)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "sunnybrook health sciences center",
+        "output": [
+          "Sunnybrook Health Sciences Centre",
+          "Kingston Health Sciences Centre",
+          "Hamilton Health Sciences",
+          "Queen's University / Kingston Health Sciences Centre"
         ],
         "transformed": true
       }

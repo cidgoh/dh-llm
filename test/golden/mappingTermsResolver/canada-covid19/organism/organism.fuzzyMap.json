@@ -26,86 +26,6 @@
     ]
   },
   {
-    "category": "variantSpellingsCaseSpacing",
-    "results": [
-      {
-        "input": "severe acute respiratory syndrome coronavirus 2",
-        "output": [
-          "Severe acute respiratory syndrome coronavirus 2"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Severe Acute Respiratory Syndrome Coronavirus 2",
-        "output": [
-          "Severe acute respiratory syndrome coronavirus 2"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Severe acute respiratory syndrome coronavirus-2",
-        "output": [
-          "Severe acute respiratory syndrome coronavirus 2"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "SARS coronavirus 2",
-        "output": [
-          "SARS coronavirus 2"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "SARS-CoV-2",
-        "output": [
-          "SARS-CoV-2"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
-    "category": "synonymsAbbreviations",
-    "results": [
-      {
-        "input": "SARS-CoV-2",
-        "output": [
-          "SARS-CoV-2"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "SARS2",
-        "output": [
-          "SARS2"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "COVID-19 virus",
-        "output": [
-          "COVID-19 virus"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "novel coronavirus",
-        "output": [
-          "Severe acute respiratory syndrome coronavirus 2"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "nCoV-2019",
-        "output": [
-          "nCoV-2019"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
     "category": "humanErrorsTyposPhonetics",
     "results": [
       {
@@ -146,40 +66,75 @@
     ]
   },
   {
-    "category": "semanticallyRelated",
+    "category": "invalidUnrelatedJunk",
     "results": [
       {
-        "input": "Virus responsible for COVID-19",
+        "input": "Dog",
         "output": [
-          "Virus responsible for COVID-19"
+          "Dog"
         ],
         "transformed": false
       },
       {
-        "input": "Coronavirus causing pandemic",
+        "input": "123",
         "output": [
-          "Coronavirus causing pandemic"
+          "RaTG13"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf"
         ],
         "transformed": false
       },
       {
-        "input": "Wuhan coronavirus",
+        "input": "<organism>",
         "output": [
-          "Wuhan coronavirus"
+          "<organism>"
         ],
         "transformed": false
       },
       {
-        "input": "Human coronavirus 2019",
+        "input": "apple",
         "output": [
-          "Human coronavirus 2019"
+          "Not Applicable"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "influenza virus",
+        "output": [
+          "influenza virus"
         ],
         "transformed": false
       },
       {
-        "input": "Pandemic SARS virus",
+        "input": "computer virus",
         "output": [
-          "Pandemic SARS virus"
+          "computer virus"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob"
         ],
         "transformed": false
       }
@@ -267,75 +222,120 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
+    "category": "semanticallyRelated",
     "results": [
       {
-        "input": "Dog",
+        "input": "Virus responsible for COVID-19",
         "output": [
-          "Dog"
+          "Virus responsible for COVID-19"
         ],
         "transformed": false
       },
       {
-        "input": "123",
+        "input": "Coronavirus causing pandemic",
         "output": [
-          "RaTG13"
+          "Coronavirus causing pandemic"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Wuhan coronavirus",
+        "output": [
+          "Wuhan coronavirus"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Human coronavirus 2019",
+        "output": [
+          "Human coronavirus 2019"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Pandemic SARS virus",
+        "output": [
+          "Pandemic SARS virus"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "SARS-CoV-2",
+        "output": [
+          "SARS-CoV-2"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "SARS2",
+        "output": [
+          "SARS2"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "COVID-19 virus",
+        "output": [
+          "COVID-19 virus"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "novel coronavirus",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2"
         ],
         "transformed": true
       },
       {
-        "input": "asdf",
+        "input": "nCoV-2019",
         "output": [
-          "asdf"
+          "nCoV-2019"
         ],
         "transformed": false
-      },
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
       {
-        "input": "<organism>",
+        "input": "severe acute respiratory syndrome coronavirus 2",
         "output": [
-          "<organism>"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "apple",
-        "output": [
-          "Not Applicable"
+          "Severe acute respiratory syndrome coronavirus 2"
         ],
         "transformed": true
       },
       {
-        "input": "influenza virus",
+        "input": "Severe Acute Respiratory Syndrome Coronavirus 2",
         "output": [
-          "influenza virus"
+          "Severe acute respiratory syndrome coronavirus 2"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Severe acute respiratory syndrome coronavirus-2",
+        "output": [
+          "Severe acute respiratory syndrome coronavirus 2"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "SARS coronavirus 2",
+        "output": [
+          "SARS coronavirus 2"
         ],
         "transformed": false
       },
       {
-        "input": "computer virus",
+        "input": "SARS-CoV-2",
         "output": [
-          "computer virus"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "XYZ123",
-        "output": [
-          "XYZ123"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "NaCl",
-        "output": [
-          "NaCl"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "SpongeBob",
-        "output": [
-          "SpongeBob"
+          "SARS-CoV-2"
         ],
         "transformed": false
       }

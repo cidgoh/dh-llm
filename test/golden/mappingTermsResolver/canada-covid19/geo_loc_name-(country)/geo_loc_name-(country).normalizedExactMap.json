@@ -47,100 +47,6 @@
     ]
   },
   {
-    "category": "variantSpellingsCaseSpacing",
-    "results": [
-      {
-        "input": "canada",
-        "output": [
-          "Canada"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "INDIA",
-        "output": [
-          "India"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "germany",
-        "output": [
-          "Germany"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Brazil",
-        "output": [
-          "Brazil"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "south  africa",
-        "output": [
-          "South Africa"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "china",
-        "output": [
-          "China"
-        ],
-        "transformed": true
-      }
-    ]
-  },
-  {
-    "category": "synonymsAbbreviations",
-    "results": [
-      {
-        "input": "CA",
-        "output": [
-          "CA"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "IN",
-        "output": [
-          "IN"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "GER",
-        "output": [
-          "GER"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "BR",
-        "output": [
-          "BR"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "RSA",
-        "output": [
-          "RSA"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "CN",
-        "output": [
-          "CN"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
     "category": "humanErrorsTyposPhonetics",
     "results": [
       {
@@ -188,47 +94,75 @@
     ]
   },
   {
-    "category": "semanticallyRelated",
+    "category": "invalidUnrelatedJunk",
     "results": [
       {
-        "input": "Maple country",
+        "input": "Dog",
         "output": [
-          "Maple country"
+          "Dog"
         ],
         "transformed": false
       },
       {
-        "input": "Land of Gandhi",
+        "input": "123",
         "output": [
-          "Land of Gandhi"
+          "123"
         ],
         "transformed": false
       },
       {
-        "input": "The Reich",
+        "input": "Earth",
         "output": [
-          "The Reich"
+          "Earth"
         ],
         "transformed": false
       },
       {
-        "input": "Amazon nation",
+        "input": "@@@",
         "output": [
-          "Amazon nation"
+          "@@@"
         ],
         "transformed": false
       },
       {
-        "input": "Mandela's homeland",
+        "input": "asdf",
         "output": [
-          "Mandela's homeland"
+          "asdf"
         ],
         "transformed": false
       },
       {
-        "input": "Great Wall place",
+        "input": "foo",
         "output": [
-          "Great Wall place"
+          "foo"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "lorem ipsum",
+        "output": [
+          "lorem ipsum"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "planet9",
+        "output": [
+          "planet9"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "abc123",
+        "output": [
+          "abc123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "<country>",
+        "output": [
+          "<country>"
         ],
         "transformed": false
       }
@@ -310,77 +244,143 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
+    "category": "semanticallyRelated",
     "results": [
       {
-        "input": "Dog",
+        "input": "Maple country",
         "output": [
-          "Dog"
+          "Maple country"
         ],
         "transformed": false
       },
       {
-        "input": "123",
+        "input": "Land of Gandhi",
         "output": [
-          "123"
+          "Land of Gandhi"
         ],
         "transformed": false
       },
       {
-        "input": "Earth",
+        "input": "The Reich",
         "output": [
-          "Earth"
+          "The Reich"
         ],
         "transformed": false
       },
       {
-        "input": "@@@",
+        "input": "Amazon nation",
         "output": [
-          "@@@"
+          "Amazon nation"
         ],
         "transformed": false
       },
       {
-        "input": "asdf",
+        "input": "Mandela's homeland",
         "output": [
-          "asdf"
+          "Mandela's homeland"
         ],
         "transformed": false
       },
       {
-        "input": "foo",
+        "input": "Great Wall place",
         "output": [
-          "foo"
+          "Great Wall place"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "CA",
+        "output": [
+          "CA"
         ],
         "transformed": false
       },
       {
-        "input": "lorem ipsum",
+        "input": "IN",
         "output": [
-          "lorem ipsum"
+          "IN"
         ],
         "transformed": false
       },
       {
-        "input": "planet9",
+        "input": "GER",
         "output": [
-          "planet9"
+          "GER"
         ],
         "transformed": false
       },
       {
-        "input": "abc123",
+        "input": "BR",
         "output": [
-          "abc123"
+          "BR"
         ],
         "transformed": false
       },
       {
-        "input": "<country>",
+        "input": "RSA",
         "output": [
-          "<country>"
+          "RSA"
         ],
         "transformed": false
+      },
+      {
+        "input": "CN",
+        "output": [
+          "CN"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "canada",
+        "output": [
+          "Canada"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "INDIA",
+        "output": [
+          "India"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "germany",
+        "output": [
+          "Germany"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Brazil",
+        "output": [
+          "Brazil"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "south  africa",
+        "output": [
+          "South Africa"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "china",
+        "output": [
+          "China"
+        ],
+        "transformed": true
       }
     ]
   }

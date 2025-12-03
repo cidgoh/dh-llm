@@ -1,0 +1,386 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Hospital [ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Laboratory facility [ENVO:01001406]",
+        "output": [
+          "Laboratory facility [ENVO:01001406]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Abattoir [ENVO:01000925]",
+        "output": [
+          "Abattoir [ENVO:01000925]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Retail environment [ENVO:01001448]",
+        "output": [
+          "Retail environment [ENVO:01001448]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Broiler barn [ENVO:03501386]",
+        "output": [
+          "Broiler barn [ENVO:03501386]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Zoo [ENVO:00010625]",
+        "output": [
+          "Zoo [ENVO:00010625]"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Hospitel",
+        "output": [
+          "Hospital [ENVO:00002173]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Laboratary facilty",
+        "output": [
+          "Laboratory facility [ENVO:01001406]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Abatoir",
+        "output": [
+          "Abattoir [ENVO:01000925]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Broler barn",
+        "output": [
+          "Broiler barn [ENVO:03501386]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Z0o",
+        "output": [
+          "Zoo [ENVO:00010625]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Retale enviroment",
+        "output": [
+          "Retail environment [ENVO:01001448]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dog"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "123",
+        "output": [
+          "123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "<location>",
+        "output": [
+          "<location>"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "apple",
+        "output": [
+          "apple"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "dungeon",
+        "output": [
+          "dungeon"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "time travel portal",
+        "output": [
+          "time travel portal"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Minecraft base",
+        "output": [
+          "Minecraft base"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "null",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "-",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Place where animals are killed",
+        "output": [
+          "Abattoir [ENVO:01000925]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Building used for scientific experiments",
+        "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Building [ENVO:00000073]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Healthcare facility",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Building [ENVO:00000073]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Store selling meat",
+        "output": [
+          "Butcher shop [ENVO:03501396]",
+          "Retail environment [ENVO:01001448]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Place with live animals for public viewing",
+        "output": [
+          "Zoo [ENVO:00010625]",
+          "Aquarium [ENVO:00002196]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Scientific testing location",
+        "output": [
+          "Laboratory facility [ENVO:01001406]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "slaughterhouse",
+        "output": [
+          "Abattoir [ENVO:01000925]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "wet market",
+        "output": [
+          "Retail environment [ENVO:01001448]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "livestock barn",
+        "output": [
+          "Barn [ENVO:03501257]",
+          "Farm [ENVO:00000078]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "research lab",
+        "output": [
+          "Laboratory facility [ENVO:01001406]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "city hospital",
+        "output": [
+          "Hospital [ENVO:00002173]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "grocery store",
+        "output": [
+          "Supermarket [ENVO:01000984]",
+          "Retail environment [ENVO:01001448]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "hospital [envo:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Hospital[ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": " laboratory facility [ENVO:01001406]",
+        "output": [
+          "Laboratory facility [ENVO:01001406]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "abattoir",
+        "output": [
+          "Abattoir [ENVO:01000925]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Zoo[ ENVO:00010625]",
+        "output": [
+          "Zoo [ENVO:00010625]"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

@@ -5,6 +5,7 @@ import createOpenAIClient from '../lib/openaiClient';
 // eslint-disable-next-line max-len
 import embeddingCosineSimilaritiesFn from '../mappings/mappingTerms/embeddingsCosineSimilarities';
 import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping';
+import llmMapFn from '../mappings/mappingTerms/llmMapping';
 import mapBatch from '../mappings/mappingTerms/mapBatch';
 // eslint-disable-next-line max-len
 import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping';
@@ -24,6 +25,7 @@ export default class MappingTermsResolver {
     'normalizedExactMap',
     'fuzzyMap',
     'embeddingCosineSimilarities',
+    'llmMap',
   ];
 
   /**
@@ -76,7 +78,9 @@ export default class MappingTermsResolver {
   /**
    * Call inherited [normalizedExactMap]{@link normalizedExactMapFn} using
    * {@link mapBatch}. Closure provides additional variables.
-   * @returns {Types.MappingTermsResults} Normalized exact matched results.
+   * @async
+   * @returns {Promise<Types.MappingTermsResults>}
+   *  Normalized exact matched results.
    */
   normalizedExactMap = () =>
     mapBatch(
@@ -89,8 +93,9 @@ export default class MappingTermsResolver {
   /**
    * Call inherited [fuzzyMap]{@link fuzzyMapFn} using {@link mapBatch}. Closure
    * provides additional variables.
+   * @async
    * @param {number} [topN] See {@link fuzzyMapFn} `topN` parameter.
-   * @returns {Types.MappingTermsResults} Fuzzy matched results.
+   * @returns {Promise<Types.MappingTermsResults>} Fuzzy matched results.
    */
   fuzzyMap = (topN = 5) =>
     mapBatch(
@@ -102,6 +107,7 @@ export default class MappingTermsResolver {
    * Call inherited
    * [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}. Closure
    * provides additional variables.
+   * @async
    * @param {number} [topN]
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
    *  `topN` parameter.
@@ -114,7 +120,7 @@ export default class MappingTermsResolver {
    * @param {number} contextWeight
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
    *  `contextWeight` parameter.
-   * @returns {Types.MappingTermsResults}
+   * @returns {Promise<Types.MappingTermsResults>}
    *  Embedding cosine similarity mapped results.
    */
   embeddingCosineSimilarities = (
@@ -133,4 +139,16 @@ export default class MappingTermsResolver {
       minSimilarity,
       contextWeight
     );
+
+  /**
+   * Call inherited [llmMap]{@link llmMapFn}. Closure provides additional
+   * variables.
+   * @async
+   * @param {number} [topN]
+   *  See [llmMap]{@link llmMapFn} `topN` parameter.
+   * @returns {Promise<Types.MappingTermsResults>}
+   *  Embedding cosine similarity mapped results.
+   */
+  llmMap = (topN = 5) =>
+    llmMapFn(this.mappingTerms, this.slotPermissibleVals, this.client, topN);
 }

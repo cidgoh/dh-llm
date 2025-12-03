@@ -121,7 +121,7 @@
         "output": [
           "Reserch"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Clinical trail",
@@ -161,70 +161,70 @@
         "output": [
           "tree"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "9999",
         "output": [
           "9999"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "???",
         "output": [
           "???"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "sampled for fun",
         "output": [
           "sampled for fun"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "why not",
         "output": [
           "why not"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "testing mic",
         "output": [
           "testing mic"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "abcd123",
         "output": [
           "abcd123"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "covid LOL",
         "output": [
           "covid LOL"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "none of ur business",
         "output": [
           "none of ur business"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "XXX",
         "output": [
           "XXX"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -243,7 +243,7 @@
         "output": [
           "Missing"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Not Collected",
@@ -271,35 +271,35 @@
         "output": [
           ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "n/a",
         "output": [
           "n/a"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "unknown",
         "output": [
           "unknown"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "null",
         "output": [
           "null"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "–",
         "output": [
           "–"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -311,7 +311,7 @@
         "output": [
           "Testing for disease"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Environmental sampling",
@@ -325,7 +325,7 @@
         "output": [
           "Scientific analysis"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Epidemiological study",
@@ -339,21 +339,21 @@
         "output": [
           "Public health monitoring"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Medical research purpose",
         "output": [
           "Medical research purpose"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Trial recruitment",
         "output": [
           "Trial recruitment"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -386,21 +386,21 @@
         "output": [
           "scientific study"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "RCT",
         "output": [
           "RCT"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "pilot experiment",
         "output": [
           "pilot experiment"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "sample survey",
@@ -414,7 +414,7 @@
         "output": [
           "monitoring program"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -447,7 +447,7 @@
         "output": [
           "RESEARCH"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "clinical trial [genepio:0100549]",

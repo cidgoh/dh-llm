@@ -1,0 +1,360 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Cough [HP:0012735]",
+        "output": [
+          "Cough [HP:0012735]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Fever [HP:0001945]",
+        "output": [
+          "Fever [HP:0001945]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Fatigue (tiredness) [HP:0012378]",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Dyspnea (breathing difficulty) [HP:0002094]",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Loss of speech [HP:0002371]",
+        "output": [
+          "Loss of speech [HP:0002371]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Nausea [HP:0002018]",
+        "output": [
+          "Nausea [HP:0002018]"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Couhg",
+        "output": [
+          "Cough [HP:0012735]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Feever",
+        "output": [
+          "Fever [HP:0001945]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Fatige",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Disnpnea",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Loss of speach",
+        "output": [
+          "Loss of speech [HP:0002371]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Nasea",
+        "output": [
+          "Nausea [HP:0002018]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Banana",
+        "output": [
+          "Banana"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "123",
+        "output": [
+          "123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "<symptom>",
+        "output": [
+          "<symptom>"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Apple",
+        "output": [
+          "Apple"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "xyz",
+        "output": [
+          "xyz"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "none",
+        "output": [
+          "none"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "???",
+        "output": [
+          "???"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Respiratory symptom",
+        "output": [
+          "Cough [HP:0012735]",
+          "Dyspnea (breathing difficulty) [HP:0002094]",
+          "Sputum Production [HP:0033709]",
+          "Tachypnea (accelerated respiratory rate) [HP:0002789]",
+          "Chest tightness or pressure [HP:0031352]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "General malaise",
+        "output": [
+          "Malaise (general discomfort/unease) [HP:0033834]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Difficulty breathing",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Speech disorder",
+        "output": [
+          "Loss of speech [HP:0002371]",
+          "Slurred speech [HP:0001350]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Gastrointestinal symptom",
+        "output": [
+          "Nausea [HP:0002018]",
+          "Vomiting (throwing up) [HP:0002013]",
+          "Diarrhea (watery stool) [HP:0002014]",
+          "Abdominal pain [HP:0002027]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Viral symptom",
+        "output": [
+          "Fever [HP:0001945]",
+          "Cough [HP:0012735]",
+          "Fatigue (tiredness) [HP:0012378]",
+          "Malaise (general discomfort/unease) [HP:0033834]",
+          "Nausea [HP:0002018]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "Dry cough",
+        "output": [
+          "Nonproductive cough (dry cough) [HP:0031246]",
+          "Cough [HP:0012735]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "High temperature",
+        "output": [
+          "Fever [HP:0001945]",
+          "Fever (>=38°C) [GENEPIO:0100066]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Tiredness",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Shortness of breath",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Speech impairment",
+        "output": [
+          "Loss of speech [HP:0002371]",
+          "Slurred speech [HP:0001350]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Queasiness",
+        "output": [
+          "Nausea [HP:0002018]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "cough [hp:0012735]",
+        "output": [
+          "Cough [HP:0012735]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "FEVER",
+        "output": [
+          "Fever [HP:0001945]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "fatigue (Tiredness)",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "dyspnea - breathing difficulty",
+        "output": [
+          "Dyspnea (breathing difficulty) [HP:0002094]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Loss of Speech",
+        "output": [
+          "Loss of speech [HP:0002371]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "nausea",
+        "output": [
+          "Nausea [HP:0002018]"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

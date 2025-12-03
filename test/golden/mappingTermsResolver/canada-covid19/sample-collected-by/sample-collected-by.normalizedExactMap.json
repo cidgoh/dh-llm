@@ -47,100 +47,6 @@
     ]
   },
   {
-    "category": "variantSpellingsCaseSpacing",
-    "results": [
-      {
-        "input": "alberta precision labs (apl)",
-        "output": [
-          "Alberta Precision Labs (APL)"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "BCCDC public health laboratory",
-        "output": [
-          "BCCDC Public Health Laboratory"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Dynacare (brampton)",
-        "output": [
-          "Dynacare (Brampton)"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "  Public Health Ontario",
-        "output": [
-          "  Public Health Ontario"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "national microbiology laboratory",
-        "output": [
-          "national microbiology laboratory"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "sunnybrook health sciences center",
-        "output": [
-          "sunnybrook health sciences center"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
-    "category": "synonymsAbbreviations",
-    "results": [
-      {
-        "input": "APL",
-        "output": [
-          "APL"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "PHO",
-        "output": [
-          "PHO"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "NML",
-        "output": [
-          "NML"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Sunnybrook",
-        "output": [
-          "Sunnybrook"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Dynacare Labs",
-        "output": [
-          "Dynacare Labs"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Public Health Ont.",
-        "output": [
-          "Public Health Ont."
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
     "category": "humanErrorsTyposPhonetics",
     "results": [
       {
@@ -188,40 +94,68 @@
     ]
   },
   {
-    "category": "semanticallyRelated",
+    "category": "invalidUnrelatedJunk",
     "results": [
       {
-        "input": "Canadian public health lab",
+        "input": "Dog",
         "output": [
-          "Canadian public health lab"
+          "Dog"
         ],
         "transformed": false
       },
       {
-        "input": "Hospital in Toronto",
+        "input": "123",
         "output": [
-          "Hospital in Toronto"
+          "123"
         ],
         "transformed": false
       },
       {
-        "input": "COVID testing lab in BC",
+        "input": "asdf",
         "output": [
-          "COVID testing lab in BC"
+          "asdf"
         ],
         "transformed": false
       },
       {
-        "input": "Health agency in Ontario",
+        "input": "<lab>",
         "output": [
-          "Health agency in Ontario"
+          "<lab>"
         ],
         "transformed": false
       },
       {
-        "input": "Microbiology research facility",
+        "input": "apple",
         "output": [
-          "Microbiology research facility"
+          "apple"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "hospitality services",
+        "output": [
+          "hospitality services"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "healthcare.com",
+        "output": [
+          "healthcare.com"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "N",
+        "output": [
+          "N"
         ],
         "transformed": false
       }
@@ -303,68 +237,134 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
+    "category": "semanticallyRelated",
     "results": [
       {
-        "input": "Dog",
+        "input": "Canadian public health lab",
         "output": [
-          "Dog"
+          "Canadian public health lab"
         ],
         "transformed": false
       },
       {
-        "input": "123",
+        "input": "Hospital in Toronto",
         "output": [
-          "123"
+          "Hospital in Toronto"
         ],
         "transformed": false
       },
       {
-        "input": "asdf",
+        "input": "COVID testing lab in BC",
         "output": [
-          "asdf"
+          "COVID testing lab in BC"
         ],
         "transformed": false
       },
       {
-        "input": "<lab>",
+        "input": "Health agency in Ontario",
         "output": [
-          "<lab>"
+          "Health agency in Ontario"
         ],
         "transformed": false
       },
       {
-        "input": "apple",
+        "input": "Microbiology research facility",
         "output": [
-          "apple"
+          "Microbiology research facility"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "APL",
+        "output": [
+          "APL"
         ],
         "transformed": false
       },
       {
-        "input": "hospitality services",
+        "input": "PHO",
         "output": [
-          "hospitality services"
+          "PHO"
         ],
         "transformed": false
       },
       {
-        "input": "healthcare.com",
+        "input": "NML",
         "output": [
-          "healthcare.com"
+          "NML"
         ],
         "transformed": false
       },
       {
-        "input": "XYZ123",
+        "input": "Sunnybrook",
         "output": [
-          "XYZ123"
+          "Sunnybrook"
         ],
         "transformed": false
       },
       {
-        "input": "N",
+        "input": "Dynacare Labs",
         "output": [
-          "N"
+          "Dynacare Labs"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Public Health Ont.",
+        "output": [
+          "Public Health Ont."
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "alberta precision labs (apl)",
+        "output": [
+          "Alberta Precision Labs (APL)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "BCCDC public health laboratory",
+        "output": [
+          "BCCDC Public Health Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Dynacare (brampton)",
+        "output": [
+          "Dynacare (Brampton)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "  Public Health Ontario",
+        "output": [
+          "  Public Health Ontario"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "national microbiology laboratory",
+        "output": [
+          "national microbiology laboratory"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "sunnybrook health sciences center",
+        "output": [
+          "sunnybrook health sciences center"
         ],
         "transformed": false
       }

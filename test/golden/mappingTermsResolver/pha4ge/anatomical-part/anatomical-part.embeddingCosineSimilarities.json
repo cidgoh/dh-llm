@@ -287,7 +287,7 @@
         "output": [
           "Anuz"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Bucal mucsoa",
@@ -308,7 +308,7 @@
         "output": [
           "Eie"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "intestene",
@@ -338,7 +338,7 @@
         "output": [
           "Lunggs"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Bronchiol",
@@ -375,21 +375,21 @@
         "output": [
           "Rectm"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Skinn",
         "output": [
           "Skinn"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Stomak",
         "output": [
           "Stomak"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Nasel cavity",
@@ -425,77 +425,77 @@
         "output": [
           "car"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "apple",
         "output": [
           "apple"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "987654",
         "output": [
           "987654"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "what is this",
         "output": [
           "what is this"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "banana peel",
         "output": [
           "banana peel"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "leftover",
         "output": [
           "leftover"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "abcdefg",
         "output": [
           "abcdefg"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "??!!",
         "output": [
           "??!!"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "asap",
         "output": [
           "asap"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "freezer",
         "output": [
           "freezer"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "XXX",
         "output": [
           "XXX"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -514,7 +514,7 @@
         "output": [
           "Missing"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Not Collected",
@@ -542,35 +542,35 @@
         "output": [
           ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "n/a",
         "output": [
           "n/a"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "unknown",
         "output": [
           "unknown"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "null",
         "output": [
           "null"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "–",
         "output": [
           "–"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -582,7 +582,7 @@
         "output": [
           "digestive tract"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "respiratory tract",
@@ -597,21 +597,21 @@
         "output": [
           "throat"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "airway",
         "output": [
           "airway"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "bowel",
         "output": [
           "bowel"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "facial cavity",
@@ -625,21 +625,21 @@
         "output": [
           "body surface"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "mouth",
         "output": [
           "mouth"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "abdominal region",
         "output": [
           "abdominal region"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -651,35 +651,35 @@
         "output": [
           "mouth lining"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "gut",
         "output": [
           "gut"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "LRT",
         "output": [
           "LRT"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "URT",
         "output": [
           "URT"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "nose",
         "output": [
           "nose"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "nostrils",
@@ -702,14 +702,14 @@
         "output": [
           "lungs"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "rear throat",
         "output": [
           "rear throat"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "intestinal tract",
@@ -735,7 +735,7 @@
         "output": [
           "anus"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Buccal Mucosa",
