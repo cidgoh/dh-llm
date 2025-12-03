@@ -5,8 +5,10 @@ import Types from '../../types';
 /**
  * Maps all terms in `mappingTerms` using a single-term mapping function.
  *
- * Each input term is processed with `singleInputTermFn`, and the result
- * indicates whether it was transformed. Errors are captured per term.
+ * This utility provides a standardized way to transform terms across the
+ * `mappingTerms` categories, handling async mapping, fallback logic, and schema
+ * validation. It ensures deterministic ordering of categories and terms,
+ * and computes a `transformed` flag for each term.
  * @async
  * @param {(term: string) => string[] | Promise<string[]>} singleInputTermFn
  *   Function that maps a single input term into an array of one or more output
@@ -15,6 +17,11 @@ import Types from '../../types';
  * @param {Types.MappingTerms} mappingTerms MappingTerms with terms to map.
  * @returns {Promise<Types.MappingTermsResults>} Mapping results validated
  *  against the schema.
+ * @example
+ * const results = await mapBatch(async (term) => {
+ * // Return array of mapped terms
+ * return await someMappingFn(term);
+ * }, mappingTerms);
  */
 const mapBatch = async (singleInputTermFn, mappingTerms) => {
   // Sort for deterministic output

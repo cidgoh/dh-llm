@@ -107,6 +107,7 @@ export default class MappingTermsResolver {
    * Call inherited
    * [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}. Closure
    * provides additional variables.
+   * @async
    * @param {number} [topN]
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
    *  `topN` parameter.
@@ -142,9 +143,10 @@ export default class MappingTermsResolver {
   /**
    * Call inherited [llmMap]{@link llmMapFn}. Closure provides additional
    * variables.
+   * @async
    * @param {number} [topN]
    *  See [llmMap]{@link llmMapFn} `topN` parameter.
-   * @returns {Types.MappingTermsResults}
+   * @returns {Promise<Types.MappingTermsResults>}
    *  Embedding cosine similarity mapped results.
    */
   llmMap = (topN = 5) =>

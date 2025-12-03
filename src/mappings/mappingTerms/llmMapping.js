@@ -1,9 +1,8 @@
 import z from 'zod';
 import { OpenAI } from 'openai';
 import Types from '../../types';
-// eslint-disable-next-line max-len
-import MappingTermsResultsSchema from '../../schemas/mappingTermsResultsSchema.zod';
 import createOpenAIClient from '../../lib/openaiClient';
+import mapBatch from './mapBatch';
 
 /**
  * Generate a zero-shot prompt for LLM-based vocabulary mapping.
@@ -103,12 +102,13 @@ const llmOutputSchema = (inputTerms, topN) =>
  * Maps input terms from `mappingTerms` to the most semantically relevant
  * terms in `slotPermissibleVals` using a zero-shot LLM prompt.
  *
- * Each term is mapped to up to `topN` matches returned by the LLM.
- * If no matches are found for a term, it is returned as-is in the output.
+ * The LLM is prompted once with all input terms and returns up to topN
+ * matches per term. Schema validation is applied to ensure that each term
+ * maps to an array of strings of length ≤ topN. If a term is missing or
+ * invalid in the LLM response, it is treated as having no matches.
  *
- * Schema validation is applied to the LLM output. If some mappings are
- * missing or invalid, those terms will be returned as empty arrays and
- * ultimately mapped to the original term.
+ * All results are processed through [`mapBatch`]{@link mapBatch}.
+ * @async
  * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
  * @param {string[]} slotPermissibleVals - A list of valid target strings to
  *  compare the input terms against. Each term will be mapped to the closest
@@ -117,8 +117,8 @@ const llmOutputSchema = (inputTerms, topN) =>
  *  {@link createOpenAIClient}.
  * @param {number} [topN] - Maximum number of top similar values to return
  *  for each term.
- * @returns {Types.MappingTermsResults} Mapping results validated against the
- *  schema.
+ * @returns {Promise<Types.MappingTermsResults>} Mapping results validated
+ *  against the schema.
  * @throws {z.ZodError} Throws if the final results do not conform to the
  *  `MappingTermsResultsSchema`.
  * @throws {Error} May throw if the LLM call fails or returns invalid JSON.
@@ -156,27 +156,7 @@ const llmMap = async (mappingTerms, slotPermissibleVals, client, topN = 3) => {
     );
   }
 
-  const results = Object.keys(mappingTerms.terms)
-    .sort()
-    .map((category) => {
-      const categoryInputTerms = mappingTerms.terms[category];
-
-      const categoryResults = categoryInputTerms.map((term) => {
-        // TODO time to abstract?
-        const topMatches = validatedLLMResponse[term] ?? [];
-        const output = topMatches.length > 0 ? topMatches : [term];
-
-        return {
-          input: term,
-          output,
-          transformed: output[0] !== term,
-        };
-      });
-
-      return { category, results: categoryResults };
-    });
-
-  return MappingTermsResultsSchema.parse(results);
+  return mapBatch((term) => validatedLLMResponse[term], mappingTerms);
 };
 
 export { callLLM, llmOutputSchema, zeroShotPrompt };
