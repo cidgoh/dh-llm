@@ -78,7 +78,7 @@
         "output": [
           "Hospitel"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Laboratary facilty",
@@ -99,14 +99,14 @@
         "output": [
           "Broler barn"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Z0o",
         "output": [
           "Z0o"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Retale enviroment",
@@ -125,70 +125,70 @@
         "output": [
           "Dog"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "123",
         "output": [
           "123"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "asdf",
         "output": [
           "asdf"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "<location>",
         "output": [
           "<location>"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "apple",
         "output": [
           "apple"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "dungeon",
         "output": [
           "dungeon"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "time travel portal",
         "output": [
           "time travel portal"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "XYZ123",
         "output": [
           "XYZ123"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "NaCl",
         "output": [
           "NaCl"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Minecraft base",
         "output": [
           "Minecraft base"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -207,7 +207,7 @@
         "output": [
           "Missing"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Not Collected",
@@ -235,35 +235,35 @@
         "output": [
           ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "N/A",
         "output": [
           "N/A"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "null",
         "output": [
           "null"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "-",
         "output": [
           "-"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "unknown",
         "output": [
           "unknown"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -275,21 +275,21 @@
         "output": [
           "Place where animals are killed"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Building used for scientific experiments",
         "output": [
           "Building used for scientific experiments"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Healthcare facility",
         "output": [
           "Healthcare facility"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Store selling meat",
@@ -303,14 +303,14 @@
         "output": [
           "Place with live animals for public viewing"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Scientific testing location",
         "output": [
           "Scientific testing location"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -322,14 +322,14 @@
         "output": [
           "slaughterhouse"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "wet market",
         "output": [
           "wet market"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "livestock barn",
@@ -360,7 +360,7 @@
         "output": [
           "grocery store"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },

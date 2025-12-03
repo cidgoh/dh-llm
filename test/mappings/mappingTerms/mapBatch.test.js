@@ -18,7 +18,7 @@ describe('mapBatch', () => {
         expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
         // 1. categories match
         expect(result.map((r) => r.category)).toEqual(
-          Object.keys(mappingTerms.terms)
+          Object.keys(mappingTerms.terms).sort()
         );
         // 2. results length match
         result.forEach(({ category, results }) => {

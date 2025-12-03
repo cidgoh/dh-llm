@@ -2,9 +2,8 @@ import z from 'zod';
 import { OpenAI } from 'openai';
 import similarity from 'compute-cosine-similarity';
 import Types from '../../types';
-// eslint-disable-next-line max-len
-import MappingTermsResultsSchema from '../../schemas/mappingTermsResultsSchema.zod';
 import createOpenAIClient from '../../lib/openaiClient';
+import mapBatch from './mapBatch';
 import preprocessStr from '../../utils/preprocessing';
 
 /**
@@ -152,18 +151,18 @@ function bucketizeSimilarities(similarities, margin, topN) {
  * Maps a set of terms to their most similar values from a list of permissible
  * values using OpenAI embeddings and cosine similarity.
  *
- * For each category in `mappingTerms`, each term is embedded and compared to
- * the embeddings of the `slotPermissibleVals`. The top N most similar values
- * are returned for each term, with values grouped by similarity using the
- * `bucketMargin` parameter. Items within the same similarity bucket are sorted
- * lexicographically.
+ * The function embeds all input terms and permissible values, applies optional
+ * contextual weighting using the slot description, and computes cosine
+ * similarities for each term against all permissible values. Similar results
+ * are grouped into buckets using `bucketMargin`, and up to `topN` buckets are
+ * returned. Values inside each bucket are sorted lexicographically.
  *
- * Terms with similarity scores below `minSimilarity` are filtered out. If no
- * matches meet this minimum threshold for a term, the original term is
- * returned.
+ * Terms with no permissible values meeting the `minSimilarity` threshold
+ * receive their original term as the output.
  *
- * If an error occurs while computing similarities for a term, the error is
- * captured in the result object for that term.
+ * Embeddings are reused for normalized duplicate terms to improve consistency.
+ * All results are processed through [`mapBatch`]{@link mapBatch}.
+ * @async
  * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
  * @param {string[]} slotPermissibleVals - A list of valid target strings to
  *  compare the input terms against. Each term will be mapped to the closest
@@ -184,8 +183,8 @@ function bucketizeSimilarities(similarities, margin, topN) {
  * @param {number} [contextWeight] - The weight of the slot description
  *  (context) when combining it with the term embeddings. The contribution of
  *  the term is implicitly (1 - contextWeight).
- * @returns {Types.MappingTermsResults} Mapping results validated against the
- *  schema.
+ * @returns {Promise<Types.MappingTermsResults>} Mapping results validated
+ *  against the schema.
  * @throws {z.ZodError} Throws if the final results do not conform to the
  *  `MappingTermsResultsSchema`.
  */
@@ -199,72 +198,48 @@ const embeddingCosineSimilarities = async (
   minSimilarity = 0.5,
   contextWeight = 0.2
 ) => {
+  const flatTerms = Object.values(mappingTerms.terms).flat();
+  const normalizedFlatTerms = flatTerms.map(preprocessStr);
+  const flatTermEmbeddings = await embedTerms(normalizedFlatTerms, client);
+
+  const slotEmbedding = await embedTerms([slotDescription], client);
+  const contextualizedFlatTermEmbeddings = flatTermEmbeddings.map((vec) =>
+    vec.map(
+      (v, i) => (1 - contextWeight) * v + contextWeight * slotEmbedding[0][i]
+    )
+  );
+
   const normalizedSlotPermissibleVals = slotPermissibleVals.map(preprocessStr);
   const slotPermissibleValsEmbeddings = await embedTerms(
     normalizedSlotPermissibleVals,
     client
   );
 
-  const slotEmbedding = await embedTerms([slotDescription], client);
+  // For duplicate normalized terms, this points to the earlier index
+  const termIndexMap = {};
+  normalizedFlatTerms.forEach((term, i) => {
+    if (!(term in termIndexMap)) {
+      termIndexMap[term] = i;
+    }
+  });
 
-  const results = await Promise.all(
-    Object.keys(mappingTerms.terms)
-      .sort()
-      .map(async (category) => {
-        const terms = mappingTerms.terms[category];
-        const normalizedTerms = terms.map(preprocessStr);
-        const termEmbeddings = await embedTerms(normalizedTerms, client);
-        const contextualizedTermEmbeddings = termEmbeddings.map((vec) =>
-          vec.map(
-            (v, i) =>
-              (1 - contextWeight) * v + contextWeight * slotEmbedding[0][i]
-          )
-        );
+  return mapBatch(async (term) => {
+    // We stored normalized terms in the map, so normalize here
+    const idx = termIndexMap[preprocessStr(term)];
+    // For duplicate terms, we will re-use the earlier embedding
+    const contextualizedTermEmbedding = contextualizedFlatTermEmbeddings[idx];
 
-        const categoryResults = terms.map((term, i) => {
-          // TODO similar try/catch to mapBatch. Abstract if done a third time.
-          try {
-            const similarities = computeSimilarities(
-              contextualizedTermEmbeddings[i],
-              slotPermissibleVals,
-              slotPermissibleValsEmbeddings
-            );
+    const similarities = computeSimilarities(
+      contextualizedTermEmbedding,
+      slotPermissibleVals,
+      slotPermissibleValsEmbeddings
+    );
 
-            const filteredSimilarities = similarities.filter(
-              (s) => s.score >= minSimilarity
-            );
-
-            const topMatches =
-              filteredSimilarities.length > 0
-                ? bucketizeSimilarities(
-                    filteredSimilarities,
-                    bucketMargin,
-                    topN
-                  )
-                : [];
-
-            const output = topMatches.length > 0 ? topMatches : [term];
-
-            return {
-              input: term,
-              output,
-              transformed: topMatches[0] !== term,
-            };
-          } catch (err) {
-            return {
-              input: term,
-              output: [term],
-              transformed: false,
-              error: err instanceof Error ? err.message : String(err),
-            };
-          }
-        });
-
-        return { category, results: categoryResults };
-      })
-  );
-
-  return MappingTermsResultsSchema.parse(results);
+    const filteredSimilarities = similarities.filter(
+      (s) => s.score >= minSimilarity
+    );
+    return bucketizeSimilarities(filteredSimilarities, bucketMargin, topN);
+  }, mappingTerms);
 };
 
 export { embedTerms, computeSimilarities, bucketizeSimilarities };

@@ -180,156 +180,6 @@
     ]
   },
   {
-    "category": "variantSpellingsCaseSpacing",
-    "results": [
-      {
-        "input": "anus",
-        "output": [
-          "anus"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Buccal Mucosa",
-        "output": [
-          "Buccal Mucosa"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "DUODENUM",
-        "output": [
-          "DUODENUM"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "eye [uberon:0000970]",
-        "output": [
-          "Eye [UBERON:0000970]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "lower respiratory tract",
-        "output": [
-          "lower respiratory tract"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "pleural-sac",
-        "output": [
-          "pleural-sac"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "nasal cavity",
-        "output": [
-          "nasal cavity"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "nasopharynx (np)",
-        "output": [
-          "nasopharynx (np)"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "oropharynx (OP)",
-        "output": [
-          "oropharynx (OP)"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
-    "category": "synonymsAbbreviations",
-    "results": [
-      {
-        "input": "mouth lining",
-        "output": [
-          "mouth lining"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "gut",
-        "output": [
-          "gut"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "LRT",
-        "output": [
-          "LRT"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "URT",
-        "output": [
-          "URT"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "nose",
-        "output": [
-          "nose"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "nostrils",
-        "output": [
-          "nostrils"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "bronchial tubes",
-        "output": [
-          "bronchial tubes"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "lungs",
-        "output": [
-          "lungs"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "rear throat",
-        "output": [
-          "rear throat"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "intestinal tract",
-        "output": [
-          "intestinal tract"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "mucosal membrane",
-        "output": [
-          "mucosal membrane"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
     "category": "humanErrorsTyposPhonetics",
     "results": [
       {
@@ -461,68 +311,82 @@
     ]
   },
   {
-    "category": "semanticallyRelated",
+    "category": "invalidUnrelatedJunk",
     "results": [
       {
-        "input": "digestive tract",
+        "input": "car",
         "output": [
-          "digestive tract"
+          "car"
         ],
         "transformed": false
       },
       {
-        "input": "respiratory tract",
+        "input": "apple",
         "output": [
-          "respiratory tract"
+          "apple"
         ],
         "transformed": false
       },
       {
-        "input": "throat",
+        "input": "987654",
         "output": [
-          "throat"
+          "987654"
         ],
         "transformed": false
       },
       {
-        "input": "airway",
+        "input": "what is this",
         "output": [
-          "airway"
+          "what is this"
         ],
         "transformed": false
       },
       {
-        "input": "bowel",
+        "input": "banana peel",
         "output": [
-          "bowel"
+          "banana peel"
         ],
         "transformed": false
       },
       {
-        "input": "facial cavity",
+        "input": "leftover",
         "output": [
-          "facial cavity"
+          "leftover"
         ],
         "transformed": false
       },
       {
-        "input": "body surface",
+        "input": "abcdefg",
         "output": [
-          "body surface"
+          "abcdefg"
         ],
         "transformed": false
       },
       {
-        "input": "mouth",
+        "input": "??!!",
         "output": [
-          "mouth"
+          "??!!"
         ],
         "transformed": false
       },
       {
-        "input": "abdominal region",
+        "input": "asap",
         "output": [
-          "abdominal region"
+          "asap"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "freezer",
+        "output": [
+          "freezer"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "XXX"
         ],
         "transformed": false
       }
@@ -604,82 +468,218 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
+    "category": "semanticallyRelated",
     "results": [
       {
-        "input": "car",
+        "input": "digestive tract",
         "output": [
-          "car"
+          "digestive tract"
         ],
         "transformed": false
       },
       {
-        "input": "apple",
+        "input": "respiratory tract",
         "output": [
-          "apple"
+          "respiratory tract"
         ],
         "transformed": false
       },
       {
-        "input": "987654",
+        "input": "throat",
         "output": [
-          "987654"
+          "throat"
         ],
         "transformed": false
       },
       {
-        "input": "what is this",
+        "input": "airway",
         "output": [
-          "what is this"
+          "airway"
         ],
         "transformed": false
       },
       {
-        "input": "banana peel",
+        "input": "bowel",
         "output": [
-          "banana peel"
+          "bowel"
         ],
         "transformed": false
       },
       {
-        "input": "leftover",
+        "input": "facial cavity",
         "output": [
-          "leftover"
+          "facial cavity"
         ],
         "transformed": false
       },
       {
-        "input": "abcdefg",
+        "input": "body surface",
         "output": [
-          "abcdefg"
+          "body surface"
         ],
         "transformed": false
       },
       {
-        "input": "??!!",
+        "input": "mouth",
         "output": [
-          "??!!"
+          "mouth"
         ],
         "transformed": false
       },
       {
-        "input": "asap",
+        "input": "abdominal region",
         "output": [
-          "asap"
+          "abdominal region"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "mouth lining",
+        "output": [
+          "mouth lining"
         ],
         "transformed": false
       },
       {
-        "input": "freezer",
+        "input": "gut",
         "output": [
-          "freezer"
+          "gut"
         ],
         "transformed": false
       },
       {
-        "input": "XXX",
+        "input": "LRT",
         "output": [
-          "XXX"
+          "LRT"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "URT",
+        "output": [
+          "URT"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "nose",
+        "output": [
+          "nose"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "nostrils",
+        "output": [
+          "nostrils"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "bronchial tubes",
+        "output": [
+          "bronchial tubes"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "lungs",
+        "output": [
+          "lungs"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "rear throat",
+        "output": [
+          "rear throat"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "intestinal tract",
+        "output": [
+          "intestinal tract"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "mucosal membrane",
+        "output": [
+          "mucosal membrane"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "anus",
+        "output": [
+          "anus"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Buccal Mucosa",
+        "output": [
+          "Buccal Mucosa"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "DUODENUM",
+        "output": [
+          "DUODENUM"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "eye [uberon:0000970]",
+        "output": [
+          "Eye [UBERON:0000970]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "lower respiratory tract",
+        "output": [
+          "lower respiratory tract"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "pleural-sac",
+        "output": [
+          "pleural-sac"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "nasal cavity",
+        "output": [
+          "nasal cavity"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "nasopharynx (np)",
+        "output": [
+          "nasopharynx (np)"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "oropharynx (OP)",
+        "output": [
+          "oropharynx (OP)"
         ],
         "transformed": false
       }

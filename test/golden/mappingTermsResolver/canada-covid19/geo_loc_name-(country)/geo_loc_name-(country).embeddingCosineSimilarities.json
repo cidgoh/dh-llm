@@ -77,21 +77,21 @@
         "output": [
           "Cnada"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Inda",
         "output": [
           "Inda"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Germony",
         "output": [
           "Germony"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Brazill",
@@ -116,7 +116,7 @@
         "output": [
           "Chnia"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -128,70 +128,70 @@
         "output": [
           "Dog"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "123",
         "output": [
           "123"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Earth",
         "output": [
           "Earth"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "@@@",
         "output": [
           "@@@"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "asdf",
         "output": [
           "asdf"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "foo",
         "output": [
           "foo"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "lorem ipsum",
         "output": [
           "lorem ipsum"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "planet9",
         "output": [
           "planet9"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "abc123",
         "output": [
           "abc123"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "<country>",
         "output": [
           "<country>"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -244,35 +244,35 @@
         "output": [
           ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "N/A",
         "output": [
           "N/A"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "null",
         "output": [
           "null"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "-",
         "output": [
           "-"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "unknown",
         "output": [
           "unknown"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -291,21 +291,21 @@
         "output": [
           "Land of Gandhi"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "The Reich",
         "output": [
           "The Reich"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Amazon nation",
         "output": [
           "Amazon nation"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Mandela's homeland",
@@ -322,7 +322,7 @@
         "output": [
           "Great Wall place"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -334,42 +334,42 @@
         "output": [
           "CA"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "IN",
         "output": [
           "IN"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "GER",
         "output": [
           "GER"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "BR",
         "output": [
           "BR"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "RSA",
         "output": [
           "RSA"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "CN",
         "output": [
           "CN"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },

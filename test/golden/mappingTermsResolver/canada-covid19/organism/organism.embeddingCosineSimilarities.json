@@ -75,70 +75,70 @@
         "output": [
           "Dog"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "123",
         "output": [
           "123"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "asdf",
         "output": [
           "asdf"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "<organism>",
         "output": [
           "<organism>"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "apple",
         "output": [
           "apple"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "influenza virus",
         "output": [
           "influenza virus"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "computer virus",
         "output": [
           "computer virus"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "XYZ123",
         "output": [
           "XYZ123"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "NaCl",
         "output": [
           "NaCl"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "SpongeBob",
         "output": [
           "SpongeBob"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -190,35 +190,35 @@
         "output": [
           ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "N/A",
         "output": [
           "N/A"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "null",
         "output": [
           "null"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "-",
         "output": [
           "-"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "unknown",
         "output": [
           "unknown"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -237,7 +237,7 @@
         "output": [
           "Coronavirus causing pandemic"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Wuhan coronavirus",
@@ -298,7 +298,7 @@
         "output": [
           "nCoV-2019"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },

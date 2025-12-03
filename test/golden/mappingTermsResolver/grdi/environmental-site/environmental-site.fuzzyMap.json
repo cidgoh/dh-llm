@@ -71,109 +71,6 @@
     ]
   },
   {
-    "category": "variantSpellingsCaseSpacing",
-    "results": [
-      {
-        "input": "hospital [envo:00002173]",
-        "output": [
-          "Hospital [ENVO:00002173]",
-          "Shop [ENVO:00002221]",
-          "Ditch [ENVO:00000037]",
-          "Stream [ENVO:00000023]",
-          "Aquarium [ENVO:00002196]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Hospital[ENVO:00002173]",
-        "output": [
-          "Hospital [ENVO:00002173]",
-          "Shop [ENVO:00002221]",
-          "Ditch [ENVO:00000037]",
-          "Stream [ENVO:00000023]",
-          "Aquarium [ENVO:00002196]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": " laboratory facility [ENVO:01001406]",
-        "output": [
-          "Laboratory facility [ENVO:01001406]",
-          "Poultry hatchery [ENVO:01001874]",
-          "Manure digester facility [ENVO:03501422]",
-          "Water surface [ENVO:01001191]",
-          "Dairy farm [ENVO:03501416]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "abattoir",
-        "output": [
-          "Abattoir [ENVO:01000925]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Zoo[ ENVO:00010625]",
-        "output": [
-          "Zoo [ENVO:00010625]",
-          "Shop [ENVO:00002221]",
-          "Feedlot [ENVO:01000627]",
-          "Reservoir [ENVO:00000025]",
-          "Lake [ENVO:00000020]"
-        ],
-        "transformed": true
-      }
-    ]
-  },
-  {
-    "category": "synonymsAbbreviations",
-    "results": [
-      {
-        "input": "slaughterhouse",
-        "output": [
-          "Slough [ENVO:03501438]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "wet market",
-        "output": [
-          "Supermarket [ENVO:01000984]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "livestock barn",
-        "output": [
-          "livestock barn"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "research lab",
-        "output": [
-          "Research farm [ENVO:03501417]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "city hospital",
-        "output": [
-          "Hospital [ENVO:00002173]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "grocery store",
-        "output": [
-          "Pet store [ENVO:03501395]"
-        ],
-        "transformed": true
-      }
-    ]
-  },
-  {
     "category": "humanErrorsTyposPhonetics",
     "results": [
       {
@@ -230,48 +127,83 @@
     ]
   },
   {
-    "category": "semanticallyRelated",
+    "category": "invalidUnrelatedJunk",
     "results": [
       {
-        "input": "Place where animals are killed",
+        "input": "Dog",
         "output": [
-          "Place where animals are killed"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Building used for scientific experiments",
-        "output": [
-          "Building used for scientific experiments"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Healthcare facility",
-        "output": [
-          "Laboratory facility [ENVO:01001406]",
-          "Manure digester facility [ENVO:03501422]"
+          "Biodome [ENVO:03501397]",
+          "Window sill [ENVO:03501381]",
+          "Not Provided [GENEPIO:0001668]",
+          "Manure digester facility [ENVO:03501422]",
+          "Not Collected [GENEPIO:0001620]"
         ],
         "transformed": true
       },
       {
-        "input": "Store selling meat",
+        "input": "123",
         "output": [
-          "Store selling meat"
+          "Barn [ENVO:03501257]",
+          "Slough [ENVO:03501438]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf"
         ],
         "transformed": false
       },
       {
-        "input": "Place with live animals for public viewing",
+        "input": "<location>",
         "output": [
-          "Place with live animals for public viewing"
+          "<location>"
         ],
         "transformed": false
       },
       {
-        "input": "Scientific testing location",
+        "input": "apple",
         "output": [
-          "Scientific testing location"
+          "Not Applicable [GENEPIO:0001619]",
+          "Trailer [ENVO:03501394]",
+          "Beef cattle feedlot [ENVO:03501444]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "dungeon",
+        "output": [
+          "Building [ENVO:00000073]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "time travel portal",
+        "output": [
+          "time travel portal"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Alluvial fan [ENVO:00000314]",
+          "Building part (organizational term)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Minecraft base",
+        "output": [
+          "Minecraft base"
         ],
         "transformed": false
       }
@@ -367,85 +299,153 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
+    "category": "semanticallyRelated",
     "results": [
       {
-        "input": "Dog",
+        "input": "Place where animals are killed",
         "output": [
-          "Biodome [ENVO:03501397]",
-          "Window sill [ENVO:03501381]",
-          "Not Provided [GENEPIO:0001668]",
-          "Manure digester facility [ENVO:03501422]",
-          "Not Collected [GENEPIO:0001620]"
+          "Place where animals are killed"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Building used for scientific experiments",
+        "output": [
+          "Building used for scientific experiments"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Healthcare facility",
+        "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Manure digester facility [ENVO:03501422]"
         ],
         "transformed": true
       },
       {
-        "input": "123",
+        "input": "Store selling meat",
         "output": [
-          "Barn [ENVO:03501257]",
+          "Store selling meat"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Place with live animals for public viewing",
+        "output": [
+          "Place with live animals for public viewing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Scientific testing location",
+        "output": [
+          "Scientific testing location"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "slaughterhouse",
+        "output": [
           "Slough [ENVO:03501438]"
         ],
         "transformed": true
       },
       {
-        "input": "asdf",
+        "input": "wet market",
         "output": [
-          "asdf"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "<location>",
-        "output": [
-          "<location>"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "apple",
-        "output": [
-          "Not Applicable [GENEPIO:0001619]",
-          "Trailer [ENVO:03501394]",
-          "Beef cattle feedlot [ENVO:03501444]"
+          "Supermarket [ENVO:01000984]"
         ],
         "transformed": true
       },
       {
-        "input": "dungeon",
+        "input": "livestock barn",
         "output": [
-          "Building [ENVO:00000073]"
+          "livestock barn"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "research lab",
+        "output": [
+          "Research farm [ENVO:03501417]"
         ],
         "transformed": true
       },
       {
-        "input": "time travel portal",
+        "input": "city hospital",
         "output": [
-          "time travel portal"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "XYZ123",
-        "output": [
-          "XYZ123"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "NaCl",
-        "output": [
-          "Alluvial fan [ENVO:00000314]",
-          "Building part (organizational term)"
+          "Hospital [ENVO:00002173]"
         ],
         "transformed": true
       },
       {
-        "input": "Minecraft base",
+        "input": "grocery store",
         "output": [
-          "Minecraft base"
+          "Pet store [ENVO:03501395]"
         ],
-        "transformed": false
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "hospital [envo:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Shop [ENVO:00002221]",
+          "Ditch [ENVO:00000037]",
+          "Stream [ENVO:00000023]",
+          "Aquarium [ENVO:00002196]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Hospital[ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Shop [ENVO:00002221]",
+          "Ditch [ENVO:00000037]",
+          "Stream [ENVO:00000023]",
+          "Aquarium [ENVO:00002196]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": " laboratory facility [ENVO:01001406]",
+        "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Poultry hatchery [ENVO:01001874]",
+          "Manure digester facility [ENVO:03501422]",
+          "Water surface [ENVO:01001191]",
+          "Dairy farm [ENVO:03501416]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "abattoir",
+        "output": [
+          "Abattoir [ENVO:01000925]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Zoo[ ENVO:00010625]",
+        "output": [
+          "Zoo [ENVO:00010625]",
+          "Shop [ENVO:00002221]",
+          "Feedlot [ENVO:01000627]",
+          "Reservoir [ENVO:00000025]",
+          "Lake [ENVO:00000020]"
+        ],
+        "transformed": true
       }
     ]
   }

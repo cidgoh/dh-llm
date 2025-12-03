@@ -7,6 +7,7 @@ import Types from '../../types';
  *
  * Each input term is processed with `singleInputTermFn`, and the result
  * indicates whether it was transformed. Errors are captured per term.
+ * @async
  * @param {(term: string) => string[] | Promise<string[]>} singleInputTermFn
  *   Function that maps a single input term into an array of one or more output
  *   terms. Only the first outputted term is considered when determining if a
@@ -16,10 +17,10 @@ import Types from '../../types';
  *  against the schema.
  */
 const mapBatch = async (singleInputTermFn, mappingTerms) => {
-  const categories = Object.entries(mappingTerms.terms);
-
+  // Sort for deterministic output
+  const categoryEntries = Object.entries(mappingTerms.terms).sort();
   const results = await Promise.all(
-    categories.map(async ([category, inputTerms]) => {
+    categoryEntries.map(async ([category, inputTerms]) => {
       const categoryResults = await Promise.all(
         inputTerms.map(async (inputTerm) => {
           try {

@@ -47,100 +47,6 @@
     ]
   },
   {
-    "category": "variantSpellingsCaseSpacing",
-    "results": [
-      {
-        "input": "cough [hp:0012735]",
-        "output": [
-          "Cough [HP:0012735]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "FEVER",
-        "output": [
-          "FEVER"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "fatigue (Tiredness)",
-        "output": [
-          "fatigue (Tiredness)"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "dyspnea - breathing difficulty",
-        "output": [
-          "dyspnea - breathing difficulty"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Loss of Speech",
-        "output": [
-          "Loss of Speech"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "nausea",
-        "output": [
-          "nausea"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
-    "category": "synonymsAbbreviations",
-    "results": [
-      {
-        "input": "Dry cough",
-        "output": [
-          "Dry cough"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "High temperature",
-        "output": [
-          "High temperature"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Tiredness",
-        "output": [
-          "Tiredness"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Shortness of breath",
-        "output": [
-          "Shortness of breath"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Speech impairment",
-        "output": [
-          "Speech impairment"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Queasiness",
-        "output": [
-          "Queasiness"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
     "category": "humanErrorsTyposPhonetics",
     "results": [
       {
@@ -182,93 +88,6 @@
         "input": "Nasea",
         "output": [
           "Nasea"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
-    "category": "semanticallyRelated",
-    "results": [
-      {
-        "input": "Respiratory symptom",
-        "output": [
-          "Respiratory symptom"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "General malaise",
-        "output": [
-          "General malaise"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Difficulty breathing",
-        "output": [
-          "Difficulty breathing"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Speech disorder",
-        "output": [
-          "Speech disorder"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Gastrointestinal symptom",
-        "output": [
-          "Gastrointestinal symptom"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Viral symptom",
-        "output": [
-          "Viral symptom"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
-    "category": "nullLikeValues",
-    "results": [
-      {
-        "input": "Not Applicable",
-        "output": [
-          "Not Applicable"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Missing",
-        "output": [
-          "Missing"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Not Collected",
-        "output": [
-          "Not Collected"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Not Provided",
-        "output": [
-          "Not Provided"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Restricted Access",
-        "output": [
-          "Restricted Access"
         ],
         "transformed": false
       }
@@ -337,6 +156,187 @@
         "input": "???",
         "output": [
           "???"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Respiratory symptom",
+        "output": [
+          "Respiratory symptom"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "General malaise",
+        "output": [
+          "General malaise"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Difficulty breathing",
+        "output": [
+          "Difficulty breathing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Speech disorder",
+        "output": [
+          "Speech disorder"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Gastrointestinal symptom",
+        "output": [
+          "Gastrointestinal symptom"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Viral symptom",
+        "output": [
+          "Viral symptom"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "Dry cough",
+        "output": [
+          "Dry cough"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "High temperature",
+        "output": [
+          "High temperature"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Tiredness",
+        "output": [
+          "Tiredness"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Shortness of breath",
+        "output": [
+          "Shortness of breath"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Speech impairment",
+        "output": [
+          "Speech impairment"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Queasiness",
+        "output": [
+          "Queasiness"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "cough [hp:0012735]",
+        "output": [
+          "Cough [HP:0012735]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "FEVER",
+        "output": [
+          "FEVER"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "fatigue (Tiredness)",
+        "output": [
+          "fatigue (Tiredness)"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "dyspnea - breathing difficulty",
+        "output": [
+          "dyspnea - breathing difficulty"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Loss of Speech",
+        "output": [
+          "Loss of Speech"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "nausea",
+        "output": [
+          "nausea"
         ],
         "transformed": false
       }

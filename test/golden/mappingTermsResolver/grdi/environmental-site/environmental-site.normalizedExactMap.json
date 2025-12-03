@@ -47,93 +47,6 @@
     ]
   },
   {
-    "category": "variantSpellingsCaseSpacing",
-    "results": [
-      {
-        "input": "hospital [envo:00002173]",
-        "output": [
-          "Hospital [ENVO:00002173]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Hospital[ENVO:00002173]",
-        "output": [
-          "Hospital [ENVO:00002173]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": " laboratory facility [ENVO:01001406]",
-        "output": [
-          "Laboratory facility [ENVO:01001406]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "abattoir",
-        "output": [
-          "abattoir"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Zoo[ ENVO:00010625]",
-        "output": [
-          "Zoo [ENVO:00010625]"
-        ],
-        "transformed": true
-      }
-    ]
-  },
-  {
-    "category": "synonymsAbbreviations",
-    "results": [
-      {
-        "input": "slaughterhouse",
-        "output": [
-          "slaughterhouse"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "wet market",
-        "output": [
-          "wet market"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "livestock barn",
-        "output": [
-          "livestock barn"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "research lab",
-        "output": [
-          "research lab"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "city hospital",
-        "output": [
-          "city hospital"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "grocery store",
-        "output": [
-          "grocery store"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
     "category": "humanErrorsTyposPhonetics",
     "results": [
       {
@@ -181,47 +94,75 @@
     ]
   },
   {
-    "category": "semanticallyRelated",
+    "category": "invalidUnrelatedJunk",
     "results": [
       {
-        "input": "Place where animals are killed",
+        "input": "Dog",
         "output": [
-          "Place where animals are killed"
+          "Dog"
         ],
         "transformed": false
       },
       {
-        "input": "Building used for scientific experiments",
+        "input": "123",
         "output": [
-          "Building used for scientific experiments"
+          "123"
         ],
         "transformed": false
       },
       {
-        "input": "Healthcare facility",
+        "input": "asdf",
         "output": [
-          "Healthcare facility"
+          "asdf"
         ],
         "transformed": false
       },
       {
-        "input": "Store selling meat",
+        "input": "<location>",
         "output": [
-          "Store selling meat"
+          "<location>"
         ],
         "transformed": false
       },
       {
-        "input": "Place with live animals for public viewing",
+        "input": "apple",
         "output": [
-          "Place with live animals for public viewing"
+          "apple"
         ],
         "transformed": false
       },
       {
-        "input": "Scientific testing location",
+        "input": "dungeon",
         "output": [
-          "Scientific testing location"
+          "dungeon"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "time travel portal",
+        "output": [
+          "time travel portal"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Minecraft base",
+        "output": [
+          "Minecraft base"
         ],
         "transformed": false
       }
@@ -303,77 +244,136 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
+    "category": "semanticallyRelated",
     "results": [
       {
-        "input": "Dog",
+        "input": "Place where animals are killed",
         "output": [
-          "Dog"
+          "Place where animals are killed"
         ],
         "transformed": false
       },
       {
-        "input": "123",
+        "input": "Building used for scientific experiments",
         "output": [
-          "123"
+          "Building used for scientific experiments"
         ],
         "transformed": false
       },
       {
-        "input": "asdf",
+        "input": "Healthcare facility",
         "output": [
-          "asdf"
+          "Healthcare facility"
         ],
         "transformed": false
       },
       {
-        "input": "<location>",
+        "input": "Store selling meat",
         "output": [
-          "<location>"
+          "Store selling meat"
         ],
         "transformed": false
       },
       {
-        "input": "apple",
+        "input": "Place with live animals for public viewing",
         "output": [
-          "apple"
+          "Place with live animals for public viewing"
         ],
         "transformed": false
       },
       {
-        "input": "dungeon",
+        "input": "Scientific testing location",
         "output": [
-          "dungeon"
+          "Scientific testing location"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "slaughterhouse",
+        "output": [
+          "slaughterhouse"
         ],
         "transformed": false
       },
       {
-        "input": "time travel portal",
+        "input": "wet market",
         "output": [
-          "time travel portal"
+          "wet market"
         ],
         "transformed": false
       },
       {
-        "input": "XYZ123",
+        "input": "livestock barn",
         "output": [
-          "XYZ123"
+          "livestock barn"
         ],
         "transformed": false
       },
       {
-        "input": "NaCl",
+        "input": "research lab",
         "output": [
-          "NaCl"
+          "research lab"
         ],
         "transformed": false
       },
       {
-        "input": "Minecraft base",
+        "input": "city hospital",
         "output": [
-          "Minecraft base"
+          "city hospital"
         ],
         "transformed": false
+      },
+      {
+        "input": "grocery store",
+        "output": [
+          "grocery store"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "hospital [envo:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Hospital[ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": " laboratory facility [ENVO:01001406]",
+        "output": [
+          "Laboratory facility [ENVO:01001406]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "abattoir",
+        "output": [
+          "abattoir"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Zoo[ ENVO:00010625]",
+        "output": [
+          "Zoo [ENVO:00010625]"
+        ],
+        "transformed": true
       }
     ]
   }

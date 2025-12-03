@@ -47,100 +47,6 @@
     ]
   },
   {
-    "category": "variantSpellingsCaseSpacing",
-    "results": [
-      {
-        "input": "addition of substances to food/water",
-        "output": [
-          "addition of substances to food/water"
-        ],
-        "transformed": false
-      },
-      {
-        "input": " Antimicrobial pre-treatment [GENEPIO:0100537]",
-        "output": [
-          "Antimicrobial pre-treatment [GENEPIO:0100537]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "certified animal husbandry practices",
-        "output": [
-          "certified animal husbandry practices"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Cleaning / disinfection",
-        "output": [
-          "Cleaning / disinfection"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "vaccination [ncit:c15346]",
-        "output": [
-          "Vaccination [NCIT:C15346]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "wastewater microbial treatment",
-        "output": [
-          "wastewater microbial treatment"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
-    "category": "synonymsAbbreviations",
-    "results": [
-      {
-        "input": "animal care protocol",
-        "output": [
-          "animal care protocol"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "water chlorination",
-        "output": [
-          "water chlorination"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "food additive trial",
-        "output": [
-          "food additive trial"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "farm antibiotic treatment",
-        "output": [
-          "farm antibiotic treatment"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "immunization",
-        "output": [
-          "immunization"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "wastewater filtering step",
-        "output": [
-          "wastewater filtering step"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
     "category": "humanErrorsTyposPhonetics",
     "results": [
       {
@@ -188,47 +94,75 @@
     ]
   },
   {
-    "category": "semanticallyRelated",
+    "category": "invalidUnrelatedJunk",
     "results": [
       {
-        "input": "Activity before sample was taken",
+        "input": "Dog",
         "output": [
-          "Activity before sample was taken"
+          "Dog"
         ],
         "transformed": false
       },
       {
-        "input": "Intentional food modification",
+        "input": "123",
         "output": [
-          "Intentional food modification"
+          "123"
         ],
         "transformed": false
       },
       {
-        "input": "Lab-induced bacterial exposure",
+        "input": "asdf",
         "output": [
-          "Lab-induced bacterial exposure"
+          "asdf"
         ],
         "transformed": false
       },
       {
-        "input": "Animal was vaccinated",
+        "input": "<activity>",
         "output": [
-          "Animal was vaccinated"
+          "<activity>"
         ],
         "transformed": false
       },
       {
-        "input": "Changes before sampling",
+        "input": "apple",
         "output": [
-          "Changes before sampling"
+          "apple"
         ],
         "transformed": false
       },
       {
-        "input": "Farm intervention step",
+        "input": "eating lunch",
         "output": [
-          "Farm intervention step"
+          "eating lunch"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "DNA sequencer",
+        "output": [
+          "DNA sequencer"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "SpongeBob mode",
+        "output": [
+          "SpongeBob mode"
         ],
         "transformed": false
       }
@@ -310,75 +244,141 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
+    "category": "semanticallyRelated",
     "results": [
       {
-        "input": "Dog",
+        "input": "Activity before sample was taken",
         "output": [
-          "Dog"
+          "Activity before sample was taken"
         ],
         "transformed": false
       },
       {
-        "input": "123",
+        "input": "Intentional food modification",
         "output": [
-          "123"
+          "Intentional food modification"
         ],
         "transformed": false
       },
       {
-        "input": "asdf",
+        "input": "Lab-induced bacterial exposure",
         "output": [
-          "asdf"
+          "Lab-induced bacterial exposure"
         ],
         "transformed": false
       },
       {
-        "input": "<activity>",
+        "input": "Animal was vaccinated",
         "output": [
-          "<activity>"
+          "Animal was vaccinated"
         ],
         "transformed": false
       },
       {
-        "input": "apple",
+        "input": "Changes before sampling",
         "output": [
-          "apple"
+          "Changes before sampling"
         ],
         "transformed": false
       },
       {
-        "input": "eating lunch",
+        "input": "Farm intervention step",
         "output": [
-          "eating lunch"
+          "Farm intervention step"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "animal care protocol",
+        "output": [
+          "animal care protocol"
         ],
         "transformed": false
       },
       {
-        "input": "DNA sequencer",
+        "input": "water chlorination",
         "output": [
-          "DNA sequencer"
+          "water chlorination"
         ],
         "transformed": false
       },
       {
-        "input": "XYZ123",
+        "input": "food additive trial",
         "output": [
-          "XYZ123"
+          "food additive trial"
         ],
         "transformed": false
       },
       {
-        "input": "NaCl",
+        "input": "farm antibiotic treatment",
         "output": [
-          "NaCl"
+          "farm antibiotic treatment"
         ],
         "transformed": false
       },
       {
-        "input": "SpongeBob mode",
+        "input": "immunization",
         "output": [
-          "SpongeBob mode"
+          "immunization"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "wastewater filtering step",
+        "output": [
+          "wastewater filtering step"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "addition of substances to food/water",
+        "output": [
+          "addition of substances to food/water"
+        ],
+        "transformed": false
+      },
+      {
+        "input": " Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "certified animal husbandry practices",
+        "output": [
+          "certified animal husbandry practices"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Cleaning / disinfection",
+        "output": [
+          "Cleaning / disinfection"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "vaccination [ncit:c15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "wastewater microbial treatment",
+        "output": [
+          "wastewater microbial treatment"
         ],
         "transformed": false
       }
