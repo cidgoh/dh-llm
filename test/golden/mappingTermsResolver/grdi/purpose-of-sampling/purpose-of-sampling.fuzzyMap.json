@@ -187,13 +187,9 @@
       {
         "input": "why not",
         "output": [
-          "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
-          "Diagnostic testing [GENEPIO:0100002]",
-          "Environmental testing [GENEPIO:0100548]"
+          "why not"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "testing mic",
@@ -284,10 +280,8 @@
         "input": "n/a",
         "output": [
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
           "Environmental testing [GENEPIO:0100548]",
-          "Clinical trial [GENEPIO:0100549]"
+          "Restricted Access [GENEPIO:0001810]"
         ],
         "transformed": true
       },
@@ -320,10 +314,9 @@
       {
         "input": "Testing for disease",
         "output": [
-          "Diagnostic testing [GENEPIO:0100002]",
-          "Environmental testing [GENEPIO:0100548]"
+          "Testing for disease"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Environmental sampling",

@@ -241,11 +241,11 @@
       {
         "input": "N/A",
         "output": [
+          "Dynacare",
           "Nunavut",
-          "Not Applicable",
-          "Not Collected",
-          "Not Provided",
-          "Dynacare"
+          "Dynacare (Manitoba)",
+          "Dynacare (Brampton)",
+          "Not Applicable"
         ],
         "transformed": true
       },
@@ -291,8 +291,7 @@
         "output": [
           "Shared Hospital Laboratory",
           "Unity Health Toronto",
-          "The Hospital for Sick Children (SickKids)",
-          "Lake of the Woods District Hospital - Ontario"
+          "The Hospital for Sick Children (SickKids)"
         ],
         "transformed": true
       },
@@ -306,9 +305,8 @@
       {
         "input": "Health agency in Ontario",
         "output": [
-          "LifeLabs (Ontario)",
-          "Public Health Ontario (PHO)",
-          "Eastern Ontario Regional Laboratory Association"
+          "Eastern Ontario Regional Laboratory Association",
+          "Public Health Ontario (PHO)"
         ],
         "transformed": true
       },
@@ -340,9 +338,9 @@
         "output": [
           "Public Health Ontario (PHO)",
           "Not Provided",
-          "The Hospital for Sick Children (SickKids)",
           "Dynacare (Brampton)",
-          "Shared Hospital Laboratory"
+          "Shared Hospital Laboratory",
+          "Mount Sinai Hospital"
         ],
         "transformed": true
       },
@@ -351,8 +349,8 @@
         "output": [
           "National Microbiology Laboratory (NML)",
           "Newfoundland and Labrador - Eastern Health",
-          "Newfoundland and Labrador - Newfoundland and Labrador Health Services",
-          "Alberta Precision Labs (APL)"
+          "Alberta Precision Labs (APL)",
+          "Newfoundland and Labrador - Newfoundland and Labrador Health Services"
         ],
         "transformed": true
       },

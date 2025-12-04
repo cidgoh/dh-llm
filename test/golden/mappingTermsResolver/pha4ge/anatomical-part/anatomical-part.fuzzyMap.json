@@ -573,11 +573,11 @@
       {
         "input": "n/a",
         "output": [
+          "Skin [UBERON:0001003]",
           "Nasal Cavity [UBERON:0001707]",
           "Nasopharynx (NP) [UBERON:0001728]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]"
+          "Eye [UBERON:0000970]"
         ],
         "transformed": true
       },

@@ -295,9 +295,9 @@
       {
         "input": "Animal was vaccinated",
         "output": [
-          "Animal was vaccinated"
+          "Vaccination [NCIT:C15346]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "Changes before sampling",

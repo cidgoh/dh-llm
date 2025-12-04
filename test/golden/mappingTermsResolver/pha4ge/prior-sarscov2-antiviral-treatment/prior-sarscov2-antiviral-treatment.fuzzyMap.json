@@ -105,10 +105,9 @@
         "input": "n/a",
         "output": [
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
-          "No prior antiviral treatment [GENEPIO:0100233]",
-          "Missing [GENEPIO:0001618]"
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Restricted Access [GENEPIO:0001810]",
+          "No prior antiviral treatment [GENEPIO:0100233]"
         ],
         "transformed": true
       },
@@ -253,9 +252,9 @@
       {
         "input": "Had COVID before",
         "output": [
-          "Not Provided [GENEPIO:0001668]"
+          "Had COVID before"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Past SARS-CoV-2 infection",

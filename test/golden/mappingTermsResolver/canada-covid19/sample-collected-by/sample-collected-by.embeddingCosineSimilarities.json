@@ -299,19 +299,19 @@
       {
         "input": "Hospital in Toronto",
         "output": [
+          "Dynacare (Brampton)",
           "Hamilton Health Sciences",
           "Kingston Health Sciences Centre",
           "Lake of the Woods District Hospital - Ontario",
-          "LifeLabs (Ontario)",
-          "Public Health Ontario (PHO)"
+          "LifeLabs (Ontario)"
         ],
         "transformed": true
       },
       {
         "input": "COVID testing lab in BC",
         "output": [
-          "BCCDC Public Health Laboratory",
           "Alberta Precision Labs (APL)",
+          "BCCDC Public Health Laboratory",
           "LifeLabs",
           "LifeLabs (Ontario)",
           "Manitoba Cadham Provincial Laboratory"
@@ -323,9 +323,9 @@
         "output": [
           "Public Health Ontario (PHO)",
           "Eastern Ontario Regional Laboratory Association",
-          "Kingston Health Sciences Centre",
           "Lake of the Woods District Hospital - Ontario",
-          "LifeLabs (Ontario)"
+          "LifeLabs (Ontario)",
+          "Nova Scotia Health Authority"
         ],
         "transformed": true
       },

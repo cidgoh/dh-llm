@@ -296,9 +296,9 @@
       {
         "input": "The Reich",
         "output": [
-          "The Reich"
+          "Germany"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "Amazon nation",
@@ -310,10 +310,10 @@
       {
         "input": "Mandela's homeland",
         "output": [
+          "South Africa",
           "Angola",
           "Malawi",
-          "Namibia",
-          "South Africa"
+          "Namibia"
         ],
         "transformed": true
       },

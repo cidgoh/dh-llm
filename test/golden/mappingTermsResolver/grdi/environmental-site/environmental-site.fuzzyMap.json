@@ -263,11 +263,11 @@
       {
         "input": "N/A",
         "output": [
+          "Urban area [ENVO:03501437]",
+          "Manure lagoon (Anaerobic lagoon) [ENVO:03501423]",
+          "Barn [ENVO:03501257]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
-          "Animal cage [ENVO:01000922]",
-          "Animal pen [ENVO:03501387]"
+          "Drainage ditch [ENVO:00000140]"
         ],
         "transformed": true
       },
