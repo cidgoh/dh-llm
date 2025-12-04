@@ -309,9 +309,9 @@
       {
         "input": "Testing for disease",
         "output": [
-          "Testing for disease"
+          "Diagnostic testing [GENEPIO:0100002]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "Environmental sampling",

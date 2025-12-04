@@ -191,10 +191,8 @@
         "input": "N/A",
         "output": [
           "Not Applicable",
-          "Not Collected",
-          "Not Provided",
-          "RmYN02",
-          "Missing"
+          "Restricted Access",
+          "Severe acute respiratory syndrome coronavirus 2"
         ],
         "transformed": true
       },

@@ -275,11 +275,11 @@
       {
         "input": "N/A",
         "output": [
+          "Johnston Atoll",
+          "Kerguelen Archipelago",
           "Namibia",
           "Nauru",
-          "Nepal",
-          "Netherlands",
-          "Nicaragua"
+          "Antarctica"
         ],
         "transformed": true
       },
@@ -328,11 +328,8 @@
       {
         "input": "The Reich",
         "output": [
-          "French Guiana",
-          "French Polynesia",
-          "Seychelles",
-          "Greece",
-          "Liechtenstein"
+          "Costa Rica",
+          "Puerto Rico"
         ],
         "transformed": true
       },
@@ -376,9 +373,13 @@
       {
         "input": "IN",
         "output": [
-          "IN"
+          "India",
+          "Indonesia",
+          "Finland",
+          "Singapore",
+          "China"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "GER",

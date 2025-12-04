@@ -15,26 +15,12 @@ const somePunctuationsSet = new Set([
   ')',
 ]);
 
-const someStopWordsSet = new Set([
-  'i',
-  'me',
-  'my',
-  'myself',
-  'we',
-  'our',
-  'ours',
-  'ourselves',
-]);
-
 const arbChDigStr = fc.stringMatching(/^[a-zA-Z0-9]+$/);
 const arbExtraWhitespacesStr = fc.string({
   unit: fc.constantFrom(' ', '\t', '\n'),
 });
 const arbPunctuationsStr = fc.string({
   unit: fc.constantFrom(...somePunctuationsSet),
-});
-const arbStopWordsStr = fc.string({
-  unit: fc.constantFrom(...someStopWordsSet),
 });
 
 describe('Normalize whitespace', () => {
@@ -108,35 +94,6 @@ test('Replace punctuations with spaces', () => {
   );
 });
 
-test('Remove stop words', () => {
-  const arbStr = fc
-    .array(fc.oneof(arbChDigStr, arbStopWordsStr))
-    .map((arr) => arr.join(' '));
-  fc.assert(
-    fc.property(arbStr, (str) => {
-      let allStopWordsRemoved = true;
-      const preprocessedStr = preprocessing.removeStopWords(str);
-      // Acc used to track individual words of preprocessed str in for loop
-      let word = '';
-      for (let i = 0; i < preprocessedStr.length; i += 1) {
-        const ch = preprocessedStr[i];
-        // Words delimited by space; reached end of word?
-        if (ch === ' ') {
-          if (someStopWordsSet.has(word)) {
-            allStopWordsRemoved = false;
-            break;
-          }
-          // Reset acc for next word
-          word = '';
-        } else {
-          word += ch;
-        }
-      }
-      expect(allStopWordsRemoved).toBe(true);
-    })
-  );
-});
-
 test('Combined normalizations', () => {
   const arbStr = fc
     .array(
@@ -144,9 +101,7 @@ test('Combined normalizations', () => {
         arbChDigStr,
         arbExtraWhitespacesStr,
         arbPunctuationsStr,
-        fc
-          .array(fc.oneof(arbChDigStr, arbStopWordsStr))
-          .map((arr) => arr.join(' '))
+        fc.array(arbChDigStr).map((arr) => arr.join(' '))
       )
     )
     .map((arr) => arr.join(''));
@@ -162,7 +117,6 @@ test('Combined normalizations', () => {
           // Trailing white space
           normalized = false;
         } else {
-          let word = '';
           for (let i = 0; i < preprocessedStr.length; i += 1) {
             const ch = preprocessedStr[i];
             if (i > 0) {
@@ -176,16 +130,6 @@ test('Combined normalizations', () => {
               // Punctuation
               normalized = false;
               break;
-            }
-            if (ch === ' ') {
-              if (someStopWordsSet.has(word)) {
-                // Stop word
-                normalized = false;
-                break;
-              }
-              word = '';
-            } else {
-              word += ch;
             }
           }
         }

@@ -44,9 +44,7 @@
         "output": [
           "Loss of speech [HP:0002371]",
           "Slurred speech [HP:0001350]",
-          "Nose bleed [HP:0000421]",
-          "Headache [HP:0002315]",
-          "Nausea [HP:0002018]"
+          "Nose bleed [HP:0000421]"
         ],
         "transformed": false
       },
@@ -70,8 +68,8 @@
         "input": "Couhg",
         "output": [
           "Cough [HP:0012735]",
-          "Hemoptysis (coughing up blood) [HP:0002105]",
           "Productive cough (wet cough) [HP:0031245]",
+          "Hemoptysis (coughing up blood) [HP:0002105]",
           "Cognitive impairment [HP:0100543]",
           "Nonproductive cough (dry cough) [HP:0031246]"
         ],
@@ -109,8 +107,7 @@
         "input": "Loss of speach",
         "output": [
           "Loss of speech [HP:0002371]",
-          "Slurred speech [HP:0001350]",
-          "Ground Glass Opacities (GGO) [GENEPIO:0100067]"
+          "Loss of Fine Movements [NCIT:C121416]"
         ],
         "transformed": true
       },
@@ -310,9 +307,9 @@
         "output": [
           "Nonproductive cough (dry cough) [HP:0031246]",
           "Cough [HP:0012735]",
-          "Hemoptysis (coughing up blood) [HP:0002105]",
           "Dry gangrene [MP:0031127]",
-          "Productive cough (wet cough) [HP:0031245]"
+          "Productive cough (wet cough) [HP:0031245]",
+          "Hemoptysis (coughing up blood) [HP:0002105]"
         ],
         "transformed": true
       },
@@ -398,8 +395,8 @@
         "input": "Loss of Speech",
         "output": [
           "Loss of speech [HP:0002371]",
-          "Slurred speech [HP:0001350]",
-          "Loss of Fine Movements [NCIT:C121416]"
+          "Loss of Fine Movements [NCIT:C121416]",
+          "Slurred speech [HP:0001350]"
         ],
         "transformed": true
       },

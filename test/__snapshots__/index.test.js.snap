@@ -299,9 +299,9 @@ exports[`canada-covid19 geo_loc_name-(country) embeddingCosineSimilarities 1`] =
       {
         "input": "The Reich",
         "output": [
-          "The Reich",
+          "Germany",
         ],
-        "transformed": false,
+        "transformed": true,
       },
       {
         "input": "Amazon nation",
@@ -313,10 +313,10 @@ exports[`canada-covid19 geo_loc_name-(country) embeddingCosineSimilarities 1`] =
       {
         "input": "Mandela's homeland",
         "output": [
+          "South Africa",
           "Angola",
           "Malawi",
           "Namibia",
-          "South Africa",
         ],
         "transformed": true,
       },
@@ -727,11 +727,11 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
       {
         "input": "N/A",
         "output": [
+          "Johnston Atoll",
+          "Kerguelen Archipelago",
           "Namibia",
           "Nauru",
-          "Nepal",
-          "Netherlands",
-          "Nicaragua",
+          "Antarctica",
         ],
         "transformed": true,
       },
@@ -780,11 +780,8 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
       {
         "input": "The Reich",
         "output": [
-          "French Guiana",
-          "French Polynesia",
-          "Seychelles",
-          "Greece",
-          "Liechtenstein",
+          "Costa Rica",
+          "Puerto Rico",
         ],
         "transformed": true,
       },
@@ -828,9 +825,13 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
       {
         "input": "IN",
         "output": [
-          "IN",
+          "India",
+          "Indonesia",
+          "Finland",
+          "Singapore",
+          "China",
         ],
-        "transformed": false,
+        "transformed": true,
       },
       {
         "input": "GER",
@@ -1573,9 +1574,9 @@ exports[`canada-covid19 organism embeddingCosineSimilarities 1`] = `
       {
         "input": "Virus responsible for COVID-19",
         "output": [
-          "Severe acute respiratory syndrome coronavirus 2",
+          "Virus responsible for COVID-19",
         ],
-        "transformed": true,
+        "transformed": false,
       },
       {
         "input": "Coronavirus causing pandemic",
@@ -1884,10 +1885,8 @@ exports[`canada-covid19 organism fuzzyMap 1`] = `
         "input": "N/A",
         "output": [
           "Not Applicable",
-          "Not Collected",
-          "Not Provided",
-          "RmYN02",
-          "Missing",
+          "Restricted Access",
+          "Severe acute respiratory syndrome coronavirus 2",
         ],
         "transformed": true,
       },
@@ -2680,19 +2679,19 @@ exports[`canada-covid19 sample-collected-by embeddingCosineSimilarities 1`] = `
       {
         "input": "Hospital in Toronto",
         "output": [
+          "Dynacare (Brampton)",
           "Hamilton Health Sciences",
           "Kingston Health Sciences Centre",
           "Lake of the Woods District Hospital - Ontario",
           "LifeLabs (Ontario)",
-          "Public Health Ontario (PHO)",
         ],
         "transformed": true,
       },
       {
         "input": "COVID testing lab in BC",
         "output": [
-          "BCCDC Public Health Laboratory",
           "Alberta Precision Labs (APL)",
+          "BCCDC Public Health Laboratory",
           "LifeLabs",
           "LifeLabs (Ontario)",
           "Manitoba Cadham Provincial Laboratory",
@@ -2704,9 +2703,9 @@ exports[`canada-covid19 sample-collected-by embeddingCosineSimilarities 1`] = `
         "output": [
           "Public Health Ontario (PHO)",
           "Eastern Ontario Regional Laboratory Association",
-          "Kingston Health Sciences Centre",
           "Lake of the Woods District Hospital - Ontario",
           "LifeLabs (Ontario)",
+          "Nova Scotia Health Authority",
         ],
         "transformed": true,
       },
@@ -3089,11 +3088,11 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
       {
         "input": "N/A",
         "output": [
-          "Nunavut",
-          "Not Applicable",
-          "Not Collected",
-          "Not Provided",
           "Dynacare",
+          "Nunavut",
+          "Dynacare (Manitoba)",
+          "Dynacare (Brampton)",
+          "Not Applicable",
         ],
         "transformed": true,
       },
@@ -3140,7 +3139,6 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
           "Shared Hospital Laboratory",
           "Unity Health Toronto",
           "The Hospital for Sick Children (SickKids)",
-          "Lake of the Woods District Hospital - Ontario",
         ],
         "transformed": true,
       },
@@ -3154,9 +3152,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
       {
         "input": "Health agency in Ontario",
         "output": [
-          "LifeLabs (Ontario)",
-          "Public Health Ontario (PHO)",
           "Eastern Ontario Regional Laboratory Association",
+          "Public Health Ontario (PHO)",
         ],
         "transformed": true,
       },
@@ -3188,9 +3185,9 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "output": [
           "Public Health Ontario (PHO)",
           "Not Provided",
-          "The Hospital for Sick Children (SickKids)",
           "Dynacare (Brampton)",
           "Shared Hospital Laboratory",
+          "Mount Sinai Hospital",
         ],
         "transformed": true,
       },
@@ -3199,8 +3196,8 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
         "output": [
           "National Microbiology Laboratory (NML)",
           "Newfoundland and Labrador - Eastern Health",
-          "Newfoundland and Labrador - Newfoundland and Labrador Health Services",
           "Alberta Precision Labs (APL)",
+          "Newfoundland and Labrador - Newfoundland and Labrador Health Services",
         ],
         "transformed": true,
       },
@@ -4362,11 +4359,11 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
       {
         "input": "N/A",
         "output": [
+          "Urban area [ENVO:03501437]",
+          "Manure lagoon (Anaerobic lagoon) [ENVO:03501423]",
+          "Barn [ENVO:03501257]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
-          "Animal cage [ENVO:01000922]",
-          "Animal pen [ENVO:03501387]",
+          "Drainage ditch [ENVO:00000140]",
         ],
         "transformed": true,
       },
@@ -5232,9 +5229,9 @@ exports[`grdi presampling-activity embeddingCosineSimilarities 1`] = `
       {
         "input": "Animal was vaccinated",
         "output": [
-          "Animal was vaccinated",
+          "Vaccination [NCIT:C15346]",
         ],
-        "transformed": false,
+        "transformed": true,
       },
       {
         "input": "Changes before sampling",
@@ -5373,10 +5370,10 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
         "input": "Addition of substances to food/water [GENEPIO:0100536]",
         "output": [
           "Addition of substances to food/water [GENEPIO:0100536]",
-          "Logistic slaughter [GENEPIO:0100545]",
-          "Cleaning/disinfection [GENEPIO:0100541]",
-          "Change in storage conditions [GENEPIO:0100540]",
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
         ],
         "transformed": false,
       },
@@ -5398,7 +5395,7 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
           "Certified humane animal husbandry practices [GENEPIO:0100894]",
           "Certified organic farming practices [GENEPIO:0100539]",
           "Conventional farming practices [GENEPIO:0100895]",
-          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Wastewater filtration [GENEPIO:0100881]",
         ],
         "transformed": false,
       },
@@ -5409,7 +5406,7 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
           "Genetic mutation [GENEPIO:0100544]",
           "Wastewater filtration [GENEPIO:0100881]",
           "Microbial pre-treatment [GENEPIO:0100546]",
-          "Change in storage conditions [GENEPIO:0100540]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
         ],
         "transformed": false,
       },
@@ -5520,9 +5517,9 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
       {
         "input": "<activity>",
         "output": [
-          "Extended downtime between activities [GENEPIO:0100542]",
+          "<activity>",
         ],
-        "transformed": true,
+        "transformed": false,
       },
       {
         "input": "apple",
@@ -5620,11 +5617,11 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
       {
         "input": "N/A",
         "output": [
+          "Extended downtime between activities [GENEPIO:0100542]",
+          "Vaccination [NCIT:C15346]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
-          "Antimicrobial pre-treatment [GENEPIO:0100537]",
-          "Genetic mutation [GENEPIO:0100544]",
+          "Restricted Access [GENEPIO:0001810]",
+          "Conventional farming practices [GENEPIO:0100895]",
         ],
         "transformed": true,
       },
@@ -5685,9 +5682,9 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
       {
         "input": "Changes before sampling",
         "output": [
-          "Change in storage conditions [GENEPIO:0100540]",
+          "Changes before sampling",
         ],
-        "transformed": true,
+        "transformed": false,
       },
       {
         "input": "Farm intervention step",
@@ -6515,9 +6512,9 @@ exports[`grdi purpose-of-sampling embeddingCosineSimilarities 1`] = `
       {
         "input": "Testing for disease",
         "output": [
-          "Testing for disease",
+          "Diagnostic testing [GENEPIO:0100002]",
         ],
-        "transformed": false,
+        "transformed": true,
       },
       {
         "input": "Environmental sampling",
@@ -6886,13 +6883,9 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
       {
         "input": "why not",
         "output": [
-          "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
-          "Diagnostic testing [GENEPIO:0100002]",
-          "Environmental testing [GENEPIO:0100548]",
+          "why not",
         ],
-        "transformed": true,
+        "transformed": false,
       },
       {
         "input": "testing mic",
@@ -6983,10 +6976,8 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
         "input": "n/a",
         "output": [
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
           "Environmental testing [GENEPIO:0100548]",
-          "Clinical trial [GENEPIO:0100549]",
+          "Restricted Access [GENEPIO:0001810]",
         ],
         "transformed": true,
       },
@@ -7019,10 +7010,9 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
       {
         "input": "Testing for disease",
         "output": [
-          "Diagnostic testing [GENEPIO:0100002]",
-          "Environmental testing [GENEPIO:0100548]",
+          "Testing for disease",
         ],
-        "transformed": true,
+        "transformed": false,
       },
       {
         "input": "Environmental sampling",
@@ -9045,11 +9035,11 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
       {
         "input": "n/a",
         "output": [
+          "Skin [UBERON:0001003]",
           "Nasal Cavity [UBERON:0001707]",
           "Nasopharynx (NP) [UBERON:0001728]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
+          "Eye [UBERON:0000970]",
         ],
         "transformed": true,
       },
@@ -10481,10 +10471,9 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
         "input": "n/a",
         "output": [
           "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Restricted Access [GENEPIO:0001810]",
           "No prior antiviral treatment [GENEPIO:0100233]",
-          "Missing [GENEPIO:0001618]",
         ],
         "transformed": true,
       },
@@ -10629,9 +10618,9 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
       {
         "input": "Had COVID before",
         "output": [
-          "Not Provided [GENEPIO:0001668]",
+          "Had COVID before",
         ],
-        "transformed": true,
+        "transformed": false,
       },
       {
         "input": "Past SARS-CoV-2 infection",
@@ -11501,8 +11490,6 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
           "Loss of speech [HP:0002371]",
           "Slurred speech [HP:0001350]",
           "Nose bleed [HP:0000421]",
-          "Headache [HP:0002315]",
-          "Nausea [HP:0002018]",
         ],
         "transformed": false,
       },
@@ -11526,8 +11513,8 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Couhg",
         "output": [
           "Cough [HP:0012735]",
-          "Hemoptysis (coughing up blood) [HP:0002105]",
           "Productive cough (wet cough) [HP:0031245]",
+          "Hemoptysis (coughing up blood) [HP:0002105]",
           "Cognitive impairment [HP:0100543]",
           "Nonproductive cough (dry cough) [HP:0031246]",
         ],
@@ -11565,8 +11552,7 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Loss of speach",
         "output": [
           "Loss of speech [HP:0002371]",
-          "Slurred speech [HP:0001350]",
-          "Ground Glass Opacities (GGO) [GENEPIO:0100067]",
+          "Loss of Fine Movements [NCIT:C121416]",
         ],
         "transformed": true,
       },
@@ -11766,9 +11752,9 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "output": [
           "Nonproductive cough (dry cough) [HP:0031246]",
           "Cough [HP:0012735]",
-          "Hemoptysis (coughing up blood) [HP:0002105]",
           "Dry gangrene [MP:0031127]",
           "Productive cough (wet cough) [HP:0031245]",
+          "Hemoptysis (coughing up blood) [HP:0002105]",
         ],
         "transformed": true,
       },
@@ -11854,8 +11840,8 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
         "input": "Loss of Speech",
         "output": [
           "Loss of speech [HP:0002371]",
-          "Slurred speech [HP:0001350]",
           "Loss of Fine Movements [NCIT:C121416]",
+          "Slurred speech [HP:0001350]",
         ],
         "transformed": true,
       },

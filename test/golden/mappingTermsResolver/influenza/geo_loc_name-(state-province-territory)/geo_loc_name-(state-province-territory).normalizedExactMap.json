@@ -1,0 +1,485 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Alberta",
+        "output": [
+          "Alberta"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "British Columbia",
+        "output": [
+          "British Columbia"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Manitoba",
+        "output": [
+          "Manitoba"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "New Brunswick",
+        "output": [
+          "New Brunswick"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Newfoundland and Labrador",
+        "output": [
+          "Newfoundland and Labrador"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Northwest Territories",
+        "output": [
+          "Northwest Territories"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Nova Scotia",
+        "output": [
+          "Nova Scotia"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Nunavut",
+        "output": [
+          "Nunavut"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Ontario",
+        "output": [
+          "Ontario"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Prince Edward Island",
+        "output": [
+          "Prince Edward Island"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Quebec",
+        "output": [
+          "Quebec"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Saskatchewan",
+        "output": [
+          "Saskatchewan"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Yukon",
+        "output": [
+          "Yukon"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Alberrta",
+        "output": [
+          "Alberrta"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "PEII",
+        "output": [
+          "PEII"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "centeral Canada",
+        "output": [
+          "centeral Canada"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Noonavoot",
+        "output": [
+          "Noonavoot"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Newfundland n Labrador",
+        "output": [
+          "Newfundland n Labrador"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Saskachewan",
+        "output": [
+          "Saskachewan"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "null",
+        "output": [
+          "null"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Available"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Prairies",
+        "output": [
+          "Prairies"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Pacific Northwest",
+        "output": [
+          "Pacific Northwest"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Central Canada",
+        "output": [
+          "Central Canada"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Atlantic",
+        "output": [
+          "Atlantic"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "The Territories",
+        "output": [
+          "The Territories"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Rockies",
+        "output": [
+          "Rockies"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "AB",
+        "output": [
+          "AB"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "BC",
+        "output": [
+          "BC"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "MB",
+        "output": [
+          "MB"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NB",
+        "output": [
+          "NB"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NL",
+        "output": [
+          "NL"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NWT",
+        "output": [
+          "NWT"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NS",
+        "output": [
+          "NS"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NU",
+        "output": [
+          "NU"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "ON",
+        "output": [
+          "ON"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "PEI",
+        "output": [
+          "PEI"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "QC",
+        "output": [
+          "QC"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "SK",
+        "output": [
+          "SK"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "YT",
+        "output": [
+          "YT"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "alberta",
+        "output": [
+          "Alberta"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "British columbia",
+        "output": [
+          "British Columbia"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Newfoundland & Labrador",
+        "output": [
+          "Newfoundland and Labrador"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "new brunswick",
+        "output": [
+          "New Brunswick"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "nova Scotia",
+        "output": [
+          "Nova Scotia"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Québec",
+        "output": [
+          "Québec"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "yukon",
+        "output": [
+          "Yukon"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

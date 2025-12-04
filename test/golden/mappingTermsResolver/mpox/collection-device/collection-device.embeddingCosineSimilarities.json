@@ -1,0 +1,546 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Blood Collection Tube",
+        "output": [
+          "Blood Collection Tube",
+          "Collection Container",
+          "Collection Cup",
+          "Serum Collection Tube",
+          "Sputum Collection Tube"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Bronchoscope",
+        "output": [
+          "Bronchoscope",
+          "Sputum Collection Tube"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Collection Container",
+        "output": [
+          "Collection Container",
+          "Collection Cup",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Collection Cup",
+        "output": [
+          "Collection Cup",
+          "Collection Container",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Filter",
+        "output": [
+          "Filter"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Needle",
+        "output": [
+          "Needle"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Serum Collection Tube",
+        "output": [
+          "Serum Collection Tube",
+          "Blood Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube",
+          "Collection Container"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Sputum Collection Tube",
+        "output": [
+          "Sputum Collection Tube",
+          "Blood Collection Tube",
+          "Collection Container",
+          "Dry swab",
+          "Serum Collection Tube"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Suction Catheter",
+        "output": [
+          "Suction Catheter",
+          "Collection Cup",
+          "Dry swab",
+          "Serum Collection Tube",
+          "Sputum Collection Tube"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Swab",
+        "output": [
+          "Swab",
+          "Dry swab"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Dry swab",
+        "output": [
+          "Dry swab",
+          "Swab",
+          "Sputum Collection Tube"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Urine Collection Tube",
+        "output": [
+          "Urine Collection Tube",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Collection Container"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Universal Transport Medium (UTM)",
+        "output": [
+          "Universal Transport Medium (UTM)",
+          "Virus Transport Medium"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Virus Transport Medium",
+        "output": [
+          "Virus Transport Medium"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "blood colection tube",
+        "output": [
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube",
+          "Collection Container"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Needl",
+        "output": [
+          "Needle"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "catheret",
+        "output": [
+          "catheret"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Bronscoscope",
+        "output": [
+          "Bronchoscope"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Urine Collection Tub",
+        "output": [
+          "Urine Collection Tube",
+          "Blood Collection Tube",
+          "Collection Container",
+          "Collection Cup",
+          "Serum Collection Tube"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Applicable",
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "",
+        "output": [
+          "Dry swab",
+          "Swab"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "null",
+        "output": [
+          "null"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "collected whole blood",
+        "output": [
+          "Blood Collection Tube",
+          "Collection Cup",
+          "Not Collected",
+          "Serum Collection Tube"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "sputum collector",
+        "output": [
+          "Sputum Collection Tube",
+          "Blood Collection Tube",
+          "Collection Container",
+          "Collection Cup",
+          "Dry swab"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "swab device",
+        "output": [
+          "Swab",
+          "Dry swab"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "particle separator",
+        "output": [
+          "Collection Container",
+          "Filter"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "medical device",
+        "output": [
+          "medical device"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "UTM",
+        "output": [
+          "UTM"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "VTM",
+        "output": [
+          "VTM"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "scope",
+        "output": [
+          "scope"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "serum separator tube (SST)",
+        "output": [
+          "Serum Collection Tube",
+          "Blood Collection Tube",
+          "Sputum Collection Tube",
+          "Suction Catheter",
+          "Urine Collection Tube"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "universal transporting medium",
+        "output": [
+          "Universal Transport Medium (UTM)",
+          "Virus Transport Medium"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "BD Vacutainer Urine Collection",
+        "output": [
+          "Blood Collection Tube",
+          "Dry swab",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "viral transport media",
+        "output": [
+          "Virus Transport Medium"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "viral transport medium (VTM)",
+        "output": [
+          "Virus Transport Medium",
+          "Universal Transport Medium (UTM)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "dry sterile tube",
+        "output": [
+          "Blood Collection Tube",
+          "Dry swab",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Dacron swab",
+        "output": [
+          "Dry swab",
+          "Swab"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "swab",
+        "output": [
+          "Swab",
+          "Dry swab"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "swabs",
+        "output": [
+          "Swab",
+          "Dry swab"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Collection container",
+        "output": [
+          "Collection Container",
+          "Collection Cup",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "collection cup",
+        "output": [
+          "Collection Cup",
+          "Collection Container",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Serum collection tube",
+        "output": [
+          "Serum Collection Tube",
+          "Blood Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube",
+          "Collection Container"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "catheter",
+        "output": [
+          "Suction Catheter",
+          "Urine Collection Tube"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "dryswab",
+        "output": [
+          "Dry swab",
+          "Swab"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]
