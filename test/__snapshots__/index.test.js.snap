@@ -1,5 +1,1984 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
+exports[`canada-covid19 exposure_event embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Mass Gathering",
+        "output": [
+          "Mass Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Gathering",
+          "Mass",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Agricultural Event",
+        "output": [
+          "Agricultural Event",
+          "Community Event",
+          "Recreational Event",
+          "Sporting Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Convention",
+        "output": [
+          "Convention",
+          "Community Event",
+          "Convocation",
+          "Party",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Convocation",
+        "output": [
+          "Convocation",
+          "Community Event",
+          "Concert",
+          "Convention",
+          "Family Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Recreational Event",
+        "output": [
+          "Recreational Event",
+          "Agricultural Event",
+          "Community Event",
+          "Other exposure event",
+          "Social Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Concert",
+        "output": [
+          "Concert",
+          "Community Event",
+          "Convocation",
+          "Mass Gathering",
+          "Party",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Sporting Event",
+        "output": [
+          "Sporting Event",
+          "Agricultural Event",
+          "Community Event",
+          "Recreational Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Religious Gathering",
+        "output": [
+          "Religious Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Gathering",
+          "Family Reunion",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Mass",
+        "output": [
+          "Mass",
+          "Mass Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Social Gathering",
+        "output": [
+          "Social Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Gathering",
+          "Family Reunion",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Baby Shower",
+        "output": [
+          "Baby Shower",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Community Event",
+        "output": [
+          "Community Event",
+          "Agricultural Event",
+          "Concert",
+          "Family Gathering",
+          "Mass Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Family Gathering",
+        "output": [
+          "Family Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Reunion",
+          "Mass Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Family Reunion",
+        "output": [
+          "Family Reunion",
+          "Family Gathering",
+          "Community Event",
+          "Mass Gathering",
+          "Party",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Funeral",
+        "output": [
+          "Funeral",
+          "Wedding",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Party",
+        "output": [
+          "Party",
+          "Community Event",
+          "Concert",
+          "Mass Gathering",
+          "Potluck",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Potluck",
+        "output": [
+          "Potluck",
+          "Community Event",
+          "Family Gathering",
+          "Party",
+          "Social Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Wedding",
+        "output": [
+          "Wedding",
+          "Funeral",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Other exposure event",
+        "output": [
+          "Other exposure event",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "convocate",
+        "output": [
+          "Convocation",
+          "Mass Gathering",
+          "Religious Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Social gatthering",
+        "output": [
+          "Community Event",
+          "Family Gathering",
+          "Mass Gathering",
+          "Religious Gathering",
+          "Social Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "babee shower",
+        "output": [
+          "Baby Shower",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Family Runion",
+        "output": [
+          "Community Event",
+          "Family Gathering",
+          "Family Reunion",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "weeding",
+        "output": [
+          "weeding",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Weeding",
+        "output": [
+          "Weeding",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "agicultural Event",
+        "output": [
+          "Agricultural Event",
+          "Community Event",
+          "Recreational Event",
+          "Sporting Event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Consert",
+        "output": [
+          "Community Event",
+          "Concert",
+          "Convention",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "chips",
+        "output": [
+          "chips",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Not Applicable",
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "Other exposure event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Parade",
+        "output": [
+          "Convocation",
+          "Party",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "protest",
+        "output": [
+          "protest",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "conference",
+        "output": [
+          "Community Event",
+          "Concert",
+          "Convention",
+          "Convocation",
+          "Party",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Birthday party",
+        "output": [
+          "Baby Shower",
+          "Community Event",
+          "Family Gathering",
+          "Party",
+          "Social Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Reunion",
+        "output": [
+          "Family Reunion",
+          "Community Event",
+          "Convention",
+          "Convocation",
+          "Family Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SICU during hospitalisation",
+        "output": [
+          "SICU during hospitalisation",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Hospitalization",
+        "output": [
+          "Hospitalization",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Nosocomial infection",
+        "output": [
+          "Nosocomial infection",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "consumption of contaminated food products",
+        "output": [
+          "consumption of contaminated food products",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Sharing multi-bedded rooms with infected individuals",
+        "output": [
+          "Sharing multi-bedded rooms with infected individuals",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Contact with carrier",
+        "output": [
+          "Other exposure event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "private parties",
+        "output": [
+          "Community Event",
+          "Party",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "large event with sexual contacts (private party, club, sauna)",
+        "output": [
+          "Community Event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "sexual contact",
+        "output": [
+          "sexual contact",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "contaminated dialysis",
+        "output": [
+          "contaminated dialysis",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "graduation",
+        "output": [
+          "Convocation",
+          "Wedding",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "house party",
+        "output": [
+          "Community Event",
+          "Family Gathering",
+          "Mass Gathering",
+          "Party",
+          "Potluck",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Marriage ceremony",
+        "output": [
+          "Wedding",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "swimming",
+        "output": [
+          "swimming",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "soccer game",
+        "output": [
+          "Sporting Event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Baptism",
+        "output": [
+          "Baptism",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "religious",
+        "output": [
+          "Religious Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Block party",
+        "output": [
+          "Community Event",
+          "Mass Gathering",
+          "Party",
+          "Social Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "rec event",
+        "output": [
+          "Agricultural Event",
+          "Community Event",
+          "Other exposure event",
+          "Recreational Event",
+          "Sporting Event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "rec activity",
+        "output": [
+          "Recreational Event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "concerts",
+        "output": [
+          "Concert",
+          "Community Event",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "mass gathering",
+        "output": [
+          "Mass Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Gathering",
+          "Mass",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Religious gathering",
+        "output": [
+          "Religious Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Gathering",
+          "Family Reunion",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "family gathering",
+        "output": [
+          "Family Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Reunion",
+          "Mass Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "sports event",
+        "output": [
+          "Sporting Event",
+          "Agricultural Event",
+          "Community Event",
+          "Other exposure event",
+          "Recreational Event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "mass",
+        "output": [
+          "Mass",
+          "Mass Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "other exposureevent",
+        "output": [
+          "Other exposure event",
+          "Community Event",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
+exports[`canada-covid19 exposure_event fuzzyMap 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Mass Gathering",
+        "output": [
+          "Mass Gathering",
+          "Family Gathering",
+          "Social Gathering",
+          "Religious Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Agricultural Event",
+        "output": [
+          "Agricultural Event",
+          "Recreational Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Convention",
+        "output": [
+          "Convention",
+          "Convocation",
+          "Concert",
+          "Recreational Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Convocation",
+        "output": [
+          "Convocation",
+          "Convention",
+          "Recreational Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Recreational Event",
+        "output": [
+          "Recreational Event",
+          "Agricultural Event",
+          "Sporting Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Concert",
+        "output": [
+          "Concert",
+          "Convention",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Sporting Event",
+        "output": [
+          "Sporting Event",
+          "Other exposure event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Religious Gathering",
+        "output": [
+          "Religious Gathering",
+          "Mass Gathering",
+          "Social Gathering",
+          "Family Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Mass",
+        "output": [
+          "Mass",
+          "Mass Gathering",
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Social Gathering",
+        "output": [
+          "Social Gathering",
+          "Family Gathering",
+          "Mass Gathering",
+          "Religious Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Baby Shower",
+        "output": [
+          "Baby Shower",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Community Event",
+        "output": [
+          "Community Event",
+          "Sporting Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Family Gathering",
+        "output": [
+          "Family Gathering",
+          "Social Gathering",
+          "Mass Gathering",
+          "Religious Gathering",
+          "Family Reunion",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Family Reunion",
+        "output": [
+          "Family Reunion",
+          "Family Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Funeral",
+        "output": [
+          "Funeral",
+          "Agricultural Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Party",
+        "output": [
+          "Party",
+          "Sporting Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Potluck",
+        "output": [
+          "Potluck",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Wedding",
+        "output": [
+          "Wedding",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Other exposure event",
+        "output": [
+          "Other exposure event",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "convocate",
+        "output": [
+          "Convocation",
+          "Convention",
+          "Concert",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Social gatthering",
+        "output": [
+          "Social Gathering",
+          "Family Gathering",
+          "Mass Gathering",
+          "Religious Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "babee shower",
+        "output": [
+          "Baby Shower",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Family Runion",
+        "output": [
+          "Family Reunion",
+          "Family Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "weeding",
+        "output": [
+          "Wedding",
+          "Mass Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Weeding",
+        "output": [
+          "Wedding",
+          "Mass Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "agicultural Event",
+        "output": [
+          "Agricultural Event",
+          "Recreational Event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Consert",
+        "output": [
+          "Concert",
+          "Convention",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Recreational Event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "Convocation",
+          "Recreational Event",
+          "Mass Gathering",
+          "Restricted Access",
+          "Social Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "chips",
+        "output": [
+          "chips",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+          "Mass Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Not Applicable",
+          "Recreational Event",
+          "Restricted Access",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Parade",
+        "output": [
+          "Party",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "protest",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "conference",
+        "output": [
+          "Convention",
+          "Concert",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Birthday party",
+        "output": [
+          "Birthday party",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Reunion",
+        "output": [
+          "Family Reunion",
+          "Recreational Event",
+          "Convention",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SICU during hospitalisation",
+        "output": [
+          "SICU during hospitalisation",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Hospitalization",
+        "output": [
+          "Hospitalization",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Nosocomial infection",
+        "output": [
+          "Nosocomial infection",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "consumption of contaminated food products",
+        "output": [
+          "consumption of contaminated food products",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Sharing multi-bedded rooms with infected individuals",
+        "output": [
+          "Sharing multi-bedded rooms with infected individuals",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Contact with carrier",
+        "output": [
+          "Contact with carrier",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "private parties",
+        "output": [
+          "private parties",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "large event with sexual contacts (private party, club, sauna)",
+        "output": [
+          "large event with sexual contacts (private party, club, sauna)",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "sexual contact",
+        "output": [
+          "sexual contact",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "contaminated dialysis",
+        "output": [
+          "contaminated dialysis",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "graduation",
+        "output": [
+          "Recreational Event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "house party",
+        "output": [
+          "house party",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Marriage ceremony",
+        "output": [
+          "Marriage ceremony",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "swimming",
+        "output": [
+          "Wedding",
+          "Missing",
+          "Sporting Event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "soccer game",
+        "output": [
+          "Social Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Baptism",
+        "output": [
+          "Baptism",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "religious",
+        "output": [
+          "Religious Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Block party",
+        "output": [
+          "Block party",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rec event",
+        "output": [
+          "Other exposure event",
+          "Agricultural Event",
+          "Convention",
+          "Sporting Event",
+          "Community Event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "rec activity",
+        "output": [
+          "rec activity",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "concerts",
+        "output": [
+          "Concert",
+          "Convention",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "mass gathering",
+        "output": [
+          "Mass Gathering",
+          "Family Gathering",
+          "Social Gathering",
+          "Religious Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Religious gathering",
+        "output": [
+          "Religious Gathering",
+          "Mass Gathering",
+          "Social Gathering",
+          "Family Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "family gathering",
+        "output": [
+          "Family Gathering",
+          "Social Gathering",
+          "Mass Gathering",
+          "Religious Gathering",
+          "Family Reunion",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "sports event",
+        "output": [
+          "Sporting Event",
+          "Community Event",
+          "Agricultural Event",
+          "Recreational Event",
+          "Other exposure event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "mass",
+        "output": [
+          "Mass",
+          "Mass Gathering",
+          "Missing",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "other exposureevent",
+        "output": [
+          "Other exposure event",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
+exports[`canada-covid19 exposure_event normalizedExactMap 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Mass Gathering",
+        "output": [
+          "Mass Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Agricultural Event",
+        "output": [
+          "Agricultural Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Convention",
+        "output": [
+          "Convention",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Convocation",
+        "output": [
+          "Convocation",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Recreational Event",
+        "output": [
+          "Recreational Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Concert",
+        "output": [
+          "Concert",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Sporting Event",
+        "output": [
+          "Sporting Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Religious Gathering",
+        "output": [
+          "Religious Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Mass",
+        "output": [
+          "Mass",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Social Gathering",
+        "output": [
+          "Social Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Baby Shower",
+        "output": [
+          "Baby Shower",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Community Event",
+        "output": [
+          "Community Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Family Gathering",
+        "output": [
+          "Family Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Family Reunion",
+        "output": [
+          "Family Reunion",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Funeral",
+        "output": [
+          "Funeral",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Party",
+        "output": [
+          "Party",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Potluck",
+        "output": [
+          "Potluck",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Wedding",
+        "output": [
+          "Wedding",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Other exposure event",
+        "output": [
+          "Other exposure event",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "convocate",
+        "output": [
+          "convocate",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Social gatthering",
+        "output": [
+          "Social gatthering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "babee shower",
+        "output": [
+          "babee shower",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Family Runion",
+        "output": [
+          "Family Runion",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "weeding",
+        "output": [
+          "weeding",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Weeding",
+        "output": [
+          "Weeding",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "agicultural Event",
+        "output": [
+          "agicultural Event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Consert",
+        "output": [
+          "Consert",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "chips",
+        "output": [
+          "chips",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Available",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Parade",
+        "output": [
+          "Parade",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "protest",
+        "output": [
+          "protest",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "conference",
+        "output": [
+          "conference",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Birthday party",
+        "output": [
+          "Birthday party",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Reunion",
+        "output": [
+          "Reunion",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SICU during hospitalisation",
+        "output": [
+          "SICU during hospitalisation",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Hospitalization",
+        "output": [
+          "Hospitalization",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Nosocomial infection",
+        "output": [
+          "Nosocomial infection",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "consumption of contaminated food products",
+        "output": [
+          "consumption of contaminated food products",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Sharing multi-bedded rooms with infected individuals",
+        "output": [
+          "Sharing multi-bedded rooms with infected individuals",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Contact with carrier",
+        "output": [
+          "Contact with carrier",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "private parties",
+        "output": [
+          "private parties",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "large event with sexual contacts (private party, club, sauna)",
+        "output": [
+          "large event with sexual contacts (private party, club, sauna)",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "sexual contact",
+        "output": [
+          "sexual contact",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "contaminated dialysis",
+        "output": [
+          "contaminated dialysis",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "graduation",
+        "output": [
+          "graduation",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "house party",
+        "output": [
+          "house party",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Marriage ceremony",
+        "output": [
+          "Marriage ceremony",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "swimming",
+        "output": [
+          "swimming",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "soccer game",
+        "output": [
+          "soccer game",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Baptism",
+        "output": [
+          "Baptism",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "religious",
+        "output": [
+          "religious",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Block party",
+        "output": [
+          "Block party",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rec event",
+        "output": [
+          "rec event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rec activity",
+        "output": [
+          "rec activity",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "concerts",
+        "output": [
+          "concerts",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "mass gathering",
+        "output": [
+          "Mass Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Religious gathering",
+        "output": [
+          "Religious Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "family gathering",
+        "output": [
+          "Family Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "sports event",
+        "output": [
+          "sports event",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "mass",
+        "output": [
+          "Mass",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "other exposureevent",
+        "output": [
+          "other exposureevent",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+]
+`;
+
 exports[`canada-covid19 geo_loc_name-(country) embeddingCosineSimilarities 1`] = `
 [
   {
@@ -1337,6 +3316,1269 @@ exports[`canada-covid19 geo_loc_name-(country) normalizedExactMap 1`] = `
           "China",
         ],
         "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
+exports[`canada-covid19 host_vaccination_status embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Fully Vaccinated",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Partially Vaccinated",
+        "output": [
+          "Partially Vaccinated",
+          "Fully Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Vaccinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "vaxxed",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unvaxxed",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "vacksinated",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Fullly vaccinated",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not vacinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Partialy vaccinated",
+        "output": [
+          "Partially Vaccinated",
+          "Fully Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Not Applicable",
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "yes",
+        "output": [
+          "yes",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "no",
+        "output": [
+          "no",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "jabbed",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "vaccination status",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Fully boosted",
+        "output": [
+          "Fully boosted",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "not boosted",
+        "output": [
+          "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "partially boosted",
+        "output": [
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "Unvaccinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "vaccinated",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Immunized",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Fully immunized",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "not fully immunized",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "partially",
+        "output": [
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "non-vaccinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "Fully vaccinated",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "fully vaccinated",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "partially vaccinated",
+        "output": [
+          "Partially Vaccinated",
+          "Fully Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Partially vaccinated",
+        "output": [
+          "Partially Vaccinated",
+          "Fully Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "fullyvaccinated",
+        "output": [
+          "Fully Vaccinated",
+          "Not Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "not vaccinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Notvaccinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
+exports[`canada-covid19 host_vaccination_status fuzzyMap 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Fully Vaccinated",
+        "output": [
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Partially Vaccinated",
+        "output": [
+          "Partially Vaccinated",
+          "Fully Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Vaccinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "vaxxed",
+        "output": [
+          "vaxxed",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unvaxxed",
+        "output": [
+          "unvaxxed",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "vacksinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Fullly vaccinated",
+        "output": [
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not vacinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Partialy vaccinated",
+        "output": [
+          "Partially Vaccinated",
+          "Fully Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "Restricted Access",
+          "Not Vaccinated",
+          "Not Applicable",
+          "Not Collected",
+          "Fully Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Vaccinated",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Not Applicable",
+          "Not Vaccinated",
+          "Restricted Access",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Fully Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Vaccinated",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "yes",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "no",
+        "output": [
+          "Not Vaccinated",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "jabbed",
+        "output": [
+          "jabbed",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "vaccination status",
+        "output": [
+          "vaccination status",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Fully boosted",
+        "output": [
+          "Fully boosted",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "not boosted",
+        "output": [
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "partially boosted",
+        "output": [
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "Unvaccinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "vaccinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Immunized",
+        "output": [
+          "Immunized",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Fully immunized",
+        "output": [
+          "Fully Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "not fully immunized",
+        "output": [
+          "not fully immunized",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "partially",
+        "output": [
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "non-vaccinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "Fully vaccinated",
+        "output": [
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "fully vaccinated",
+        "output": [
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "partially vaccinated",
+        "output": [
+          "Partially Vaccinated",
+          "Fully Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Partially vaccinated",
+        "output": [
+          "Partially Vaccinated",
+          "Fully Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "fullyvaccinated",
+        "output": [
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+          "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "not vaccinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Notvaccinated",
+        "output": [
+          "Not Vaccinated",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
+exports[`canada-covid19 host_vaccination_status normalizedExactMap 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Fully Vaccinated",
+        "output": [
+          "Fully Vaccinated",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Partially Vaccinated",
+        "output": [
+          "Partially Vaccinated",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Vaccinated",
+        "output": [
+          "Not Vaccinated",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "vaxxed",
+        "output": [
+          "vaxxed",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unvaxxed",
+        "output": [
+          "unvaxxed",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "vacksinated",
+        "output": [
+          "vacksinated",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Fullly vaccinated",
+        "output": [
+          "Fullly vaccinated",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not vacinated",
+        "output": [
+          "Not vacinated",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Partialy vaccinated",
+        "output": [
+          "Partialy vaccinated",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Available",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "yes",
+        "output": [
+          "yes",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "no",
+        "output": [
+          "no",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "jabbed",
+        "output": [
+          "jabbed",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "vaccination status",
+        "output": [
+          "vaccination status",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Fully boosted",
+        "output": [
+          "Fully boosted",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "not boosted",
+        "output": [
+          "not boosted",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "partially boosted",
+        "output": [
+          "partially boosted",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "Unvaccinated",
+        "output": [
+          "Unvaccinated",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "vaccinated",
+        "output": [
+          "vaccinated",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Immunized",
+        "output": [
+          "Immunized",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Fully immunized",
+        "output": [
+          "Fully immunized",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "not fully immunized",
+        "output": [
+          "not fully immunized",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "partially",
+        "output": [
+          "partially",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "non-vaccinated",
+        "output": [
+          "non-vaccinated",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "Fully vaccinated",
+        "output": [
+          "Fully Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "fully vaccinated",
+        "output": [
+          "Fully Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "partially vaccinated",
+        "output": [
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Partially vaccinated",
+        "output": [
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "fullyvaccinated",
+        "output": [
+          "fullyvaccinated",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "not vaccinated",
+        "output": [
+          "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Notvaccinated",
+        "output": [
+          "Notvaccinated",
+        ],
+        "transformed": false,
       },
     ],
   },
@@ -7642,6 +10884,3160 @@ exports[`grdi purpose-of-sampling normalizedExactMap 1`] = `
           "Surveillance [GENEPIO:0100004]",
         ],
         "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
+exports[`influenza geo_loc_name-(state-province-territory) embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Alberta",
+        "output": [
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "Newfoundland and Labrador",
+          "Ontario",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "British Columbia",
+        "output": [
+          "British Columbia",
+          "Alberta",
+          "Manitoba",
+          "Ontario",
+          "Quebec",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Manitoba",
+        "output": [
+          "Manitoba",
+          "Alberta",
+          "British Columbia",
+          "New Brunswick",
+          "Newfoundland and Labrador",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "New Brunswick",
+        "output": [
+          "New Brunswick",
+          "British Columbia",
+          "Manitoba",
+          "Newfoundland and Labrador",
+          "Nova Scotia",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Newfoundland and Labrador",
+        "output": [
+          "Newfoundland and Labrador",
+          "Alberta",
+          "Manitoba",
+          "New Brunswick",
+          "Northwest Territories",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Northwest Territories",
+        "output": [
+          "Northwest Territories",
+          "British Columbia",
+          "Manitoba",
+          "Newfoundland and Labrador",
+          "Nunavut",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Nova Scotia",
+        "output": [
+          "Nova Scotia",
+          "British Columbia",
+          "New Brunswick",
+          "Newfoundland and Labrador",
+          "Ontario",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Nunavut",
+        "output": [
+          "Nunavut",
+          "Manitoba",
+          "New Brunswick",
+          "Newfoundland and Labrador",
+          "Northwest Territories",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Ontario",
+        "output": [
+          "Ontario",
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "Nova Scotia",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Prince Edward Island",
+        "output": [
+          "Prince Edward Island",
+          "New Brunswick",
+          "Newfoundland and Labrador",
+          "Nova Scotia",
+          "Quebec",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Quebec",
+        "output": [
+          "Quebec",
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "New Brunswick",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Saskatchewan",
+        "output": [
+          "Saskatchewan",
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "Nova Scotia",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Yukon",
+        "output": [
+          "Yukon",
+          "Northwest Territories",
+          "Nunavut",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Alberrta",
+        "output": [
+          "Alberta",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "PEII",
+        "output": [
+          "PEII",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "centeral Canada",
+        "output": [
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "New Brunswick",
+          "Northwest Territories",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Noonavoot",
+        "output": [
+          "Noonavoot",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Newfundland n Labrador",
+        "output": [
+          "Newfoundland and Labrador",
+          "New Brunswick",
+          "Northwest Territories",
+          "Nova Scotia",
+          "Nunavut",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Saskachewan",
+        "output": [
+          "Saskatchewan",
+          "Manitoba",
+          "Alberta",
+          "Northwest Territories",
+          "Quebec",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Not Applicable",
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Prairies",
+        "output": [
+          "Manitoba",
+          "Saskatchewan",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Pacific Northwest",
+        "output": [
+          "British Columbia",
+          "Northwest Territories",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Central Canada",
+        "output": [
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "Northwest Territories",
+          "Ontario",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Atlantic",
+        "output": [
+          "Atlantic",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "The Territories",
+        "output": [
+          "Northwest Territories",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Rockies",
+        "output": [
+          "Rockies",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "AB",
+        "output": [
+          "AB",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "BC",
+        "output": [
+          "British Columbia",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "MB",
+        "output": [
+          "MB",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NB",
+        "output": [
+          "NB",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NL",
+        "output": [
+          "NL",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NWT",
+        "output": [
+          "NWT",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NS",
+        "output": [
+          "NS",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NU",
+        "output": [
+          "NU",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "ON",
+        "output": [
+          "ON",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "PEI",
+        "output": [
+          "PEI",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "QC",
+        "output": [
+          "QC",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SK",
+        "output": [
+          "SK",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "YT",
+        "output": [
+          "YT",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "alberta",
+        "output": [
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "Newfoundland and Labrador",
+          "Ontario",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "British columbia",
+        "output": [
+          "British Columbia",
+          "Alberta",
+          "Manitoba",
+          "Ontario",
+          "Quebec",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Newfoundland & Labrador",
+        "output": [
+          "Newfoundland and Labrador",
+          "Manitoba",
+          "New Brunswick",
+          "Northwest Territories",
+          "Nova Scotia",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "new brunswick",
+        "output": [
+          "New Brunswick",
+          "British Columbia",
+          "Manitoba",
+          "Newfoundland and Labrador",
+          "Nova Scotia",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "nova Scotia",
+        "output": [
+          "Nova Scotia",
+          "British Columbia",
+          "New Brunswick",
+          "Newfoundland and Labrador",
+          "Ontario",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Québec",
+        "output": [
+          "Quebec",
+          "Manitoba",
+          "Nunavut",
+          "Ontario",
+          "Saskatchewan",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "yukon",
+        "output": [
+          "Yukon",
+          "Northwest Territories",
+          "Nunavut",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
+exports[`influenza geo_loc_name-(state-province-territory) fuzzyMap 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Alberta",
+        "output": [
+          "Alberta",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "British Columbia",
+        "output": [
+          "British Columbia",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Manitoba",
+        "output": [
+          "Manitoba",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "New Brunswick",
+        "output": [
+          "New Brunswick",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Newfoundland and Labrador",
+        "output": [
+          "Newfoundland and Labrador",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Northwest Territories",
+        "output": [
+          "Northwest Territories",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Nova Scotia",
+        "output": [
+          "Nova Scotia",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Nunavut",
+        "output": [
+          "Nunavut",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Ontario",
+        "output": [
+          "Ontario",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Prince Edward Island",
+        "output": [
+          "Prince Edward Island",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Quebec",
+        "output": [
+          "Quebec",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Saskatchewan",
+        "output": [
+          "Saskatchewan",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Yukon",
+        "output": [
+          "Yukon",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Alberrta",
+        "output": [
+          "Alberta",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "PEII",
+        "output": [
+          "Prince Edward Island",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "centeral Canada",
+        "output": [
+          "centeral Canada",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Noonavoot",
+        "output": [
+          "Nunavut",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Newfundland n Labrador",
+        "output": [
+          "Newfoundland and Labrador",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Saskachewan",
+        "output": [
+          "Saskatchewan",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Alberta",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "Saskatchewan",
+          "Nova Scotia",
+          "Restricted Access",
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Ontario",
+          "Nunavut",
+          "Not Applicable",
+          "Restricted Access",
+          "Newfoundland and Labrador",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Nunavut",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Yukon",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Prairies",
+        "output": [
+          "British Columbia",
+          "Prince Edward Island",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Pacific Northwest",
+        "output": [
+          "Northwest Territories",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Central Canada",
+        "output": [
+          "Central Canada",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Atlantic",
+        "output": [
+          "Atlantic",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "The Territories",
+        "output": [
+          "Northwest Territories",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Rockies",
+        "output": [
+          "Rockies",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "AB",
+        "output": [
+          "Not Applicable",
+          "Newfoundland and Labrador",
+          "Alberta",
+          "British Columbia",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "BC",
+        "output": [
+          "British Columbia",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "MB",
+        "output": [
+          "British Columbia",
+          "Manitoba",
+          "Missing",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "NB",
+        "output": [
+          "Nunavut",
+          "British Columbia",
+          "New Brunswick",
+          "Northwest Territories",
+          "Nova Scotia",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "NL",
+        "output": [
+          "Alberta",
+          "Nunavut",
+          "New Brunswick",
+          "Northwest Territories",
+          "Nova Scotia",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "NWT",
+        "output": [
+          "Ontario",
+          "Manitoba",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "NS",
+        "output": [
+          "New Brunswick",
+          "Nunavut",
+          "Saskatchewan",
+          "Northwest Territories",
+          "Nova Scotia",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "NU",
+        "output": [
+          "Nunavut",
+          "Quebec",
+          "Yukon",
+          "New Brunswick",
+          "Northwest Territories",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "ON",
+        "output": [
+          "Ontario",
+          "Yukon",
+          "Nunavut",
+          "New Brunswick",
+          "Northwest Territories",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "PEI",
+        "output": [
+          "Not Applicable",
+          "Prince Edward Island",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "QC",
+        "output": [
+          "Quebec",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SK",
+        "output": [
+          "Saskatchewan",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "YT",
+        "output": [
+          "Yukon",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "alberta",
+        "output": [
+          "Alberta",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "British columbia",
+        "output": [
+          "British Columbia",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Newfoundland & Labrador",
+        "output": [
+          "Newfoundland and Labrador",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "new brunswick",
+        "output": [
+          "New Brunswick",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "nova Scotia",
+        "output": [
+          "Nova Scotia",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Québec",
+        "output": [
+          "Quebec",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "yukon",
+        "output": [
+          "Yukon",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
+exports[`influenza geo_loc_name-(state-province-territory) normalizedExactMap 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Alberta",
+        "output": [
+          "Alberta",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "British Columbia",
+        "output": [
+          "British Columbia",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Manitoba",
+        "output": [
+          "Manitoba",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "New Brunswick",
+        "output": [
+          "New Brunswick",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Newfoundland and Labrador",
+        "output": [
+          "Newfoundland and Labrador",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Northwest Territories",
+        "output": [
+          "Northwest Territories",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Nova Scotia",
+        "output": [
+          "Nova Scotia",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Nunavut",
+        "output": [
+          "Nunavut",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Ontario",
+        "output": [
+          "Ontario",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Prince Edward Island",
+        "output": [
+          "Prince Edward Island",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Quebec",
+        "output": [
+          "Quebec",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Saskatchewan",
+        "output": [
+          "Saskatchewan",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Yukon",
+        "output": [
+          "Yukon",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Alberrta",
+        "output": [
+          "Alberrta",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "PEII",
+        "output": [
+          "PEII",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "centeral Canada",
+        "output": [
+          "centeral Canada",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Noonavoot",
+        "output": [
+          "Noonavoot",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Newfundland n Labrador",
+        "output": [
+          "Newfundland n Labrador",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Saskachewan",
+        "output": [
+          "Saskachewan",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Available",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Prairies",
+        "output": [
+          "Prairies",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Pacific Northwest",
+        "output": [
+          "Pacific Northwest",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Central Canada",
+        "output": [
+          "Central Canada",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Atlantic",
+        "output": [
+          "Atlantic",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "The Territories",
+        "output": [
+          "The Territories",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Rockies",
+        "output": [
+          "Rockies",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "AB",
+        "output": [
+          "AB",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "BC",
+        "output": [
+          "BC",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "MB",
+        "output": [
+          "MB",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NB",
+        "output": [
+          "NB",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NL",
+        "output": [
+          "NL",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NWT",
+        "output": [
+          "NWT",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NS",
+        "output": [
+          "NS",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NU",
+        "output": [
+          "NU",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "ON",
+        "output": [
+          "ON",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "PEI",
+        "output": [
+          "PEI",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "QC",
+        "output": [
+          "QC",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SK",
+        "output": [
+          "SK",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "YT",
+        "output": [
+          "YT",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "alberta",
+        "output": [
+          "Alberta",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "British columbia",
+        "output": [
+          "British Columbia",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Newfoundland & Labrador",
+        "output": [
+          "Newfoundland & Labrador",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "new brunswick",
+        "output": [
+          "New Brunswick",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "nova Scotia",
+        "output": [
+          "Nova Scotia",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Québec",
+        "output": [
+          "Québec",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "yukon",
+        "output": [
+          "Yukon",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
+exports[`mpox collection-device embeddingCosineSimilarities 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Blood Collection Tube",
+        "output": [
+          "Blood Collection Tube",
+          "Collection Container",
+          "Collection Cup",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Bronchoscope",
+        "output": [
+          "Bronchoscope",
+          "Sputum Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Collection Container",
+        "output": [
+          "Collection Container",
+          "Collection Cup",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Collection Cup",
+        "output": [
+          "Collection Cup",
+          "Collection Container",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Filter",
+        "output": [
+          "Filter",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Needle",
+        "output": [
+          "Needle",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Serum Collection Tube",
+        "output": [
+          "Serum Collection Tube",
+          "Blood Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube",
+          "Collection Container",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Sputum Collection Tube",
+        "output": [
+          "Sputum Collection Tube",
+          "Blood Collection Tube",
+          "Collection Container",
+          "Dry swab",
+          "Serum Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Suction Catheter",
+        "output": [
+          "Suction Catheter",
+          "Collection Cup",
+          "Dry swab",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Swab",
+        "output": [
+          "Swab",
+          "Dry swab",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Dry swab",
+        "output": [
+          "Dry swab",
+          "Swab",
+          "Sputum Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Urine Collection Tube",
+        "output": [
+          "Urine Collection Tube",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Collection Container",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Universal Transport Medium (UTM)",
+        "output": [
+          "Universal Transport Medium (UTM)",
+          "Virus Transport Medium",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Virus Transport Medium",
+        "output": [
+          "Virus Transport Medium",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "blood colection tube",
+        "output": [
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube",
+          "Collection Container",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Needl",
+        "output": [
+          "Needle",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "catheret",
+        "output": [
+          "catheret",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Bronscoscope",
+        "output": [
+          "Bronchoscope",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Urine Collection Tub",
+        "output": [
+          "Urine Collection Tube",
+          "Blood Collection Tube",
+          "Collection Container",
+          "Collection Cup",
+          "Serum Collection Tube",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "Dry swab",
+          "Swab",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "collected whole blood",
+        "output": [
+          "Blood Collection Tube",
+          "Collection Cup",
+          "Not Collected",
+          "Serum Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "sputum collector",
+        "output": [
+          "Sputum Collection Tube",
+          "Blood Collection Tube",
+          "Collection Container",
+          "Collection Cup",
+          "Dry swab",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "swab device",
+        "output": [
+          "Swab",
+          "Dry swab",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "particle separator",
+        "output": [
+          "Collection Container",
+          "Filter",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "medical device",
+        "output": [
+          "medical device",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "UTM",
+        "output": [
+          "UTM",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "VTM",
+        "output": [
+          "VTM",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "scope",
+        "output": [
+          "scope",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "serum separator tube (SST)",
+        "output": [
+          "Serum Collection Tube",
+          "Blood Collection Tube",
+          "Sputum Collection Tube",
+          "Suction Catheter",
+          "Urine Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "universal transporting medium",
+        "output": [
+          "Universal Transport Medium (UTM)",
+          "Virus Transport Medium",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "BD Vacutainer Urine Collection",
+        "output": [
+          "Blood Collection Tube",
+          "Dry swab",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "viral transport media",
+        "output": [
+          "Virus Transport Medium",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "viral transport medium (VTM)",
+        "output": [
+          "Virus Transport Medium",
+          "Universal Transport Medium (UTM)",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "dry sterile tube",
+        "output": [
+          "Blood Collection Tube",
+          "Dry swab",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Dacron swab",
+        "output": [
+          "Dry swab",
+          "Swab",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "swab",
+        "output": [
+          "Swab",
+          "Dry swab",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "swabs",
+        "output": [
+          "Swab",
+          "Dry swab",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Collection container",
+        "output": [
+          "Collection Container",
+          "Collection Cup",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "collection cup",
+        "output": [
+          "Collection Cup",
+          "Collection Container",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Serum collection tube",
+        "output": [
+          "Serum Collection Tube",
+          "Blood Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube",
+          "Collection Container",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "catheter",
+        "output": [
+          "Suction Catheter",
+          "Urine Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "dryswab",
+        "output": [
+          "Dry swab",
+          "Swab",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
+exports[`mpox collection-device fuzzyMap 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Blood Collection Tube",
+        "output": [
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Urine Collection Tube",
+          "Sputum Collection Tube",
+          "Collection Cup",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Bronchoscope",
+        "output": [
+          "Bronchoscope",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Collection Container",
+        "output": [
+          "Collection Container",
+          "Collection Cup",
+          "Suction Catheter",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Collection Cup",
+        "output": [
+          "Collection Cup",
+          "Collection Container",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Urine Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Filter",
+        "output": [
+          "Filter",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Needle",
+        "output": [
+          "Needle",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Serum Collection Tube",
+        "output": [
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube",
+          "Blood Collection Tube",
+          "Collection Cup",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Sputum Collection Tube",
+        "output": [
+          "Sputum Collection Tube",
+          "Serum Collection Tube",
+          "Blood Collection Tube",
+          "Urine Collection Tube",
+          "Collection Cup",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Suction Catheter",
+        "output": [
+          "Suction Catheter",
+          "Collection Container",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Swab",
+        "output": [
+          "Swab",
+          "Dry swab",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Dry swab",
+        "output": [
+          "Dry swab",
+          "Swab",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Urine Collection Tube",
+        "output": [
+          "Urine Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Blood Collection Tube",
+          "Collection Cup",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Universal Transport Medium (UTM)",
+        "output": [
+          "Universal Transport Medium (UTM)",
+          "Virus Transport Medium",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Virus Transport Medium",
+        "output": [
+          "Virus Transport Medium",
+          "Universal Transport Medium (UTM)",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "blood colection tube",
+        "output": [
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Urine Collection Tube",
+          "Sputum Collection Tube",
+          "Collection Cup",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Needl",
+        "output": [
+          "Needle",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "catheret",
+        "output": [
+          "Suction Catheter",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Bronscoscope",
+        "output": [
+          "Bronchoscope",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Urine Collection Tub",
+        "output": [
+          "Urine Collection Tube",
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Blood Collection Tube",
+          "Collection Cup",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "Suction Catheter",
+          "Collection Container",
+          "Collection Cup",
+          "Restricted Access",
+          "Not Applicable",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Blood Collection Tube",
+          "Urine Collection Tube",
+          "Collection Container",
+          "Collection Cup",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Not Applicable",
+          "Suction Catheter",
+          "Collection Container",
+          "Collection Cup",
+          "Restricted Access",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Collection Container",
+          "Collection Cup",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "collected whole blood",
+        "output": [
+          "collected whole blood",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "sputum collector",
+        "output": [
+          "Sputum Collection Tube",
+          "Serum Collection Tube",
+          "Not Collected",
+          "Blood Collection Tube",
+          "Urine Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "swab device",
+        "output": [
+          "swab device",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "particle separator",
+        "output": [
+          "particle separator",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "medical device",
+        "output": [
+          "medical device",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "UTM",
+        "output": [
+          "Universal Transport Medium (UTM)",
+          "Sputum Collection Tube",
+          "Serum Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "VTM",
+        "output": [
+          "VTM",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "scope",
+        "output": [
+          "Bronchoscope",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "serum separator tube (SST)",
+        "output": [
+          "Serum Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "universal transporting medium",
+        "output": [
+          "Universal Transport Medium (UTM)",
+          "Virus Transport Medium",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "BD Vacutainer Urine Collection",
+        "output": [
+          "Urine Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "viral transport media",
+        "output": [
+          "Virus Transport Medium",
+          "Universal Transport Medium (UTM)",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "viral transport medium (VTM)",
+        "output": [
+          "Universal Transport Medium (UTM)",
+          "Virus Transport Medium",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "dry sterile tube",
+        "output": [
+          "dry sterile tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Dacron swab",
+        "output": [
+          "Dry swab",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "swab",
+        "output": [
+          "Swab",
+          "Dry swab",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "swabs",
+        "output": [
+          "Swab",
+          "Dry swab",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Collection container",
+        "output": [
+          "Collection Container",
+          "Collection Cup",
+          "Suction Catheter",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "collection cup",
+        "output": [
+          "Collection Cup",
+          "Collection Container",
+          "Blood Collection Tube",
+          "Serum Collection Tube",
+          "Urine Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Serum collection tube",
+        "output": [
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube",
+          "Blood Collection Tube",
+          "Collection Cup",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "catheter",
+        "output": [
+          "Suction Catheter",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "dryswab",
+        "output": [
+          "Dry swab",
+          "Swab",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
+exports[`mpox collection-device normalizedExactMap 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Blood Collection Tube",
+        "output": [
+          "Blood Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Bronchoscope",
+        "output": [
+          "Bronchoscope",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Collection Container",
+        "output": [
+          "Collection Container",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Collection Cup",
+        "output": [
+          "Collection Cup",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Filter",
+        "output": [
+          "Filter",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Needle",
+        "output": [
+          "Needle",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Serum Collection Tube",
+        "output": [
+          "Serum Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Sputum Collection Tube",
+        "output": [
+          "Sputum Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Suction Catheter",
+        "output": [
+          "Suction Catheter",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Swab",
+        "output": [
+          "Swab",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Dry swab",
+        "output": [
+          "Dry swab",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Urine Collection Tube",
+        "output": [
+          "Urine Collection Tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Universal Transport Medium (UTM)",
+        "output": [
+          "Universal Transport Medium (UTM)",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Virus Transport Medium",
+        "output": [
+          "Virus Transport Medium",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "blood colection tube",
+        "output": [
+          "blood colection tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Needl",
+        "output": [
+          "Needl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "catheret",
+        "output": [
+          "catheret",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Bronscoscope",
+        "output": [
+          "Bronscoscope",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Urine Collection Tub",
+        "output": [
+          "Urine Collection Tub",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Available",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "collected whole blood",
+        "output": [
+          "collected whole blood",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "sputum collector",
+        "output": [
+          "sputum collector",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "swab device",
+        "output": [
+          "swab device",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "particle separator",
+        "output": [
+          "particle separator",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "medical device",
+        "output": [
+          "medical device",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "UTM",
+        "output": [
+          "UTM",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "VTM",
+        "output": [
+          "VTM",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "scope",
+        "output": [
+          "scope",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "serum separator tube (SST)",
+        "output": [
+          "serum separator tube (SST)",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "universal transporting medium",
+        "output": [
+          "universal transporting medium",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "BD Vacutainer Urine Collection",
+        "output": [
+          "BD Vacutainer Urine Collection",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "viral transport media",
+        "output": [
+          "viral transport media",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "viral transport medium (VTM)",
+        "output": [
+          "viral transport medium (VTM)",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "dry sterile tube",
+        "output": [
+          "dry sterile tube",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Dacron swab",
+        "output": [
+          "Dacron swab",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "swab",
+        "output": [
+          "Swab",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "swabs",
+        "output": [
+          "swabs",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Collection container",
+        "output": [
+          "Collection Container",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "collection cup",
+        "output": [
+          "Collection Cup",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Serum collection tube",
+        "output": [
+          "Serum Collection Tube",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "catheter",
+        "output": [
+          "catheter",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "dryswab",
+        "output": [
+          "dryswab",
+        ],
+        "transformed": false,
       },
     ],
   },

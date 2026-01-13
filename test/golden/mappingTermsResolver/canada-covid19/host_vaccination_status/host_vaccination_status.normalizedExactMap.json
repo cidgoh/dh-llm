@@ -1,0 +1,380 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Fully Vaccinated",
+        "output": [
+          "Fully Vaccinated"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Partially Vaccinated",
+        "output": [
+          "Partially Vaccinated"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Vaccinated",
+        "output": [
+          "Not Vaccinated"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "vaxxed",
+        "output": [
+          "vaxxed"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unvaxxed",
+        "output": [
+          "unvaxxed"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "vacksinated",
+        "output": [
+          "vacksinated"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Fullly vaccinated",
+        "output": [
+          "Fullly vaccinated"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not vacinated",
+        "output": [
+          "Not vacinated"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Partialy vaccinated",
+        "output": [
+          "Partialy vaccinated"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "null",
+        "output": [
+          "null"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Available"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "yes",
+        "output": [
+          "yes"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "no",
+        "output": [
+          "no"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "jabbed",
+        "output": [
+          "jabbed"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "vaccination status",
+        "output": [
+          "vaccination status"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Fully boosted",
+        "output": [
+          "Fully boosted"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "not boosted",
+        "output": [
+          "not boosted"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "partially boosted",
+        "output": [
+          "partially boosted"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "Unvaccinated",
+        "output": [
+          "Unvaccinated"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "vaccinated",
+        "output": [
+          "vaccinated"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Immunized",
+        "output": [
+          "Immunized"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Fully immunized",
+        "output": [
+          "Fully immunized"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "not fully immunized",
+        "output": [
+          "not fully immunized"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "partially",
+        "output": [
+          "partially"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "non-vaccinated",
+        "output": [
+          "non-vaccinated"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "Fully vaccinated",
+        "output": [
+          "Fully Vaccinated"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "fully vaccinated",
+        "output": [
+          "Fully Vaccinated"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "partially vaccinated",
+        "output": [
+          "Partially Vaccinated"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Partially vaccinated",
+        "output": [
+          "Partially Vaccinated"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "fullyvaccinated",
+        "output": [
+          "fullyvaccinated"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "not vaccinated",
+        "output": [
+          "Not Vaccinated"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Notvaccinated",
+        "output": [
+          "Notvaccinated"
+        ],
+        "transformed": false
+      }
+    ]
+  }
+]

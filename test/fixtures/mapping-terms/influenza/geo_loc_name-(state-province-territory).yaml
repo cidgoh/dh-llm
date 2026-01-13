@@ -1,0 +1,73 @@
+slot: geo_loc_name_state_province_territory
+terms:
+  canonical:
+    - Alberta
+    - British Columbia
+    - Manitoba
+    - New Brunswick
+    - Newfoundland and Labrador
+    - Northwest Territories
+    - Nova Scotia
+    - Nunavut
+    - Ontario
+    - Prince Edward Island
+    - Quebec
+    - Saskatchewan
+    - Yukon
+  variantSpellingsCaseSpacing:
+    - alberta
+    - British columbia
+    - Newfoundland & Labrador
+    - new brunswick
+    - nova Scotia
+    - Québec
+    - yukon
+  synonymsAbbreviations:
+    - AB
+    - BC
+    - MB
+    - NB
+    - NL
+    - NWT
+    - NS
+    - NU
+    - ON
+    - PEI
+    - QC
+    - SK
+    - YT
+  humanErrorsTyposPhonetics:
+    - Alberrta
+    - PEII
+    - centeral Canada
+    - Noonavoot
+    - Newfundland n Labrador
+    - Saskachewan
+  semanticallyRelated:
+    - Prairies
+    - Pacific Northwest
+    - Central Canada
+    - Atlantic
+    - The Territories
+    - Rockies
+  nullLikeValues:
+    - Not Applicable
+    - Missing
+    - Not Collected
+    - Not Provided
+    - Restricted Access
+    - ''
+    - N/A
+    - 'null'
+    - unknown
+    - Not Available
+  invalidUnrelatedJunk:
+    - computer virus
+    - XYZ123
+    - NaCl
+    - SpongeBob
+    - cat
+    - rdkfjg
+    - superstore
+    - baking sheet
+    - homunculus

@@ -1,0 +1,712 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Mass Gathering",
+        "output": [
+          "Mass Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Gathering",
+          "Mass"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Agricultural Event",
+        "output": [
+          "Agricultural Event",
+          "Community Event",
+          "Recreational Event",
+          "Sporting Event"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Convention",
+        "output": [
+          "Convention",
+          "Community Event",
+          "Convocation",
+          "Party"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Convocation",
+        "output": [
+          "Convocation",
+          "Community Event",
+          "Concert",
+          "Convention",
+          "Family Gathering"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Recreational Event",
+        "output": [
+          "Recreational Event",
+          "Agricultural Event",
+          "Community Event",
+          "Other exposure event",
+          "Social Gathering"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Concert",
+        "output": [
+          "Concert",
+          "Community Event",
+          "Convocation",
+          "Mass Gathering",
+          "Party"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Sporting Event",
+        "output": [
+          "Sporting Event",
+          "Agricultural Event",
+          "Community Event",
+          "Recreational Event"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Religious Gathering",
+        "output": [
+          "Religious Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Gathering",
+          "Family Reunion"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Mass",
+        "output": [
+          "Mass",
+          "Mass Gathering"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Social Gathering",
+        "output": [
+          "Social Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Gathering",
+          "Family Reunion"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Baby Shower",
+        "output": [
+          "Baby Shower"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Community Event",
+        "output": [
+          "Community Event",
+          "Agricultural Event",
+          "Concert",
+          "Family Gathering",
+          "Mass Gathering"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Family Gathering",
+        "output": [
+          "Family Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Reunion",
+          "Mass Gathering"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Family Reunion",
+        "output": [
+          "Family Reunion",
+          "Family Gathering",
+          "Community Event",
+          "Mass Gathering",
+          "Party"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Funeral",
+        "output": [
+          "Funeral",
+          "Wedding"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Party",
+        "output": [
+          "Party",
+          "Community Event",
+          "Concert",
+          "Mass Gathering",
+          "Potluck"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Potluck",
+        "output": [
+          "Potluck",
+          "Community Event",
+          "Family Gathering",
+          "Party",
+          "Social Gathering"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Wedding",
+        "output": [
+          "Wedding",
+          "Funeral"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Other exposure event",
+        "output": [
+          "Other exposure event"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "convocate",
+        "output": [
+          "Convocation",
+          "Mass Gathering",
+          "Religious Gathering"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Social gatthering",
+        "output": [
+          "Community Event",
+          "Family Gathering",
+          "Mass Gathering",
+          "Religious Gathering",
+          "Social Gathering"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "babee shower",
+        "output": [
+          "Baby Shower"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Family Runion",
+        "output": [
+          "Community Event",
+          "Family Gathering",
+          "Family Reunion"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "weeding",
+        "output": [
+          "weeding"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Weeding",
+        "output": [
+          "Weeding"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "agicultural Event",
+        "output": [
+          "Agricultural Event",
+          "Community Event",
+          "Recreational Event",
+          "Sporting Event"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Consert",
+        "output": [
+          "Community Event",
+          "Concert",
+          "Convention"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "chips",
+        "output": [
+          "chips"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Not Applicable",
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Applicable",
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "",
+        "output": [
+          "Other exposure event"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "null",
+        "output": [
+          "null"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Provided",
+          "Not Collected"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Parade",
+        "output": [
+          "Convocation",
+          "Party"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "protest",
+        "output": [
+          "protest"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "conference",
+        "output": [
+          "Community Event",
+          "Concert",
+          "Convention",
+          "Convocation",
+          "Party"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Birthday party",
+        "output": [
+          "Baby Shower",
+          "Community Event",
+          "Family Gathering",
+          "Party",
+          "Social Gathering"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Reunion",
+        "output": [
+          "Family Reunion",
+          "Community Event",
+          "Convention",
+          "Convocation",
+          "Family Gathering"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "SICU during hospitalisation",
+        "output": [
+          "SICU during hospitalisation"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Hospitalization",
+        "output": [
+          "Hospitalization"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Nosocomial infection",
+        "output": [
+          "Nosocomial infection"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "consumption of contaminated food products",
+        "output": [
+          "consumption of contaminated food products"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Sharing multi-bedded rooms with infected individuals",
+        "output": [
+          "Sharing multi-bedded rooms with infected individuals"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Contact with carrier",
+        "output": [
+          "Other exposure event"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "private parties",
+        "output": [
+          "Community Event",
+          "Party"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "large event with sexual contacts (private party, club, sauna)",
+        "output": [
+          "Community Event"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "sexual contact",
+        "output": [
+          "sexual contact"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "contaminated dialysis",
+        "output": [
+          "contaminated dialysis"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "graduation",
+        "output": [
+          "Convocation",
+          "Wedding"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "house party",
+        "output": [
+          "Community Event",
+          "Family Gathering",
+          "Mass Gathering",
+          "Party",
+          "Potluck"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Marriage ceremony",
+        "output": [
+          "Wedding"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "swimming",
+        "output": [
+          "swimming"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "soccer game",
+        "output": [
+          "Sporting Event"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Baptism",
+        "output": [
+          "Baptism"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "religious",
+        "output": [
+          "Religious Gathering"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Block party",
+        "output": [
+          "Community Event",
+          "Mass Gathering",
+          "Party",
+          "Social Gathering"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "rec event",
+        "output": [
+          "Agricultural Event",
+          "Community Event",
+          "Other exposure event",
+          "Recreational Event",
+          "Sporting Event"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "rec activity",
+        "output": [
+          "Recreational Event"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "concerts",
+        "output": [
+          "Concert",
+          "Community Event"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "mass gathering",
+        "output": [
+          "Mass Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Gathering",
+          "Mass"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Religious gathering",
+        "output": [
+          "Religious Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Gathering",
+          "Family Reunion"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "family gathering",
+        "output": [
+          "Family Gathering",
+          "Community Event",
+          "Convocation",
+          "Family Reunion",
+          "Mass Gathering"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "sports event",
+        "output": [
+          "Sporting Event",
+          "Agricultural Event",
+          "Community Event",
+          "Other exposure event",
+          "Recreational Event"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "mass",
+        "output": [
+          "Mass",
+          "Mass Gathering"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "other exposureevent",
+        "output": [
+          "Other exposure event",
+          "Community Event"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]
