@@ -1,0 +1,71 @@
+# slot_usage? need to update dh schema and parsing?
+# also some slots missing description? allowed?
+slot: collection_device
+terms:
+  canonical:
+    - Blood Collection Tube
+    - Bronchoscope
+    - Collection Container
+    - Collection Cup
+    - Filter
+    - Needle
+    - Serum Collection Tube
+    - Sputum Collection Tube
+    - Suction Catheter
+    - Swab
+    - Dry swab
+    - Urine Collection Tube
+    - Universal Transport Medium (UTM)
+    - Virus Transport Medium
+  variantSpellingsCaseSpacing:
+    - swab
+    - swabs
+    - Collection container
+    - collection cup
+    - Serum collection tube
+    - catheter
+    - dryswab
+  synonymsAbbreviations:
+    - UTM
+    - VTM
+    - scope
+    - serum separator tube (SST)
+    - universal transporting medium
+    - BD Vacutainer Urine Collection
+    - viral transport media
+    - viral transport medium (VTM)
+    - dry sterile tube
+    - Dacron swab
+  humanErrorsTyposPhonetics:
+    - blood colection tube
+    - Needl
+    - catheret
+    - Bronscoscope
+    - Urine Collection Tub
+  semanticallyRelated:
+    - collected whole blood
+    - sputum collector
+    - swab device
+    - particle separator
+    - medical device
+  nullLikeValues:
+    - Not Applicable
+    - Missing
+    - Not Collected
+    - Not Provided
+    - Restricted Access
+    - ''
+    - N/A
+    - 'null'
+    - unknown
+    - Not Available
+  invalidUnrelatedJunk:
+    - computer virus
+    - XYZ123
+    - NaCl
+    - SpongeBob
+    - cat
+    - rdkfjg
+    - superstore
+    - baking sheet
+    - homunculus

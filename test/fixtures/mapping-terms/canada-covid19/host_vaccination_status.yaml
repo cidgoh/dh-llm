@@ -1,0 +1,58 @@
+slot: host_vaccination_status
+terms:
+  canonical:
+    - Fully Vaccinated
+    - Partially Vaccinated
+    - Not Vaccinated
+  variantSpellingsCaseSpacing:
+    - Fully vaccinated
+    - fully vaccinated
+    - partially vaccinated
+    - Partially vaccinated
+    - fullyvaccinated
+    - not vaccinated
+    - Notvaccinated
+  synonymsAbbreviations:
+    - Unvaccinated
+    - vaccinated
+    - Immunized
+    - Fully immunized
+    - not fully immunized
+    - partially
+    - non-vaccinated
+  humanErrorsTyposPhonetics:
+    - vaxxed
+    - unvaxxed
+    - vacksinated
+    - Fullly vaccinated
+    - Not vacinated
+    - Partialy vaccinated
+  semanticallyRelated:
+    - yes
+    - no
+    - jabbed
+    - vaccination status
+    - Fully boosted
+    - not boosted
+    - partially boosted
+  nullLikeValues:
+    - Not Applicable
+    - Missing
+    - Not Collected
+    - Not Provided
+    - Restricted Access
+    - ''
+    - N/A
+    - 'null'
+    - unknown
+    - Not Available
+  invalidUnrelatedJunk:
+    - computer virus
+    - XYZ123
+    - NaCl
+    - SpongeBob
+    - cat
+    - rdkfjg
+    - superstore
+    - baking sheet
+    - homunculus

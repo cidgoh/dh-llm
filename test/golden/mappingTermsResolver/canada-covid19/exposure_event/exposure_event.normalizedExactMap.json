@@ -1,0 +1,590 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Mass Gathering",
+        "output": [
+          "Mass Gathering"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Agricultural Event",
+        "output": [
+          "Agricultural Event"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Convention",
+        "output": [
+          "Convention"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Convocation",
+        "output": [
+          "Convocation"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Recreational Event",
+        "output": [
+          "Recreational Event"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Concert",
+        "output": [
+          "Concert"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Sporting Event",
+        "output": [
+          "Sporting Event"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Religious Gathering",
+        "output": [
+          "Religious Gathering"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Mass",
+        "output": [
+          "Mass"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Social Gathering",
+        "output": [
+          "Social Gathering"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Baby Shower",
+        "output": [
+          "Baby Shower"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Community Event",
+        "output": [
+          "Community Event"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Family Gathering",
+        "output": [
+          "Family Gathering"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Family Reunion",
+        "output": [
+          "Family Reunion"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Funeral",
+        "output": [
+          "Funeral"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Party",
+        "output": [
+          "Party"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Potluck",
+        "output": [
+          "Potluck"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Wedding",
+        "output": [
+          "Wedding"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Other exposure event",
+        "output": [
+          "Other exposure event"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "convocate",
+        "output": [
+          "convocate"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Social gatthering",
+        "output": [
+          "Social gatthering"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "babee shower",
+        "output": [
+          "babee shower"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Family Runion",
+        "output": [
+          "Family Runion"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "weeding",
+        "output": [
+          "weeding"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Weeding",
+        "output": [
+          "Weeding"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "agicultural Event",
+        "output": [
+          "agicultural Event"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Consert",
+        "output": [
+          "Consert"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "chips",
+        "output": [
+          "chips"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "null",
+        "output": [
+          "null"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Available"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Parade",
+        "output": [
+          "Parade"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "protest",
+        "output": [
+          "protest"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "conference",
+        "output": [
+          "conference"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Birthday party",
+        "output": [
+          "Birthday party"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Reunion",
+        "output": [
+          "Reunion"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "SICU during hospitalisation",
+        "output": [
+          "SICU during hospitalisation"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Hospitalization",
+        "output": [
+          "Hospitalization"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Nosocomial infection",
+        "output": [
+          "Nosocomial infection"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "consumption of contaminated food products",
+        "output": [
+          "consumption of contaminated food products"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Sharing multi-bedded rooms with infected individuals",
+        "output": [
+          "Sharing multi-bedded rooms with infected individuals"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Contact with carrier",
+        "output": [
+          "Contact with carrier"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "private parties",
+        "output": [
+          "private parties"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "large event with sexual contacts (private party, club, sauna)",
+        "output": [
+          "large event with sexual contacts (private party, club, sauna)"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "sexual contact",
+        "output": [
+          "sexual contact"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "contaminated dialysis",
+        "output": [
+          "contaminated dialysis"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "graduation",
+        "output": [
+          "graduation"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "house party",
+        "output": [
+          "house party"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Marriage ceremony",
+        "output": [
+          "Marriage ceremony"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "swimming",
+        "output": [
+          "swimming"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "soccer game",
+        "output": [
+          "soccer game"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Baptism",
+        "output": [
+          "Baptism"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "religious",
+        "output": [
+          "religious"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Block party",
+        "output": [
+          "Block party"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "rec event",
+        "output": [
+          "rec event"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "rec activity",
+        "output": [
+          "rec activity"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "concerts",
+        "output": [
+          "concerts"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "mass gathering",
+        "output": [
+          "Mass Gathering"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Religious gathering",
+        "output": [
+          "Religious Gathering"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "family gathering",
+        "output": [
+          "Family Gathering"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "sports event",
+        "output": [
+          "sports event"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "mass",
+        "output": [
+          "Mass"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "other exposureevent",
+        "output": [
+          "other exposureevent"
+        ],
+        "transformed": false
+      }
+    ]
+  }
+]

@@ -1,0 +1,88 @@
+slot: exposure_event
+terms:
+  canonical:
+    - Mass Gathering
+    - Agricultural Event
+    - Convention
+    - Convocation
+    - Recreational Event
+    - Concert
+    - Sporting Event
+    - Religious Gathering
+    - Mass
+    - Social Gathering
+    - Baby Shower
+    - Community Event
+    - Family Gathering
+    - Family Reunion
+    - Funeral
+    - Party
+    - Potluck
+    - Wedding
+    - Other exposure event
+  variantSpellingsCaseSpacing:
+    - mass gathering
+    - Religious gathering
+    - family gathering
+    - sports event
+    - mass
+    - other exposureevent
+  synonymsAbbreviations:
+    - graduation
+    - house party
+    - Marriage ceremony
+    - swimming
+    - soccer game
+    - Baptism
+    - religious
+    - Block party
+    - rec event
+    - rec activity
+    - concerts
+  humanErrorsTyposPhonetics:
+    - convocate
+    - Social gatthering
+    - babee shower
+    - Family Runion
+    - weeding
+    - Weeding
+    - agicultural Event
+    - Consert
+  semanticallyRelated:
+    - Parade
+    - protest
+    - conference
+    - Birthday party
+    - Reunion
+    - SICU during hospitalisation
+    - Hospitalization
+    - Nosocomial infection
+    - consumption of contaminated food products
+    - Sharing multi-bedded rooms with infected individuals
+    - Contact with carrier
+    - private parties
+    - large event with sexual contacts (private party, club, sauna)
+    - sexual contact
+    - contaminated dialysis
+  nullLikeValues:
+    - Not Applicable
+    - Missing
+    - Not Collected
+    - Not Provided
+    - Restricted Access
+    - ''
+    - N/A
+    - 'null'
+    - unknown
+    - Not Available
+  invalidUnrelatedJunk:
+    - computer virus
+    - XYZ123
+    - NaCl
+    - SpongeBob
+    - cat
+    - rdkfjg
+    - superstore
+    - baking sheet
+    - homunculus
+    - chips
