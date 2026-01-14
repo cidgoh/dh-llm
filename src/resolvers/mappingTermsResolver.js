@@ -78,7 +78,6 @@ export default class MappingTermsResolver {
   /**
    * Call inherited [normalizedExactMap]{@link normalizedExactMapFn} using
    * {@link mapBatch}. Closure provides additional variables.
-   * @async
    * @returns {Promise<Types.MappingTermsResults>}
    *  Normalized exact matched results.
    */
@@ -93,7 +92,6 @@ export default class MappingTermsResolver {
   /**
    * Call inherited [fuzzyMap]{@link fuzzyMapFn} using {@link mapBatch}. Closure
    * provides additional variables.
-   * @async
    * @param {number} [topN] See {@link fuzzyMapFn} `topN` parameter.
    * @returns {Promise<Types.MappingTermsResults>} Fuzzy matched results.
    */
@@ -107,7 +105,6 @@ export default class MappingTermsResolver {
    * Call inherited
    * [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}. Closure
    * provides additional variables.
-   * @async
    * @param {number} [topN]
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
    *  `topN` parameter.
@@ -143,7 +140,6 @@ export default class MappingTermsResolver {
   /**
    * Call inherited [llmMap]{@link llmMapFn}. Closure provides additional
    * variables.
-   * @async
    * @param {number} [topN]
    *  See [llmMap]{@link llmMapFn} `topN` parameter.
    * @returns {Promise<Types.MappingTermsResults>}

@@ -13,6 +13,7 @@ module.exports = {
     'max-len': ['error', { code: 80 }],
     'jsdoc/require-description': 'error',
     'jsdoc/require-returns-type': 'error',
+    'jsdoc/check-tag-names': 'error',
     'jsdoc/require-jsdoc': [
       'error',
       {
@@ -24,5 +25,12 @@ module.exports = {
         },
       },
     ],
+  },
+  settings: {
+    jsdoc: {
+      tagNamePreference: {
+        async: false,
+      },
+    },
   },
 };

@@ -17,7 +17,6 @@ import preprocessStr from '../../utils/preprocessing';
  * Embeddings are processed in batches to optimize API throughput. The
  * embedding dimensionality is inferred from the first successful API response,
  * with a default fallback (1536 dimensions for `text-embedding-3-small`).
- * @async
  * @param {string[]} terms - Array of text strings to embed. Empty strings are
  * skipped, but preserved in output alignment with zero-vector placeholders.
  * @param {OpenAI} client - A configured OpenAI client instance.
@@ -162,7 +161,6 @@ function bucketizeSimilarities(similarities, margin, topN) {
  *
  * Embeddings are reused for normalized duplicate terms to improve consistency.
  * All results are processed through [`mapBatch`]{@link mapBatch}.
- * @async
  * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
  * @param {string[]} slotPermissibleVals - A list of valid target strings to
  *  compare the input terms against. Each term will be mapped to the closest
