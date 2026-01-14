@@ -17,8 +17,10 @@
     "test:index": "node --experimental-vm-modules node_modules/jest/bin/jest.js test/index.test.js --coverage=false --testPathIgnorePatterns=[]"
   },
   "lint-staged": {
+    "*": [
+      "prettier --check"
+    ],
     "*.js": [
-      "prettier --check",
       "eslint --max-warnings=0"
     ]
   },
