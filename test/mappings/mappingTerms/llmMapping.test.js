@@ -5,7 +5,6 @@ import llmMap, {
   zeroShotPrompt,
 } from '../../../src/mappings/mappingTerms/llmMapping';
 import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
-// eslint-disable-next-line max-len
 import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
 
 describe('zeroShotPrompt', () => {

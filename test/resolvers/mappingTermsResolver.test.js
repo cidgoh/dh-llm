@@ -9,7 +9,6 @@ import {
 } from '../fixtures/sharedFixtures';
 import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
 import fuzzyMapFn from '../../src/mappings/singleInputTerm/fuzzyMapping';
-// eslint-disable-next-line max-len
 import normalizedExactMapFn from '../../src/mappings/singleInputTerm/normalizedExactMapping';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
 

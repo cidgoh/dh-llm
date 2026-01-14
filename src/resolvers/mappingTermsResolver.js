@@ -2,12 +2,10 @@ import { OpenAI } from 'openai';
 import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
 import Types from '../types';
 import createOpenAIClient from '../lib/openaiClient';
-// eslint-disable-next-line max-len
 import embeddingCosineSimilaritiesFn from '../mappings/mappingTerms/embeddingsCosineSimilarities';
 import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping';
 import llmMapFn from '../mappings/mappingTerms/llmMapping';
 import mapBatch from '../mappings/mappingTerms/mapBatch';
-// eslint-disable-next-line max-len
 import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping';
 import parsePermissibleVals from '../parsers/permissibleValsParser';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser';

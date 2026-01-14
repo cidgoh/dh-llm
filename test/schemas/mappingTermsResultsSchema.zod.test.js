@@ -1,5 +1,4 @@
 import fc from 'fast-check';
-// eslint-disable-next-line max-len
 import MappingTermsResultsSchema from '../../src/schemas/mappingTermsResultsSchema.zod';
 
 const arbMappingResults = fc.array(

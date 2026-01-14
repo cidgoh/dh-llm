@@ -1,4 +1,3 @@
-// eslint-disable-next-line max-len
 import normalizedExactMap from '../../../src/mappings/singleInputTerm/normalizedExactMapping';
 
 test('Failed normalized exact mapping', () => {

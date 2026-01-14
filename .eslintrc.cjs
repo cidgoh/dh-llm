@@ -10,7 +10,13 @@ module.exports = {
     sourceType: 'module',
   },
   rules: {
-    'max-len': ['error', { code: 80 }],
+    'max-len': [
+      'error',
+      {
+        code: 80,
+        ignorePattern: '^import\\s.+\\sfrom\\s.+;$',
+      },
+    ],
     'jsdoc/require-description': 'error',
     'jsdoc/require-returns-type': 'error',
     'jsdoc/check-tag-names': 'error',

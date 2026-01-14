@@ -5,7 +5,6 @@ import {
   simpleMappingTerms,
 } from '../../fixtures/sharedFixtures';
 import mapBatch from '../../../src/mappings/mappingTerms/mapBatch';
-// eslint-disable-next-line max-len
 import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
 
 describe('mapBatch', () => {
