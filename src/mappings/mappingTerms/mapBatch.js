@@ -9,7 +9,6 @@ import Types from '../../types';
  * `mappingTerms` categories, handling async mapping, fallback logic, and schema
  * validation. It ensures deterministic ordering of categories and terms,
  * and computes a `transformed` flag for each term.
- * @async
  * @param {(term: string) => string[] | Promise<string[]>} singleInputTermFn
  *   Function that maps a single input term into an array of one or more output
  *   terms. Only the first outputted term is considered when determining if a

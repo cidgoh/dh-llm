@@ -108,7 +108,6 @@ const llmOutputSchema = (inputTerms, topN) =>
  * invalid in the LLM response, it is treated as having no matches.
  *
  * All results are processed through [`mapBatch`]{@link mapBatch}.
- * @async
  * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
  * @param {string[]} slotPermissibleVals - A list of valid target strings to
  *  compare the input terms against. Each term will be mapped to the closest
