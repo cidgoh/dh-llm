@@ -1,6 +1,23 @@
 import Types from '../../src/types';
 
 /**
+ * Extracts comparable outputs for RBO comparison.
+ * @param {Types.MappingTermsResults} mappingTermsResults - Validated
+ *  MappingTermsResults object to extract outputs from.
+ * @returns {Array<{ category: string, input: string, output: string[] }>}
+ *  A flat array of comparable records, preserving the original order of
+ *  categories and results.
+ */
+const extractComparableOutputs = (mappingTermsResults) =>
+  mappingTermsResults.flatMap((categoryBlock) =>
+    categoryBlock.results.map((result) => ({
+      category: categoryBlock.category,
+      input: result.input,
+      output: result.output,
+    }))
+  );
+
+/**
  * TODO
  * @param {Types.MappingTermsResults} received - TODO
  * @param {Types.MappingTermsResults} expected - TODO
@@ -18,5 +35,7 @@ const toMatchRBOSnapshot = (received, expected, threshold = 0.7, p = 0.9) => ({
   // eslint-disable-next-line
   message: () => '',
 });
+
+export { extractComparableOutputs };
 
 export default toMatchRBOSnapshot;
