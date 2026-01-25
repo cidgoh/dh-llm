@@ -4,6 +4,7 @@
  */
 
 import fc from 'fast-check';
+import parseMappingTermsResultsJSON from '../helpers/mappingTermsResultsParser';
 import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser';
 
 /* -------------------------------------------------------------------------- */
@@ -40,6 +41,35 @@ export const simpleMappingTerms = {
   ...actualMappingTermsFixture,
   slot: 'someSlot',
 };
+
+/* -------------------------------------------------------------------------- */
+/*                           Mapping Terms Results                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Arbitrary generator for a single MappingTermsResults object.
+ */
+export const arbMappingTermsResultsFixture = fc.array(
+  fc.record({
+    category: fc.string(),
+    results: fc.array(
+      fc.record({
+        input: fc.string(),
+        output: fc.array(fc.string(), { minLength: 1 }),
+        transformed: fc.boolean(),
+        error: fc.option(fc.string()),
+      })
+    ),
+  })
+);
+
+/**
+ * Static fixture: parsed MappingTermsResults JSON (real dataset).
+ */
+export const actualMappingTermsResultsFixture = parseMappingTermsResultsJSON(
+  'test/golden/mappingTermsResolver/' +
+    'canada-covid19/organism/organism.fuzzyMap.json'
+);
 
 /* -------------------------------------------------------------------------- */
 /*                                DH-Schema                                   */
