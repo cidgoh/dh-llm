@@ -18,6 +18,49 @@ const extractComparableOutputs = (mappingTermsResults) =>
   );
 
 /**
+ * Validates that the received and expected MappingTermsResults objects have the
+ * same structure and ordering, so they can be compared element-by-element.
+ * @param {Types.MappingTermsResults} received
+ *  Actual results from the matcher.
+ * @param {Types.MappingTermsResults} expected
+ *  Expected results from the matcher.
+ * @throws {Error}
+ *  If the structures differ (category order, inputs, lengths, etc.)
+ */
+const validateStructureAndOrder = (received, expected) => {
+  if (received.length !== expected.length) {
+    throw new Error('Category count mismatch');
+  }
+
+  for (let i = 0; i < received.length; i += 1) {
+    const receivedCategory = received[i];
+    const expectedCategory = expected[i];
+
+    if (receivedCategory.category !== expectedCategory.category) {
+      throw new Error(`Category mismatch at index ${i}`);
+    }
+
+    if (receivedCategory.results.length !== expectedCategory.results.length) {
+      throw new Error(
+        `Results length mismatch for category "${receivedCategory.category}"`
+      );
+    }
+
+    for (let j = 0; j < receivedCategory.results.length; j += 1) {
+      const receivedResult = receivedCategory.results[j];
+      const expectedResult = expectedCategory.results[j];
+
+      if (receivedResult.input !== expectedResult.input) {
+        throw new Error(
+          `Input mismatch for category "${receivedCategory.category}" ` +
+            `at result index ${j}`
+        );
+      }
+    }
+  }
+};
+
+/**
  * TODO
  * @param {Types.MappingTermsResults} received - TODO
  * @param {Types.MappingTermsResults} expected - TODO
@@ -36,6 +79,6 @@ const toMatchRBOSnapshot = (received, expected, threshold = 0.7, p = 0.9) => ({
   message: () => '',
 });
 
-export { extractComparableOutputs };
+export { extractComparableOutputs, validateStructureAndOrder };
 
 export default toMatchRBOSnapshot;

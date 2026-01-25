@@ -1,5 +1,8 @@
 import { actualMappingTermsResultsFixture } from '../fixtures/sharedFixtures';
-import toMatchRBOSnapshot, { extractComparableOutputs } from './rboSnapshot';
+import toMatchRBOSnapshot, {
+  extractComparableOutputs,
+  validateStructureAndOrder,
+} from './rboSnapshot';
 
 describe('extractComparableOutputs', () => {
   test('returns empty array for empty input', () => {
@@ -74,6 +77,121 @@ describe('extractComparableOutputs', () => {
     ];
     const result = extractComparableOutputs(input);
     expect(result).toEqual([{ category: 'cat1', input: 'x', output: ['a'] }]);
+  });
+});
+
+describe('validateStructureAndOrder', () => {
+  test('does not throw for identical structure/order', () => {
+    const received = [
+      {
+        category: 'cat1',
+        results: [{ input: 'a', output: ['x'] }],
+      },
+    ];
+    const expected = [
+      {
+        category: 'cat1',
+        results: [{ input: 'a', output: ['x'] }],
+      },
+    ];
+    expect(() => validateStructureAndOrder(received, expected)).not.toThrow();
+  });
+
+  test('throws if category order differs', () => {
+    const received = [
+      { category: 'cat1', results: [{ input: 'a', output: ['x'] }] },
+      { category: 'cat2', results: [{ input: 'b', output: ['y'] }] },
+    ];
+    const expected = [
+      { category: 'cat2', results: [{ input: 'b', output: ['y'] }] },
+      { category: 'cat1', results: [{ input: 'a', output: ['x'] }] },
+    ];
+    expect(() => validateStructureAndOrder(received, expected)).toThrow();
+  });
+
+  test('throws if category names differ', () => {
+    const received = [
+      { category: 'cat1', results: [{ input: 'a', output: ['x'] }] },
+    ];
+    const expected = [
+      { category: 'catX', results: [{ input: 'a', output: ['x'] }] },
+    ];
+
+    expect(() => validateStructureAndOrder(received, expected)).toThrow();
+  });
+
+  test('throws if number of categories differ', () => {
+    const received = [
+      { category: 'cat1', results: [{ input: 'a', output: ['x'] }] },
+      { category: 'cat2', results: [{ input: 'b', output: ['y'] }] },
+    ];
+    const expected = [
+      { category: 'cat1', results: [{ input: 'a', output: ['x'] }] },
+    ];
+    expect(() => validateStructureAndOrder(received, expected)).toThrow();
+  });
+
+  test('throws if result length differs within a category', () => {
+    const received = [
+      {
+        category: 'cat1',
+        results: [
+          { input: 'a', output: ['x'] },
+          { input: 'b', output: ['y'] },
+        ],
+      },
+    ];
+    const expected = [
+      {
+        category: 'cat1',
+        results: [{ input: 'a', output: ['x'] }],
+      },
+    ];
+    expect(() => validateStructureAndOrder(received, expected)).toThrow();
+  });
+
+  test('throws if input order differs within a category', () => {
+    const received = [
+      {
+        category: 'cat1',
+        results: [
+          { input: 'a', output: ['x'] },
+          { input: 'b', output: ['y'] },
+        ],
+      },
+    ];
+    const expected = [
+      {
+        category: 'cat1',
+        results: [
+          { input: 'b', output: ['y'] },
+          { input: 'a', output: ['x'] },
+        ],
+      },
+    ];
+    expect(() => validateStructureAndOrder(received, expected)).toThrow();
+  });
+
+  test('does not care about output contents', () => {
+    const received = [
+      {
+        category: 'cat1',
+        results: [{ input: 'a', output: ['x'] }],
+      },
+    ];
+    const expected = [
+      {
+        category: 'cat1',
+        results: [{ input: 'a', output: ['y'] }],
+      },
+    ];
+    expect(() => validateStructureAndOrder(received, expected)).not.toThrow();
+  });
+
+  test('works with empty results arrays', () => {
+    const received = [{ category: 'cat1', results: [] }];
+    const expected = [{ category: 'cat1', results: [] }];
+    expect(() => validateStructureAndOrder(received, expected)).not.toThrow();
   });
 });
 
