@@ -91,6 +91,29 @@
  */
 
 /**
+ * @typedef {object} RBOScoreRecord
+ * @description
+ *  A flattened record containing an RBO score and the corresponding received
+ *  and expected outputs for a specific category/input pair.
+ * @property {string} category - The category name this result belongs to.
+ * @property {string} input - The original input string for the mapping.
+ * @property {number} score - The computed RBO score between received and
+ *  expected outputs.
+ * @property {string[]} received - The ranked output list produced by the
+ *  matcher.
+ * @property {string[]} expected - The ranked output list from the expected
+ *  snapshot.
+ * @example
+ *  {
+ *    category: "canonical",
+ *    input: "Canada",
+ *    score: 0.85,
+ *    received: ["Canada", "CAN"],
+ *    expected: ["Canada"]
+ *  }
+ */
+
+/**
  * Creates a mapping from slot names to their human-readable descriptions
  * as defined in {@link DHSchema.slots}. Each key corresponds to a slot name,
  * and each value is the `description` string for that slot.
@@ -133,6 +156,9 @@ Types.MappingTermsResults = null;
 
 /** @type {MappingTermsResultsComparableOutput} */
 Types.MappingTermsResultsComparableOutput = null;
+
+/** @type {RBOScoreRecord} */
+Types.RBOScoreRecord = null;
 
 /** @type {SlotDescriptions} */
 Types.SlotDescriptions = null;
