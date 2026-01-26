@@ -1,10 +1,11 @@
+import RBO from 'rbo';
 import Types from '../../src/types';
 
 /**
  * Extracts comparable outputs for RBO comparison.
  * @param {Types.MappingTermsResults} mappingTermsResults - Validated
  *  MappingTermsResults object to extract outputs from.
- * @returns {Array<{ category: string, input: string, output: string[] }>}
+ * @returns {Types.MappingTermsResultsComparableOutput[]}
  *  A flat array of comparable records, preserving the original order of
  *  categories and results.
  */
@@ -61,6 +62,37 @@ const validateStructureAndOrder = (received, expected) => {
 };
 
 /**
+ * Computes RBO scores for each comparable output pair, used by the matcher
+ * to determine if the received output matches the expected output.
+ * Assumes comparable output structures have already been validated.
+ * @param {Types.MappingTermsResultsComparableOutput[]} received
+ *  Flattened outputs extracted from the received MappingTermsResults.
+ * @param {Types.MappingTermsResultsComparableOutput[]} expected
+ *  Flattened outputs extracted from the expected MappingTermsResults.
+ * @param {number} p
+ *  RBO weighting parameter (default 0.9).
+ * @returns {Array<{
+ *   category: string,
+ *   input: string,
+ *   score: number,
+ *   received: string[],
+ *   expected: string[]
+ *  }>}
+ *  RBO scores with their corresponding received and expected outputs.
+ */
+const computeRBOScores = (received, expected, p = 0.9) => {
+  const rbo = new RBO(p);
+
+  return received.map((receivedItem, index) => ({
+    category: receivedItem.category,
+    input: receivedItem.input,
+    score: rbo.calculate(receivedItem.output, expected[index].output),
+    received: receivedItem.output,
+    expected: expected[index].output,
+  }));
+};
+
+/**
  * TODO
  * @param {Types.MappingTermsResults} received - TODO
  * @param {Types.MappingTermsResults} expected - TODO
@@ -79,6 +111,10 @@ const toMatchRBOSnapshot = (received, expected, threshold = 0.7, p = 0.9) => ({
   message: () => '',
 });
 
-export { extractComparableOutputs, validateStructureAndOrder };
+export {
+  computeRBOScores,
+  extractComparableOutputs,
+  validateStructureAndOrder,
+};
 
 export default toMatchRBOSnapshot;

@@ -81,6 +81,16 @@
  */
 
 /**
+ * @typedef {object} MappingTermsResultsComparableOutput
+ * @description
+ *  A flattened record extracted from MappingTermsResults for RBO comparison.
+ * @property {string} category - The category name this result belongs to.
+ * @property {string} input - The original input string for the mapping.
+ * @property {string[]} output - The ranked output list to compare with RBO.
+ * @example { category: "canonical", input: "Canada", output: ["Canada"]}
+ */
+
+/**
  * Creates a mapping from slot names to their human-readable descriptions
  * as defined in {@link DHSchema.slots}. Each key corresponds to a slot name,
  * and each value is the `description` string for that slot.
@@ -120,6 +130,9 @@ Types.MappingTerms = null;
 
 /** @type {MappingResults} */
 Types.MappingTermsResults = null;
+
+/** @type {MappingTermsResultsComparableOutput} */
+Types.MappingTermsResultsComparableOutput = null;
 
 /** @type {SlotDescriptions} */
 Types.SlotDescriptions = null;
