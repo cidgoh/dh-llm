@@ -8,6 +8,7 @@ jest.unstable_mockModule('rbo', () => ({
 const {
   computeRBOScores,
   extractComparableOutputs,
+  formatRBODiffs,
   validateStructureAndOrder,
   default: toMatchRBOSnapshot,
 } = await import('./rboSnapshot');
@@ -277,6 +278,144 @@ describe('computeRBOScores', () => {
     computeRBOScores(received, expected, pValue);
     expect(RBO).toHaveBeenCalledTimes(1);
     expect(RBO).toHaveBeenCalledWith(pValue);
+  });
+});
+
+describe('formatRBODiffs', () => {
+  test('returns empty array when no records provided', () => {
+    const result = formatRBODiffs([]);
+    expect(result).toEqual([]);
+  });
+
+  test('formats a single record into multiple lines', () => {
+    const records = [
+      {
+        category: 'canonical',
+        input: 'Canada',
+        score: 0.5,
+        received: ['Canada', 'CAN'],
+        expected: ['Canada'],
+      },
+    ];
+    const result = formatRBODiffs(records);
+    expect(result.length).toBeGreaterThan(1);
+    expect(result.join('\n')).toContain('canonical');
+    expect(result.join('\n')).toContain('Canada');
+    expect(result.join('\n')).toContain('0.5');
+  });
+
+  test('formats multiple records separated clearly', () => {
+    const records = [
+      {
+        category: 'canonical',
+        input: 'Canada',
+        score: 0.5,
+        received: ['Canada', 'CAN'],
+        expected: ['Canada'],
+      },
+      {
+        category: 'synonymsAbbreviations',
+        input: 'USA',
+        score: 0.3,
+        received: ['United States', 'US'],
+        expected: ['United States of America'],
+      },
+    ];
+    const result = formatRBODiffs(records);
+    const output = result.join('\n');
+    expect(output).toContain('canonical');
+    expect(output).toContain('synonymsAbbreviations');
+    // Ensure ordering is preserved
+    expect(output.indexOf('canonical')).toBeLessThan(
+      output.indexOf('synonymsAbbreviations')
+    );
+  });
+
+  test('formats scores consistently', () => {
+    const records = [
+      {
+        category: 'canonical',
+        input: 'Canada',
+        score: 0.3333333,
+        received: ['Canada'],
+        expected: ['Canada'],
+      },
+    ];
+    const result = formatRBODiffs(records);
+    const output = result.join('\n');
+    expect(output).toContain('Score: 0.33');
+  });
+
+  test('shows received and expected lists in readable form', () => {
+    const records = [
+      {
+        category: 'canonical',
+        input: 'Canada',
+        score: 0.5,
+        received: ['Canada', 'CAN'],
+        expected: ['Canada'],
+      },
+    ];
+    const result = formatRBODiffs(records);
+    const output = result.join('\n');
+    expect(output).toContain('received: [Canada, CAN]');
+    expect(output).toContain('expected: [Canada]');
+  });
+
+  test('does not crash on empty received or expected arrays', () => {
+    const records = [
+      {
+        category: 'canonical',
+        input: 'Canada',
+        score: 0.0,
+        received: [],
+        expected: [],
+      },
+    ];
+    const result = formatRBODiffs(records);
+    expect(result).toEqual([
+      expect.stringContaining('canonical'),
+      expect.stringContaining('Canada'),
+      expect.stringContaining('Score: 0.00'),
+      expect.stringContaining('received: []'),
+      expect.stringContaining('expected: []'),
+    ]);
+  });
+
+  test('formats records consistently (snapshot)', () => {
+    const records = [
+      {
+        category: 'canonical',
+        input: 'Canada',
+        score: 0.5,
+        received: ['Canada', 'CAN'],
+        expected: ['Canada'],
+      },
+      {
+        category: 'synonymsAbbreviations',
+        input: 'USA',
+        score: 0.3,
+        received: ['United States', 'US'],
+        expected: ['United States of America'],
+      },
+    ];
+
+    const result = formatRBODiffs(records);
+    expect(result).toMatchInlineSnapshot(`
+      [
+        "Category: canonical",
+        "Input: Canada",
+        "Score: 0.50",
+        "received: [Canada, CAN]",
+        "expected: [Canada]",
+        "---",
+        "Category: synonymsAbbreviations",
+        "Input: USA",
+        "Score: 0.30",
+        "received: [United States, US]",
+        "expected: [United States of America]",
+      ]
+    `);
   });
 });
 

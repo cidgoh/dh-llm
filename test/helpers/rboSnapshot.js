@@ -87,6 +87,33 @@ const computeRBOScores = (received, expected, p = 0.9) => {
 };
 
 /**
+ * Formats a list of RBO score records into a human-readable diff.
+ * Scores are formatted to two decimal places.
+ * @param {Types.RBOScoreRecord[]} rboScoreRecords
+ *  Records containing category, input, score, and both received and expected
+ *  outputs.
+ * @returns {string[]}
+ *  Formatted diff lines describing mismatches for the provided records.
+ */
+const formatRBODiffs = (rboScoreRecords) => {
+  const lines = [];
+
+  rboScoreRecords.forEach((record, index) => {
+    lines.push(`Category: ${record.category}`);
+    lines.push(`Input: ${record.input}`);
+    lines.push(`Score: ${record.score.toFixed(2)}`);
+    lines.push(`received: [${record.received.join(', ')}]`);
+    lines.push(`expected: [${record.expected.join(', ')}]`);
+
+    if (index < rboScoreRecords.length - 1) {
+      lines.push('---');
+    }
+  });
+
+  return lines;
+};
+
+/**
  * TODO
  * @param {Types.MappingTermsResults} received - TODO
  * @param {Types.MappingTermsResults} expected - TODO
@@ -108,6 +135,7 @@ const toMatchRBOSnapshot = (received, expected, threshold = 0.7, p = 0.9) => ({
 export {
   computeRBOScores,
   extractComparableOutputs,
+  formatRBODiffs,
   validateStructureAndOrder,
 };
 
