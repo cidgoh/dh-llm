@@ -134,14 +134,55 @@ const formatRBODiffs = (rboScoreRecords) => {
  *  threshold and validation passes. If validation fails, `pass` is false and
  *  `message()` contains the error.
  */
-// TODO remove
-// eslint-disable-next-line no-unused-vars
-const toMatchRBOSnapshot = (received, expected, threshold = 0.7, p = 0.9) => ({
-  pass: false,
-  // TODO remove
-  // eslint-disable-next-line
-  message: () => '',
-});
+const toMatchRBOSnapshot = (received, expected, threshold = 0.7, p = 0.9) => {
+  try {
+    validateStructureAndOrder(received, expected);
+
+    const receivedComparable = extractComparableOutputs(received);
+    const expectedComparable = extractComparableOutputs(expected);
+
+    const rboScoreRecords = computeRBOScores(
+      receivedComparable,
+      expectedComparable,
+      p
+    );
+
+    const failingRecords = rboScoreRecords.filter(
+      (record) => record.score < threshold
+    );
+
+    if (failingRecords.length === 0) {
+      return {
+        pass: true,
+        // eslint-disable-next-line
+        message: () => '',
+      };
+    }
+
+    const diffLines = formatRBODiffs(failingRecords);
+
+    return {
+      pass: false,
+      // eslint-disable-next-line
+      message: () =>
+        [
+          `RBO snapshot mismatch (${failingRecords.length} failing comparison${
+            failingRecords.length > 1 ? 's' : ''
+          }):`,
+          '',
+          ...diffLines,
+        ].join('\n'),
+    };
+  } catch (error) {
+    return {
+      pass: false,
+      // eslint-disable-next-line
+      message: () =>
+        'RBO snapshot comparison failed due to invalid structure:' +
+        `\n\n${error.message}`,
+    };
+  }
+};
 
 export {
   computeRBOScores,
