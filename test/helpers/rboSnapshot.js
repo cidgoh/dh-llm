@@ -71,7 +71,7 @@ const validateStructureAndOrder = (received, expected) => {
  *  Flattened outputs extracted from the expected MappingTermsResults.
  * @param {number} p
  *  RBO weighting parameter (default 0.9).
- * @returns {Types.RBOScoreRecord}
+ * @returns {Types.RBOScoreRecord[]}
  *  RBO scores with their corresponding received and expected outputs.
  */
 const computeRBOScores = (received, expected, p = 0.9) => {
