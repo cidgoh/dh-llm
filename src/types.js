@@ -58,23 +58,36 @@
  */
 
 /**
- * @typedef {object} MappingResult
+ * @typedef {object} MappingTermsResult
+ * @description
+ *  A single mapping result for a given input term within a category.
  * @property {string} input - The raw input term.
  * @property {string[]} output - Array of resolved output terms. First one
- *  should be the best match. For unsuccessful mappings, this will be an
- *  one-item array containing the inputTerm.
- * @property {boolean} [success] - Whether mapping was successful.
- * @typedef {object} CategoryMapping
+ *  should be the best match.
+ * @property {boolean} transformed - Whether the input was transformed/mapped.
+ * @property {string|null} [error] - Optional error message when mapping fails.
+ */
+
+/**
+ * @typedef {object} MappingTermsCategoryResult
+ * @description
+ *  A category block containing mapping results for a group of inputs.
  * @property {string} category - Name of the category.
- * @property {MappingResult[]} results - Array of mapping results for that
+ * @property {MappingTermsResult[]} results - Array of mapping results for that
  *  category.
- * @typedef {CategoryMapping[]} MappingResults
+ */
+
+/**
+ * @typedef {MappingTermsCategoryResult[]} MappingTermsResults
+ * @description
+ *  A collection of mapping results grouped by category.
+ *  Each category contains the mapping outputs for its inputs.
  * @example
  * [
  *   {
  *     category: "canonical",
  *     results: [
- *       { input: "Canada", output: ["Canada"], success: true }
+ *       { input: "Canada", output: ["Canada"], transformed: true, error: null }
  *     ]
  *   }
  * ]
@@ -151,7 +164,7 @@ Types.DHSchema = null;
 /** @type {MappingTerms} */
 Types.MappingTerms = null;
 
-/** @type {MappingResults} */
+/** @type {MappingTermsResults} */
 Types.MappingTermsResults = null;
 
 /** @type {MappingTermsResultsComparableOutput} */
