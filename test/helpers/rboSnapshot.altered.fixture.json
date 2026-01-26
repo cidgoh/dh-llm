@@ -1,0 +1,75 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Canada",
+        "output": [
+          "Canada",
+          "CAN",
+          "CA",
+          "Canada [GENEPIO:0100001]",
+          "Canada (official)",
+          "CA (country)",
+          "Canada (North America)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "United States",
+        "output": [
+          "USA",
+          "United States",
+          "US",
+          "United States of America",
+          "U.S.",
+          "America",
+          "United States (country)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Mexico",
+        "output": [
+          "México",
+          "Mexico",
+          "MX",
+          "Mex",
+          "Mexico (country)",
+          "Mexican Republic"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "synonyms",
+    "results": [
+      {
+        "input": "UK",
+        "output": [
+          "United Kingdom",
+          "UK",
+          "Great Britain",
+          "Britain",
+          "England",
+          "UK (country)",
+          "United Kingdom of Great Britain"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Brasil",
+        "output": [
+          "Brazil",
+          "BR",
+          "Brasil",
+          "Brazil (country)",
+          "Brasil (Portuguese)",
+          "Brasil (South America)"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

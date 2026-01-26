@@ -1,5 +1,7 @@
 import { jest } from '@jest/globals';
-import { actualMappingTermsResultsFixture } from '../fixtures/sharedFixtures';
+import fc from 'fast-check';
+import { arbMappingTermsResultsFixture } from '../fixtures/sharedFixtures';
+import parseMappingTermsResultsJSON from './mappingTermsResultsParser';
 
 jest.unstable_mockModule('rbo', () => ({
   default: jest.fn(),
@@ -419,12 +421,127 @@ describe('formatRBODiffs', () => {
   });
 });
 
-test('Stub rbo snapshot fn', () => {
-  const result = toMatchRBOSnapshot(
-    actualMappingTermsResultsFixture,
-    actualMappingTermsResultsFixture
+describe('toMatchRBOSnapshot', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test('passes when all RBO scores meet threshold', () => {
+    const received = [
+      { category: 'cat', results: [{ input: 'a', output: ['x'] }] },
+    ];
+    const expected = [
+      { category: 'cat', results: [{ input: 'a', output: ['x'] }] },
+    ];
+    // RBO returns 1.0 for identical lists
+    const mockCalculate = jest.fn().mockReturnValue(1.0);
+    RBO.mockImplementation(() => ({ calculate: mockCalculate }));
+    const result = toMatchRBOSnapshot(received, expected, 0.7, 0.9);
+    expect(result.pass).toBe(true);
+    expect(result.message()).toBe('');
+  });
+
+  test('fails when any RBO score is below threshold', () => {
+    const received = [
+      { category: 'cat', results: [{ input: 'a', output: ['x'] }] },
+    ];
+    const expected = [
+      { category: 'cat', results: [{ input: 'a', output: ['y'] }] },
+    ];
+    // RBO returns 0.5 (below threshold)
+    const mockCalculate = jest.fn().mockReturnValue(0.5);
+    RBO.mockImplementation(() => ({ calculate: mockCalculate }));
+    const result = toMatchRBOSnapshot(received, expected, 0.7, 0.9);
+    expect(result.pass).toBe(false);
+    expect(result.message()).toContain('Score: 0.50');
+    expect(result.message()).toContain('received');
+    expect(result.message()).toContain('expected');
+  });
+
+  test('uses provided p value', () => {
+    const received = [
+      { category: 'cat', results: [{ input: 'a', output: ['x'] }] },
+    ];
+    const expected = [
+      { category: 'cat', results: [{ input: 'a', output: ['x'] }] },
+    ];
+    const mockCalculate = jest.fn().mockReturnValue(1.0);
+    RBO.mockImplementation(() => ({ calculate: mockCalculate }));
+    toMatchRBOSnapshot(received, expected, 0.8, 0.5);
+    expect(RBO).toHaveBeenCalledWith(0.5);
+  });
+
+  test('validates structure and order before computing RBO', () => {
+    const received = [
+      { category: 'cat1', results: [{ input: 'a', output: ['x'] }] },
+    ];
+    const expected = [
+      { category: 'cat2', results: [{ input: 'a', output: ['x'] }] },
+    ];
+    const result = toMatchRBOSnapshot(received, expected);
+    expect(result.pass).toBe(false);
+    expect(result.message()).toContain('Category mismatch');
+    expect(RBO).not.toHaveBeenCalled();
+  });
+});
+
+describe('toMatchRBOSnapshot (property-based)', () => {
+  test('passes when received and expected are identical', () => {
+    fc.assert(
+      fc.property(arbMappingTermsResultsFixture, (mappingTermsResults) => {
+        const result = toMatchRBOSnapshot(
+          mappingTermsResults,
+          mappingTermsResults
+        );
+        return result.pass === true;
+      })
+    );
+  });
+
+  test('fails when received and expected structures differ', () => {
+    fc.assert(
+      fc.property(
+        arbMappingTermsResultsFixture,
+        arbMappingTermsResultsFixture,
+        (received, expected) => {
+          // Skip identical cases
+          fc.pre(JSON.stringify(received) !== JSON.stringify(expected));
+          const result = toMatchRBOSnapshot(received, expected);
+          // Should fail
+          if (result.pass !== false) return false;
+          // Message must exist and contain some text
+          const message = result.message();
+          return typeof message === 'string' && message.length > 0;
+        }
+      )
+    );
+  });
+});
+
+describe('toMatchRBOSnapshot (golden fixtures)', () => {
+  /**
+   * Static fixtures for testing toMatchRBOSnapshot.
+   * These simulate realistic MappingTermsResults for the matcher.
+   *
+   * - `rboGoldenFixture` is used as both received and expected → should pass.
+   * - `rboAlteredFixture` is a slightly modified version → comparing it to
+   *   the golden fixture should fail and produce diffs.
+   */
+  const rboGoldenFixture = parseMappingTermsResultsJSON(
+    'test/helpers/rboSnapshot.golden.fixture.json'
   );
-  expect(result.pass).toBe(false);
-  expect(result.message).toEqual(expect.any(Function));
-  expect(result.message()).toBe('');
+  const rboAlteredFixture = parseMappingTermsResultsJSON(
+    'test/helpers/rboSnapshot.altered.fixture.json'
+  );
+
+  test('passes when received matches golden fixture', () => {
+    const result = toMatchRBOSnapshot(rboGoldenFixture, rboGoldenFixture);
+    expect(result.pass).toBe(true);
+  });
+
+  test('fails when received differs from golden & matches snapshot', () => {
+    const result = toMatchRBOSnapshot(rboAlteredFixture, rboGoldenFixture);
+    expect(result.pass).toBe(false);
+    expect(result.message()).toMatchSnapshot();
+  });
 });

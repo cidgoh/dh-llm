@@ -4,7 +4,6 @@
  */
 
 import fc from 'fast-check';
-import parseMappingTermsResultsJSON from '../helpers/mappingTermsResultsParser';
 import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser';
 
 /* -------------------------------------------------------------------------- */
@@ -61,14 +60,6 @@ export const arbMappingTermsResultsFixture = fc.array(
       })
     ),
   })
-);
-
-/**
- * Static fixture: parsed MappingTermsResults JSON (real dataset).
- */
-export const actualMappingTermsResultsFixture = parseMappingTermsResultsJSON(
-  'test/golden/mappingTermsResolver/' +
-    'canada-covid19/organism/organism.fuzzyMap.json'
 );
 
 /* -------------------------------------------------------------------------- */

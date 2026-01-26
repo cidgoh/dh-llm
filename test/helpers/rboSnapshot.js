@@ -114,14 +114,25 @@ const formatRBODiffs = (rboScoreRecords) => {
 };
 
 /**
- * TODO
- * @param {Types.MappingTermsResults} received - TODO
- * @param {Types.MappingTermsResults} expected - TODO
- * @param {number} threshold - A value between 0 and 1 that is the minimum RBO
- *  score required for a comparison to pass.
- * @param {number} p - A value between 0 and 1 that controls how top-weighted
- *  the RBO score is.
- * @returns {{ pass: boolean, message: () => string }} TODO
+ * Compares two MappingTermsResults using RBO and returns a Jest matcher result.
+ * This is intended for "snapshot-like" comparisons where ranking order may
+ * vary, so a strict equality snapshot would be too brittle.
+ *
+ * Validation is performed first. If the received and expected structures
+ * differ, the function returns `pass: false` and includes the validation error
+ * message.
+ * @param {Types.MappingTermsResults} received
+ *  The actual results to validate.
+ * @param {Types.MappingTermsResults} expected
+ *  The expected snapshot results.
+ * @param {number} threshold
+ *  Minimum RBO score required for each comparison to pass (0–1).
+ * @param {number} p
+ *  RBO weighting parameter controlling top-weighted emphasis (0–1).
+ * @returns {{ pass: boolean, message: () => string }}
+ *  Jest matcher result object. `pass` is true only if all comparisons meet the
+ *  threshold and validation passes. If validation fails, `pass` is false and
+ *  `message()` contains the error.
  */
 // TODO remove
 // eslint-disable-next-line no-unused-vars
