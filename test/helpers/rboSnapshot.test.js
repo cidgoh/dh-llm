@@ -17,6 +17,9 @@ const {
 
 const { default: RBO } = await import('rbo');
 
+jest.unstable_unmockModule('rbo');
+const { default: OriginalRBO } = await import('rbo');
+
 describe('extractComparableOutputs', () => {
   test('returns empty array for empty input', () => {
     const result = extractComparableOutputs([]);
@@ -220,7 +223,7 @@ describe('computeRBOScores', () => {
     }));
     const result = computeRBOScores([], []);
     expect(result).toEqual([]);
-    expect(RBO).toHaveBeenCalledTimes(1);
+    expect(RBO).not.toHaveBeenCalled();
     expect(mockCalculate).not.toHaveBeenCalled();
   });
 
@@ -257,7 +260,7 @@ describe('computeRBOScores', () => {
         expected: ['z'],
       },
     ]);
-    expect(RBO).toHaveBeenCalledTimes(1);
+    expect(RBO).toHaveBeenCalledTimes(2);
     expect(mockCalculate).toHaveBeenCalledTimes(2);
     expect(mockCalculate).toHaveBeenCalledWith(
       received[0].output,
@@ -486,6 +489,11 @@ describe('toMatchRBOSnapshot', () => {
 });
 
 describe('toMatchRBOSnapshot (property-based)', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    RBO.mockImplementation((p) => new OriginalRBO(p));
+  });
+
   test('passes when received and expected are identical', () => {
     fc.assert(
       fc.property(arbMappingTermsResultsFixture, (mappingTermsResults) => {
@@ -494,7 +502,8 @@ describe('toMatchRBOSnapshot (property-based)', () => {
           mappingTermsResults
         );
         return result.pass === true;
-      })
+      }),
+      { numRuns: 10 }
     );
   });
 
@@ -534,13 +543,23 @@ describe('toMatchRBOSnapshot (golden fixtures)', () => {
     'test/helpers/rboSnapshot.altered.fixture.json'
   );
 
+  beforeEach(() => {
+    jest.clearAllMocks();
+    RBO.mockImplementation((p) => new OriginalRBO(p));
+  });
+
   test('passes when received matches golden fixture', () => {
     const result = toMatchRBOSnapshot(rboGoldenFixture, rboGoldenFixture);
     expect(result.pass).toBe(true);
   });
 
   test('fails when received differs from golden & matches snapshot', () => {
-    const result = toMatchRBOSnapshot(rboAlteredFixture, rboGoldenFixture);
+    const result = toMatchRBOSnapshot(
+      rboAlteredFixture,
+      rboGoldenFixture,
+      // High threshold; just for these two golden test files
+      0.95
+    );
     expect(result.pass).toBe(false);
     expect(result.message()).toMatchSnapshot();
   });

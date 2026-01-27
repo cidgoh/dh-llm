@@ -74,17 +74,17 @@ const validateStructureAndOrder = (received, expected) => {
  * @returns {Types.RBOScoreRecord[]}
  *  RBO scores with their corresponding received and expected outputs.
  */
-const computeRBOScores = (received, expected, p = 0.9) => {
-  const rbo = new RBO(p);
-
-  return received.map((receivedItem, index) => ({
-    category: receivedItem.category,
-    input: receivedItem.input,
-    score: rbo.calculate(receivedItem.output, expected[index].output),
-    received: receivedItem.output,
-    expected: expected[index].output,
-  }));
-};
+const computeRBOScores = (received, expected, p = 0.9) =>
+  received.map((receivedItem, index) => {
+    const rbo = new RBO(p);
+    return {
+      category: receivedItem.category,
+      input: receivedItem.input,
+      score: rbo.calculate(receivedItem.output, expected[index].output),
+      received: receivedItem.output,
+      expected: expected[index].output,
+    };
+  });
 
 /**
  * Formats a list of RBO score records into a human-readable diff.
