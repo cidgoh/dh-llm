@@ -8,16 +8,20 @@ import Types from '../types';
  *  ranges pointing to enums.
  */
 const parsePermissibleVals = (dhSchema) =>
-  Object.fromEntries(
-    Object.entries(dhSchema.slots)
-      .map(([slotName, { any_of: anyOf }]) => {
-        const vals =
-          anyOf?.flatMap(({ range }) =>
-            Object.keys(dhSchema.enums?.[range]?.permissible_values || [])
-          ) || [];
-        return [slotName, vals];
-      })
-      .filter(([, vals]) => vals.length)
+  Object.entries(dhSchema.slots).reduce(
+    (result, [slotName, { any_of: anyOf }]) => {
+      const vals =
+        anyOf?.flatMap(({ range }) =>
+          Object.keys(dhSchema.enums?.[range]?.permissible_values || [])
+        ) || [];
+
+      if (vals.length === 0) return result;
+
+      const next = Object.create(null);
+      Object.assign(next, result, { [slotName]: vals });
+      return next;
+    },
+    Object.create(null)
   );
 
 export default parsePermissibleVals;

@@ -92,7 +92,7 @@ test('multiple slots sharing enums', () => {
 test('Valid permissibleVals pseudo-oracle', () => {
   fc.assert(
     fc.property(arbDHSchemaSchemaFixture, (fixture) => {
-      const permissibleVals = {};
+      const permissibleVals = Object.create(null); // Supposed fix
       const slotsKeys = Object.keys(fixture.slots);
 
       for (let i = 0; i < slotsKeys.length; i += 1) {
@@ -100,11 +100,12 @@ test('Valid permissibleVals pseudo-oracle', () => {
         const slotName = slotsKeys[i];
         const slot = fixture.slots[slotName];
 
-        if (Object.prototype.hasOwnProperty.call(slot, 'any_of')) {
+        if (Object.hasOwn(slot, 'any_of')) {
           for (let j = 0; j < slot.any_of.length; j += 1) {
             const { range } = slot.any_of[j];
 
-            if (Object.prototype.hasOwnProperty.call(fixture.enums, range)) {
+            if (Object.hasOwn(fixture.enums, range)) {
+              // Supposed fix for line 96 failing test
               const rangeVals = Object.keys(
                 fixture.enums[range].permissible_values
               );
