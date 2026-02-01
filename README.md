@@ -36,12 +36,24 @@ DataHarmonizer schema object, using a variety of mapping techniques, and then
 output a `MappingTermsResults` object. Examples of `MappingTermsResults` outputs
 are found in [test/golden/mappingTermsResolver/](test/golden/mappingTermsResolver).
 
-### Unit and integration tests
+## Contributing
 
-`npm test`
+This repository is currently private. Contributions are limited to project
+collaborators.
 
-### End-to-end tests
+### Development
 
-[You need to set an OpenAI key](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety).
+Run the following before submitting changes:
 
-`npm run test:index`
+- `npm run lint` — Lint code
+- `npm run format` — Format code
+- `npm run test` — Unit & integration tests
+- `npm run test:index` — End-to-end tests ([requires API key][api_key])
+
+[api_key]: https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety
+
+### GenAI use
+
+This project uses GenAI for drafting implementations, documentation, and tests.
+All architecture, specifications, and final code are designed, reviewed, and
+approved by the project authors.
