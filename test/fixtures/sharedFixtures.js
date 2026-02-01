@@ -42,6 +42,27 @@ export const simpleMappingTerms = {
 };
 
 /* -------------------------------------------------------------------------- */
+/*                           Mapping Terms Results                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Arbitrary generator for a single MappingTermsResults object.
+ */
+export const arbMappingTermsResultsFixture = fc.array(
+  fc.record({
+    category: fc.string(),
+    results: fc.array(
+      fc.record({
+        input: fc.string(),
+        output: fc.array(fc.string(), { minLength: 1 }),
+        transformed: fc.boolean(),
+        error: fc.option(fc.string()),
+      })
+    ),
+  })
+);
+
+/* -------------------------------------------------------------------------- */
 /*                                DH-Schema                                   */
 /* -------------------------------------------------------------------------- */
 

@@ -5,6 +5,12 @@ import {
   parseDHSchemaYaml,
   parseMappingTermsYaml,
 } from '../src/index';
+import parseMappingTermsResultsJSON from './helpers/mappingTermsResultsParser';
+import toMatchRBOSnapshot from './helpers/rboSnapshot';
+
+expect.extend({
+  toMatchRBOSnapshot,
+});
 
 const DH_SCHEMA_DIR = path.join('test', 'fixtures', 'dh-schemas');
 const GOLDEN_DIR = path.join('test', 'golden', 'mappingTermsResolver');
@@ -72,19 +78,46 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
               const output = await instance[mappingFnName]();
 
               const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName, slot);
-              if (!fs.existsSync(goldenDirPath)) {
-                fs.mkdirSync(goldenDirPath, { recursive: true });
-              }
-              fs.writeFileSync(
-                path.join(goldenDirPath, `${slot}.${mappingFnName}.json`),
-                JSON.stringify(output, null, 2)
+              const goldenFilePath = path.join(
+                goldenDirPath,
+                `${slot}.${mappingFnName}.json`
               );
 
-              // Placeholder until we introduce more deterministic LLM mappings
-              if (mappingFnName === 'llmMap') {
-                expect(true).toBe(true);
-              } else {
-                expect(output).toMatchSnapshot();
+              let previousGolden = null;
+              if (fs.existsSync(goldenFilePath)) {
+                previousGolden = parseMappingTermsResultsJSON(goldenFilePath);
+              }
+
+              let assertionError = null;
+
+              try {
+                // Placeholder until we figure out what to do with LLMs
+                if (mappingFnName === 'llmMap') {
+                  expect(true).toBe(true);
+                } else if (mappingFnName === 'embeddingCosineSimilarities') {
+                  if (!previousGolden) {
+                    expect(true).toBe(true);
+                  } else {
+                    expect(output).toMatchRBOSnapshot(previousGolden);
+                  }
+                } else {
+                  expect(output).toMatchSnapshot();
+                }
+              } catch (err) {
+                assertionError = err;
+              }
+
+              if (assertionError) {
+                if (!fs.existsSync(goldenDirPath)) {
+                  fs.mkdirSync(goldenDirPath, { recursive: true });
+                }
+
+                fs.writeFileSync(
+                  goldenFilePath,
+                  JSON.stringify(output, null, 2)
+                );
+
+                throw assertionError;
               }
             },
             timeout

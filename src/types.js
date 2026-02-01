@@ -58,26 +58,72 @@
  */
 
 /**
- * @typedef {object} MappingResult
+ * @typedef {object} MappingTermsResult
+ * @description
+ *  A single mapping result for a given input term within a category.
  * @property {string} input - The raw input term.
  * @property {string[]} output - Array of resolved output terms. First one
- *  should be the best match. For unsuccessful mappings, this will be an
- *  one-item array containing the inputTerm.
- * @property {boolean} [success] - Whether mapping was successful.
- * @typedef {object} CategoryMapping
+ *  should be the best match.
+ * @property {boolean} transformed - Whether the input was transformed/mapped.
+ * @property {string|null} [error] - Optional error message when mapping fails.
+ */
+
+/**
+ * @typedef {object} MappingTermsCategoryResult
+ * @description
+ *  A category block containing mapping results for a group of inputs.
  * @property {string} category - Name of the category.
- * @property {MappingResult[]} results - Array of mapping results for that
+ * @property {MappingTermsResult[]} results - Array of mapping results for that
  *  category.
- * @typedef {CategoryMapping[]} MappingResults
+ */
+
+/**
+ * @typedef {MappingTermsCategoryResult[]} MappingTermsResults
+ * @description
+ *  A collection of mapping results grouped by category.
+ *  Each category contains the mapping outputs for its inputs.
  * @example
  * [
  *   {
  *     category: "canonical",
  *     results: [
- *       { input: "Canada", output: ["Canada"], success: true }
+ *       { input: "Canada", output: ["Canada"], transformed: true, error: null }
  *     ]
  *   }
  * ]
+ */
+
+/**
+ * @typedef {object} MappingTermsResultsComparableOutput
+ * @description
+ *  A flattened record extracted from MappingTermsResults for RBO comparison.
+ * @property {string} category - The category name this result belongs to.
+ * @property {string} input - The original input string for the mapping.
+ * @property {string[]} output - The ranked output list to compare with RBO.
+ * @example { category: "canonical", input: "Canada", output: ["Canada"]}
+ */
+
+/**
+ * @typedef {object} RBOScoreRecord
+ * @description
+ *  A flattened record containing an RBO score and the corresponding received
+ *  and expected outputs for a specific category/input pair.
+ * @property {string} category - The category name this result belongs to.
+ * @property {string} input - The original input string for the mapping.
+ * @property {number} score - The computed RBO score between received and
+ *  expected outputs.
+ * @property {string[]} received - The ranked output list produced by the
+ *  matcher.
+ * @property {string[]} expected - The ranked output list from the expected
+ *  snapshot.
+ * @example
+ *  {
+ *    category: "canonical",
+ *    input: "Canada",
+ *    score: 0.85,
+ *    received: ["Canada", "CAN"],
+ *    expected: ["Canada"]
+ *  }
  */
 
 /**
@@ -118,8 +164,14 @@ Types.DHSchema = null;
 /** @type {MappingTerms} */
 Types.MappingTerms = null;
 
-/** @type {MappingResults} */
+/** @type {MappingTermsResults} */
 Types.MappingTermsResults = null;
+
+/** @type {MappingTermsResultsComparableOutput} */
+Types.MappingTermsResultsComparableOutput = null;
+
+/** @type {RBOScoreRecord} */
+Types.RBOScoreRecord = null;
 
 /** @type {SlotDescriptions} */
 Types.SlotDescriptions = null;

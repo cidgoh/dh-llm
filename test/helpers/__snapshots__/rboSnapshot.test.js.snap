@@ -1,0 +1,17 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`toMatchRBOSnapshot (golden fixtures) fails when received differs from golden & matches snapshot 1`] = `
+"RBO snapshot mismatch (2 failing comparisons):
+
+Category: canonical
+Input: United States
+Score: 0.90
+received: [USA, United States, US, United States of America, U.S., America, United States (country)]
+expected: [United States, USA, US, United States of America, U.S., America, United States (country)]
+---
+Category: canonical
+Input: Mexico
+Score: 0.81
+received: [México, Mexico, MX, Mex, Mexico (country), Mexican Republic]
+expected: [Mexico, MX, Mex, Mexico (country), México, Mexican Republic]"
+`;

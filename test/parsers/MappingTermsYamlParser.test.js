@@ -18,8 +18,9 @@ test('Invalid path', () => {
 
 test('Invalid MappingTerms yaml', () => {
   jest
-    .spyOn(fs, 'existsSync')
+    .spyOn(fs, 'readFileSync')
     .mockReturnValue(yaml.dump('valid yaml but no mapping terms'));
+  jest.spyOn(fs, 'existsSync').mockReturnValue(true);
   expect(() =>
     parseMappingTermsYaml('path not parsed due to mocking')
   ).toThrow();
