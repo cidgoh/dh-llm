@@ -51,10 +51,8 @@ test('Slots with extra fields', () => {
 test('Valid slotDescriptions pseudo-oracle', () => {
   fc.assert(
     fc.property(arbDHSchemaSchemaFixture, (fixture) => {
-      // const slotDescriptions = {}; // Previous code, Does not fail test.
-      const slotDescriptions = Object.create(null); // fix prototype pollution.
-      // caused same failure as for permissibleVals change.
-      // Fixed this via changes to slotDescriptionsParser.js function.
+      const slotDescriptions = Object.create(null);
+
       const slotsKeys = Object.keys(fixture.slots);
 
       for (let i = 0; i < slotsKeys.length; i += 1) {

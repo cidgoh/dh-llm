@@ -10,19 +10,5 @@ const parseSlotDescriptions = (dhSchema) =>
   Object.entries(dhSchema.slots).reduce((acc, [slotName, { description }]) => {
     acc[slotName] = description;
     return acc;
-  }, Object.create(null)); // create null object (fix prototype pollution)
-// this passes all tests.
+  }, Object.create(null));
 export default parseSlotDescriptions;
-
-/* PREVIOUS CODE
-const parseSlotDescriptions = (dhSchema) =>
-  // TODO similar to parsePermissibleVals; abstract if third occurrence
-  Object.fromEntries(
-    Object.entries(dhSchema.slots).map(([slotName, { description }]) => [
-      slotName,
-      description,
-    ])
-  );
-
-export default parseSlotDescriptions;
-*/
