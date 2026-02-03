@@ -42,6 +42,7 @@ describe('zeroShotPrompt', () => {
 });
 
 describe('llmOutputSchema', () => {
+  // TODO: Need property-based test (external data may contain __proto__)
   const inputTerms = ['blood sugar check', 'cholesterol test'];
   const topN = 3;
   const schema = llmOutputSchema(inputTerms, topN);

@@ -214,6 +214,7 @@ const embeddingCosineSimilarities = async (
   );
 
   // For duplicate normalized terms, this points to the earlier index
+  // TODO: Keys could be __proto__, can cause bug; test? (creating object here)
   const termIndexMap = {};
   normalizedFlatTerms.forEach((term, i) => {
     if (!(term in termIndexMap)) {
