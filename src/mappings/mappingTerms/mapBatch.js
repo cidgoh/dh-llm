@@ -33,8 +33,7 @@ const mapBatch = async (singleInputTermFn, mappingTerms) => {
             // outputArr is a non-empty array of strings, or [inputTerm]
             const outputArr =
               Array.isArray(rawOutputArr) && rawOutputArr.length > 0
-                ? // TODO: If everything filtered, return input term too; test.
-                  rawOutputArr.filter((t) => typeof t === 'string')
+                ? rawOutputArr.filter((t) => typeof t === 'string')
                 : [inputTerm];
             return {
               input: inputTerm,

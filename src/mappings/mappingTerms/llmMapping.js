@@ -92,7 +92,6 @@ const callLLM = async (prompt, topN, client) => {
  * A Zod object schema for validating LLM output.
  */
 const llmOutputSchema = (inputTerms, topN) =>
-  // TODO: inputTerms could contain __proto__; make test fail first
   z.strictObject(
     Object.fromEntries(
       inputTerms.map((inputTerm) => [inputTerm, z.array(z.string()).max(topN)])
@@ -147,8 +146,6 @@ const llmMap = async (mappingTerms, slotPermissibleVals, client, topN = 3) => {
         `returning [] for missing mappings. Error: ${schemaErr.message}`
     );
     validatedLLMResponse = Object.fromEntries(
-      // TODO: allInputTerms could have __proto__;
-      //  What kind of test would catch this?
       allInputTerms.map((term) => [
         term,
         Array.isArray(llmResponse[term])
