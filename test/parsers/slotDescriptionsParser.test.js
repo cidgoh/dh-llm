@@ -57,7 +57,12 @@ test('Valid slotDescriptions pseudo-oracle', () => {
       for (let i = 0; i < slotsKeys.length; i += 1) {
         const slotName = slotsKeys[i];
         const slot = fixture.slots[slotName];
-        slotDescriptions[slotName] = slot.description;
+        Object.defineProperty(slotDescriptions, slotName, {
+          value: slot.description,
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
       }
 
       expect(parseSlotDescriptions(fixture)).toStrictEqual(slotDescriptions);

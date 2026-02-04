@@ -110,13 +110,19 @@ test('Valid permissibleVals pseudo-oracle', () => {
               );
 
               if (rangeVals.length > 0) {
+                let newVals;
                 if (!atLeastOnePermissibleVal) {
-                  permissibleVals[slotName] = rangeVals;
+                  newVals = rangeVals;
                   atLeastOnePermissibleVal = true;
                 } else {
-                  permissibleVals[slotName] =
-                    permissibleVals[slotName].concat(rangeVals);
+                  newVals = permissibleVals[slotName].concat(rangeVals);
                 }
+                Object.defineProperty(permissibleVals, slotName, {
+                  value: newVals,
+                  writable: true,
+                  enumerable: true,
+                  configurable: true,
+                });
               }
             }
           }
