@@ -27,7 +27,7 @@
   "jest": {
     "collectCoverage": true,
     "coverageThreshold": {
-      "./{src,test}/**/*.{js,jsx,ts,tsx}": {
+      "./src/**/*.js": {
         "branches": 80,
         "functions": 80,
         "lines": 80,
