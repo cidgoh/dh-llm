@@ -179,10 +179,7 @@ describe('llmMap', () => {
     jest.clearAllMocks();
   });
 
-  // This REUSED test must be placed here, cannot be placed at the bottom
-  // Otherwise the coverage will dip below 80.
-
-  test('no topN - returns correct results for valid LLM response', async () => {
+  test('returns correct results for valid LLM response', async () => {
     mockClient.responses.create.mockResolvedValue({
       output_text: JSON.stringify({
         'blood sugar check': ['Glucose monitoring', 'Blood test'],
@@ -193,8 +190,8 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient
-      // topN // topN NOT CALLED, go to branch with given default topN value
+      mockClient,
+      topN
     );
     expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
     expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
@@ -221,7 +218,8 @@ describe('llmMap', () => {
     ]);
   });
 
-  test('returns correct results for valid LLM response', async () => {
+  // Modified version of test above (to increase coverage)
+  test('no topN - returns correct results for valid LLM response', async () => {
     mockClient.responses.create.mockResolvedValue({
       output_text: JSON.stringify({
         'blood sugar check': ['Glucose monitoring', 'Blood test'],
@@ -232,8 +230,8 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient,
-      topN
+      mockClient
+      // topN // topN NOT CALLED, go to branch with given default topN value
     );
     expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
     expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
