@@ -179,6 +179,48 @@ describe('llmMap', () => {
     jest.clearAllMocks();
   });
 
+  // This REUSED test must be placed here, cannot be placed at the bottom
+  // Otherwise the coverage will dip below 80.
+
+  test('no topN - returns correct results for valid LLM response', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({
+        'blood sugar check': ['Glucose monitoring', 'Blood test'],
+        'cholesterol test': ['Lipid profile'],
+        'BS check': ['Blood test'],
+      }),
+    });
+    const result = await llmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      mockClient
+      // topN // topN NOT CALLED, go to branch with given default topN value
+    );
+    expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
+    expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
+    const { results: canonicalResults } = result.find(
+      (r) => r.category === 'canonical'
+    );
+    expect(canonicalResults).toEqual([
+      {
+        input: 'blood sugar check',
+        output: ['Glucose monitoring', 'Blood test'],
+        transformed: true,
+      },
+      {
+        input: 'cholesterol test',
+        output: ['Lipid profile'],
+        transformed: true,
+      },
+    ]);
+    const { results: synonymsResults } = result.find(
+      (r) => r.category === 'synonyms'
+    );
+    expect(synonymsResults).toEqual([
+      { input: 'BS check', output: ['Blood test'], transformed: true },
+    ]);
+  });
+
   test('returns correct results for valid LLM response', async () => {
     mockClient.responses.create.mockResolvedValue({
       output_text: JSON.stringify({

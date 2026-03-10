@@ -203,10 +203,25 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       slotPermissibleVals,
       slotDescription,
       client,
-      10,
-      0.1,
-      0.5,
-      0.2
+      10, // topN
+      0.1, // bucketMargin
+      0.5, // minSimilarity
+      0.2 // contextWeight
+    );
+    expect(result).toBe('mockResult');
+  });
+
+  test('embeddingCosineSimilarities uses default topN', () => {
+    const result = instance.embeddingCosineSimilarities(); // no topN passed
+    expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
+      simpleMappingTerms,
+      slotPermissibleVals,
+      slotDescription,
+      client,
+      5, // default topN set in mappingTermsResolver.js
+      0.1, // bucketMargin
+      0.5, // minSimilarity
+      0.2 // contextWeight
     );
     expect(result).toBe('mockResult');
   });
@@ -217,7 +232,18 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       simpleMappingTerms,
       slotPermissibleVals,
       client,
-      10
+      10 // topN
+    );
+    expect(result).toBe('mockResult');
+  });
+
+  test('llmMap uses default topN', () => {
+    const result = instance.llmMap(); // no topN passed
+    expect(llmMap).toHaveBeenCalledWith(
+      simpleMappingTerms,
+      slotPermissibleVals,
+      client,
+      5 // default topN set in mappingTermsResolver.js
     );
     expect(result).toBe('mockResult');
   });
