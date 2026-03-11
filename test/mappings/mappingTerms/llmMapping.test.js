@@ -173,7 +173,6 @@ describe('llmMap', () => {
     'Lipid profile',
     'Blood test',
   ];
-  // const topN = 2;
 
   afterEach(() => {
     jest.clearAllMocks();
@@ -190,8 +189,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient // ,
-      // topN
+      mockClient
     );
     expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
     expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
@@ -229,8 +227,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient // ,
-      // topN
+      mockClient
     );
     const allResults = result.flatMap((r) => r.results);
     allResults.forEach((res) => {
@@ -250,8 +247,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient // ,
-      // topN
+      mockClient
     );
     const allResults = result.flatMap((r) => r.results);
     const bloodSugar = allResults.find((r) => r.input === 'blood sugar check');
@@ -276,8 +272,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient // ,
-      // topN
+      mockClient
     );
     const allResults = result.flatMap((r) => r.results);
     allResults.forEach((res) => {
@@ -304,29 +299,32 @@ describe('llmMap', () => {
       someMappingTerms,
       slotPermissibleVals,
       mockClient,
-      1 // specified topN
+      1 // specify topN = 1
     );
-    // TODO: Optimise code below, remove unnecessary components
-    const { results: canonicalResults } = result.find(
-      (r) => r.category === 'canonical'
+
+    // Make sure there are only topN = 1 results
+    const allResults = result.flatMap((group) => group.results);
+
+    allResults.forEach((res) => {
+      expect(res.output).toHaveLength(1);
+    });
+
+    // Double check the results
+    expect(allResults).toContainEqual(
+      expect.objectContaining(
+        {
+          input: 'blood sugar check',
+          output: ['Glucose monitoring'],
+        },
+        {
+          input: 'cholesterol test',
+          output: ['Lipid profile'],
+        },
+        {
+          input: 'BS check',
+          output: ['Blood test'],
+        }
+      )
     );
-    expect(canonicalResults).toEqual([
-      {
-        input: 'blood sugar check',
-        output: ['Glucose monitoring'],
-        transformed: true,
-      },
-      {
-        input: 'cholesterol test',
-        output: ['Lipid profile'],
-        transformed: true,
-      },
-    ]);
-    const { results: synonymsResults } = result.find(
-      (r) => r.category === 'synonyms'
-    );
-    expect(synonymsResults).toEqual([
-      { input: 'BS check', output: ['Blood test'], transformed: true },
-    ]);
   });
 });

@@ -251,12 +251,12 @@ describe('MappingTermsResolver wrappers called correctly', () => {
   });
 
   test('llmMap - user specified variables', () => {
-    const result = instance.llmMap(10);
+    const result = instance.llmMap(10); // specify topN = 10
     expect(llmMap).toHaveBeenCalledWith(
       simpleMappingTerms,
       slotPermissibleVals,
       client,
-      10 // topN
+      10 // expect specified topN
     );
     expect(result).toBe('mockResult');
   });
