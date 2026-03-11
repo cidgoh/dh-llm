@@ -173,7 +173,7 @@ describe('llmMap', () => {
     'Lipid profile',
     'Blood test',
   ];
-  const topN = 2;
+  // const topN = 2;
 
   afterEach(() => {
     jest.clearAllMocks();
@@ -190,48 +190,8 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient,
-      topN
-    );
-    expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
-    expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
-    const { results: canonicalResults } = result.find(
-      (r) => r.category === 'canonical'
-    );
-    expect(canonicalResults).toEqual([
-      {
-        input: 'blood sugar check',
-        output: ['Glucose monitoring', 'Blood test'],
-        transformed: true,
-      },
-      {
-        input: 'cholesterol test',
-        output: ['Lipid profile'],
-        transformed: true,
-      },
-    ]);
-    const { results: synonymsResults } = result.find(
-      (r) => r.category === 'synonyms'
-    );
-    expect(synonymsResults).toEqual([
-      { input: 'BS check', output: ['Blood test'], transformed: true },
-    ]);
-  });
-
-  // Modified version of test above (to increase coverage)
-  test('no topN - returns correct results for valid LLM response', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({
-        'blood sugar check': ['Glucose monitoring', 'Blood test'],
-        'cholesterol test': ['Lipid profile'],
-        'BS check': ['Blood test'],
-      }),
-    });
-    const result = await llmMap(
-      someMappingTerms,
-      slotPermissibleVals,
-      mockClient
-      // topN // topN NOT CALLED, go to branch with given default topN value
+      mockClient // ,
+      // topN
     );
     expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
     expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
@@ -269,8 +229,8 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient,
-      topN
+      mockClient // ,
+      // topN
     );
     const allResults = result.flatMap((r) => r.results);
     allResults.forEach((res) => {
@@ -290,8 +250,8 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient,
-      topN
+      mockClient // ,
+      // topN
     );
     const allResults = result.flatMap((r) => r.results);
     const bloodSugar = allResults.find((r) => r.input === 'blood sugar check');
@@ -316,8 +276,8 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient,
-      topN
+      mockClient // ,
+      // topN
     );
     const allResults = result.flatMap((r) => r.results);
     allResults.forEach((res) => {
@@ -328,7 +288,45 @@ describe('llmMap', () => {
   test('throws if LLM client errors', async () => {
     mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      llmMap(someMappingTerms, slotPermissibleVals, mockClient, topN)
+      llmMap(someMappingTerms, slotPermissibleVals, mockClient /* , topN */)
     ).rejects.toThrow('LLM down');
+  });
+
+  test('specified topN is successfully passed', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({
+        'blood sugar check': ['Glucose monitoring', 'Blood glucose test'],
+        'cholesterol test': ['Lipid profile', 'Lipid panel'],
+        'BS check': ['Blood test', 'Hematological analysis'],
+      }),
+    });
+    const result = await llmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      mockClient,
+      1 // specified topN
+    );
+    // TODO: Optimise code below, remove unnecessary components
+    const { results: canonicalResults } = result.find(
+      (r) => r.category === 'canonical'
+    );
+    expect(canonicalResults).toEqual([
+      {
+        input: 'blood sugar check',
+        output: ['Glucose monitoring'],
+        transformed: true,
+      },
+      {
+        input: 'cholesterol test',
+        output: ['Lipid profile'],
+        transformed: true,
+      },
+    ]);
+    const { results: synonymsResults } = result.find(
+      (r) => r.category === 'synonyms'
+    );
+    expect(synonymsResults).toEqual([
+      { input: 'BS check', output: ['Blood test'], transformed: true },
+    ]);
   });
 });

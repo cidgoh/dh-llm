@@ -193,26 +193,24 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       simpleMappingTerms
     );
     const output = mapBatch.mock.calls[0][0]('someInput');
-    expect(output).toEqual(fuzzyMapFn('someInput', slotPermissibleVals));
+    // fuzzyMap default topN = 5
+    expect(output).toEqual(fuzzyMapFn('someInput', slotPermissibleVals, 5));
+  });
+
+  test('fuzzyMap - user specified variables', () => {
+    // specify topN = 3
+    instance.fuzzyMap(3);
+    expect(mapBatch).toHaveBeenCalledWith(
+      expect.any(Function),
+      simpleMappingTerms
+    );
+    const output = mapBatch.mock.calls[0][0]('someInput');
+    // expect specified topN = 3
+    expect(output).toEqual(fuzzyMapFn('someInput', slotPermissibleVals, 3));
   });
 
   test('embeddingCosineSimilarities', () => {
-    const result = instance.embeddingCosineSimilarities(10);
-    expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
-      simpleMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      client,
-      10, // topN
-      0.1, // bucketMargin
-      0.5, // minSimilarity
-      0.2 // contextWeight
-    );
-    expect(result).toBe('mockResult');
-  });
-
-  test('embeddingCosineSimilarities uses default topN', () => {
-    const result = instance.embeddingCosineSimilarities(); // no topN passed
+    const result = instance.embeddingCosineSimilarities();
     expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
       simpleMappingTerms,
       slotPermissibleVals,
@@ -226,24 +224,39 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     expect(result).toBe('mockResult');
   });
 
-  test('llmMap', () => {
-    const result = instance.llmMap(10);
-    expect(llmMap).toHaveBeenCalledWith(
+  test('embeddingCosineSimilarities - user specified variables', () => {
+    const result = instance.embeddingCosineSimilarities(10, 0.2, 1, 0.4);
+    expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
       simpleMappingTerms,
       slotPermissibleVals,
+      slotDescription,
       client,
-      10 // topN
+      10, // topN
+      0.2, // bucketMargin
+      1, // minSimilarity
+      0.4 // contextWeight
     );
     expect(result).toBe('mockResult');
   });
 
-  test('llmMap uses default topN', () => {
+  test('llmMap', () => {
     const result = instance.llmMap(); // no topN passed
     expect(llmMap).toHaveBeenCalledWith(
       simpleMappingTerms,
       slotPermissibleVals,
       client,
       5 // default topN set in mappingTermsResolver.js
+    );
+    expect(result).toBe('mockResult');
+  });
+
+  test('llmMap - user specified variables', () => {
+    const result = instance.llmMap(10);
+    expect(llmMap).toHaveBeenCalledWith(
+      simpleMappingTerms,
+      slotPermissibleVals,
+      client,
+      10 // topN
     );
     expect(result).toBe('mockResult');
   });
