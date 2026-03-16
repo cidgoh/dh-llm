@@ -189,9 +189,17 @@ describe('MappingTermsResolver wrappers called correctly', () => {
   test('fuzzyMap', () => {
     instance.fuzzyMap();
     expect(mapBatch).toHaveBeenCalledWith(
+      // First argument of mapBatch in fuzzyMap (the callback function)
       expect.any(Function),
+      // Second argument of mapBatch
       simpleMappingTerms
     );
+    /**
+     * Extract the callback function that fuzzyMap passed to mapBatch
+     *  .calls[0] - first time mapBatch was called in the test
+     *  [0]       - mapBatch first argument (the callback function)
+     * Run the callback function with 'someInput'
+     */
     const output = mapBatch.mock.calls[0][0]('someInput');
     // fuzzyMap default topN = 5
     expect(output).toEqual(fuzzyMapFn('someInput', slotPermissibleVals, 5));
@@ -204,6 +212,7 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       expect.any(Function),
       simpleMappingTerms
     );
+    // Extract the callback function passed to mapBatch and run it
     const output = mapBatch.mock.calls[0][0]('someInput');
     // expect specified topN = 3
     expect(output).toEqual(fuzzyMapFn('someInput', slotPermissibleVals, 3));

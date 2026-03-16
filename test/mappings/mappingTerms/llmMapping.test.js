@@ -283,7 +283,7 @@ describe('llmMap', () => {
   test('throws if LLM client errors', async () => {
     mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      llmMap(someMappingTerms, slotPermissibleVals, mockClient /* , topN */)
+      llmMap(someMappingTerms, slotPermissibleVals, mockClient)
     ).rejects.toThrow('LLM down');
   });
 

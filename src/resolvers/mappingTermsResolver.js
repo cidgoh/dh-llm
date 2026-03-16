@@ -95,7 +95,9 @@ export default class MappingTermsResolver {
    */
   fuzzyMap = (topN = 5) =>
     mapBatch(
+      // First argument - asynchronous callback function (closure form)
       (inputTerm) => fuzzyMapFn(inputTerm, this.slotPermissibleVals, topN),
+      // Second argument
       this.mappingTerms
     );
 
