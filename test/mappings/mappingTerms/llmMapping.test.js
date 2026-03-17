@@ -173,7 +173,6 @@ describe('llmMap', () => {
     'Lipid profile',
     'Blood test',
   ];
-  const topN = 2;
 
   afterEach(() => {
     jest.clearAllMocks();
@@ -190,8 +189,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient,
-      topN
+      mockClient
     );
     expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
     expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
@@ -229,8 +227,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient,
-      topN
+      mockClient
     );
     const allResults = result.flatMap((r) => r.results);
     allResults.forEach((res) => {
@@ -250,8 +247,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient,
-      topN
+      mockClient
     );
     const allResults = result.flatMap((r) => r.results);
     const bloodSugar = allResults.find((r) => r.input === 'blood sugar check');
@@ -276,8 +272,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
-      mockClient,
-      topN
+      mockClient
     );
     const allResults = result.flatMap((r) => r.results);
     allResults.forEach((res) => {
@@ -288,7 +283,48 @@ describe('llmMap', () => {
   test('throws if LLM client errors', async () => {
     mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      llmMap(someMappingTerms, slotPermissibleVals, mockClient, topN)
+      llmMap(someMappingTerms, slotPermissibleVals, mockClient)
     ).rejects.toThrow('LLM down');
+  });
+
+  test('specified topN is successfully passed', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({
+        'blood sugar check': ['Glucose monitoring', 'Blood glucose test'],
+        'cholesterol test': ['Lipid profile', 'Lipid panel'],
+        'BS check': ['Blood test', 'Hematological analysis'],
+      }),
+    });
+    const result = await llmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      mockClient,
+      1 // specify topN = 1
+    );
+
+    // Make sure there are only topN = 1 results
+    const allResults = result.flatMap((group) => group.results);
+
+    allResults.forEach((res) => {
+      expect(res.output).toHaveLength(1);
+    });
+
+    // Double check the results
+    expect(allResults).toContainEqual(
+      expect.objectContaining(
+        {
+          input: 'blood sugar check',
+          output: ['Glucose monitoring'],
+        },
+        {
+          input: 'cholesterol test',
+          output: ['Lipid profile'],
+        },
+        {
+          input: 'BS check',
+          output: ['Blood test'],
+        }
+      )
+    );
   });
 });
