@@ -123,6 +123,8 @@ function bucketizeSimilarities(similarities, margin, topN) {
   // Sort descending by score first
   const sorted = [...similarities].sort((a, b) => b.score - a.score);
 
+  // TODO: change from single linkage to complete linkage
+  // Single linkage (original code)
   let prevScore = null;
   const buckets = [];
 
@@ -136,6 +138,68 @@ function bucketizeSimilarities(similarities, margin, topN) {
       buckets.push([item]);
     }
     prevScore = item.score;
+  });
+
+  // Complete linkage (new code)
+  let anchorScore = null;
+  const buckets2 = [];
+
+  sorted.forEach((item) => {
+    /*
+    let's say sorted =
+ [{ value: 'a', score: 0.9 },
+  { value: 'b', score: 0.8 },
+  { value: 'c', score: 0.7 },
+  { value: 'd', score: 0.6 }]
+  and margin = 0.1. We want a and b to be in the same bucket,
+  and c and d to be in the same bucket. There would be two buckets.
+  under buckets2 (the object), it would look like this
+  buckets2 = [[sub-bucket 1 with a, b],[sub-bucket 2 with c, d]]
+  Make a bucket with range 0.9 to 0.9-margin.
+  Call 0.9 the anchorScore (because it anchors the bucket).
+  Put values into the bucket if their score is in range.
+  0.9-0.8 = 0.1 = margin.
+  But we want 0.8 to be in the same bucket as 0.9, but not 0.7.
+
+  Options: >=, >, <, and <=
+  We want to INCLUDE items if they're in range.
+  >= : 0.9-0.8 = 0.1 >= margin, we would make a new bucket = BAD
+  >  : 0.9-0.8 = 0.1 is not > margin, we would NOT make a new bucket = GOOD
+  <  : 0.9-0.8 = 0.1 is not < margin, we would NOT make a new bucket = GOOD
+  <= : 0.9-0.8 = 0.1 >= margin, we would make a new bucket = BAD
+  So options: > and < now.
+  > : 0.9-0.7 = 0.2 > 0.1=margin, we would MAKE a new bucket = GOOD
+  < : 0.9-0.7 = 0.2 is not < 0.1=margin, we would not make a new bucket = BAD
+
+  So we define buckets based on the difference (0.9-0.8) > margin.
+
+  0.1 is not > margin, so it can go in the same bucket.
+  Then when we hit c (score = 0.7). 0.9-0.7 = 0.2 > margin
+  Now we make a new bucket.
+  And THEN we define the new anchorScore to be 0.7, anchor the new bucket.
+  etc.
+     */
+    if (anchorScore === null || Math.abs(anchorScore - item.score) > margin) {
+      // the current item is NOT in range of the anchorScore
+      /*
+       * for the first item 0.9: 0.9 is bigger than margin 0.1
+       * therefore we go this branch.
+       * for the second item 0.8: 0.9-0.8 = 0.1 which is
+       * NOT bigger than margin 0.1
+       * so we go to the "else" branch
+       * for the third item 0.7: 0.9-0.7 = 0.2 which
+       * IS bigger than margin
+       * so we keep going in this branch
+       */
+      // make a new sub-bucket containing the current item
+      buckets2.push([item]);
+      // update anchorScore to be the current item's score
+      anchorScore = item.score;
+    } else {
+      // the current item IS in range of the anchorScore
+      // plop the current item into the current sub-bucket
+      buckets2[buckets2.length - 1].push(item);
+    }
   });
 
   // Deterministic sort within each bucket and flatten
