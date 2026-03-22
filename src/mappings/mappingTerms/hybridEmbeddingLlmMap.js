@@ -1,16 +1,70 @@
-import types from '../../types';
+import { OpenAI } from 'openai';
+import Types from '../../types';
 
 /**
  * TODO
+ * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
+ * @param {string[]} slotPermissibleVals - See
+ *  {@link hybridEmbeddingsLlmMap#slotPermissibleVals}.
+ * @param {string} slotDescription - See
+ *  {@link hybridEmbeddingsLlmMap#slotDescription}.
+ * @param {OpenAI} client - See {@link hybridEmbeddingsLlmMap#client}.
+ * @param {number} [topK] - See {@link hybridEmbeddingsLlmMap#topK}.
+ * @param {number} [minSimilarity] - See
+ *  {@link hybridEmbeddingsLlmMap#minSimilarity}.
+ * @param {number} [contextWeight] - See
+ *  {@link hybridEmbeddingsLlmMap#contextWeight}.
  * @returns {object} TODO
  */
-const retrieveCandidatesWithEmbeddings = () => ({});
+const retrieveCandidatesWithEmbeddings = (
+  mappingTerms,
+  slotPermissibleVals,
+  slotDescription,
+  client,
+  // TODO remove suppressions
+  // eslint-disable-next-line no-unused-vars
+  topK = 20,
+  // eslint-disable-next-line no-unused-vars
+  minSimilarity = 0.5,
+  // eslint-disable-next-line no-unused-vars
+  contextWeight = 0.2
+) => ({});
 
 /**
  * TODO
- * @returns {types.MappingTermsResults} TODO
+ * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
+ * @param {string[]} slotPermissibleVals - A list of valid target strings to
+ *  compare the input terms against. Each term will be mapped to the closest
+ *  matches in this list. See {@link MappingTermsResolver#slotPermissibleVals}.
+ * @param {string} slotDescription - Used in computing context-weighted
+ *  similarity. See {@link embeddingCosineSimilarities#}.
+ * @param {OpenAI} client - Configured OpenAI client. See
+ *  {@link createOpenAIClient#}.
+ * @param {number} [topN] - Maximum number of candidates in the final,
+ *  re-ranked output.
+ * @param {number} [topK] - Maximum number of candidates retrieved from the
+ *  embeddings retrieval.
+ * @param {number} [minSimilarity] - Used in embedding retrieval step. See
+ *  {@link embeddingCosineSimilarities#}.
+ * @param {number} [contextWeight] - Used in embedding retrieval step. See
+ *  {@link embeddingCosineSimilarities#}.
+ * @returns {Types.MappingTermsResults} TODO
  */
-const hybridEmbeddingLlmMap = () => [];
+const hybridEmbeddingLlmMap = async (
+  mappingTerms,
+  slotPermissibleVals,
+  slotDescription,
+  client,
+  // TODO remove suppressions
+  // eslint-disable-next-line no-unused-vars
+  topN = 5,
+  // eslint-disable-next-line no-unused-vars
+  topK = 20,
+  // eslint-disable-next-line no-unused-vars
+  minSimilarity = 0.5,
+  // eslint-disable-next-line no-unused-vars
+  contextWeight = 0.2
+) => [];
 
 export { retrieveCandidatesWithEmbeddings };
 
