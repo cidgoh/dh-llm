@@ -4,6 +4,6 @@ import types from '../../types';
  * TODO
  * @returns {types.MappingTermsResults} TODO
  */
-const embeddingsRerankMap = () => [];
+const hybridEmbeddingLlmMap = () => [];
 
-export default embeddingsRerankMap;
+export default hybridEmbeddingLlmMap;
