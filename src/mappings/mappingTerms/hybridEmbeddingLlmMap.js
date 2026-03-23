@@ -15,8 +15,9 @@ import Types from '../../types';
  * @param {number} [contextWeight] - See
  *  {@link hybridEmbeddingsLlmMap#contextWeight}.
  * @returns {object} TODO
+ * TODO similar to embeddingCosineSimilarities; abstract if third occurrence
  */
-const retrieveCandidatesWithEmbeddings = (
+const retrieveCandidatesWithEmbeddings = async (
   mappingTerms,
   slotPermissibleVals,
   slotDescription,

@@ -1,10 +1,270 @@
-import hybridEmbeddingLlmMap, {
-  retrieveCandidatesWithEmbeddings,
-} from '../../../src/mappings/mappingTerms/hybridEmbeddingLlmMap';
+import { jest } from '@jest/globals';
+import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
 
+jest.unstable_mockModule('compute-cosine-similarity', () => ({
+  default: jest.fn(),
+}));
+
+const { retrieveCandidatesWithEmbeddings, default: hybridEmbeddingLlmMap } =
+  await import('../../../src/mappings/mappingTerms/hybridEmbeddingLlmMap');
+
+const { default: similarity } = await import('compute-cosine-similarity');
+
+jest.unstable_unmockModule('compute-cosine-similarity');
+const { default: originalSimilarity } = await import(
+  'compute-cosine-similarity'
+);
+
+// Similar to embeddingCosineSimilarities tests due to similar fn code
 describe('retrieveCandidatesWithEmbeddings', () => {
-  test('stub functionality', () => {
-    expect(retrieveCandidatesWithEmbeddings()).toEqual({});
+  let mockClient;
+  const simpleDescription = 'A simple description';
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    mockClient = { embeddings: { create: jest.fn() } };
+    similarity.mockImplementation((a, b) => originalSimilarity(a, b));
+    // Provide a stub implementation that returns an empty embedding.
+    // Otherwise, will run into undefined error for some tests where
+    // implementation not otherwise required.
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map(() => ({ embedding: [0] })),
+    }));
+  });
+
+  test('returns correct top matches', async () => {
+    const someMappingTerms = {
+      terms: { canonical: ['apple', 'grapple'] },
+    };
+    const slotPermissibleVals = ['apple', 'banana', 'grape'];
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({
+        embedding: [...term].map((char) => char.charCodeAt(0)).slice(0, 3),
+      })),
+    }));
+    const result = await retrieveCandidatesWithEmbeddings(
+      someMappingTerms,
+      slotPermissibleVals,
+      simpleDescription,
+      mockClient,
+      2,
+      0,
+      0
+    );
+    expect(Object.keys(result)).toHaveLength(2);
+    expect(Object.keys(result)).toEqual(
+      expect.arrayContaining(['apple', 'grapple'])
+    );
+    expect(result.apple).toEqual(['apple', 'banana']);
+    expect(result.grapple).toEqual(['grape', 'apple']);
+  });
+
+  test('handles multiple categories with separate term sets', async () => {
+    const someMappingTerms = {
+      terms: { canonical: ['apple', 'banana'], synonyms: ['grape', 'melon'] },
+    };
+    const slotPermissibleVals = ['apple', 'banana', 'grape', 'melon'];
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({
+        embedding: [term.length, term.length, term.length],
+      })),
+    }));
+    const result = await retrieveCandidatesWithEmbeddings(
+      someMappingTerms,
+      slotPermissibleVals,
+      simpleDescription,
+      mockClient
+    );
+    expect(Object.keys(result)).toHaveLength(4);
+    expect(Object.keys(result)).toEqual(
+      expect.arrayContaining(['apple', 'banana', 'grape', 'melon'])
+    );
+  });
+
+  test('handles empty terms', async () => {
+    const someMappingTerms = { terms: { canonical: [] } };
+    const slotPermissibleVals = ['apple', 'banana'];
+    const result = await retrieveCandidatesWithEmbeddings(
+      someMappingTerms,
+      slotPermissibleVals,
+      simpleDescription,
+      mockClient
+    );
+    expect(Object.keys(result)).toHaveLength(0);
+  });
+
+  test('handles empty permissible values', async () => {
+    const someMappingTerms = { terms: { canonical: ['apple'] } };
+    const slotPermissibleVals = [];
+    const result = await retrieveCandidatesWithEmbeddings(
+      someMappingTerms,
+      slotPermissibleVals,
+      simpleDescription,
+      mockClient
+    );
+    expect(Object.keys(result)).toContain('apple');
+    expect(result.apple).toHaveLength(0);
+  });
+
+  test('propagates embedTerms errors', async () => {
+    mockClient.embeddings.create.mockImplementation(() => {
+      throw new Error('embedding failed');
+    });
+    await expect(
+      retrieveCandidatesWithEmbeddings(
+        simpleMappingTerms,
+        ['apple'],
+        simpleDescription,
+        mockClient
+      )
+    ).rejects.toThrow('embedding failed');
+  });
+
+  test('propagates computeSimilarities errors', async () => {
+    const someMappingTerms = { terms: { canonical: ['apple', 'banana'] } };
+    const slotPermissibleVals = ['apple', 'banana'];
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({
+        embedding: [term.length, term.length + 1, term.length + 2],
+      })),
+    }));
+    similarity.mockImplementation((a, b) => {
+      if (a[0] === 'banana'.length) {
+        throw new Error('fail');
+      }
+      return originalSimilarity(a, b);
+    });
+    await expect(
+      retrieveCandidatesWithEmbeddings(
+        someMappingTerms,
+        slotPermissibleVals,
+        simpleDescription,
+        mockClient
+      )
+    ).rejects.toThrow('fail');
+  });
+
+  test('handles topK = 0', async () => {
+    const someMappingTerms = { terms: { canonical: ['apple'] } };
+    const slotPermissibleVals = ['apple', 'banana'];
+    const result = await retrieveCandidatesWithEmbeddings(
+      someMappingTerms,
+      slotPermissibleVals,
+      simpleDescription,
+      mockClient,
+      0
+    );
+    expect(Object.keys(result)).toHaveLength(1);
+    expect(result.apple).toHaveLength(0);
+  });
+
+  test('filters out values below the min similarity', async () => {
+    const someMappingTerms = { terms: { canonical: ['apple'] } };
+    const slotPermissibleVals = ['apple', 'banana', 'grape'];
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({ embedding: term === 'apple' ? [0] : [1] })),
+    }));
+    similarity.mockImplementation((a, b) => (b[0] === 0 ? 0.9 : 0.5));
+    const result = await retrieveCandidatesWithEmbeddings(
+      someMappingTerms,
+      slotPermissibleVals,
+      simpleDescription,
+      mockClient,
+      3,
+      0.01
+    );
+    expect(Object.keys(result)).toContain('apple');
+    expect(result.apple).toEqual(['apple']);
+  });
+
+  test('respects min similarity for multiple terms', async () => {
+    const someMappingTerms = { terms: { canonical: ['apple', 'grape'] } };
+    const slotPermissibleVals = ['apple', 'banana', 'grape'];
+    const termEmbeddingsObj = {
+      apple: [0],
+      banana: [1],
+      grape: [2],
+    };
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({ embedding: termEmbeddingsObj[term] })),
+    }));
+    similarity.mockImplementation((a, b) => {
+      // apple and apple
+      if (a[0] === 0 && b[0] === 0) return 0.9;
+      // apple and grape
+      if (a[0] === 0 && b[0] === 2) return 0.85;
+      // grape and apple
+      if (a[0] === 2 && b[0] === 0) return 0.85;
+      // grape and grape
+      if (a[0] === 2 && b[0] === 2) return 0.87;
+      // others
+      return 0.4;
+    });
+    const result = await retrieveCandidatesWithEmbeddings(
+      someMappingTerms,
+      slotPermissibleVals,
+      simpleDescription,
+      mockClient,
+      3,
+      0.8
+    );
+    expect(Object.keys(result)).toHaveLength(2);
+    expect(result.apple).toEqual(['apple', 'grape']);
+    expect(result.grape).toEqual(['grape', 'apple']);
+  });
+
+  test('contextWeight affects term ranking', async () => {
+    const someMappingTerms = { terms: { canonical: ['previous infection'] } };
+    const slotPermissibleVals = ['Prior infection', 'No prior infection'];
+    const embeddingMap = {
+      // Closer to 'prior infection'
+      'previous infection': [1, 0.5],
+      'prior infection': [1, 0],
+      'no prior infection': [0, 1],
+      // Slot description not normalized
+      // Should move 'previous infection' closer to 'no prior infection'
+      'Slot description': [0.1, 0.9],
+    };
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({ embedding: embeddingMap[term] })),
+    }));
+    const lowContext = await retrieveCandidatesWithEmbeddings(
+      someMappingTerms,
+      slotPermissibleVals,
+      'Slot description',
+      mockClient,
+      1,
+      0,
+      0.1
+    );
+    expect(Object.keys(lowContext)).toContain('previous infection');
+    expect(lowContext['previous infection'][0]).toBe('Prior infection');
+    const highContext = await retrieveCandidatesWithEmbeddings(
+      someMappingTerms,
+      slotPermissibleVals,
+      'Slot description',
+      mockClient,
+      1,
+      0,
+      0.9
+    );
+    expect(Object.keys(highContext)).toContain('previous infection');
+    expect(highContext['previous infection'][0]).not.toBe('Prior infection');
+  });
+
+  test('contextWeight does not break empty term handling', async () => {
+    const someMappingTerms = { terms: { canonical: [''] } };
+    const slotPermissibleVals = ['apple', 'banana'];
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map(() => ({ embedding: [0] })),
+    }));
+    const result = await retrieveCandidatesWithEmbeddings(
+      someMappingTerms,
+      slotPermissibleVals,
+      'Slot description',
+      mockClient
+    );
+    expect(Object.keys(result)).toEqual(['']);
   });
 });
 
