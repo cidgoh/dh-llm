@@ -277,7 +277,8 @@ describe('retrieveCandidatesWithEmbeddings', () => {
 });
 
 describe('hybridEmbeddingLlmMap', () => {
-  test('stub functionality', () => {
-    expect(hybridEmbeddingLlmMap()).toEqual([]);
+  test('stub functionality', async () => {
+    const result = await hybridEmbeddingLlmMap({}, [], '', {});
+    expect(result).toEqual([]);
   });
 });
