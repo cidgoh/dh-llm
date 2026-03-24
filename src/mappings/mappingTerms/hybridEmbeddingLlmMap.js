@@ -5,6 +5,7 @@ import embeddingCosineSimilarities, {
   computeSimilarities,
   embedTerms,
 } from './embeddingsCosineSimilarities';
+import { callLLM } from './llmMapping';
 import preprocessStr from '../../utils/preprocessing';
 
 /**
@@ -73,6 +74,24 @@ const retrieveCandidatesWithEmbeddings = async (
 
 /**
  * TODO
+ * @param {object} candidates - TODO
+ * @param {string[]} slotPermissibleVals - See {@link hybridEmbeddingLlmMap}
+ * @param {string} slotDescription - See {@link hybridEmbeddingLlmMap}
+ * @param {OpenAI} client - See {@link hybridEmbeddingLlmMap}
+ * @param {number} [topN] - See {@link hybridEmbeddingLlmMap}
+ * @returns {Promise<object>} - See {@link callLLM}
+ */
+const batchRerankCandidatesWithLLM = async (
+  candidates,
+  slotPermissibleVals,
+  slotDescription,
+  client,
+  // eslint-disable-next-line no-unused-vars
+  topN = 5
+) => ({});
+
+/**
+ * TODO
  * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
  * @param {string[]} slotPermissibleVals - A list of valid target strings to
  *  compare the input terms against. Each term will be mapped to the closest
@@ -107,6 +126,6 @@ const hybridEmbeddingLlmMap = async (
   contextWeight = 0.2
 ) => [];
 
-export { retrieveCandidatesWithEmbeddings };
+export { batchRerankCandidatesWithLLM, retrieveCandidatesWithEmbeddings };
 
 export default hybridEmbeddingLlmMap;

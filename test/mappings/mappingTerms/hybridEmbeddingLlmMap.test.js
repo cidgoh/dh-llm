@@ -5,8 +5,11 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
   default: jest.fn(),
 }));
 
-const { retrieveCandidatesWithEmbeddings, default: hybridEmbeddingLlmMap } =
-  await import('../../../src/mappings/mappingTerms/hybridEmbeddingLlmMap');
+const {
+  batchRerankCandidatesWithLLM,
+  retrieveCandidatesWithEmbeddings,
+  default: hybridEmbeddingLlmMap,
+} = await import('../../../src/mappings/mappingTerms/hybridEmbeddingLlmMap');
 
 const { default: similarity } = await import('compute-cosine-similarity');
 
@@ -273,6 +276,13 @@ describe('retrieveCandidatesWithEmbeddings', () => {
       0.5
     );
     expect(Object.keys(result)).toEqual(['']);
+  });
+});
+
+describe('batchRerankCandidatesWithLLM', () => {
+  test('stub functionality', async () => {
+    const result = await batchRerankCandidatesWithLLM({}, [], '', {});
+    expect(result).toEqual({});
   });
 });
 
