@@ -139,7 +139,10 @@ describe('retrieveCandidatesWithEmbeddings', () => {
         someMappingTerms,
         slotPermissibleVals,
         simpleDescription,
-        mockClient
+        mockClient,
+        99,
+        0,
+        0
       )
     ).rejects.toThrow('fail');
   });
@@ -171,7 +174,8 @@ describe('retrieveCandidatesWithEmbeddings', () => {
       simpleDescription,
       mockClient,
       3,
-      0.01
+      0.8,
+      0
     );
     expect(Object.keys(result)).toContain('apple');
     expect(result.apple).toEqual(['apple']);
@@ -206,7 +210,8 @@ describe('retrieveCandidatesWithEmbeddings', () => {
       simpleDescription,
       mockClient,
       3,
-      0.8
+      0.8,
+      0
     );
     expect(Object.keys(result)).toHaveLength(2);
     expect(result.apple).toEqual(['apple', 'grape']);
@@ -256,13 +261,16 @@ describe('retrieveCandidatesWithEmbeddings', () => {
     const someMappingTerms = { terms: { canonical: [''] } };
     const slotPermissibleVals = ['apple', 'banana'];
     mockClient.embeddings.create.mockImplementation(({ input }) => ({
-      data: input.map(() => ({ embedding: [0] })),
+      data: input.map(() => ({ embedding: Array(1536).fill(0) })),
     }));
     const result = await retrieveCandidatesWithEmbeddings(
       someMappingTerms,
       slotPermissibleVals,
       'Slot description',
-      mockClient
+      mockClient,
+      2,
+      0,
+      0.5
     );
     expect(Object.keys(result)).toEqual(['']);
   });

@@ -1,7 +1,11 @@
 import { OpenAI } from 'openai';
 import Types from '../../types';
 import createOpenAIClient from '../../lib/openaiClient';
-import embeddingCosineSimilarities from './embeddingsCosineSimilarities';
+import embeddingCosineSimilarities, {
+  computeSimilarities,
+  embedTerms,
+} from './embeddingsCosineSimilarities';
+import preprocessStr from '../../utils/preprocessing';
 
 /**
  * TODO
@@ -27,7 +31,45 @@ const retrieveCandidatesWithEmbeddings = async (
   minSimilarity = 0.5,
   // eslint-disable-next-line no-unused-vars
   contextWeight = 0.2
-) => ({});
+) => {
+  const flatTerms = Object.values(mappingTerms.terms).flat();
+  const normalizedFlatTerms = flatTerms.map(preprocessStr);
+  const flatTermEmbeddings = await embedTerms(normalizedFlatTerms, client);
+
+  const slotEmbedding = await embedTerms([slotDescription], client);
+  const contextualizedFlatTermEmbeddings = flatTermEmbeddings.map((vec) =>
+    vec.map(
+      (v, i) => (1 - contextWeight) * v + contextWeight * slotEmbedding[0][i]
+    )
+  );
+
+  const normalizedSlotPermissibleVals = slotPermissibleVals.map(preprocessStr);
+  const slotPermissibleValsEmbeddings = await embedTerms(
+    normalizedSlotPermissibleVals,
+    client
+  );
+
+  const result = {};
+  flatTerms.forEach((term, idx) => {
+    const contextualizedTermEmbedding = contextualizedFlatTermEmbeddings[idx];
+
+    const similarities = computeSimilarities(
+      contextualizedTermEmbedding,
+      slotPermissibleVals,
+      slotPermissibleValsEmbeddings
+    );
+
+    const filteredSimilarities = similarities.filter(
+      (s) => s.score >= minSimilarity
+    );
+
+    result[term] = filteredSimilarities
+      .toSorted((a, b) => b.score - a.score)
+      .slice(0, topK)
+      .map((s) => s.value);
+  });
+  return result;
+};
 
 /**
  * TODO

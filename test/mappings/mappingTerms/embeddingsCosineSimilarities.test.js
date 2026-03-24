@@ -595,7 +595,7 @@ describe('embeddingCosineSimilarities', () => {
     const someMappingTerms = { terms: { canonical: [''] } };
     const slotPermissibleVals = ['apple', 'banana'];
     mockClient.embeddings.create.mockImplementation(({ input }) => ({
-      data: input.map(() => ({ embedding: [0] })),
+      data: input.map(() => ({ embedding: Array(1536).fill(0) })),
     }));
     const result = await embeddingCosineSimilarities(
       someMappingTerms,
