@@ -1,19 +1,17 @@
 import { OpenAI } from 'openai';
 import Types from '../../types';
+import createOpenAIClient from '../../lib/openaiClient';
+import embeddingCosineSimilarities from './embeddingsCosineSimilarities';
 
 /**
  * TODO
  * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
- * @param {string[]} slotPermissibleVals - See
- *  {@link hybridEmbeddingsLlmMap#slotPermissibleVals}.
- * @param {string} slotDescription - See
- *  {@link hybridEmbeddingsLlmMap#slotDescription}.
- * @param {OpenAI} client - See {@link hybridEmbeddingsLlmMap#client}.
- * @param {number} [topK] - See {@link hybridEmbeddingsLlmMap#topK}.
- * @param {number} [minSimilarity] - See
- *  {@link hybridEmbeddingsLlmMap#minSimilarity}.
- * @param {number} [contextWeight] - See
- *  {@link hybridEmbeddingsLlmMap#contextWeight}.
+ * @param {string[]} slotPermissibleVals - See {@link hybridEmbeddingLlmMap}.
+ * @param {string} slotDescription - See {@link hybridEmbeddingLlmMap}.
+ * @param {OpenAI} client - See {@link hybridEmbeddingLlmMap}.
+ * @param {number} [topK] - See {@link hybridEmbeddingLlmMap}.
+ * @param {number} [minSimilarity] - See {@link hybridEmbeddingLlmMap}.
+ * @param {number} [contextWeight] - See {@link hybridEmbeddingLlmMap}.
  * @returns {object} TODO
  * TODO similar to embeddingCosineSimilarities; abstract if third occurrence
  */
@@ -38,17 +36,17 @@ const retrieveCandidatesWithEmbeddings = async (
  *  compare the input terms against. Each term will be mapped to the closest
  *  matches in this list. See {@link MappingTermsResolver#slotPermissibleVals}.
  * @param {string} slotDescription - Used in computing context-weighted
- *  similarity. See {@link embeddingCosineSimilarities#}.
+ *  similarity. See {@link embeddingCosineSimilarities}.
  * @param {OpenAI} client - Configured OpenAI client. See
- *  {@link createOpenAIClient#}.
+ *  {@link createOpenAIClient}.
  * @param {number} [topN] - Maximum number of candidates in the final,
  *  re-ranked output.
  * @param {number} [topK] - Maximum number of candidates retrieved from the
  *  embeddings retrieval.
  * @param {number} [minSimilarity] - Used in embedding retrieval step. See
- *  {@link embeddingCosineSimilarities#}.
+ *  {@link embeddingCosineSimilarities}.
  * @param {number} [contextWeight] - Used in embedding retrieval step. See
- *  {@link embeddingCosineSimilarities#}.
+ *  {@link embeddingCosineSimilarities}.
  * @returns {Types.MappingTermsResults} TODO
  */
 const hybridEmbeddingLlmMap = async (
