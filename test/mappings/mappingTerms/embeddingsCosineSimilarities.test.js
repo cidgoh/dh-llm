@@ -5,10 +5,6 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
   default: jest.fn(),
 }));
 
-jest.unstable_mockModule('../../../src/lib/openaiClient', () => ({
-  default: jest.fn(),
-}));
-
 const {
   computeSimilarities,
   embedTerms,
