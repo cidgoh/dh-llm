@@ -148,7 +148,7 @@
       {
         "input": "sampled for fun",
         "output": [
-          "Research [GENEPIO:0100003]"
+          "Not Applicable [GENEPIO:0001619]"
         ],
         "transformed": true
       },
@@ -176,9 +176,9 @@
       {
         "input": "covid LOL",
         "output": [
-          "Diagnostic testing [GENEPIO:0100002]"
+          "covid LOL"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "none of ur business",
@@ -258,7 +258,7 @@
       {
         "input": "null",
         "output": [
-          "Not Collected [GENEPIO:0001620]"
+          "Missing [GENEPIO:0001618]"
         ],
         "transformed": true
       },

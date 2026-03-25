@@ -314,9 +314,9 @@
       {
         "input": "",
         "output": [
-          ""
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "N/A",
@@ -342,7 +342,7 @@
       {
         "input": "Not Available",
         "output": [
-          "Not Collected"
+          "Not Provided"
         ],
         "transformed": true
       }
@@ -354,16 +354,14 @@
       {
         "input": "Parade",
         "output": [
-          "Mass Gathering",
-          "Community Event"
+          "Mass Gathering"
         ],
         "transformed": true
       },
       {
         "input": "protest",
         "output": [
-          "Mass Gathering",
-          "Community Event"
+          "Mass Gathering"
         ],
         "transformed": true
       },
@@ -377,8 +375,7 @@
       {
         "input": "Birthday party",
         "output": [
-          "Party",
-          "Social Gathering"
+          "Party"
         ],
         "transformed": true
       },
@@ -392,23 +389,23 @@
       {
         "input": "SICU during hospitalisation",
         "output": [
-          "SICU during hospitalisation"
+          "Other exposure event"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "Hospitalization",
         "output": [
-          "Hospitalization"
+          "Other exposure event"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "Nosocomial infection",
         "output": [
-          "Nosocomial infection"
+          "Other exposure event"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "consumption of contaminated food products",
@@ -434,15 +431,13 @@
       {
         "input": "private parties",
         "output": [
-          "Party",
-          "Social Gathering"
+          "Party"
         ],
         "transformed": true
       },
       {
         "input": "large event with sexual contacts (private party, club, sauna)",
         "output": [
-          "Other exposure event",
           "Party"
         ],
         "transformed": true
@@ -476,8 +471,7 @@
       {
         "input": "house party",
         "output": [
-          "Party",
-          "Social Gathering"
+          "Party"
         ],
         "transformed": true
       },
@@ -519,9 +513,7 @@
       {
         "input": "Block party",
         "output": [
-          "Community Event",
-          "Party",
-          "Social Gathering"
+          "Community Event"
         ],
         "transformed": true
       },

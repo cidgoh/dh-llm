@@ -141,9 +141,9 @@
       {
         "input": "unknown",
         "output": [
-          "unknown"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "none",
@@ -232,8 +232,8 @@
       {
         "input": "Speech disorder",
         "output": [
-          "Slurred speech [HP:0001350]",
-          "Loss of speech [HP:0002371]"
+          "Loss of speech [HP:0002371]",
+          "Slurred speech [HP:0001350]"
         ],
         "transformed": true
       },
@@ -252,8 +252,7 @@
         "output": [
           "Fever [HP:0001945]",
           "Cough [HP:0012735]",
-          "Malaise (general discomfort/unease) [HP:0033834]",
-          "Fatigue (tiredness) [HP:0012378]"
+          "Malaise (general discomfort/unease) [HP:0033834]"
         ],
         "transformed": true
       }
@@ -265,7 +264,8 @@
       {
         "input": "Dry cough",
         "output": [
-          "Nonproductive cough (dry cough) [HP:0031246]"
+          "Nonproductive cough (dry cough) [HP:0031246]",
+          "Cough [HP:0012735]"
         ],
         "transformed": true
       },
@@ -293,8 +293,8 @@
       {
         "input": "Speech impairment",
         "output": [
-          "Slurred speech [HP:0001350]",
-          "Loss of speech [HP:0002371]"
+          "Loss of speech [HP:0002371]",
+          "Slurred speech [HP:0001350]"
         ],
         "transformed": true
       },

@@ -223,7 +223,7 @@
       {
         "input": "-",
         "output": [
-          "Missing"
+          "Not Provided"
         ],
         "transformed": true
       },
@@ -249,11 +249,7 @@
       {
         "input": "Hospital in Toronto",
         "output": [
-          "Mount Sinai Hospital",
-          "Sunnybrook Health Sciences Centre",
-          "The Hospital for Sick Children (SickKids)",
-          "Unity Health Toronto",
-          "William Osler Health System"
+          "Shared Hospital Laboratory"
         ],
         "transformed": true
       },

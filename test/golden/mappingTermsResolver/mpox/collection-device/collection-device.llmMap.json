@@ -251,9 +251,9 @@
       {
         "input": "",
         "output": [
-          "Missing"
+          ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "N/A",
@@ -279,7 +279,7 @@
       {
         "input": "Not Available",
         "output": [
-          "Missing"
+          "Not Provided"
         ],
         "transformed": true
       }
@@ -319,9 +319,9 @@
       {
         "input": "medical device",
         "output": [
-          "Collection Container"
+          "medical device"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -387,7 +387,7 @@
       {
         "input": "dry sterile tube",
         "output": [
-          "Blood Collection Tube"
+          "Collection Container"
         ],
         "transformed": true
       },
