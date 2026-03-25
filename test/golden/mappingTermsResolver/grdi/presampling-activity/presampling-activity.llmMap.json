@@ -209,9 +209,9 @@
       {
         "input": "",
         "output": [
-          ""
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "N/A",
@@ -230,7 +230,7 @@
       {
         "input": "-",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       },
@@ -249,9 +249,9 @@
       {
         "input": "Activity before sample was taken",
         "output": [
-          "Change in storage conditions [GENEPIO:0100540]"
+          "Activity before sample was taken"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Intentional food modification",
@@ -263,9 +263,9 @@
       {
         "input": "Lab-induced bacterial exposure",
         "output": [
-          "Lab-induced bacterial exposure"
+          "Microbial pre-treatment [GENEPIO:0100546]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "Animal was vaccinated",
@@ -277,19 +277,16 @@
       {
         "input": "Changes before sampling",
         "output": [
-          "Change in storage conditions [GENEPIO:0100540]",
-          "Extended downtime between activities [GENEPIO:0100542]"
+          "Change in storage conditions [GENEPIO:0100540]"
         ],
         "transformed": true
       },
       {
         "input": "Farm intervention step",
         "output": [
-          "Conventional farming practices [GENEPIO:0100895]",
-          "Certified animal husbandry practices [GENEPIO:0100538]",
-          "Certified organic farming practices [GENEPIO:0100539]"
+          "Farm intervention step"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -299,16 +296,14 @@
       {
         "input": "animal care protocol",
         "output": [
-          "Certified animal husbandry practices [GENEPIO:0100538]",
-          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+          "Certified animal husbandry practices [GENEPIO:0100538]"
         ],
         "transformed": true
       },
       {
         "input": "water chlorination",
         "output": [
-          "Addition of substances to food/water [GENEPIO:0100536]",
-          "Wastewater treatment process [ENVO:06105300]"
+          "Addition of substances to food/water [GENEPIO:0100536]"
         ],
         "transformed": true
       },
@@ -322,8 +317,7 @@
       {
         "input": "farm antibiotic treatment",
         "output": [
-          "Antimicrobial pre-treatment [GENEPIO:0100537]",
-          "Addition of substances to food/water [GENEPIO:0100536]"
+          "Antimicrobial pre-treatment [GENEPIO:0100537]"
         ],
         "transformed": true
       },
@@ -337,8 +331,7 @@
       {
         "input": "wastewater filtering step",
         "output": [
-          "Wastewater filtration [GENEPIO:0100881]",
-          "Wastewater treatment process [ENVO:06105300]"
+          "Wastewater filtration [GENEPIO:0100881]"
         ],
         "transformed": true
       }

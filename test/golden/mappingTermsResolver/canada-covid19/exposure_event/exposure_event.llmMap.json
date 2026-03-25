@@ -314,9 +314,9 @@
       {
         "input": "",
         "output": [
-          "Missing"
+          ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "N/A",
@@ -342,7 +342,7 @@
       {
         "input": "Not Available",
         "output": [
-          "Not Provided"
+          "Not Collected"
         ],
         "transformed": true
       }
@@ -354,14 +354,16 @@
       {
         "input": "Parade",
         "output": [
-          "Mass Gathering"
+          "Mass Gathering",
+          "Community Event"
         ],
         "transformed": true
       },
       {
         "input": "protest",
         "output": [
-          "Mass Gathering"
+          "Mass Gathering",
+          "Community Event"
         ],
         "transformed": true
       },
@@ -375,7 +377,8 @@
       {
         "input": "Birthday party",
         "output": [
-          "Party"
+          "Party",
+          "Social Gathering"
         ],
         "transformed": true
       },
@@ -389,23 +392,23 @@
       {
         "input": "SICU during hospitalisation",
         "output": [
-          "Other exposure event"
+          "SICU during hospitalisation"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Hospitalization",
         "output": [
-          "Other exposure event"
+          "Hospitalization"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Nosocomial infection",
         "output": [
-          "Other exposure event"
+          "Nosocomial infection"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "consumption of contaminated food products",
@@ -473,7 +476,8 @@
       {
         "input": "house party",
         "output": [
-          "Party"
+          "Party",
+          "Social Gathering"
         ],
         "transformed": true
       },
@@ -515,8 +519,9 @@
       {
         "input": "Block party",
         "output": [
+          "Community Event",
           "Party",
-          "Community Event"
+          "Social Gathering"
         ],
         "transformed": true
       },

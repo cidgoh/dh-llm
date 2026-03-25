@@ -272,14 +272,14 @@
       {
         "input": "unknown",
         "output": [
-          "Not Provided"
+          "Missing"
         ],
         "transformed": true
       },
       {
         "input": "Not Available",
         "output": [
-          "Not Provided"
+          "Missing"
         ],
         "transformed": true
       }
@@ -319,9 +319,9 @@
       {
         "input": "medical device",
         "output": [
-          "medical device"
+          "Collection Container"
         ],
-        "transformed": false
+        "transformed": true
       }
     ]
   },
@@ -387,9 +387,9 @@
       {
         "input": "dry sterile tube",
         "output": [
-          "dry sterile tube"
+          "Blood Collection Tube"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "Dacron swab",

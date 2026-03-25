@@ -256,16 +256,14 @@
       {
         "input": "Building used for scientific experiments",
         "output": [
-          "Laboratory facility [ENVO:01001406]",
-          "Building [ENVO:00000073]"
+          "Laboratory facility [ENVO:01001406]"
         ],
         "transformed": true
       },
       {
         "input": "Healthcare facility",
         "output": [
-          "Hospital [ENVO:00002173]",
-          "Building [ENVO:00000073]"
+          "Hospital [ENVO:00002173]"
         ],
         "transformed": true
       },
@@ -307,15 +305,15 @@
       {
         "input": "wet market",
         "output": [
-          "Retail environment [ENVO:01001448]"
+          "Retail environment [ENVO:01001448]",
+          "Butcher shop [ENVO:03501396]"
         ],
         "transformed": true
       },
       {
         "input": "livestock barn",
         "output": [
-          "Barn [ENVO:03501257]",
-          "Farm [ENVO:00000078]"
+          "Barn [ENVO:03501257]"
         ],
         "transformed": true
       },

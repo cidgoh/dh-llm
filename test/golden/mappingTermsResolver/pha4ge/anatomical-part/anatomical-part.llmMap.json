@@ -316,79 +316,79 @@
       {
         "input": "car",
         "output": [
-          "car"
+          "Not Applicable [GENEPIO:0001619]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "apple",
         "output": [
-          "apple"
+          "Not Applicable [GENEPIO:0001619]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "987654",
         "output": [
-          "987654"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "what is this",
         "output": [
-          "what is this"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "banana peel",
         "output": [
-          "banana peel"
+          "Not Applicable [GENEPIO:0001619]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "leftover",
         "output": [
-          "leftover"
+          "Not Applicable [GENEPIO:0001619]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "abcdefg",
         "output": [
-          "abcdefg"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "??!!",
         "output": [
-          "??!!"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "asap",
         "output": [
-          "asap"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "freezer",
         "output": [
-          "freezer"
+          "Not Applicable [GENEPIO:0001619]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "XXX",
         "output": [
-          "XXX"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       }
     ]
   },
@@ -433,9 +433,9 @@
       {
         "input": "",
         "output": [
-          ""
+          "Not Collected [GENEPIO:0001620]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "n/a",
@@ -495,7 +495,8 @@
       {
         "input": "airway",
         "output": [
-          "Trachea [UBERON:0003126]"
+          "Lower respiratory tract [UBERON:0001558]",
+          "Upper respiratory tract [UBERON:0001557]"
         ],
         "transformed": true
       },
@@ -612,7 +613,8 @@
       {
         "input": "mucosal membrane",
         "output": [
-          "Buccal mucosa [UBERON:0006956]"
+          "Buccal mucosa [UBERON:0006956]",
+          "Nasal Cavity [UBERON:0001707]"
         ],
         "transformed": true
       }

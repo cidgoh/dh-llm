@@ -209,9 +209,9 @@
       {
         "input": "",
         "output": [
-          ""
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "N/A",
@@ -230,14 +230,14 @@
       {
         "input": "-",
         "output": [
-          "Missing"
+          "Not Collected"
         ],
         "transformed": true
       },
       {
         "input": "unknown",
         "output": [
-          "Missing"
+          "Not Provided"
         ],
         "transformed": true
       }
