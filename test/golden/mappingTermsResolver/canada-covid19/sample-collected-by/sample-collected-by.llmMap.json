@@ -202,9 +202,9 @@
       {
         "input": "",
         "output": [
-          ""
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "N/A",
@@ -216,14 +216,14 @@
       {
         "input": "null",
         "output": [
-          "Missing"
+          "Not Provided"
         ],
         "transformed": true
       },
       {
         "input": "-",
         "output": [
-          "Missing"
+          "Not Provided"
         ],
         "transformed": true
       },
@@ -249,10 +249,7 @@
       {
         "input": "Hospital in Toronto",
         "output": [
-          "Mount Sinai Hospital",
-          "Sunnybrook Health Sciences Centre",
-          "The Hospital for Sick Children (SickKids)",
-          "Unity Health Toronto"
+          "Shared Hospital Laboratory"
         ],
         "transformed": true
       },

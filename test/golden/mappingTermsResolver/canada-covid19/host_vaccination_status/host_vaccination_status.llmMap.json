@@ -246,9 +246,7 @@
       {
         "input": "vaccination status",
         "output": [
-          "Fully Vaccinated",
-          "Not Vaccinated",
-          "Partially Vaccinated"
+          "Not Applicable"
         ],
         "transformed": true
       },
@@ -269,7 +267,7 @@
       {
         "input": "partially boosted",
         "output": [
-          "Fully Vaccinated"
+          "Partially Vaccinated"
         ],
         "transformed": true
       }

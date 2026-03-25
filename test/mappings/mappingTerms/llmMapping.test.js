@@ -8,10 +8,13 @@ import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
 import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
 
 describe('zeroShotPrompt', () => {
-  test('returns a string containing input terms and vocabulary terms', () => {
+  test('returns string with input terms, slot desc/permissible vals', () => {
     const inputs = ['blood sugar check', 'cholesterol test'];
     const vocab = ['Glucose monitoring', 'Lipid profile', 'Blood test'];
-    const prompt = zeroShotPrompt(inputs, vocab);
+    const slotDescription =
+      'Medical tests used to evaluate a patient’s health status.';
+    const prompt = zeroShotPrompt(inputs, vocab, slotDescription);
+    expect(prompt).toContain(slotDescription);
     expect(typeof prompt).toBe('string');
     inputs.forEach((term) => {
       expect(prompt).toContain(term);
@@ -26,14 +29,18 @@ describe('zeroShotPrompt', () => {
   test('topN parameter is reflected correctly', () => {
     const inputs = ['x'];
     const vocab = ['y'];
-    const prompt = zeroShotPrompt(inputs, vocab, 5);
+    const slotDescription = 'z';
+    const prompt = zeroShotPrompt(inputs, vocab, slotDescription, 5);
     expect(prompt).toContain('up to 5 results');
     expect(prompt).toMatchSnapshot();
   });
 
-  test('empty arrays still generate a valid string', () => {
-    const prompt = zeroShotPrompt([], [], 2);
+  test('empty arrays and slot desc still generate a valid string', () => {
+    const prompt = zeroShotPrompt([], [], '', 2);
     expect(typeof prompt).toBe('string');
+    expect(prompt).toContain(
+      'The input strings represent the following type of data:'
+    );
     expect(prompt).toContain('Input strings:');
     expect(prompt).toContain('Target vocabulary:');
     expect(prompt).toContain('up to 2 results');
@@ -173,6 +180,8 @@ describe('llmMap', () => {
     'Lipid profile',
     'Blood test',
   ];
+  const slotDescription =
+    'Medical tests used to evaluate a patient’s health status.';
 
   afterEach(() => {
     jest.clearAllMocks();
@@ -189,6 +198,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
+      slotDescription,
       mockClient
     );
     expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
@@ -227,6 +237,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
+      slotDescription,
       mockClient
     );
     const allResults = result.flatMap((r) => r.results);
@@ -247,6 +258,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
+      slotDescription,
       mockClient
     );
     const allResults = result.flatMap((r) => r.results);
@@ -272,6 +284,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
+      slotDescription,
       mockClient
     );
     const allResults = result.flatMap((r) => r.results);
@@ -283,7 +296,7 @@ describe('llmMap', () => {
   test('throws if LLM client errors', async () => {
     mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      llmMap(someMappingTerms, slotPermissibleVals, mockClient)
+      llmMap(someMappingTerms, slotPermissibleVals, slotDescription, mockClient)
     ).rejects.toThrow('LLM down');
   });
 
@@ -298,6 +311,7 @@ describe('llmMap', () => {
     const result = await llmMap(
       someMappingTerms,
       slotPermissibleVals,
+      slotDescription,
       mockClient,
       1 // specify topN = 1
     );

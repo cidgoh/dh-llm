@@ -1,8 +1,14 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`zeroShotPrompt empty arrays still generate a valid string 1`] = `
+exports[`zeroShotPrompt empty arrays and slot desc still generate a valid string 1`] = `
 "
 You are a vocabulary alignment assistant.
+
+The input strings represent the following type of data:
+""
+
+Use this description to better understand the intended meaning and context
+of each input string when selecting relevant vocabulary terms.
 
 For each input string, select the most semantically relevant terms from the
 target vocabulary. Return up to 2 results per input—not necessarily
@@ -35,9 +41,15 @@ Output:
 "
 `;
 
-exports[`zeroShotPrompt returns a string containing input terms and vocabulary terms 1`] = `
+exports[`zeroShotPrompt returns string with input terms, slot desc/permissible vals 1`] = `
 "
 You are a vocabulary alignment assistant.
+
+The input strings represent the following type of data:
+"Medical tests used to evaluate a patient’s health status."
+
+Use this description to better understand the intended meaning and context
+of each input string when selecting relevant vocabulary terms.
 
 For each input string, select the most semantically relevant terms from the
 target vocabulary. Return up to 3 results per input—not necessarily
@@ -80,6 +92,12 @@ Output:
 exports[`zeroShotPrompt topN parameter is reflected correctly 1`] = `
 "
 You are a vocabulary alignment assistant.
+
+The input strings represent the following type of data:
+"z"
+
+Use this description to better understand the intended meaning and context
+of each input string when selecting relevant vocabulary terms.
 
 For each input string, select the most semantically relevant terms from the
 target vocabulary. Return up to 5 results per input—not necessarily
