@@ -253,6 +253,7 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     expect(llmMap).toHaveBeenCalledWith(
       simpleMappingTerms,
       slotPermissibleVals,
+      slotDescription,
       client,
       5 // default topN set in mappingTermsResolver.js
     );
@@ -264,6 +265,7 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     expect(llmMap).toHaveBeenCalledWith(
       simpleMappingTerms,
       slotPermissibleVals,
+      slotDescription,
       client,
       10 // expect specified topN
     );

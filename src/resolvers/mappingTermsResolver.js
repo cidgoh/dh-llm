@@ -144,5 +144,11 @@ export default class MappingTermsResolver {
    *  Embedding cosine similarity mapped results.
    */
   llmMap = (topN = 5) =>
-    llmMapFn(this.mappingTerms, this.slotPermissibleVals, this.client, topN);
+    llmMapFn(
+      this.mappingTerms,
+      this.slotPermissibleVals,
+      this.slotDescription,
+      this.client,
+      topN
+    );
 }
