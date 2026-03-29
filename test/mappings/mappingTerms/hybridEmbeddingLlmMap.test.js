@@ -8,6 +8,7 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 const {
   batchRerankCandidatesWithLLM,
   retrieveCandidatesWithEmbeddings,
+  zeroShotBatchRerankPrompt,
   default: hybridEmbeddingLlmMap,
 } = await import('../../../src/mappings/mappingTerms/hybridEmbeddingLlmMap');
 
@@ -276,6 +277,66 @@ describe('retrieveCandidatesWithEmbeddings', () => {
       0.5
     );
     expect(Object.keys(result)).toEqual(['']);
+  });
+});
+
+// Similar to zeroShotPrompt tests due to similar fn code
+describe('zeroShotBatchRerankPrompt', () => {
+  test('returns string with candidates obj and slot desc', () => {
+    const candidates = {
+      'blood sugar check': [
+        'Glucose monitoring',
+        'HbA1c test',
+        'Fasting blood glucose',
+        'Insulin test',
+        'Lipid profile',
+      ],
+      'cholesterol test': [
+        'Lipid profile',
+        'LDL cholesterol test',
+        'HDL cholesterol test',
+        'Triglyceride test',
+        'Glucose monitoring',
+      ],
+    };
+    const slotDescription =
+      'Medical tests used to evaluate a patient’s health status.';
+    const prompt = zeroShotBatchRerankPrompt(candidates, slotDescription);
+    expect(prompt).toContain(slotDescription);
+    expect(typeof prompt).toBe('string');
+    Object.keys(candidates).forEach((term) => {
+      expect(prompt).toContain(term);
+    });
+    Object.values(candidates)
+      .flat()
+      .forEach((term) => {
+        expect(prompt).toContain(term);
+      });
+    expect(prompt).toContain('up to 5 terms');
+    expect(prompt).toMatchSnapshot();
+  });
+
+  test('topN parameter is reflected correctly', () => {
+    const candidates = { x: ['y'] };
+    const slotDescription = 'z';
+    const prompt = zeroShotBatchRerankPrompt(candidates, slotDescription, 10);
+    expect(prompt).toContain('up to 10 terms');
+    expect(prompt).toMatchSnapshot();
+  });
+
+  test('empty candidates and slot desc still generate a valid string', () => {
+    const prompt1 = zeroShotBatchRerankPrompt({}, [], 2);
+    const prompt2 = zeroShotBatchRerankPrompt({ x: [] }, [], 2);
+    expect(typeof prompt1).toBe('string');
+    expect(typeof prompt2).toBe('string');
+    [prompt1, prompt2].forEach((prompt) => {
+      expect(prompt).toContain(
+        'The input strings represent the following type of data:'
+      );
+      expect(prompt).toContain('Input object:');
+      expect(prompt).toContain('up to 2 terms');
+      expect(prompt).toMatchSnapshot();
+    });
   });
 });
 

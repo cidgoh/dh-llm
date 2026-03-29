@@ -75,6 +75,54 @@ const retrieveCandidatesWithEmbeddings = async (
 /**
  * TODO
  * @param {object} candidates - TODO
+ * @param {string} slotDescription - TODO
+ * @param {number} [topN] - TODO
+ * @returns {string} TODO
+ */
+const zeroShotBatchRerankPrompt = (candidates, slotDescription, topN = 5) => `
+You are a vocabulary alignment assistant.
+
+The inputs are provided as an object where:
+- Each key is an input string.
+- Each value is an array of candidate vocabulary terms associated with that
+  input.
+
+The input strings represent the following type of data:
+"${slotDescription}"
+
+Use this description to better understand the intended meaning and context
+of each input string when selecting relevant vocabulary terms.
+
+For each input string, rerank its candidate terms by semantic relevance to the
+input. You may return up to ${topN} terms per input (not necessarily exactly
+${topN}). Only include terms that have clear and meaningful semantic relevance.
+If more than ${topN} candidates are relevant, return only the top ${topN}.
+
+Ranking rules (must be deterministic):
+
+1. Rank primarily by semantic relevance (most relevant first).
+2. If two or more terms are similarly relevant or tied, treat them as a group
+   and sort them alphabetically (A–Z).
+3. Always apply these tie-breaking rules consistently so identical inputs
+   produce identical outputs.
+
+Formatting requirements:
+- Return valid JSON only.
+- Preserve the same keys (input strings).
+- Each value must be an array of strings (the selected and reranked candidate
+  terms).
+- Only include terms exactly as they appear in the candidate lists.
+- If no candidates are relevant for an input, return an empty array.
+
+Input object:
+${JSON.stringify(candidates, null, 2)}
+
+Output:
+`;
+
+/**
+ * TODO
+ * @param {object} candidates - TODO
  * @param {string[]} slotPermissibleVals - See {@link hybridEmbeddingLlmMap}
  * @param {string} slotDescription - See {@link hybridEmbeddingLlmMap}
  * @param {OpenAI} client - See {@link hybridEmbeddingLlmMap}
@@ -127,6 +175,10 @@ const hybridEmbeddingLlmMap = async (
   contextWeight = 0.2
 ) => [];
 
-export { batchRerankCandidatesWithLLM, retrieveCandidatesWithEmbeddings };
+export {
+  batchRerankCandidatesWithLLM,
+  retrieveCandidatesWithEmbeddings,
+  zeroShotBatchRerankPrompt,
+};
 
 export default hybridEmbeddingLlmMap;
