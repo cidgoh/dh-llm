@@ -1,3 +1,4 @@
+import z from 'zod';
 import { OpenAI } from 'openai';
 import Types from '../../types';
 import createOpenAIClient from '../../lib/openaiClient';
@@ -16,7 +17,7 @@ import preprocessStr from '../../utils/preprocessing';
  * @param {number} [topK] - TODO
  * @param {number} [minSimilarity] - TODO
  * @param {number} [contextWeight] - TODO
- * @returns {object} TODO
+ * @returns {{[key: string]: string[]}} TODO
  * TODO similar to embeddingCosineSimilarities; abstract if third occurrence
  */
 const retrieveCandidatesWithEmbeddings = async (
@@ -69,7 +70,7 @@ const retrieveCandidatesWithEmbeddings = async (
 
 /**
  * TODO
- * @param {object} candidates - TODO
+ * @param {{[key: string]: string[]}} candidates - TODO
  * @param {string} slotDescription - TODO
  * @param {number} [topN] - TODO
  * @returns {string} TODO
@@ -117,7 +118,23 @@ Output:
 
 /**
  * TODO
- * @param {object} candidates - TODO
+ * @param {{[key: string]: string[]}} candidates - TODO
+ * @param {number} topN - TODO
+ * @returns {z.ZodObject} TODO
+ */
+const zeroShotBatchRerankOutputSchema = (candidates, topN) =>
+  z.strictObject(
+    Object.fromEntries(
+      Object.entries(candidates).map(([inputTerm, candidateList]) => [
+        inputTerm,
+        z.array(z.enum(candidateList)).max(topN),
+      ])
+    )
+  );
+
+/**
+ * TODO
+ * @param {{[key: string]: string[]}} candidates - TODO
  * @param {string} slotDescription - TODO
  * @param {OpenAI} client - TODO
  * @param {number} [topN] - TODO
@@ -171,6 +188,7 @@ const hybridEmbeddingLlmMap = async (
 export {
   batchRerankCandidatesWithLLM,
   retrieveCandidatesWithEmbeddings,
+  zeroShotBatchRerankOutputSchema,
   zeroShotBatchRerankPrompt,
 };
 

@@ -8,6 +8,7 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 const {
   batchRerankCandidatesWithLLM,
   retrieveCandidatesWithEmbeddings,
+  zeroShotBatchRerankOutputSchema,
   zeroShotBatchRerankPrompt,
   default: hybridEmbeddingLlmMap,
 } = await import('../../../src/mappings/mappingTerms/hybridEmbeddingLlmMap');
@@ -337,6 +338,77 @@ describe('zeroShotBatchRerankPrompt', () => {
       expect(prompt).toContain('up to 2 terms');
       expect(prompt).toMatchSnapshot();
     });
+  });
+});
+
+// Similar to llmOutputSchema tests due to similar fn code
+describe('zeroShotBatchRerankOutputSchema', () => {
+  const candidates = {
+    'blood sugar check': [
+      'Glucose monitoring',
+      'HbA1c test',
+      'Fasting blood glucose',
+      'Insulin test',
+      'Lipid profile',
+    ],
+    'cholesterol test': [
+      'Lipid profile',
+      'LDL cholesterol test',
+      'HDL cholesterol test',
+      'Triglyceride test',
+      'Glucose monitoring',
+    ],
+  };
+  const topN = 5;
+  const schema = zeroShotBatchRerankOutputSchema(candidates, topN);
+
+  test('valid mapping passes', () => {
+    const validData = {
+      'blood sugar check': ['Glucose monitoring', 'HbA1c test'],
+      'cholesterol test': ['Lipid profile'],
+    };
+    expect(() => schema.parse(validData)).not.toThrow();
+  });
+
+  test('array longer than topN fails', () => {
+    const invalidData = {
+      'blood sugar check': ['A', 'B', 'C', 'D', 'E', 'F'],
+      'cholesterol test': ['Lipid profile'],
+    };
+    expect(() => schema.parse(invalidData)).toThrow();
+  });
+
+  test('wrong type fails', () => {
+    const invalidData = {
+      'blood sugar check': 'Glucose monitoring',
+      'cholesterol test': ['Lipid profile'],
+    };
+    expect(() => schema.parse(invalidData)).toThrow();
+  });
+
+  test('missing key fails', () => {
+    const invalidData = {
+      'blood sugar check': ['Glucose monitoring'],
+      // 'cholesterol test' missing
+    };
+    expect(() => schema.parse(invalidData)).toThrow();
+  });
+
+  test('extra keys disallowed', () => {
+    const extraKeyData = {
+      'blood sugar check': ['Glucose monitoring'],
+      'cholesterol test': ['Lipid profile'],
+      unexpected: ['foo'],
+    };
+    expect(() => schema.parse(extraKeyData)).toThrow();
+  });
+
+  test('extra values disallowed', () => {
+    const extraValData = {
+      'blood sugar check': ['Glucose monitoring', 'foo'],
+      'cholesterol test': ['Lipid profile'],
+    };
+    expect(() => schema.parse(extraValData)).toThrow();
   });
 });
 
