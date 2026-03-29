@@ -17,7 +17,6 @@ import preprocessStr from '../../utils/preprocessing';
  * Embeddings are processed in batches to optimize API throughput. The
  * embedding dimensionality is inferred from the first successful API response,
  * with a default fallback (1536 dimensions for `text-embedding-3-small`).
- * TODO used elsewhere in another file; pull out of file if used a third time
  * @param {string[]} terms - Array of text strings to embed. Empty strings are
  * skipped, but preserved in output alignment with zero-vector placeholders.
  * @param {OpenAI} client - A configured OpenAI client instance.
@@ -27,6 +26,7 @@ import preprocessStr from '../../utils/preprocessing';
  *  corresponds positionally to an input term. Empty or invalid terms are
  *  represented by zero vectors of the appropriate length.
  */
+// TODO used elsewhere in another file; pull out of file if used a third time
 const embedTerms = async (terms, client, batchSize = 100) => {
   const allEmbeddings = new Array(terms.length).fill(null);
   // OpenAI text-embedding-3-large
