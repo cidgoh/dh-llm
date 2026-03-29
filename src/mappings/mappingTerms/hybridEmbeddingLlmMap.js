@@ -5,18 +5,17 @@ import embeddingCosineSimilarities, {
   computeSimilarities,
   embedTerms,
 } from './embeddingsCosineSimilarities';
-import { callLLM } from './llmMapping';
 import preprocessStr from '../../utils/preprocessing';
 
 /**
  * TODO
- * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
- * @param {string[]} slotPermissibleVals - See {@link hybridEmbeddingLlmMap}.
- * @param {string} slotDescription - See {@link hybridEmbeddingLlmMap}.
- * @param {OpenAI} client - See {@link hybridEmbeddingLlmMap}.
- * @param {number} [topK] - See {@link hybridEmbeddingLlmMap}.
- * @param {number} [minSimilarity] - See {@link hybridEmbeddingLlmMap}.
- * @param {number} [contextWeight] - See {@link hybridEmbeddingLlmMap}.
+ * @param {Types.MappingTerms} mappingTerms - TODO
+ * @param {string[]} slotPermissibleVals - TODO
+ * @param {string} slotDescription - TODO
+ * @param {OpenAI} client - TODO
+ * @param {number} [topK] - TODO
+ * @param {number} [minSimilarity] - TODO
+ * @param {number} [contextWeight] - TODO
  * @returns {object} TODO
  * TODO similar to embeddingCosineSimilarities; abstract if third occurrence
  */
@@ -25,12 +24,8 @@ const retrieveCandidatesWithEmbeddings = async (
   slotPermissibleVals,
   slotDescription,
   client,
-  // TODO remove suppressions
-  // eslint-disable-next-line no-unused-vars
   topK = 20,
-  // eslint-disable-next-line no-unused-vars
   minSimilarity = 0.5,
-  // eslint-disable-next-line no-unused-vars
   contextWeight = 0.2
 ) => {
   const flatTerms = Object.values(mappingTerms.terms).flat();
@@ -123,15 +118,13 @@ Output:
 /**
  * TODO
  * @param {object} candidates - TODO
- * @param {string[]} slotPermissibleVals - See {@link hybridEmbeddingLlmMap}
- * @param {string} slotDescription - See {@link hybridEmbeddingLlmMap}
- * @param {OpenAI} client - See {@link hybridEmbeddingLlmMap}
- * @param {number} [topN] - See {@link hybridEmbeddingLlmMap}
- * @returns {Promise<object>} - See {@link callLLM}
+ * @param {string} slotDescription - TODO
+ * @param {OpenAI} client - TODO
+ * @param {number} [topN] - TODO
+ * @returns {Promise<object>} - TODO
  */
 const batchRerankCandidatesWithLLM = async (
   candidates,
-  slotPermissibleVals,
   slotDescription,
   client,
   // TODO remove suppressions
