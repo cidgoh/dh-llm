@@ -72,10 +72,9 @@ const retrieveCandidatesWithEmbeddings = async (
  * TODO
  * @param {{[key: string]: string[]}} candidates - TODO
  * @param {string} slotDescription - TODO
- * @param {number} [topN] - TODO
  * @returns {string} TODO
  */
-const zeroShotBatchRerankPrompt = (candidates, slotDescription, topN = 5) => `
+const zeroShotBatchRerankPrompt = (candidates, slotDescription) => `
 You are a vocabulary alignment assistant.
 
 The inputs are provided as an object where:
@@ -87,12 +86,14 @@ The input strings represent the following type of data:
 "${slotDescription}"
 
 Use this description to better understand the intended meaning and context
-of each input string when selecting relevant vocabulary terms.
+of each input string when evaluating its candidates.
 
 For each input string, rerank its candidate terms by semantic relevance to the
-input. You may return up to ${topN} terms per input (not necessarily exactly
-${topN}). Only include terms that have clear and meaningful semantic relevance.
-If more than ${topN} candidates are relevant, return only the top ${topN}.
+input.
+
+- Do NOT add, remove, or replace any candidates.
+- Only reorder the provided candidate terms.
+- Return all candidate terms in ranked order, from most to least relevant.
 
 Ranking rules (must be deterministic):
 
@@ -105,10 +106,9 @@ Ranking rules (must be deterministic):
 Formatting requirements:
 - Return valid JSON only.
 - Preserve the same keys (input strings).
-- Each value must be an array of strings (the selected and reranked candidate
-  terms).
-- Only include terms exactly as they appear in the candidate lists.
-- If no candidates are relevant for an input, return an empty array.
+- Each value must be an array of strings (the reranked candidate terms).
+- All returned terms must come from the provided candidate lists exactly as
+  written.
 
 Input object:
 ${JSON.stringify(candidates, null, 2)}
@@ -119,15 +119,14 @@ Output:
 /**
  * TODO
  * @param {{[key: string]: string[]}} candidates - TODO
- * @param {number} topN - TODO
  * @returns {z.ZodObject} TODO
  */
-const zeroShotBatchRerankOutputSchema = (candidates, topN) =>
+const zeroShotBatchRerankOutputSchema = (candidates) =>
   z.strictObject(
     Object.fromEntries(
       Object.entries(candidates).map(([inputTerm, candidateList]) => [
         inputTerm,
-        z.array(z.enum(candidateList)).max(topN),
+        z.array(z.enum(candidateList)),
       ])
     )
   );

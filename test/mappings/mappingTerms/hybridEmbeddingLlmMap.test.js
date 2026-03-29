@@ -313,21 +313,12 @@ describe('zeroShotBatchRerankPrompt', () => {
       .forEach((term) => {
         expect(prompt).toContain(term);
       });
-    expect(prompt).toContain('up to 5 terms');
-    expect(prompt).toMatchSnapshot();
-  });
-
-  test('topN parameter is reflected correctly', () => {
-    const candidates = { x: ['y'] };
-    const slotDescription = 'z';
-    const prompt = zeroShotBatchRerankPrompt(candidates, slotDescription, 10);
-    expect(prompt).toContain('up to 10 terms');
     expect(prompt).toMatchSnapshot();
   });
 
   test('empty candidates and slot desc still generate a valid string', () => {
-    const prompt1 = zeroShotBatchRerankPrompt({}, [], 2);
-    const prompt2 = zeroShotBatchRerankPrompt({ x: [] }, [], 2);
+    const prompt1 = zeroShotBatchRerankPrompt({}, []);
+    const prompt2 = zeroShotBatchRerankPrompt({ x: [] }, []);
     expect(typeof prompt1).toBe('string');
     expect(typeof prompt2).toBe('string');
     [prompt1, prompt2].forEach((prompt) => {
@@ -335,7 +326,6 @@ describe('zeroShotBatchRerankPrompt', () => {
         'The input strings represent the following type of data:'
       );
       expect(prompt).toContain('Input object:');
-      expect(prompt).toContain('up to 2 terms');
       expect(prompt).toMatchSnapshot();
     });
   });
@@ -344,23 +334,10 @@ describe('zeroShotBatchRerankPrompt', () => {
 // Similar to llmOutputSchema tests due to similar fn code
 describe('zeroShotBatchRerankOutputSchema', () => {
   const candidates = {
-    'blood sugar check': [
-      'Glucose monitoring',
-      'HbA1c test',
-      'Fasting blood glucose',
-      'Insulin test',
-      'Lipid profile',
-    ],
-    'cholesterol test': [
-      'Lipid profile',
-      'LDL cholesterol test',
-      'HDL cholesterol test',
-      'Triglyceride test',
-      'Glucose monitoring',
-    ],
+    'blood sugar check': ['Glucose monitoring', 'HbA1c test'],
+    'cholesterol test': ['Lipid profile'],
   };
-  const topN = 5;
-  const schema = zeroShotBatchRerankOutputSchema(candidates, topN);
+  const schema = zeroShotBatchRerankOutputSchema(candidates);
 
   test('valid mapping passes', () => {
     const validData = {
@@ -370,25 +347,17 @@ describe('zeroShotBatchRerankOutputSchema', () => {
     expect(() => schema.parse(validData)).not.toThrow();
   });
 
-  test('array longer than topN fails', () => {
-    const invalidData = {
-      'blood sugar check': ['A', 'B', 'C', 'D', 'E', 'F'],
-      'cholesterol test': ['Lipid profile'],
-    };
-    expect(() => schema.parse(invalidData)).toThrow();
-  });
-
   test('wrong type fails', () => {
     const invalidData = {
-      'blood sugar check': 'Glucose monitoring',
-      'cholesterol test': ['Lipid profile'],
+      'blood sugar check': ['Glucose monitoring', 'HbA1c test'],
+      'cholesterol test': 'Lipid profile',
     };
     expect(() => schema.parse(invalidData)).toThrow();
   });
 
   test('missing key fails', () => {
     const invalidData = {
-      'blood sugar check': ['Glucose monitoring'],
+      'blood sugar check': ['Glucose monitoring', 'HbA1c test'],
       // 'cholesterol test' missing
     };
     expect(() => schema.parse(invalidData)).toThrow();
@@ -396,7 +365,7 @@ describe('zeroShotBatchRerankOutputSchema', () => {
 
   test('extra keys disallowed', () => {
     const extraKeyData = {
-      'blood sugar check': ['Glucose monitoring'],
+      'blood sugar check': ['Glucose monitoring', 'HbA1c test'],
       'cholesterol test': ['Lipid profile'],
       unexpected: ['foo'],
     };
