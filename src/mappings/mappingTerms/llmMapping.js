@@ -8,11 +8,19 @@ import mapBatch from './mapBatch';
  * Generate a zero-shot prompt for LLM-based vocabulary mapping.
  * @param {string[]} inputTerms - List of input strings to map.
  * @param {string[]} vocabTerms - List of vocabulary terms to map against.
+ * @param {string} slotDescription
+ *  See {@link MappingTermsResolver#slotDescription}.
  * @param {number} [topN] - Number of top matches to request per input term.
  * @returns {string} The prompt to send to the LLM.
  */
-const zeroShotPrompt = (inputTerms, vocabTerms, topN = 3) => `
+const zeroShotPrompt = (inputTerms, vocabTerms, slotDescription, topN = 3) => `
 You are a vocabulary alignment assistant.
+
+The input strings represent the following type of data:
+"${slotDescription}"
+
+Use this description to better understand the intended meaning and context
+of each input string when selecting relevant vocabulary terms.
 
 For each input string, select the most semantically relevant terms from the
 target vocabulary. Return up to ${topN} results per input—not necessarily
@@ -112,6 +120,8 @@ const llmOutputSchema = (inputTerms, topN) =>
  * @param {string[]} slotPermissibleVals - A list of valid target strings to
  *  compare the input terms against. Each term will be mapped to the closest
  *  matches in this list. See {@link MappingTermsResolver#slotPermissibleVals}.
+ * @param {string} slotDescription
+ *  See {@link MappingTermsResolver#slotDescription}.
  * @param {OpenAI} client - Configured OpenAI client. See
  *  {@link createOpenAIClient}.
  * @param {number} [topN] - Maximum number of top similar values to return
@@ -122,9 +132,20 @@ const llmOutputSchema = (inputTerms, topN) =>
  *  `MappingTermsResultsSchema`.
  * @throws {Error} May throw if the LLM call fails or returns invalid JSON.
  */
-const llmMap = async (mappingTerms, slotPermissibleVals, client, topN = 3) => {
+const llmMap = async (
+  mappingTerms,
+  slotPermissibleVals,
+  slotDescription,
+  client,
+  topN = 3
+) => {
   const allInputTerms = Object.values(mappingTerms.terms).flat();
-  const prompt = zeroShotPrompt(allInputTerms, slotPermissibleVals, topN);
+  const prompt = zeroShotPrompt(
+    allInputTerms,
+    slotPermissibleVals,
+    slotDescription,
+    topN
+  );
   const slotName = mappingTerms.slot;
 
   // eslint-disable-next-line no-console

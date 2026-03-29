@@ -259,7 +259,7 @@
       {
         "input": "N/A",
         "output": [
-          "Not Applicable"
+          "Missing"
         ],
         "transformed": true
       },
@@ -273,14 +273,14 @@
       {
         "input": "unknown",
         "output": [
-          "Not Provided"
+          "Missing"
         ],
         "transformed": true
       },
       {
         "input": "Not Available",
         "output": [
-          "Not Provided"
+          "Missing"
         ],
         "transformed": true
       }
@@ -326,8 +326,8 @@
       {
         "input": "The Territories",
         "output": [
-          "Northwest Territories",
           "Nunavut",
+          "Northwest Territories",
           "Yukon"
         ],
         "transformed": true

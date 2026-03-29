@@ -316,79 +316,79 @@
       {
         "input": "car",
         "output": [
-          "car"
+          "Not Provided [GENEPIO:0001668]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "apple",
         "output": [
-          "apple"
+          "Not Provided [GENEPIO:0001668]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "987654",
         "output": [
-          "987654"
+          "Not Provided [GENEPIO:0001668]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "what is this",
         "output": [
-          "what is this"
+          "Not Provided [GENEPIO:0001668]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "banana peel",
         "output": [
-          "banana peel"
+          "Not Provided [GENEPIO:0001668]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "leftover",
         "output": [
-          "leftover"
+          "Not Collected [GENEPIO:0001620]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "abcdefg",
         "output": [
-          "abcdefg"
+          "Not Provided [GENEPIO:0001668]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "??!!",
         "output": [
-          "??!!"
+          "Not Provided [GENEPIO:0001668]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "asap",
         "output": [
-          "asap"
+          "Not Provided [GENEPIO:0001668]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "freezer",
         "output": [
-          "freezer"
+          "Not Provided [GENEPIO:0001668]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "XXX",
         "output": [
-          "XXX"
+          "Not Provided [GENEPIO:0001668]"
         ],
-        "transformed": false
+        "transformed": true
       }
     ]
   },
@@ -433,35 +433,35 @@
       {
         "input": "",
         "output": [
-          ""
+          "Not Provided [GENEPIO:0001668]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "n/a",
         "output": [
-          "Not Applicable [GENEPIO:0001619]"
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       },
       {
         "input": "unknown",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       },
       {
         "input": "null",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       },
       {
         "input": "–",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       }
@@ -495,7 +495,9 @@
       {
         "input": "airway",
         "output": [
-          "Trachea [UBERON:0003126]"
+          "Trachea [UBERON:0003126]",
+          "Lower respiratory tract [UBERON:0001558]",
+          "Upper respiratory tract [UBERON:0001557]"
         ],
         "transformed": true
       },
@@ -530,7 +532,7 @@
       {
         "input": "abdominal region",
         "output": [
-          "Intestine [UBERON:0000160]"
+          "Stomach [UBERON:0000945]"
         ],
         "transformed": true
       }

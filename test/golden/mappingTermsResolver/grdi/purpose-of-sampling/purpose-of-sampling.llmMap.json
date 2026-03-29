@@ -127,58 +127,58 @@
       {
         "input": "tree",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "tree"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "9999",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "9999"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "???",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "???"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "sampled for fun",
         "output": [
-          "Research [GENEPIO:0100003]"
+          "Not Applicable [GENEPIO:0001619]"
         ],
         "transformed": true
       },
       {
         "input": "why not",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "why not"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "testing mic",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "testing mic"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "abcd123",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "abcd123"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "covid LOL",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "covid LOL"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "none of ur business",
@@ -190,9 +190,9 @@
       {
         "input": "XXX",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "XXX"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },

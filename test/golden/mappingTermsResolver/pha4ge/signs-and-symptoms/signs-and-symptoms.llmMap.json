@@ -141,9 +141,9 @@
       {
         "input": "unknown",
         "output": [
-          "unknown"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "none",
@@ -209,9 +209,9 @@
         "output": [
           "Cough [HP:0012735]",
           "Dyspnea (breathing difficulty) [HP:0002094]",
-          "Sputum Production [HP:0033709]",
           "Tachypnea (accelerated respiratory rate) [HP:0002789]",
-          "Chest tightness or pressure [HP:0031352]"
+          "Abnormal lung auscultation [HP:0030829]",
+          "Sputum Production [HP:0033709]"
         ],
         "transformed": true
       },
@@ -252,9 +252,7 @@
         "output": [
           "Fever [HP:0001945]",
           "Cough [HP:0012735]",
-          "Fatigue (tiredness) [HP:0012378]",
-          "Malaise (general discomfort/unease) [HP:0033834]",
-          "Nausea [HP:0002018]"
+          "Malaise (general discomfort/unease) [HP:0033834]"
         ],
         "transformed": true
       }
@@ -274,8 +272,7 @@
       {
         "input": "High temperature",
         "output": [
-          "Fever [HP:0001945]",
-          "Fever (>=38°C) [GENEPIO:0100066]"
+          "Fever [HP:0001945]"
         ],
         "transformed": true
       },

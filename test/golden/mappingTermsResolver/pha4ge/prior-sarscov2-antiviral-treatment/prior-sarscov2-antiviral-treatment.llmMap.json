@@ -71,30 +71,30 @@
       {
         "input": "banana",
         "output": [
-          "banana"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "unknown status",
         "output": [
-          "unknown status"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "42",
         "output": [
-          "42"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "maybe",
         "output": [
-          "maybe"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "n/a",
@@ -106,16 +106,16 @@
       {
         "input": "???",
         "output": [
-          "???"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "--",
         "output": [
-          "--"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "none of your business",
@@ -127,9 +127,9 @@
       {
         "input": "x",
         "output": [
-          "x"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "prior flu",

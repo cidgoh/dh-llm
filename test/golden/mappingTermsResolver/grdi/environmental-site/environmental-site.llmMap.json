@@ -209,9 +209,9 @@
       {
         "input": "",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "N/A",
@@ -230,9 +230,9 @@
       {
         "input": "-",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "-"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "unknown",
@@ -256,16 +256,14 @@
       {
         "input": "Building used for scientific experiments",
         "output": [
-          "Laboratory facility [ENVO:01001406]",
-          "Building [ENVO:00000073]"
+          "Laboratory facility [ENVO:01001406]"
         ],
         "transformed": true
       },
       {
         "input": "Healthcare facility",
         "output": [
-          "Hospital [ENVO:00002173]",
-          "Building [ENVO:00000073]"
+          "Hospital [ENVO:00002173]"
         ],
         "transformed": true
       },
@@ -273,15 +271,15 @@
         "input": "Store selling meat",
         "output": [
           "Butcher shop [ENVO:03501396]",
-          "Retail environment [ENVO:01001448]"
+          "Retail environment [ENVO:01001448]",
+          "Shop [ENVO:00002221]"
         ],
         "transformed": true
       },
       {
         "input": "Place with live animals for public viewing",
         "output": [
-          "Zoo [ENVO:00010625]",
-          "Aquarium [ENVO:00002196]"
+          "Zoo [ENVO:00010625]"
         ],
         "transformed": true
       },
@@ -307,7 +305,9 @@
       {
         "input": "wet market",
         "output": [
-          "Retail environment [ENVO:01001448]"
+          "Retail environment [ENVO:01001448]",
+          "Butcher shop [ENVO:03501396]",
+          "Shop [ENVO:00002221]"
         ],
         "transformed": true
       },
@@ -315,7 +315,7 @@
         "input": "livestock barn",
         "output": [
           "Barn [ENVO:03501257]",
-          "Farm [ENVO:00000078]"
+          "Animal pen [ENVO:03501387]"
         ],
         "transformed": true
       },
@@ -337,7 +337,8 @@
         "input": "grocery store",
         "output": [
           "Supermarket [ENVO:01000984]",
-          "Retail environment [ENVO:01001448]"
+          "Retail environment [ENVO:01001448]",
+          "Shop [ENVO:00002221]"
         ],
         "transformed": true
       }
