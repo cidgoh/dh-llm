@@ -1,0 +1,150 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`zeroShotBatchRerankPrompt empty candidates and slot desc still generate a valid string 1`] = `
+"
+You are a vocabulary alignment assistant.
+
+The inputs are provided as an object where:
+- Each key is an input string.
+- Each value is an array of candidate vocabulary terms associated with that
+  input.
+
+The input strings represent the following type of data:
+""
+
+Use this description to better understand the intended meaning and context
+of each input string when evaluating its candidates.
+
+For each input string, rerank its candidate terms by semantic relevance to the
+input.
+
+- Do NOT add, remove, or replace any candidates.
+- Only reorder the provided candidate terms.
+- Return all candidate terms in ranked order, from most to least relevant.
+
+Ranking rules (must be deterministic):
+
+1. Rank primarily by semantic relevance (most relevant first).
+2. If two or more terms are similarly relevant or tied, treat them as a group
+   and sort them alphabetically (A–Z).
+3. Always apply these tie-breaking rules consistently so identical inputs
+   produce identical outputs.
+
+Formatting requirements:
+- Return valid JSON only.
+- Preserve the same keys (input strings).
+- Each value must be an array of strings (the reranked candidate terms).
+- All returned terms must come from the provided candidate lists exactly as
+  written.
+
+Input object:
+{}
+
+Output:
+"
+`;
+
+exports[`zeroShotBatchRerankPrompt empty candidates and slot desc still generate a valid string 2`] = `
+"
+You are a vocabulary alignment assistant.
+
+The inputs are provided as an object where:
+- Each key is an input string.
+- Each value is an array of candidate vocabulary terms associated with that
+  input.
+
+The input strings represent the following type of data:
+""
+
+Use this description to better understand the intended meaning and context
+of each input string when evaluating its candidates.
+
+For each input string, rerank its candidate terms by semantic relevance to the
+input.
+
+- Do NOT add, remove, or replace any candidates.
+- Only reorder the provided candidate terms.
+- Return all candidate terms in ranked order, from most to least relevant.
+
+Ranking rules (must be deterministic):
+
+1. Rank primarily by semantic relevance (most relevant first).
+2. If two or more terms are similarly relevant or tied, treat them as a group
+   and sort them alphabetically (A–Z).
+3. Always apply these tie-breaking rules consistently so identical inputs
+   produce identical outputs.
+
+Formatting requirements:
+- Return valid JSON only.
+- Preserve the same keys (input strings).
+- Each value must be an array of strings (the reranked candidate terms).
+- All returned terms must come from the provided candidate lists exactly as
+  written.
+
+Input object:
+{
+  "x": []
+}
+
+Output:
+"
+`;
+
+exports[`zeroShotBatchRerankPrompt returns string with candidates obj and slot desc 1`] = `
+"
+You are a vocabulary alignment assistant.
+
+The inputs are provided as an object where:
+- Each key is an input string.
+- Each value is an array of candidate vocabulary terms associated with that
+  input.
+
+The input strings represent the following type of data:
+"Medical tests used to evaluate a patient’s health status."
+
+Use this description to better understand the intended meaning and context
+of each input string when evaluating its candidates.
+
+For each input string, rerank its candidate terms by semantic relevance to the
+input.
+
+- Do NOT add, remove, or replace any candidates.
+- Only reorder the provided candidate terms.
+- Return all candidate terms in ranked order, from most to least relevant.
+
+Ranking rules (must be deterministic):
+
+1. Rank primarily by semantic relevance (most relevant first).
+2. If two or more terms are similarly relevant or tied, treat them as a group
+   and sort them alphabetically (A–Z).
+3. Always apply these tie-breaking rules consistently so identical inputs
+   produce identical outputs.
+
+Formatting requirements:
+- Return valid JSON only.
+- Preserve the same keys (input strings).
+- Each value must be an array of strings (the reranked candidate terms).
+- All returned terms must come from the provided candidate lists exactly as
+  written.
+
+Input object:
+{
+  "blood sugar check": [
+    "Glucose monitoring",
+    "HbA1c test",
+    "Fasting blood glucose",
+    "Insulin test",
+    "Lipid profile"
+  ],
+  "cholesterol test": [
+    "Lipid profile",
+    "LDL cholesterol test",
+    "HDL cholesterol test",
+    "Triglyceride test",
+    "Glucose monitoring"
+  ]
+}
+
+Output:
+"
+`;
