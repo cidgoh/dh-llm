@@ -7,6 +7,7 @@ import embeddingCosineSimilarities, {
   embedTerms,
 } from './embeddingsCosineSimilarities';
 import preprocessStr from '../../utils/preprocessing';
+import { callLLM } from './llmMapping';
 
 /**
  * TODO
@@ -134,19 +135,47 @@ const zeroShotBatchRerankPerKeyOutputSchema = (candidateList) =>
 /**
  * TODO
  * @param {{[key: string]: string[]}} candidates - TODO
+ * @param {string} slotName - TODO
  * @param {string} slotDescription - TODO
  * @param {OpenAI} client - TODO
- * @param {number} [topN] - TODO
  * @returns {Promise<object>} - TODO
  */
 const batchRerankCandidatesWithLLM = async (
   candidates,
+  slotName,
   slotDescription,
-  client,
-  // TODO remove suppressions
-  // eslint-disable-next-line no-unused-vars
-  topN = 5
-) => ({});
+  client
+) => {
+  const prompt = zeroShotBatchRerankPrompt(candidates, slotDescription);
+
+  // eslint-disable-next-line no-console
+  console.log(
+    '[batchRerankCandidatesWithLLM]',
+    `Calling LLM (model=gpt-5-mini, slot=${slotName})`
+  );
+
+  const llmResponse = await callLLM(prompt, client);
+
+  return Object.fromEntries(
+    Object.entries(candidates).map(([key, candidateList]) => {
+      const perKeyOutputSchema =
+        zeroShotBatchRerankPerKeyOutputSchema(candidateList);
+
+      try {
+        const parsed = perKeyOutputSchema.parse(llmResponse?.[key]);
+        return [key, parsed];
+      } catch (schemaErr) {
+        // eslint-disable-next-line no-console
+        console.warn(
+          '[batchRerankCandidatesWithLLM]',
+          `Validation failed for key "${key}" (slot="${slotName}"), ` +
+            `falling back to default ordering. Error: ${schemaErr.message}`
+        );
+        return [key, candidateList];
+      }
+    })
+  );
+};
 
 /**
  * TODO

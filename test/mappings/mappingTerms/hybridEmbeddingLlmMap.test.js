@@ -381,9 +381,153 @@ describe('zeroShotBatchRerankPerKeyOutputSchema', () => {
 });
 
 describe('batchRerankCandidatesWithLLM', () => {
-  test('stub functionality', async () => {
-    const result = await batchRerankCandidatesWithLLM({}, [], '', {});
+  const mockClient = {
+    responses: {
+      create: jest.fn(),
+    },
+  };
+  const slotName = 'Medical Test Names';
+  const slotDescription =
+    'Medical tests used to evaluate a patient’s health status.';
+  const candidates = {
+    'blood sugar check': [
+      'Glucose monitoring',
+      'Blood test',
+      'Insulin test',
+      'Fasting blood glucose',
+      'Hemoglobin A1c',
+    ],
+    'cholesterol test': [
+      'Lipid profile',
+      'Triglyceride test',
+      'HDL cholesterol test',
+      'LDL cholesterol test',
+      'Blood test',
+    ],
+    'BS check': [
+      'Blood test',
+      'Glucose monitoring',
+      'Random blood sugar',
+      'Fasting blood glucose',
+      'HbA1c test',
+    ],
+  };
+  const rerankedCandidates = {
+    'blood sugar check': [
+      'Glucose monitoring',
+      'Fasting blood glucose',
+      'Hemoglobin A1c',
+      'Blood test',
+      'Insulin test',
+    ],
+    'cholesterol test': [
+      'Lipid profile',
+      'HDL cholesterol test',
+      'LDL cholesterol test',
+      'Triglyceride test',
+      'Blood test',
+    ],
+    'BS check': [
+      'Glucose monitoring',
+      'Blood test',
+      'Fasting blood glucose',
+      'HbA1c test',
+      'Random blood sugar',
+    ],
+  };
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test('returns correct results for valid LLM response', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify(rerankedCandidates),
+    });
+    const result = await batchRerankCandidatesWithLLM(
+      candidates,
+      slotName,
+      slotDescription,
+      mockClient
+    );
+    expect(Object.keys(result).sort()).toEqual(Object.keys(candidates).sort());
+    const flatOriginal = Object.values(candidates).flat();
+    const flatResult = Object.values(result).flat();
+    expect(flatResult.sort()).toEqual(flatOriginal.sort());
+    expect(result['blood sugar check']).toEqual(
+      rerankedCandidates['blood sugar check']
+    );
+    expect(result['cholesterol test']).toEqual(
+      rerankedCandidates['cholesterol test']
+    );
+    expect(result['BS check']).toEqual(rerankedCandidates['BS check']);
+  });
+
+  test('handles empty candidates obj gracefully', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({}),
+    });
+    const result = await batchRerankCandidatesWithLLM(
+      {},
+      slotName,
+      slotDescription,
+      mockClient
+    );
     expect(result).toEqual({});
+  });
+
+  test('handles empty candidate lists gracefully', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({ ...rerankedCandidates, 'BS check': [] }),
+    });
+    const result = await batchRerankCandidatesWithLLM(
+      { ...candidates, 'BS check': [] },
+      slotName,
+      slotDescription,
+      mockClient
+    );
+    expect(result['blood sugar check']).toEqual(
+      rerankedCandidates['blood sugar check']
+    );
+    expect(result['cholesterol test']).toEqual(
+      rerankedCandidates['cholesterol test']
+    );
+    expect(result['BS check']).toEqual([]);
+  });
+
+  test('falls back to candidate list for invalid outputs', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({
+        'blood sugar check': 'not-an-array',
+        'cholesterol test': rerankedCandidates['cholesterol test'],
+        'BS check': [],
+      }),
+    });
+    const result = await batchRerankCandidatesWithLLM(
+      candidates,
+      slotName,
+      slotDescription,
+      mockClient
+    );
+    expect(result['blood sugar check']).toEqual(
+      candidates['blood sugar check']
+    );
+    expect(result['cholesterol test']).toEqual(
+      rerankedCandidates['cholesterol test']
+    );
+    expect(result['BS check']).toEqual(candidates['BS check']);
+  });
+
+  test('throws if LLM client errors', async () => {
+    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+    await expect(
+      batchRerankCandidatesWithLLM(
+        candidates,
+        slotName,
+        slotDescription,
+        mockClient
+      )
+    ).rejects.toThrow('LLM down');
   });
 });
 
