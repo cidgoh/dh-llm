@@ -8,7 +8,7 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 const {
   batchRerankCandidatesWithLLM,
   retrieveCandidatesWithEmbeddings,
-  zeroShotBatchRerankOutputSchema,
+  zeroShotBatchRerankPerKeyOutputSchema,
   zeroShotBatchRerankPrompt,
   default: hybridEmbeddingLlmMap,
 } = await import('../../../src/mappings/mappingTerms/hybridEmbeddingLlmMap');
@@ -331,53 +331,52 @@ describe('zeroShotBatchRerankPrompt', () => {
   });
 });
 
-// Similar to llmOutputSchema tests due to similar fn code
-describe('zeroShotBatchRerankOutputSchema', () => {
-  const candidates = {
-    'blood sugar check': ['Glucose monitoring', 'HbA1c test'],
-    'cholesterol test': ['Lipid profile'],
-  };
-  const schema = zeroShotBatchRerankOutputSchema(candidates);
+describe('zeroShotBatchRerankPerKeyOutputSchema', () => {
+  const candidateList = ['Glucose monitoring', 'HbA1c test', 'Lipid profile'];
+  const schema = zeroShotBatchRerankPerKeyOutputSchema(candidateList);
 
-  test('valid mapping passes', () => {
-    const validData = {
-      'blood sugar check': ['Glucose monitoring', 'HbA1c test'],
-      'cholesterol test': ['Lipid profile'],
-    };
-    expect(() => schema.parse(validData)).not.toThrow();
+  test('empty list passes', () => {
+    const anotherSchema = zeroShotBatchRerankPerKeyOutputSchema([]);
+    expect(() => anotherSchema.parse([])).not.toThrow();
+  });
+
+  test('valid permutations pass', () => {
+    expect(() =>
+      schema.parse(['Glucose monitoring', 'HbA1c test', 'Lipid profile'])
+    ).not.toThrow();
+    expect(() =>
+      schema.parse(['HbA1c test', 'Glucose monitoring', 'Lipid profile'])
+    ).not.toThrow();
+    expect(() =>
+      schema.parse(['Lipid profile', 'HbA1c test', 'Glucose monitoring'])
+    ).not.toThrow();
   });
 
   test('wrong type fails', () => {
-    const invalidData = {
-      'blood sugar check': ['Glucose monitoring', 'HbA1c test'],
-      'cholesterol test': 'Lipid profile',
-    };
-    expect(() => schema.parse(invalidData)).toThrow();
+    const anotherSchema = zeroShotBatchRerankPerKeyOutputSchema([
+      'Glucose monitoring',
+    ]);
+    expect(() => anotherSchema.parse('Glucose monitoring')).toThrow();
   });
 
-  test('missing key fails', () => {
-    const invalidData = {
-      'blood sugar check': ['Glucose monitoring', 'HbA1c test'],
-      // 'cholesterol test' missing
-    };
-    expect(() => schema.parse(invalidData)).toThrow();
-  });
-
-  test('extra keys disallowed', () => {
-    const extraKeyData = {
-      'blood sugar check': ['Glucose monitoring', 'HbA1c test'],
-      'cholesterol test': ['Lipid profile'],
-      unexpected: ['foo'],
-    };
-    expect(() => schema.parse(extraKeyData)).toThrow();
+  test('missing value fails', () => {
+    expect(() => schema.parse(['Glucose monitoring', 'HbA1c test'])).toThrow();
   });
 
   test('extra values disallowed', () => {
-    const extraValData = {
-      'blood sugar check': ['Glucose monitoring', 'foo'],
-      'cholesterol test': ['Lipid profile'],
-    };
-    expect(() => schema.parse(extraValData)).toThrow();
+    expect(() =>
+      schema.parse(['Glucose monitoring', 'HbA1c test', 'Lipid profile', 'foo'])
+    ).toThrow();
+  });
+
+  test('duplicate values disallowed', () => {
+    expect(() =>
+      schema.parse([
+        'Glucose monitoring',
+        'Glucose monitoring',
+        'Lipid profile',
+      ])
+    ).toThrow();
   });
 });
 

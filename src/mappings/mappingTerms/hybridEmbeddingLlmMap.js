@@ -118,18 +118,18 @@ Output:
 
 /**
  * TODO
- * @param {{[key: string]: string[]}} candidates - TODO
+ * @param {string[]} candidateList - TODO
  * @returns {z.ZodObject} TODO
  */
-const zeroShotBatchRerankOutputSchema = (candidates) =>
-  z.strictObject(
-    Object.fromEntries(
-      Object.entries(candidates).map(([inputTerm, candidateList]) => [
-        inputTerm,
-        z.array(z.enum(candidateList)),
-      ])
-    )
-  );
+const zeroShotBatchRerankPerKeyOutputSchema = (candidateList) =>
+  candidateList.length === 0
+    ? z.array(z.string()).length(0)
+    : z
+        .array(z.enum(candidateList))
+        .length(candidateList.length)
+        .refine((arr) => new Set(arr).size === arr.length, {
+          message: 'Array must not contain duplicates',
+        });
 
 /**
  * TODO
@@ -187,7 +187,7 @@ const hybridEmbeddingLlmMap = async (
 export {
   batchRerankCandidatesWithLLM,
   retrieveCandidatesWithEmbeddings,
-  zeroShotBatchRerankOutputSchema,
+  zeroShotBatchRerankPerKeyOutputSchema,
   zeroShotBatchRerankPrompt,
 };
 
