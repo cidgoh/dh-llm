@@ -55,11 +55,12 @@ Output:
 /**
  * Calls the LLM with a prompt and enforces JSON schema for top-N mappings.
  * @param {string} prompt - The prompt to send to the LLM.
- * @param {number} topN - Maximum number of matches per input term.
  * @param {object} client - LLM client with chat.completions.create method.
+ * @param {number} [topN] - Maximum number of matches per input term.
  * @returns {Promise<object>} - Parsed and validated JSON output from the LLM.
  */
-const callLLM = async (prompt, topN, client) => {
+// TODO used elsewhere in another file; pull out of file if used a third time
+const callLLM = async (prompt, client, topN) => {
   const response = await client.responses.create({
     model: 'gpt-5-mini',
     input: prompt,
@@ -74,7 +75,7 @@ const callLLM = async (prompt, topN, client) => {
             type: 'array',
             items: { type: 'string' },
             minItems: 0,
-            maxItems: topN,
+            ...(topN !== undefined ? { maxItems: topN } : {}),
           },
         },
       },
@@ -153,7 +154,7 @@ const llmMap = async (
     `[llmMap] Calling LLM (model=gpt-5-mini, topN=${topN}, slot=${slotName})`
   );
 
-  const llmResponse = await callLLM(prompt, topN, client);
+  const llmResponse = await callLLM(prompt, client, topN);
 
   let validatedLLMResponse;
   try {

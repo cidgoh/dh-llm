@@ -101,7 +101,6 @@ describe('callLLM', () => {
       create: jest.fn(),
     },
   };
-  const topN = 2;
   const prompt = 'some prompt';
 
   afterEach(() => {
@@ -115,7 +114,7 @@ describe('callLLM', () => {
         'cholesterol test': ['Lipid profile'],
       }),
     });
-    const result = await callLLM(prompt, topN, mockClient);
+    const result = await callLLM(prompt, mockClient);
     expect(result).toEqual({
       'blood sugar check': ['Glucose monitoring', 'Blood test'],
       'cholesterol test': ['Lipid profile'],
@@ -124,7 +123,33 @@ describe('callLLM', () => {
 
   test('throws if LLM client errors', async () => {
     mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
-    await expect(callLLM(prompt, topN, mockClient)).rejects.toThrow('LLM down');
+    await expect(callLLM(prompt, mockClient)).rejects.toThrow('LLM down');
+  });
+
+  test('adds maxItems property when topN is defined', async () => {
+    let capturedSchema;
+    mockClient.responses.create.mockImplementation(({ text: { format } }) => {
+      capturedSchema = format.schema;
+      return Promise.resolve({
+        output_text: JSON.stringify({ 'blood sugar check': ['A', 'B'] }),
+      });
+    });
+    await callLLM(prompt, mockClient, 2);
+    const arraySchema = capturedSchema.additionalProperties;
+    expect(arraySchema.maxItems).toBe(2);
+  });
+
+  test('does not include maxItems when topN is undefined', async () => {
+    let capturedSchema;
+    mockClient.responses.create.mockImplementation(({ text: { format } }) => {
+      capturedSchema = format.schema;
+      return Promise.resolve({
+        output_text: JSON.stringify({ 'blood sugar check': ['A', 'B'] }),
+      });
+    });
+    await callLLM(prompt, mockClient);
+    const arraySchema = capturedSchema.additionalProperties;
+    expect(arraySchema.maxItems).toBeUndefined();
   });
 
   // llmOutputSchema validates that in llmMap
@@ -135,7 +160,7 @@ describe('callLLM', () => {
         'cholesterol test': ['Lipid profile'],
       }),
     });
-    const result = await callLLM(prompt, topN, mockClient);
+    const result = await callLLM(prompt, mockClient, 2);
     expect(result).toEqual({
       'blood sugar check': ['A', 'B', 'C', 'D'],
       'cholesterol test': ['Lipid profile'],
@@ -144,7 +169,7 @@ describe('callLLM', () => {
 
   test('handles empty input gracefully', async () => {
     mockClient.responses.create.mockResolvedValue({ output_text: '{}' });
-    const result = await callLLM('', topN, mockClient);
+    const result = await callLLM('', mockClient);
     expect(result).toEqual({});
   });
 
@@ -155,7 +180,7 @@ describe('callLLM', () => {
         'cholesterol test': [],
       }),
     });
-    const result = await callLLM(prompt, topN, mockClient);
+    const result = await callLLM(prompt, mockClient, 2);
     expect(result).toEqual({
       'blood sugar check': ['Glucose monitoring'],
       'cholesterol test': [],
