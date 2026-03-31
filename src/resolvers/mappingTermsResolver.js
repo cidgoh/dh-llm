@@ -4,6 +4,7 @@ import Types from '../types';
 import createOpenAIClient from '../lib/openaiClient';
 import embeddingCosineSimilaritiesFn from '../mappings/mappingTerms/embeddingsCosineSimilarities';
 import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping';
+import hybridEmbeddingLlmMapFn from '../mappings/mappingTerms/hybridEmbeddingLlmMap';
 import llmMapFn from '../mappings/mappingTerms/llmMapping';
 import mapBatch from '../mappings/mappingTerms/mapBatch';
 import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping';
@@ -24,6 +25,7 @@ export default class MappingTermsResolver {
     'fuzzyMap',
     'embeddingCosineSimilarities',
     'llmMap',
+    'hybridEmbeddingLlmMap',
   ];
 
   /**
@@ -150,5 +152,30 @@ export default class MappingTermsResolver {
       this.slotDescription,
       this.client,
       topN
+    );
+
+  /**
+   * TODO
+   * @param {number} [topN] - TODO
+   * @param {number} [topK] - TODO
+   * @param {number} [minSimilarity] - TODO
+   * @param {number} [contextWeight] - TODO
+   * @returns {Promise<Types.MappingTermsResults>} TODO
+   */
+  hybridEmbeddingLlmMap = (
+    topN = 5,
+    topK = 20,
+    minSimilarity = 0.5,
+    contextWeight = 0.2
+  ) =>
+    hybridEmbeddingLlmMapFn(
+      this.mappingTerms,
+      this.slotPermissibleVals,
+      this.slotDescription,
+      this.client,
+      topN,
+      topK,
+      minSimilarity,
+      contextWeight
     );
 }

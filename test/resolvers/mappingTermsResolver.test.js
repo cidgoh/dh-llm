@@ -24,6 +24,12 @@ jest.unstable_mockModule(
 jest.unstable_mockModule('../../src/mappings/mappingTerms/llmMapping', () => ({
   default: jest.fn(() => 'mockResult'),
 }));
+jest.unstable_mockModule(
+  '../../src/mappings/mappingTerms/hybridEmbeddingLlmMap',
+  () => ({
+    default: jest.fn(() => 'mockResult'),
+  })
+);
 
 const { default: mapBatch } = await import(
   '../../src/mappings/mappingTerms/mapBatch'
@@ -33,6 +39,9 @@ const { default: embeddingCosineSimilarities } = await import(
 );
 const { default: llmMap } = await import(
   '../../src/mappings/mappingTerms/llmMapping'
+);
+const { default: hybridEmbeddingLlmMap } = await import(
+  '../../src/mappings/mappingTerms/hybridEmbeddingLlmMap'
 );
 const { default: MappingTermsResolver } = await import(
   '../../src/resolvers/mappingTermsResolver'
@@ -268,6 +277,36 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       slotDescription,
       client,
       10 // expect specified topN
+    );
+    expect(result).toBe('mockResult');
+  });
+
+  test('hybridEmbeddingLlmMap', () => {
+    const result = instance.hybridEmbeddingLlmMap(10, 40, 1, 0.4);
+    expect(hybridEmbeddingLlmMap).toHaveBeenCalledWith(
+      simpleMappingTerms,
+      slotPermissibleVals,
+      slotDescription,
+      client,
+      10,
+      40,
+      1,
+      0.4
+    );
+    expect(result).toBe('mockResult');
+  });
+
+  test('hybridEmbeddingLlmMap - user specified variables', () => {
+    const result = instance.hybridEmbeddingLlmMap();
+    expect(hybridEmbeddingLlmMap).toHaveBeenCalledWith(
+      simpleMappingTerms,
+      slotPermissibleVals,
+      slotDescription,
+      client,
+      5,
+      20,
+      0.5,
+      0.2
     );
     expect(result).toBe('mockResult');
   });

@@ -196,7 +196,7 @@ const batchRerankCandidatesWithLLM = async (
  *  {@link embeddingCosineSimilarities}.
  * @param {number} [contextWeight] - Used in embedding retrieval step. See
  *  {@link embeddingCosineSimilarities}.
- * @returns {Types.MappingTermsResults} TODO
+ * @returns {Promise<Types.MappingTermsResults>} TODO
  */
 const hybridEmbeddingLlmMap = async (
   mappingTerms,
