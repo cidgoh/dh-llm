@@ -6,6 +6,7 @@ import embeddingCosineSimilarities, {
   computeSimilarities,
   embedTerms,
 } from './embeddingsCosineSimilarities';
+import mapBatch from './mapBatch';
 import preprocessStr from '../../utils/preprocessing';
 import { callLLM } from './llmMapping';
 
@@ -202,16 +203,34 @@ const hybridEmbeddingLlmMap = async (
   slotPermissibleVals,
   slotDescription,
   client,
-  // TODO remove suppressions
-  // eslint-disable-next-line no-unused-vars
   topN = 5,
-  // eslint-disable-next-line no-unused-vars
   topK = 20,
-  // eslint-disable-next-line no-unused-vars
   minSimilarity = 0.5,
-  // eslint-disable-next-line no-unused-vars
   contextWeight = 0.2
-) => [];
+) => {
+  const candidates = await retrieveCandidatesWithEmbeddings(
+    mappingTerms,
+    slotPermissibleVals,
+    slotDescription,
+    client,
+    topK,
+    minSimilarity,
+    contextWeight
+  );
+
+  const slotName = mappingTerms.slot;
+  const rerankedCandidates = await batchRerankCandidatesWithLLM(
+    candidates,
+    slotName,
+    slotDescription,
+    client
+  );
+
+  return mapBatch(
+    (term) => rerankedCandidates[term].slice(0, topN),
+    mappingTerms
+  );
+};
 
 export {
   batchRerankCandidatesWithLLM,

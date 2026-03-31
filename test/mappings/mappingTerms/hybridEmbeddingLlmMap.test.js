@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals';
 import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
+import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
 
 jest.unstable_mockModule('compute-cosine-similarity', () => ({
   default: jest.fn(),
@@ -532,8 +533,239 @@ describe('batchRerankCandidatesWithLLM', () => {
 });
 
 describe('hybridEmbeddingLlmMap', () => {
-  test('stub functionality', async () => {
-    const result = await hybridEmbeddingLlmMap({}, [], '', {});
-    expect(result).toEqual([]);
+  let someMappingTerms;
+  let mockClient;
+
+  beforeEach(() => {
+    someMappingTerms = {
+      ...simpleMappingTerms,
+      slot: 'some slot name',
+      // Only modify these values in tests
+      terms: { canonical: [], synonyms: [] },
+    };
+
+    jest.clearAllMocks();
+    mockClient = {
+      embeddings: {
+        // eslint-disable-next-line
+        create: ({ input }) => ({
+          // eslint-disable-next-line no-unused-vars
+          data: input.map((_) => ({
+            // All embeddings can just be this default val
+            embedding: [0],
+          })),
+        }),
+      },
+      // Need to actually mock this
+      responses: { create: jest.fn() },
+    };
+    // Prevent minSimilarity from dropping terms
+    // eslint-disable-next-line no-unused-vars
+    similarity.mockImplementation((_, __) => 1);
+  });
+
+  test('returns correct results for valid LLM response', async () => {
+    someMappingTerms.terms.canonical = ['apple', 'banana'];
+    someMappingTerms.terms.synonyms = ['melon'];
+    const slotPermissibleVals = ['a', 'g', 'b'];
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({
+        apple: ['a', 'g', 'b'],
+        banana: ['b', 'a', 'g'],
+        melon: ['a', 'g', 'b'],
+      }),
+    });
+    const result = await hybridEmbeddingLlmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      'A description!',
+      mockClient
+    );
+    // TODO get this to work
+    // expect(batchRerankCandidatesWithLLM).toHaveBeenCalledWith(
+    //   // Candidates === slotPermissibleVals based on our mocks
+    //   ['a', 'g', 'b'],
+    //   'some slot name',
+    //   'A description!',
+    //   mockClient
+    // );
+    expect(mockClient.responses.create).toHaveBeenCalled();
+    expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
+    expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
+    const { results: canonicalResults } = result.find(
+      (r) => r.category === 'canonical'
+    );
+    expect(canonicalResults).toEqual([
+      {
+        input: 'apple',
+        output: ['a', 'g', 'b'],
+        transformed: true,
+      },
+      {
+        input: 'banana',
+        output: ['b', 'a', 'g'],
+        transformed: true,
+      },
+    ]);
+    const { results: synonymsResults } = result.find(
+      (r) => r.category === 'synonyms'
+    );
+    expect(synonymsResults).toEqual([
+      {
+        input: 'melon',
+        output: ['a', 'g', 'b'],
+        transformed: true,
+      },
+    ]);
+  });
+
+  test('respects topN', async () => {
+    someMappingTerms.terms.canonical = ['apple', 'banana'];
+    someMappingTerms.terms.synonyms = ['melon'];
+    const slotPermissibleVals = ['a', 'b', 'g'];
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({
+        apple: ['a', 'g', 'b'],
+        banana: ['b', 'a', 'g'],
+        melon: ['a', 'g', 'b'],
+      }),
+    });
+    const result = await hybridEmbeddingLlmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      'A description!',
+      mockClient,
+      2
+    );
+    const { results: canonicalResults } = result.find(
+      (r) => r.category === 'canonical'
+    );
+    expect(canonicalResults).toEqual([
+      {
+        input: 'apple',
+        output: ['a', 'g'],
+        transformed: true,
+      },
+      {
+        input: 'banana',
+        output: ['b', 'a'],
+        transformed: true,
+      },
+    ]);
+    const { results: synonymsResults } = result.find(
+      (r) => r.category === 'synonyms'
+    );
+    expect(synonymsResults).toEqual([
+      {
+        input: 'melon',
+        output: ['a', 'g'],
+        transformed: true,
+      },
+    ]);
+  });
+
+  test('falls back to retrieval order if rerank fails', async () => {
+    someMappingTerms.terms.canonical = ['apple', 'banana'];
+    someMappingTerms.terms.synonyms = ['melon'];
+    // retrieval step should just return slotPermissibleVals, based on our mocks
+    const slotPermissibleVals = ['a', 'g', 'b'];
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({
+        apple: 'not',
+        banana: 'valid',
+        melon: 'values!',
+      }),
+    });
+    const result = await hybridEmbeddingLlmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      'A description!',
+      mockClient
+    );
+    const { results: canonicalResults } = result.find(
+      (r) => r.category === 'canonical'
+    );
+    expect(canonicalResults).toEqual([
+      {
+        input: 'apple',
+        output: ['a', 'g', 'b'],
+        transformed: true,
+      },
+      {
+        input: 'banana',
+        output: ['a', 'g', 'b'],
+        transformed: true,
+      },
+    ]);
+    const { results: synonymsResults } = result.find(
+      (r) => r.category === 'synonyms'
+    );
+    expect(synonymsResults).toEqual([
+      {
+        input: 'melon',
+        output: ['a', 'g', 'b'],
+        transformed: true,
+      },
+    ]);
+  });
+
+  test('falls back to original term if no candidates', async () => {
+    someMappingTerms.terms.canonical = ['apple', 'banana'];
+    someMappingTerms.terms.synonyms = ['melon'];
+    const slotPermissibleVals = ['a', 'g', 'b'];
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({
+        apple: 'not',
+        banana: 'valid',
+        melon: 'values!',
+      }),
+    });
+    const result = await hybridEmbeddingLlmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      'A description!',
+      mockClient,
+      99,
+      99,
+      // All candidates should be filtered out
+      1.1
+    );
+    const { results: canonicalResults } = result.find(
+      (r) => r.category === 'canonical'
+    );
+    expect(canonicalResults).toEqual([
+      {
+        input: 'apple',
+        output: ['apple'],
+        transformed: false,
+      },
+      {
+        input: 'banana',
+        output: ['banana'],
+        transformed: false,
+      },
+    ]);
+    const { results: synonymsResults } = result.find(
+      (r) => r.category === 'synonyms'
+    );
+    expect(synonymsResults).toEqual([
+      {
+        input: 'melon',
+        output: ['melon'],
+        transformed: false,
+      },
+    ]);
+  });
+
+  test('propagates errors', async () => {
+    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+    await expect(
+      hybridEmbeddingLlmMap(
+        someMappingTerms,
+        ['apple', 'banana', 'grape'],
+        'A description!',
+        mockClient
+      )
+    ).rejects.toThrow('LLM down');
   });
 });
