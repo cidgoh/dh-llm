@@ -581,14 +581,6 @@ describe('hybridEmbeddingLlmMap', () => {
       'A description!',
       mockClient
     );
-    // TODO get this to work
-    // expect(batchRerankCandidatesWithLLM).toHaveBeenCalledWith(
-    //   // Candidates === slotPermissibleVals based on our mocks
-    //   ['a', 'g', 'b'],
-    //   'some slot name',
-    //   'A description!',
-    //   mockClient
-    // );
     expect(mockClient.responses.create).toHaveBeenCalled();
     expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
     expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
