@@ -8,7 +8,6 @@ import embeddingCosineSimilarities, {
 } from './embeddingsCosineSimilarities';
 import mapBatch from './mapBatch';
 import preprocessStr from '../../utils/preprocessing';
-import { callLLM } from './llmMapping';
 
 /**
  * TODO
@@ -122,6 +121,46 @@ Output:
 
 /**
  * TODO
+ * @param {string} prompt - TODO
+ * @param {object} client - TODO
+ * @param {{[key: string]: string[]}} candidates - TODO
+ * @returns {Promise<object>} TODO
+ */
+const callLLMWithFixedKeysAndValues = async (prompt, client, candidates) => {
+  const schemaProperties = {};
+
+  Object.entries(candidates).forEach(([key, values]) => {
+    schemaProperties[key] = {
+      type: 'array',
+      items: values.map((v) => ({ const: v })),
+      minItems: values.length,
+      maxItems: values.length,
+    };
+  });
+
+  const response = await client.responses.create({
+    model: 'gpt-5-mini',
+    input: prompt,
+    text: {
+      format: {
+        name: 'llmMapping',
+        type: 'json_schema',
+        schema: {
+          type: 'object',
+          properties: schemaProperties,
+          required: Object.keys(candidates),
+          additionalProperties: false,
+        },
+      },
+      verbosity: 'low',
+    },
+  });
+
+  return JSON.parse(response.output_text);
+};
+
+/**
+ * TODO
  * @param {string[]} candidateList - TODO
  * @returns {z.ZodObject} TODO
  */
@@ -157,7 +196,11 @@ const batchRerankCandidatesWithLLM = async (
     `Calling LLM (model=gpt-5-mini, slot=${slotName})`
   );
 
-  const llmResponse = await callLLM(prompt, client);
+  const llmResponse = await callLLMWithFixedKeysAndValues(
+    prompt,
+    client,
+    candidates
+  );
 
   return Object.fromEntries(
     Object.entries(candidates).map(([key, candidateList]) => {
@@ -236,6 +279,7 @@ const hybridEmbeddingLlmMap = async (
 
 export {
   batchRerankCandidatesWithLLM,
+  callLLMWithFixedKeysAndValues,
   retrieveCandidatesWithEmbeddings,
   zeroShotBatchRerankPerKeyOutputSchema,
   zeroShotBatchRerankPrompt,

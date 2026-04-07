@@ -8,6 +8,7 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 
 const {
   batchRerankCandidatesWithLLM,
+  callLLMWithFixedKeysAndValues,
   retrieveCandidatesWithEmbeddings,
   zeroShotBatchRerankPerKeyOutputSchema,
   zeroShotBatchRerankPrompt,
@@ -329,6 +330,86 @@ describe('zeroShotBatchRerankPrompt', () => {
       expect(prompt).toContain('Input object:');
       expect(prompt).toMatchSnapshot();
     });
+  });
+});
+
+describe('callLLMWithFixedKeysAndValues', () => {
+  const mockClient = {
+    responses: {
+      create: jest.fn(),
+    },
+  };
+  const prompt = 'some prompt';
+  const candidates = {
+    apple: ['apple', 'grape', 'melon', 'banana'],
+    grapple: ['grape', 'apple', 'melon', 'banana'],
+    banana: ['banana', 'apple', 'grape', 'melon'],
+  };
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test('returns output_text as-is from the LLM client', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      // Let's just sort the arrays for this example
+      output_text: JSON.stringify({
+        apple: ['apple', 'banana', 'grape', 'melon'],
+        grapple: ['apple', 'banana', 'grape', 'melon'],
+        banana: ['apple', 'banana', 'grape', 'melon'],
+      }),
+    });
+    const result = await callLLMWithFixedKeysAndValues(
+      prompt,
+      mockClient,
+      candidates
+    );
+    expect(result).toEqual({
+      apple: ['apple', 'banana', 'grape', 'melon'],
+      grapple: ['apple', 'banana', 'grape', 'melon'],
+      banana: ['apple', 'banana', 'grape', 'melon'],
+    });
+  });
+
+  test('throws if LLM client errors', async () => {
+    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+    await expect(
+      callLLMWithFixedKeysAndValues(prompt, mockClient, candidates)
+    ).rejects.toThrow('LLM down');
+  });
+
+  test('throws if output_text is invalid JSON', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: 'not-json',
+    });
+
+    await expect(
+      callLLMWithFixedKeysAndValues(prompt, mockClient, candidates)
+    ).rejects.toThrow();
+  });
+
+  test('handles empty inputs gracefully', async () => {
+    mockClient.responses.create.mockResolvedValue({ output_text: '{}' });
+    const result = await callLLMWithFixedKeysAndValues('', mockClient, {});
+    expect(result).toEqual({});
+  });
+
+  test('builds correct schema from candidates', async () => {
+    mockClient.responses.create.mockResolvedValue({ output_text: '{}' });
+
+    await callLLMWithFixedKeysAndValues(prompt, mockClient, candidates);
+
+    const callArgs = mockClient.responses.create.mock.calls[0][0];
+    const { schema } = callArgs.text.format;
+
+    expect(schema.required).toEqual(Object.keys(candidates));
+    expect(schema.properties.apple.minItems).toBe(4);
+    expect(schema.properties.apple.items).toEqual([
+      { const: 'apple' },
+      { const: 'grape' },
+      { const: 'melon' },
+      { const: 'banana' },
+    ]);
   });
 });
 
