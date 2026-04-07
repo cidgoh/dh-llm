@@ -165,7 +165,7 @@ export default class MappingTermsResolver {
   hybridEmbeddingLlmMap = (
     topN = 5,
     topK = 20,
-    minSimilarity = 0.5,
+    minSimilarity = 0.3,
     contextWeight = 0.2
   ) =>
     hybridEmbeddingLlmMapFn(

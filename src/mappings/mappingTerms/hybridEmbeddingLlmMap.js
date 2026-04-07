@@ -28,7 +28,7 @@ const retrieveCandidatesWithEmbeddings = async (
   slotDescription,
   client,
   topK = 20,
-  minSimilarity = 0.5,
+  minSimilarity = 0.3,
   contextWeight = 0.2
 ) => {
   const flatTerms = Object.values(mappingTerms.terms).flat();
@@ -207,7 +207,7 @@ const hybridEmbeddingLlmMap = async (
   client,
   topN = 5,
   topK = 20,
-  minSimilarity = 0.5,
+  minSimilarity = 0.3,
   contextWeight = 0.2
 ) => {
   const candidates = await retrieveCandidatesWithEmbeddings(
