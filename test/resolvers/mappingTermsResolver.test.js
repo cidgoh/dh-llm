@@ -305,7 +305,7 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       client,
       5,
       20,
-      0.5,
+      0.3,
       0.2
     );
     expect(result).toBe('mockResult');
