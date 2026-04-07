@@ -141,11 +141,11 @@ function bucketizeSimilarities(similarities, margin, topN) {
   });
 
   // Complete linkage (new code)
-  let anchorScore = null;
-  const buckets2 = [];
-
-  sorted.forEach((item) => {
-    /*
+  // let anchorScore = null;
+  // const buckets2 = [];
+  //
+  // sorted.forEach((item) => {
+  /*
     let's say sorted =
  [{ value: 'a', score: 0.9 },
   { value: 'b', score: 0.8 },
@@ -179,28 +179,28 @@ function bucketizeSimilarities(similarities, margin, topN) {
   And THEN we define the new anchorScore to be 0.7, anchor the new bucket.
   etc.
      */
-    if (anchorScore === null || Math.abs(anchorScore - item.score) > margin) {
-      // the current item is NOT in range of the anchorScore
-      /*
-       * for the first item 0.9: 0.9 is bigger than margin 0.1
-       * therefore we go this branch.
-       * for the second item 0.8: 0.9-0.8 = 0.1 which is
-       * NOT bigger than margin 0.1
-       * so we go to the "else" branch
-       * for the third item 0.7: 0.9-0.7 = 0.2 which
-       * IS bigger than margin
-       * so we keep going in this branch
-       */
-      // make a new sub-bucket containing the current item
-      buckets2.push([item]);
-      // update anchorScore to be the current item's score
-      anchorScore = item.score;
-    } else {
-      // the current item IS in range of the anchorScore
-      // plop the current item into the current sub-bucket
-      buckets2[buckets2.length - 1].push(item);
-    }
-  });
+  // if (anchorScore === null || Math.abs(anchorScore - item.score) > margin) {
+  // the current item is NOT in range of the anchorScore
+  /*
+   * for the first item 0.9: 0.9 is bigger than margin 0.1
+   * therefore we go this branch.
+   * for the second item 0.8: 0.9-0.8 = 0.1 which is
+   * NOT bigger than margin 0.1
+   * so we go to the "else" branch
+   * for the third item 0.7: 0.9-0.7 = 0.2 which
+   * IS bigger than margin
+   * so we keep going in this branch
+   */
+  //     // make a new sub-bucket containing the current item
+  //     buckets2.push([item]);
+  //     // update anchorScore to be the current item's score
+  //     anchorScore = item.score;
+  //   } else {
+  //     // the current item IS in range of the anchorScore
+  //     // plop the current item into the current sub-bucket
+  //     buckets2[buckets2.length - 1].push(item);
+  //   }
+  // });
 
   // Deterministic sort within each bucket and flatten
   return buckets

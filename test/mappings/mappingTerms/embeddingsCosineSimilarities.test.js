@@ -274,6 +274,50 @@ describe('bucketizeSimilarities', () => {
     const result = bucketizeSimilarities(similarities, bucketMargin, topN);
     expect(result).toEqual(['a', 'b']);
   });
+
+  // NEW TESTS START
+  // this test tests for single linkage
+  // since current code is single linkage this should pass
+  test('linkage is single and not complete', () => {
+    const similarities = [
+      { value: 'b', score: 0.9 },
+      { value: 'a', score: 0.8 },
+      { value: 'c', score: 0.7 },
+      { value: 'e', score: 0.6 },
+      { value: 'd', score: 0.5 },
+    ];
+    const bucketMargin = 0.1;
+    const topN = 10;
+    const result = bucketizeSimilarities(similarities, bucketMargin, topN);
+    // Single linkage leads to all items in the same bucket
+    // [['b','a','c','e','d']]
+    // Items in the same bucket are then sorted lexigraphically
+    // [['a','b','c','d','e']]
+    // The whole array is then flattened
+    expect(result).toEqual(['a', 'b', 'c', 'd', 'e']);
+  });
+
+  // this test tests for complete linkage
+  // expect to fail
+  test('linkage is complete and not single', () => {
+    const similarities = [
+      { value: 'b', score: 0.9 },
+      { value: 'a', score: 0.8 },
+      { value: 'c', score: 0.7 },
+      { value: 'e', score: 0.6 },
+      { value: 'd', score: 0.5 },
+    ];
+    const bucketMargin = 0.1;
+    const topN = 10;
+    const result = bucketizeSimilarities(similarities, bucketMargin, topN);
+    // Complete linkage creates three buckets
+    // [['b','a'],['c','e'],['d']]
+    // Items within the same bucket are sorted lexicographically
+    // [['a','b'],['c','e'],['d']]
+    // The whole array is then flattened
+    expect(result).toEqual(['a', 'b', 'c', 'e', 'd']);
+  });
+  // NEW TESTS END
 });
 
 describe('embeddingCosineSimilarities', () => {
