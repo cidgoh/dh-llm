@@ -94,6 +94,8 @@ For each input string, rerank its candidate terms by semantic relevance to the
 input.
 
 - Do NOT add, remove, or replace any candidates.
+- Do NOT include the input string itself unless it already exists exactly in the
+  candidate list.
 - Only reorder the provided candidate terms.
 - Return all candidate terms in ranked order, from most to least relevant.
 
