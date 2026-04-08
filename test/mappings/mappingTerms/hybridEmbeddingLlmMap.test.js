@@ -404,12 +404,8 @@ describe('callLLMWithFixedKeysAndValues', () => {
 
     expect(schema.required).toEqual(Object.keys(candidates));
     expect(schema.properties.apple.minItems).toBe(4);
-    expect(schema.properties.apple.items).toEqual([
-      { const: 'apple' },
-      { const: 'grape' },
-      { const: 'melon' },
-      { const: 'banana' },
-    ]);
+    expect(schema.properties.apple.maxItems).toBe(4);
+    expect(schema.properties.apple.items.enum).toEqual(candidates.apple);
   });
 });
 

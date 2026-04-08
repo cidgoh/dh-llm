@@ -132,7 +132,7 @@ const callLLMWithFixedKeysAndValues = async (prompt, client, candidates) => {
   Object.entries(candidates).forEach(([key, values]) => {
     schemaProperties[key] = {
       type: 'array',
-      items: values.map((v) => ({ const: v })),
+      items: { type: 'string', enum: values },
       minItems: values.length,
       maxItems: values.length,
     };
