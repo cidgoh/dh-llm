@@ -324,10 +324,8 @@ describe('zeroShotBatchRerankPrompt', () => {
     expect(typeof prompt1).toBe('string');
     expect(typeof prompt2).toBe('string');
     [prompt1, prompt2].forEach((prompt) => {
-      expect(prompt).toContain(
-        'The input strings represent the following type of data:'
-      );
-      expect(prompt).toContain('Input object:');
+      expect(prompt).toContain('The input strings represent:');
+      expect(prompt).toContain('Input:');
       expect(prompt).toMatchSnapshot();
     });
   });
