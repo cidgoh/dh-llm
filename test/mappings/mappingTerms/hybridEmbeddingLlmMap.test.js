@@ -9,6 +9,7 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 const {
   batchRerankCandidatesWithLLM,
   callLLMWithFixedKeysAndValues,
+  flattenCandidates,
   retrieveCandidatesWithEmbeddings,
   zeroShotBatchRerankPerKeyOutputSchema,
   zeroShotBatchRerankPrompt,
@@ -280,6 +281,76 @@ describe('retrieveCandidatesWithEmbeddings', () => {
       0.5
     );
     expect(Object.keys(result)).toEqual(['']);
+  });
+});
+
+describe('flattenCandidates', () => {
+  test('flattens a simple object correctly', () => {
+    const input = {
+      key1: ['a', 'b'],
+      key2: ['c'],
+    };
+    const output = flattenCandidates(input);
+    expect(output).toEqual([
+      { key: 'key1', candidate: 'a' },
+      { key: 'key1', candidate: 'b' },
+      { key: 'key2', candidate: 'c' },
+    ]);
+  });
+
+  test('handles empty input object', () => {
+    expect(flattenCandidates({})).toEqual([]);
+  });
+
+  test('handles empty arrays for keys', () => {
+    const input = {
+      key1: [],
+      key2: ['a'],
+    };
+    const output = flattenCandidates(input);
+    expect(output).toEqual([{ key: 'key2', candidate: 'a' }]);
+  });
+
+  test('does not mutate input object', () => {
+    const input = {
+      key1: ['a', 'b'],
+    };
+    const clone = JSON.parse(JSON.stringify(input));
+    flattenCandidates(input);
+    expect(input).toEqual(clone);
+  });
+
+  test('preserves key grouping correctly', () => {
+    const input = {
+      k1: ['a', 'b'],
+      k2: ['a'],
+    };
+    const output = flattenCandidates(input);
+    const k1Items = output.filter((x) => x.key === 'k1');
+    const k2Items = output.filter((x) => x.key === 'k2');
+    expect(k1Items).toHaveLength(2);
+    expect(k2Items).toHaveLength(1);
+  });
+
+  test('preserves deterministic ordering (key/candidate order)', () => {
+    const input = {
+      b: ['2', '3'],
+      a: ['1'],
+    };
+    const output = flattenCandidates(input);
+    expect(output).toEqual([
+      { key: 'b', candidate: '2' },
+      { key: 'b', candidate: '3' },
+      { key: 'a', candidate: '1' },
+    ]);
+  });
+
+  test('returns new references (no shared array mutation)', () => {
+    const input = {
+      key1: ['a'],
+    };
+    const output = flattenCandidates(input);
+    expect(output[0]).not.toBe(input.key1[0]);
   });
 });
 

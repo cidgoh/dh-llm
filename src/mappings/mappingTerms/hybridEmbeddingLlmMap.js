@@ -72,6 +72,16 @@ const retrieveCandidatesWithEmbeddings = async (
 /**
  * TODO
  * @param {{[key: string]: string[]}} candidates - TODO
+ * @returns {Array<{key: string, candidate: string}>} TODO
+ */
+const flattenCandidates = (candidates) =>
+  Object.entries(candidates).flatMap(([key, arr]) =>
+    arr.map((candidate) => ({ key, candidate }))
+  );
+
+/**
+ * TODO
+ * @param {{[key: string]: string[]}} candidates - TODO
  * @param {string} slotDescription - TODO
  * @returns {string} TODO
  */
@@ -276,6 +286,7 @@ const hybridEmbeddingLlmMap = async (
 export {
   batchRerankCandidatesWithLLM,
   callLLMWithFixedKeysAndValues,
+  flattenCandidates,
   retrieveCandidatesWithEmbeddings,
   zeroShotBatchRerankPerKeyOutputSchema,
   zeroShotBatchRerankPrompt,
