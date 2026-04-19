@@ -182,6 +182,59 @@ Output:
 
 /**
  * TODO
+ * @param {string} prompt - TODO
+ * @param {object} client - TODO
+ * @param {Array<{key: string, candidate: string}>} flattenedCandidates - TODO
+ * @returns {Promise<object>} TODO
+ */
+const zeroShotCandidateConfidenceOpenAICall = async (
+  prompt,
+  client,
+  flattenedCandidates
+) => {
+  const response = await client.responses.create({
+    model: 'gpt-5-mini',
+    input: prompt,
+    text: {
+      format: {
+        name: 'llmMapping',
+        type: 'json_schema',
+        schema: {
+          type: 'object',
+          properties: {
+            results: {
+              type: 'array',
+              minItems: flattenedCandidates.length,
+              maxItems: flattenedCandidates.length,
+              items: {
+                type: 'object',
+                properties: {
+                  key: { type: 'string' },
+                  candidate: { type: 'string' },
+                  confidence: {
+                    type: 'number',
+                    minimum: 0,
+                    maximum: 1,
+                  },
+                },
+                required: ['key', 'candidate', 'confidence'],
+                additionalProperties: false,
+              },
+            },
+          },
+          required: ['results'],
+          additionalProperties: false,
+        },
+      },
+      verbosity: 'low',
+    },
+  });
+
+  return JSON.parse(response.output_text).results;
+};
+
+/**
+ * TODO
  * @param {{[key: string]: string[]}} candidates - TODO
  * @param {string} slotDescription - TODO
  * @returns {string} TODO
@@ -390,6 +443,7 @@ export {
   flattenCandidates,
   retrieveCandidatesWithEmbeddings,
   zeroShotBatchRerankPerKeyOutputSchema,
+  zeroShotCandidateConfidenceOpenAICall,
   zeroShotCandidateConfidencePrompt,
   zeroShotBatchRerankPrompt,
 };

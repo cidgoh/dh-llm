@@ -11,6 +11,7 @@ const {
   callLLMWithFixedKeysAndValues,
   flattenCandidates,
   retrieveCandidatesWithEmbeddings,
+  zeroShotCandidateConfidenceOpenAICall,
   zeroShotCandidateConfidencePrompt,
   zeroShotBatchRerankPerKeyOutputSchema,
   zeroShotBatchRerankPrompt,
@@ -400,6 +401,134 @@ describe('zeroShotCandidateConfidencePrompt', () => {
       expect(prompt).toContain('Input:');
       expect(prompt).toMatchSnapshot();
     });
+  });
+});
+
+describe('zeroShotCandidateConfidenceOpenAICall', () => {
+  const mockClient = {
+    responses: {
+      create: jest.fn(),
+    },
+  };
+  const prompt = 'some prompt';
+  const flattenedCandidates = [
+    { key: 'apple', candidate: 'apple' },
+    { key: 'apple', candidate: 'grape' },
+    { key: 'apple', candidate: 'melon' },
+    { key: 'apple', candidate: 'banana' },
+    { key: 'grapple', candidate: 'grape' },
+    { key: 'grapple', candidate: 'apple' },
+    { key: 'grapple', candidate: 'melon' },
+    { key: 'grapple', candidate: 'banana' },
+    { key: 'banana', candidate: 'banana' },
+    { key: 'banana', candidate: 'apple' },
+    { key: 'banana', candidate: 'grape' },
+    { key: 'banana', candidate: 'melon' },
+  ];
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test('returns output_text as-is from the LLM client', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      // Let's just sort the arrays for this example
+      output_text: JSON.stringify({
+        results: [
+          { key: 'apple', candidate: 'apple', confidence: 1.0 },
+          { key: 'apple', candidate: 'grape', confidence: 0.35 },
+          { key: 'apple', candidate: 'melon', confidence: 0.25 },
+          { key: 'apple', candidate: 'banana', confidence: 0.4 },
+          { key: 'grapple', candidate: 'grape', confidence: 0.85 },
+          { key: 'grapple', candidate: 'apple', confidence: 0.8 },
+          { key: 'grapple', candidate: 'melon', confidence: 0.2 },
+          { key: 'grapple', candidate: 'banana', confidence: 0.3 },
+          { key: 'banana', candidate: 'banana', confidence: 1.0 },
+          { key: 'banana', candidate: 'apple', confidence: 0.4 },
+          { key: 'banana', candidate: 'grape', confidence: 0.3 },
+          { key: 'banana', candidate: 'melon', confidence: 0.35 },
+        ],
+      }),
+    });
+    const result = await zeroShotCandidateConfidenceOpenAICall(
+      prompt,
+      mockClient,
+      flattenedCandidates
+    );
+    expect(result).toEqual([
+      { key: 'apple', candidate: 'apple', confidence: 1.0 },
+      { key: 'apple', candidate: 'grape', confidence: 0.35 },
+      { key: 'apple', candidate: 'melon', confidence: 0.25 },
+      { key: 'apple', candidate: 'banana', confidence: 0.4 },
+      { key: 'grapple', candidate: 'grape', confidence: 0.85 },
+      { key: 'grapple', candidate: 'apple', confidence: 0.8 },
+      { key: 'grapple', candidate: 'melon', confidence: 0.2 },
+      { key: 'grapple', candidate: 'banana', confidence: 0.3 },
+      { key: 'banana', candidate: 'banana', confidence: 1.0 },
+      { key: 'banana', candidate: 'apple', confidence: 0.4 },
+      { key: 'banana', candidate: 'grape', confidence: 0.3 },
+      { key: 'banana', candidate: 'melon', confidence: 0.35 },
+    ]);
+  });
+
+  test('throws if LLM client errors', async () => {
+    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+    await expect(
+      zeroShotCandidateConfidenceOpenAICall(
+        prompt,
+        mockClient,
+        flattenedCandidates
+      )
+    ).rejects.toThrow('LLM down');
+  });
+
+  test('throws if output_text is invalid JSON', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: 'not-json',
+    });
+
+    await expect(
+      zeroShotCandidateConfidenceOpenAICall(
+        prompt,
+        mockClient,
+        flattenedCandidates
+      )
+    ).rejects.toThrow();
+  });
+
+  test('handles empty inputs gracefully', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: '{ "results": [] }',
+    });
+    const result = await zeroShotCandidateConfidenceOpenAICall(
+      '',
+      mockClient,
+      []
+    );
+    expect(result).toEqual([]);
+  });
+
+  test('builds correct schema from flattened candidates', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: '{ "results" : [] }',
+    });
+
+    await zeroShotCandidateConfidenceOpenAICall(
+      prompt,
+      mockClient,
+      flattenedCandidates
+    );
+
+    const callArgs = mockClient.responses.create.mock.calls[0][0];
+    const { schema } = callArgs.text.format;
+
+    expect(schema.required).toEqual(['results']);
+    expect(schema.properties.results.minItems).toEqual(
+      flattenedCandidates.length
+    );
+    expect(schema.properties.results.maxItems).toEqual(
+      flattenedCandidates.length
+    );
   });
 });
 
