@@ -12,6 +12,7 @@ const {
   flattenCandidates,
   retrieveCandidatesWithEmbeddings,
   zeroShotCandidateConfidenceOpenAICall,
+  zeroShotCandidateConfidenceOutputSchema,
   zeroShotCandidateConfidencePrompt,
   zeroShotBatchRerankPerKeyOutputSchema,
   zeroShotBatchRerankPrompt,
@@ -24,6 +25,38 @@ jest.unstable_unmockModule('compute-cosine-similarity');
 const { default: originalSimilarity } = await import(
   'compute-cosine-similarity'
 );
+
+describe('zeroShotCandidateConfidenceOutputSchema', () => {
+  test('accepts valid LLM output', () => {
+    const input = {
+      results: [{ key: 'apple', candidate: 'apple', confidence: 0.9 }],
+    };
+    const result = zeroShotCandidateConfidenceOutputSchema.safeParse(input);
+    expect(result.success).toBe(true);
+  });
+
+  test('rejects missing results array', () => {
+    const input = {};
+    const result = zeroShotCandidateConfidenceOutputSchema.safeParse(input);
+    expect(result.success).toBe(false);
+  });
+
+  test('rejects invalid confidence values', () => {
+    const input = {
+      results: [{ key: 'apple', candidate: 'apple', confidence: 1.5 }],
+    };
+    const result = zeroShotCandidateConfidenceOutputSchema.safeParse(input);
+    expect(result.success).toBe(false);
+  });
+
+  test('rejects missing required fields', () => {
+    const input = {
+      results: [{ key: 'apple', candidate: 'apple' }],
+    };
+    const result = zeroShotCandidateConfidenceOutputSchema.safeParse(input);
+    expect(result.success).toBe(false);
+  });
+});
 
 // Similar to embeddingCosineSimilarities tests due to similar fn code
 describe('retrieveCandidatesWithEmbeddings', () => {

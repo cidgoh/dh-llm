@@ -9,6 +9,16 @@ import embeddingCosineSimilarities, {
 import mapBatch from './mapBatch';
 import preprocessStr from '../../utils/preprocessing';
 
+const zeroShotCandidateConfidenceOutputSchema = z.object({
+  results: z.array(
+    z.object({
+      key: z.string(),
+      candidate: z.string(),
+      confidence: z.number().min(0).max(1),
+    })
+  ),
+});
+
 /**
  * TODO
  * @param {Types.MappingTerms} mappingTerms - TODO
@@ -444,6 +454,7 @@ export {
   retrieveCandidatesWithEmbeddings,
   zeroShotBatchRerankPerKeyOutputSchema,
   zeroShotCandidateConfidenceOpenAICall,
+  zeroShotCandidateConfidenceOutputSchema,
   zeroShotCandidateConfidencePrompt,
   zeroShotBatchRerankPrompt,
 };
