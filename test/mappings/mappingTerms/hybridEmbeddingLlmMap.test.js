@@ -11,6 +11,7 @@ const {
   callLLMWithFixedKeysAndValues,
   flattenCandidates,
   retrieveCandidatesWithEmbeddings,
+  zeroShotCandidateConfidencePrompt,
   zeroShotBatchRerankPerKeyOutputSchema,
   zeroShotBatchRerankPrompt,
   default: hybridEmbeddingLlmMap,
@@ -351,6 +352,54 @@ describe('flattenCandidates', () => {
     };
     const output = flattenCandidates(input);
     expect(output[0]).not.toBe(input.key1[0]);
+  });
+});
+
+// Similar to zeroShotPrompt tests due to similar fn code
+describe('zeroShotCandidateConfidencePrompt', () => {
+  test('returns string with flattened candidates obj and slot desc', () => {
+    const flattenedCandidates = [
+      { key: 'blood sugar check', candidate: 'Glucose monitoring' },
+      { key: 'blood sugar check', candidate: 'HbA1c test' },
+      { key: 'blood sugar check', candidate: 'Fasting blood glucose' },
+      { key: 'blood sugar check', candidate: 'Insulin test' },
+      { key: 'blood sugar check', candidate: 'Lipid profile' },
+      { key: 'cholesterol test', candidate: 'Lipid profile' },
+      { key: 'cholesterol test', candidate: 'LDL cholesterol test' },
+      { key: 'cholesterol test', candidate: 'HDL cholesterol test' },
+      { key: 'cholesterol test', candidate: 'Triglyceride test' },
+      { key: 'cholesterol test', candidate: 'Glucose monitoring' },
+    ];
+    const slotDescription =
+      'Medical tests used to evaluate a patient’s health status.';
+    const prompt = zeroShotCandidateConfidencePrompt(
+      flattenedCandidates,
+      slotDescription
+    );
+    expect(prompt).toContain(slotDescription);
+    expect(typeof prompt).toBe('string');
+    flattenedCandidates.forEach(({ key, candidate }) => {
+      expect(prompt).toContain(key);
+      expect(prompt).toContain(candidate);
+    });
+    expect(prompt).toMatchSnapshot();
+  });
+
+  test('empty candidates and slot desc still generate a valid string', () => {
+    const prompt1 = zeroShotCandidateConfidencePrompt([], []);
+    const prompt2 = zeroShotCandidateConfidencePrompt(
+      [{ key: 'x', candidates: [] }],
+      []
+    );
+    expect(typeof prompt1).toBe('string');
+    expect(typeof prompt2).toBe('string');
+    [prompt1, prompt2].forEach((prompt) => {
+      expect(prompt).toContain(
+        'The input describes the following type of data:'
+      );
+      expect(prompt).toContain('Input:');
+      expect(prompt).toMatchSnapshot();
+    });
   });
 });
 
