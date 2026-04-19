@@ -7,6 +7,7 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 }));
 
 const {
+  averageZeroShotConfidenceOutputConfidences,
   batchRerankCandidatesWithLLM,
   callLLMWithFixedKeysAndValues,
   flattenCandidates,
@@ -562,6 +563,48 @@ describe('zeroShotCandidateConfidenceOpenAICall', () => {
     expect(schema.properties.results.maxItems).toEqual(
       flattenedCandidates.length
     );
+  });
+});
+
+describe('averageZeroShotConfidenceOutputConfidences', () => {
+  test('averages multiple confidences for same key-candidate pair', () => {
+    const input = [
+      { key: 'apple', candidate: 'apple', confidence: 1 },
+      { key: 'apple', candidate: 'apple', confidence: 0 },
+    ];
+    const result = averageZeroShotConfidenceOutputConfidences(input);
+    expect(result.apple.apple).toBe(0.5);
+  });
+
+  test('keeps separate candidates independent under same key', () => {
+    const input = [
+      { key: 'apple', candidate: 'apple', confidence: 1 },
+      { key: 'apple', candidate: 'grape', confidence: 0 },
+    ];
+    const result = averageZeroShotConfidenceOutputConfidences(input);
+    expect(result.apple.apple).toBe(1);
+    expect(result.apple.grape).toBe(0);
+  });
+
+  test('keeps separate keys isolated', () => {
+    const input = [
+      { key: 'apple', candidate: 'banana', confidence: 0.2 },
+      { key: 'banana', candidate: 'banana', confidence: 0.8 },
+    ];
+    const result = averageZeroShotConfidenceOutputConfidences(input);
+    expect(result.apple.banana).toBe(0.2);
+    expect(result.banana.banana).toBe(0.8);
+  });
+
+  test('handles single entry correctly', () => {
+    const input = [{ key: 'apple', candidate: 'melon', confidence: 0.7 }];
+    const result = averageZeroShotConfidenceOutputConfidences(input);
+    expect(result.apple.melon).toBe(0.7);
+  });
+
+  test('handles empty input gracefully', () => {
+    const result = averageZeroShotConfidenceOutputConfidences([]);
+    expect(result).toEqual({});
   });
 });
 

@@ -245,6 +245,37 @@ const zeroShotCandidateConfidenceOpenAICall = async (
 
 /**
  * TODO
+ * @param {Array<Array<{key: string,
+ *                      candidate: string,
+ *                      confidence: number}>>} zeroShotConfidenceOutputs - TODO
+ * @returns {Array<{key: string, candidate: string, confidence: number}>} TODO
+ */
+const averageZeroShotConfidenceOutputConfidences = (
+  zeroShotConfidenceOutputs
+) => {
+  // 1. collect all values
+  const map = {};
+  zeroShotConfidenceOutputs.forEach(({ key, candidate, confidence }) => {
+    map[key] ??= {};
+    map[key][candidate] ??= [];
+    map[key][candidate].push(confidence);
+  });
+
+  // 2. average them
+  const output = {};
+  Object.keys(map).forEach((key) => {
+    output[key] = {};
+    Object.keys(map[key]).forEach((candidate) => {
+      const arr = map[key][candidate];
+      output[key][candidate] = arr.reduce((sum, x) => sum + x, 0) / arr.length;
+    });
+  });
+
+  return output;
+};
+
+/**
+ * TODO
  * @param {{[key: string]: string[]}} candidates - TODO
  * @param {string} slotDescription - TODO
  * @returns {string} TODO
@@ -448,6 +479,7 @@ const hybridEmbeddingLlmMap = async (
 };
 
 export {
+  averageZeroShotConfidenceOutputConfidences,
   batchRerankCandidatesWithLLM,
   callLLMWithFixedKeysAndValues,
   flattenCandidates,
