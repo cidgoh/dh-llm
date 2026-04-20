@@ -4,12 +4,14 @@ import Types from '../types';
 import createOpenAIClient from '../lib/openaiClient';
 import embeddingCosineSimilaritiesFn from '../mappings/mappingTerms/embeddingsCosineSimilarities';
 import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping';
-import hybridEmbeddingLlmMapFn from '../mappings/mappingTerms/hybridEmbeddingLlmMap';
 import llmMapFn from '../mappings/mappingTerms/llmMapping';
 import mapBatch from '../mappings/mappingTerms/mapBatch';
 import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping';
 import parsePermissibleVals from '../parsers/permissibleValsParser';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser';
+
+const { embedLlmMap: embedLlmMapFn, default: hybridEmbeddingLlmMapFn } =
+  await import('../mappings/mappingTerms/hybridEmbeddingLlmMap');
 
 /**
  * Resolves MappingTerms data against DHSchema target vocabularies.
@@ -26,6 +28,7 @@ export default class MappingTermsResolver {
     'embeddingCosineSimilarities',
     'llmMap',
     'hybridEmbeddingLlmMap',
+    'embedLlmMap',
   ];
 
   /**
@@ -177,5 +180,33 @@ export default class MappingTermsResolver {
       topK,
       minSimilarity,
       contextWeight
+    );
+
+  /**
+   * TODO
+   * @param {number} [topN] - TODO
+   * @param {number} [topK] - TODO
+   * @param {number} [minSimilarity] - TODO
+   * @param {number} [contextWeight] - TODO
+   * @param {number} [bucketMargin] - TODO
+   * @returns {Promise<Types.MappingTermsResults>} TODO
+   */
+  embedLlmMap = (
+    topN = 5,
+    topK = 20,
+    minSimilarity = 0.5,
+    contextWeight = 0.2,
+    bucketMargin = 0.1
+  ) =>
+    embedLlmMapFn(
+      this.mappingTerms,
+      this.slotPermissibleVals,
+      this.slotDescription,
+      this.client,
+      topN,
+      topK,
+      minSimilarity,
+      contextWeight,
+      bucketMargin
     );
 }
