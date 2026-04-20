@@ -1,4 +1,5 @@
 import { jest } from '@jest/globals';
+import { ZodError } from 'zod';
 import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
 import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
 
@@ -528,6 +529,24 @@ describe('zeroShotCandidateConfidenceOpenAICall', () => {
         flattenedCandidates
       )
     ).rejects.toThrow();
+  });
+
+  test('rejects invalid schema output from LLM (zod integration)', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({
+        results: [
+          { key: 'apple', candidate: 'apple' },
+          // missing confidence → invalid
+        ],
+      }),
+    });
+    await expect(
+      zeroShotCandidateConfidenceOpenAICall(
+        prompt,
+        mockClient,
+        flattenedCandidates
+      )
+    ).rejects.toThrow(ZodError);
   });
 
   test('handles empty inputs gracefully', async () => {

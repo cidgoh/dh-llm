@@ -240,7 +240,10 @@ const zeroShotCandidateConfidenceOpenAICall = async (
     },
   });
 
-  return JSON.parse(response.output_text).results;
+  const parsedResponse = JSON.parse(response.output_text);
+  const validatedResponse =
+    zeroShotCandidateConfidenceOutputSchema.parse(parsedResponse);
+  return validatedResponse.results;
 };
 
 /**
