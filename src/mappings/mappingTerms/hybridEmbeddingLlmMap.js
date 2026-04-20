@@ -575,11 +575,84 @@ const hybridEmbeddingLlmMap = async (
   );
 };
 
+/**
+ * TODO
+ * @param {Types.MappingTerms} mappingTerms - TODO
+ * @param {string[]} slotPermissibleVals - TODO
+ * @param {string} slotDescription - TODO
+ * @param {OpenAI} client - TODO
+ * @param {number} [topN] - TODO
+ * @param {number} [topK] - TODO
+ * @param {number} [minSimilarity] - TODO
+ * @param {number} [contextWeight] - TODO
+ * @param {number} [bucketMargin] - TODO
+ * @returns {Promise<Types.MappingTermsResults>} TODO
+ */
+const embedLlmMap = async (
+  mappingTerms,
+  slotPermissibleVals,
+  slotDescription,
+  client,
+  topN = 5,
+  topK = 20,
+  minSimilarity = 0.3,
+  contextWeight = 0.2,
+  bucketMargin = 0.1
+) => {
+  const candidates = await retrieveCandidatesWithEmbeddings(
+    mappingTerms,
+    slotPermissibleVals,
+    slotDescription,
+    client,
+    topK,
+    minSimilarity,
+    contextWeight
+  );
+
+  const slotName = mappingTerms.slot;
+  let candidateConfidences = {};
+  try {
+    candidateConfidences = await zeroShotCandidateConfidenceWithLLM(
+      flattenCandidates(candidates),
+      slotName,
+      slotDescription,
+      client
+    );
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn(
+      `[embedLlmMap] LLM confidence step failed for slot "${slotName}".
+      Falling back to embeddings for every term.`,
+      err
+    );
+  }
+
+  return mapBatch((term) => {
+    const hasConfidences = Object.prototype.hasOwnProperty.call(
+      candidateConfidences,
+      term
+    );
+
+    const confidences = hasConfidences ? candidateConfidences[term] : null;
+
+    if (!confidences || Object.keys(confidences).length === 0) {
+      // eslint-disable-next-line no-console
+      console.warn(
+        `[embedLlmMap] Falling back to embeddings for term "${term}"`
+      );
+      return candidates[term].slice(0, topN);
+    }
+
+    return bucketSortCandidateConfidences(confidences, bucketMargin, topN);
+  }, mappingTerms);
+};
+
 export {
   averageZeroShotConfidenceOutputs,
   batchRerankCandidatesWithLLM,
   bucketSortCandidateConfidences,
   callLLMWithFixedKeysAndValues,
+  embedLlmMap,
   flattenCandidates,
   retrieveCandidatesWithEmbeddings,
   zeroShotBatchRerankPerKeyOutputSchema,

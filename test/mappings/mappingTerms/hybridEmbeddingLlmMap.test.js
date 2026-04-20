@@ -12,6 +12,7 @@ const {
   batchRerankCandidatesWithLLM,
   bucketSortCandidateConfidences,
   callLLMWithFixedKeysAndValues,
+  embedLlmMap,
   flattenCandidates,
   retrieveCandidatesWithEmbeddings,
   zeroShotCandidateConfidenceOpenAICall,
@@ -928,6 +929,150 @@ describe('bucketSortCandidateConfidences', () => {
       topN
     );
     expect(result).toEqual(['a', 'b', 'c', 'e', 'd']);
+  });
+});
+
+describe('embedLlmMap', () => {
+  let someMappingTerms;
+  let mockClient;
+
+  beforeEach(() => {
+    someMappingTerms = {
+      ...simpleMappingTerms,
+      slot: 'some slot name',
+      terms: { canonical: [], synonyms: [] },
+    };
+    jest.clearAllMocks();
+    mockClient = {
+      embeddings: {
+        // eslint-disable-next-line
+        create: ({ input }) => ({
+          data: input.map(() => ({
+            embedding: [0],
+          })),
+        }),
+      },
+      responses: { create: jest.fn() },
+    };
+    similarity.mockImplementation(() => 1);
+  });
+
+  // eslint-disable-next-line
+  const mockLLMResponse = (results) => ({
+    output_text: JSON.stringify({ results }),
+  });
+
+  test('returns correct results for valid LLM response', async () => {
+    someMappingTerms.terms.canonical = ['apple', 'banana'];
+    someMappingTerms.terms.synonyms = ['melon'];
+    const slotPermissibleVals = ['a', 'g', 'b'];
+    mockClient.responses.create.mockResolvedValue(
+      mockLLMResponse([
+        { key: 'apple', candidate: 'a', confidence: 0.9 },
+        { key: 'apple', candidate: 'g', confidence: 0.8 },
+        { key: 'apple', candidate: 'b', confidence: 0.7 },
+        { key: 'banana', candidate: 'b', confidence: 0.95 },
+        { key: 'banana', candidate: 'a', confidence: 0.8 },
+        { key: 'banana', candidate: 'g', confidence: 0.6 },
+        { key: 'melon', candidate: 'a', confidence: 0.9 },
+        { key: 'melon', candidate: 'g', confidence: 0.85 },
+        { key: 'melon', candidate: 'b', confidence: 0.7 },
+      ])
+    );
+    const result = await embedLlmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      'A description!',
+      mockClient
+    );
+    expect(mockClient.responses.create).toHaveBeenCalled();
+    expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
+    const { results: canonicalResults } = result.find(
+      (r) => r.category === 'canonical'
+    );
+    expect(canonicalResults).toEqual([
+      { input: 'apple', output: ['a', 'g', 'b'], transformed: true },
+      { input: 'banana', output: ['b', 'a', 'g'], transformed: true },
+    ]);
+    const { results: synonymsResults } = result.find(
+      (r) => r.category === 'synonyms'
+    );
+    expect(synonymsResults).toEqual([
+      { input: 'melon', output: ['a', 'g', 'b'], transformed: true },
+    ]);
+  });
+
+  test('respects topN after bucket sorting', async () => {
+    someMappingTerms.terms.canonical = ['apple'];
+    const slotPermissibleVals = ['a', 'b', 'g'];
+    mockClient.responses.create.mockResolvedValue(
+      mockLLMResponse([
+        { key: 'apple', candidate: 'a', confidence: 0.9 },
+        { key: 'apple', candidate: 'g', confidence: 0.85 },
+        { key: 'apple', candidate: 'b', confidence: 0.8 },
+      ])
+    );
+    const result = await embedLlmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      'A description!',
+      mockClient,
+      2
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results[0].output).toEqual(['a', 'b']);
+  });
+
+  test('returns embeddings if LLM returns malformed structure', async () => {
+    someMappingTerms.terms.canonical = ['apple'];
+    const slotPermissibleVals = ['a', 'g', 'b'];
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({ results: 'invalid' }),
+    });
+    const result = await embedLlmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      'A description!',
+      mockClient
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results[0].output).toEqual(['a', 'g', 'b']);
+  });
+
+  test('falls back when LLM returns empty confidences for a term', async () => {
+    someMappingTerms.terms.canonical = ['apple'];
+    const slotPermissibleVals = ['a', 'g', 'b'];
+    mockClient.responses.create.mockResolvedValue(mockLLMResponse([]));
+    const result = await embedLlmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      'A description!',
+      mockClient
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results[0].output).toEqual(['a', 'g', 'b']);
+  });
+
+  test('falls back to original term if no candidates exist', async () => {
+    someMappingTerms.terms.canonical = ['apple'];
+    const slotPermissibleVals = ['a', 'g', 'b'];
+    mockClient.responses.create.mockResolvedValue(mockLLMResponse([]));
+    const result = await embedLlmMap(
+      someMappingTerms,
+      slotPermissibleVals,
+      'A description!',
+      mockClient,
+      5,
+      5,
+      // Filters out all candidates
+      1.1
+    );
+    const { results } = result.find((r) => r.category === 'canonical');
+    expect(results[0]).toEqual({
+      input: 'apple',
+      output: ['apple'],
+      transformed: false,
+    });
   });
 });
 
