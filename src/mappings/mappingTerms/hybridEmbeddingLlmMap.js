@@ -251,7 +251,7 @@ const zeroShotCandidateConfidenceOpenAICall = async (
  * @param {Array<Array<{key: string,
  *                      candidate: string,
  *                      confidence: number}>>} zeroShotConfidenceOutputs - TODO
- * @returns {Array<{key: string, candidate: string, confidence: number}>} TODO
+ * @returns {{string: {string: number}}} TODO
  */
 const averageZeroShotConfidenceOutputs = (zeroShotConfidenceOutputs) => {
   // 1. collect all values
