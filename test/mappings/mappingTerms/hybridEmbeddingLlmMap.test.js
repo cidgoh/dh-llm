@@ -7,7 +7,7 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 }));
 
 const {
-  averageZeroShotConfidenceOutputConfidences,
+  averageZeroShotConfidenceOutputs,
   batchRerankCandidatesWithLLM,
   callLLMWithFixedKeysAndValues,
   flattenCandidates,
@@ -566,13 +566,13 @@ describe('zeroShotCandidateConfidenceOpenAICall', () => {
   });
 });
 
-describe('averageZeroShotConfidenceOutputConfidences', () => {
+describe('averageZeroShotConfidenceOutputs', () => {
   test('averages multiple confidences for same key-candidate pair', () => {
     const input = [
       { key: 'apple', candidate: 'apple', confidence: 1 },
       { key: 'apple', candidate: 'apple', confidence: 0 },
     ];
-    const result = averageZeroShotConfidenceOutputConfidences(input);
+    const result = averageZeroShotConfidenceOutputs(input);
     expect(result.apple.apple).toBe(0.5);
   });
 
@@ -581,7 +581,7 @@ describe('averageZeroShotConfidenceOutputConfidences', () => {
       { key: 'apple', candidate: 'apple', confidence: 1 },
       { key: 'apple', candidate: 'grape', confidence: 0 },
     ];
-    const result = averageZeroShotConfidenceOutputConfidences(input);
+    const result = averageZeroShotConfidenceOutputs(input);
     expect(result.apple.apple).toBe(1);
     expect(result.apple.grape).toBe(0);
   });
@@ -591,19 +591,19 @@ describe('averageZeroShotConfidenceOutputConfidences', () => {
       { key: 'apple', candidate: 'banana', confidence: 0.2 },
       { key: 'banana', candidate: 'banana', confidence: 0.8 },
     ];
-    const result = averageZeroShotConfidenceOutputConfidences(input);
+    const result = averageZeroShotConfidenceOutputs(input);
     expect(result.apple.banana).toBe(0.2);
     expect(result.banana.banana).toBe(0.8);
   });
 
   test('handles single entry correctly', () => {
     const input = [{ key: 'apple', candidate: 'melon', confidence: 0.7 }];
-    const result = averageZeroShotConfidenceOutputConfidences(input);
+    const result = averageZeroShotConfidenceOutputs(input);
     expect(result.apple.melon).toBe(0.7);
   });
 
   test('handles empty input gracefully', () => {
-    const result = averageZeroShotConfidenceOutputConfidences([]);
+    const result = averageZeroShotConfidenceOutputs([]);
     expect(result).toEqual({});
   });
 });

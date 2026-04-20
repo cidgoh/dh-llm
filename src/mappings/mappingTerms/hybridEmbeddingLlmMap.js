@@ -250,9 +250,7 @@ const zeroShotCandidateConfidenceOpenAICall = async (
  *                      confidence: number}>>} zeroShotConfidenceOutputs - TODO
  * @returns {Array<{key: string, candidate: string, confidence: number}>} TODO
  */
-const averageZeroShotConfidenceOutputConfidences = (
-  zeroShotConfidenceOutputs
-) => {
+const averageZeroShotConfidenceOutputs = (zeroShotConfidenceOutputs) => {
   // 1. collect all values
   const map = {};
   zeroShotConfidenceOutputs.forEach(({ key, candidate, confidence }) => {
@@ -479,7 +477,7 @@ const hybridEmbeddingLlmMap = async (
 };
 
 export {
-  averageZeroShotConfidenceOutputConfidences,
+  averageZeroShotConfidenceOutputs,
   batchRerankCandidatesWithLLM,
   callLLMWithFixedKeysAndValues,
   flattenCandidates,
