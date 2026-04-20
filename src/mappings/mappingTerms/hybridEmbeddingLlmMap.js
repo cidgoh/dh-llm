@@ -277,6 +277,60 @@ const averageZeroShotConfidenceOutputs = (zeroShotConfidenceOutputs) => {
 
 /**
  * TODO
+ * @param {Array<{key: string, candidate: string}>} flattenedCandidates - TODO
+ * @param {string} slotName - TODO
+ * @param {string} slotDescription - TODO
+ * @param {OpenAI} client - TODO
+ * @param {number} [batchSize] - TODO
+ * @param {number} [samplesPerBatch] - TODO
+ * @returns {Promise<object>} - TODO
+ */
+const zeroShotCandidateConfidenceWithLLM = async (
+  flattenedCandidates,
+  slotName,
+  slotDescription,
+  client,
+  batchSize = 50,
+  samplesPerBatch = 3
+) => {
+  // eslint-disable-next-line no-console
+  console.log(
+    '[zeroShotCandidateConfidenceWithLLM]',
+    `Calling LLM (model=gpt-5-mini, slot=${slotName})`
+  );
+
+  const batchPromises = [];
+
+  for (let i = 0; i < flattenedCandidates.length; i += batchSize) {
+    const batch = flattenedCandidates.slice(i, i + batchSize);
+
+    // eslint-disable-next-line no-console
+    console.log(
+      `[zeroShotCandidateConfidenceWithLLM] (slot=${slotName}) ` +
+        `Batch ${i / batchSize + 1} of ` +
+        `${Math.ceil(flattenedCandidates.length / batchSize)} ` +
+        `(size ${batch.length})`
+    );
+
+    const prompt = zeroShotCandidateConfidencePrompt(batch, slotDescription);
+
+    const batchPromise = Promise.all(
+      Array.from({ length: samplesPerBatch }, () =>
+        zeroShotCandidateConfidenceOpenAICall(prompt, client, batch)
+      )
+    ).then((results) => results.flat());
+
+    batchPromises.push(batchPromise);
+  }
+
+  const allResults = await Promise.all(batchPromises);
+  const batches = allResults.flat();
+
+  return averageZeroShotConfidenceOutputs(batches);
+};
+
+/**
+ * TODO
  * @param {{[key: string]: string[]}} candidates - TODO
  * @param {string} slotDescription - TODO
  * @returns {string} TODO
@@ -489,6 +543,7 @@ export {
   zeroShotCandidateConfidenceOpenAICall,
   zeroShotCandidateConfidenceOutputSchema,
   zeroShotCandidateConfidencePrompt,
+  zeroShotCandidateConfidenceWithLLM,
   zeroShotBatchRerankPrompt,
 };
 

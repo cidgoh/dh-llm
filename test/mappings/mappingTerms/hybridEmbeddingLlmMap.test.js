@@ -16,6 +16,7 @@ const {
   zeroShotCandidateConfidenceOpenAICall,
   zeroShotCandidateConfidenceOutputSchema,
   zeroShotCandidateConfidencePrompt,
+  zeroShotCandidateConfidenceWithLLM,
   zeroShotBatchRerankPerKeyOutputSchema,
   zeroShotBatchRerankPrompt,
   default: hybridEmbeddingLlmMap,
@@ -624,6 +625,202 @@ describe('averageZeroShotConfidenceOutputs', () => {
   test('handles empty input gracefully', () => {
     const result = averageZeroShotConfidenceOutputs([]);
     expect(result).toEqual({});
+  });
+});
+
+describe('zeroShotCandidateConfidenceWithLLM', () => {
+  const mockClient = {
+    responses: {
+      create: jest.fn(),
+    },
+  };
+
+  const slotName = 'Medical Test Names';
+  const slotDescription =
+    'Medical tests used to evaluate a patient’s health status.';
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  // eslint-disable-next-line
+  const mockLLMResponses = (responses) => {
+    responses.forEach((r) => {
+      mockClient.responses.create.mockResolvedValueOnce({
+        output_text: `{ "results": ${JSON.stringify(r, null, 2)} }`,
+      });
+    });
+  };
+
+  test('processes multiple keys/samples, and returns averages', async () => {
+    const flattenedCandidates = [
+      { key: 'blood sugar check', candidate: 'Glucose monitoring' },
+      { key: 'blood sugar check', candidate: 'Blood test' },
+      { key: 'cholesterol test', candidate: 'Lipid profile' },
+    ];
+    mockLLMResponses([
+      [
+        {
+          key: 'blood sugar check',
+          candidate: 'Glucose monitoring',
+          confidence: 0.8,
+        },
+        { key: 'blood sugar check', candidate: 'Blood test', confidence: 0.4 },
+        {
+          key: 'cholesterol test',
+          candidate: 'Lipid profile',
+          confidence: 0.9,
+        },
+      ],
+      [
+        {
+          key: 'blood sugar check',
+          candidate: 'Glucose monitoring',
+          confidence: 0.6,
+        },
+        { key: 'blood sugar check', candidate: 'Blood test', confidence: 0.6 },
+        {
+          key: 'cholesterol test',
+          candidate: 'Lipid profile',
+          confidence: 0.7,
+        },
+      ],
+    ]);
+    const result = await zeroShotCandidateConfidenceWithLLM(
+      flattenedCandidates,
+      slotName,
+      slotDescription,
+      mockClient,
+      10,
+      2
+    );
+    expect(Object.keys(result).sort()).toEqual([
+      'blood sugar check',
+      'cholesterol test',
+    ]);
+    expect(result['blood sugar check']['Glucose monitoring']).toBeCloseTo(0.7);
+    expect(result['blood sugar check']['Blood test']).toBeCloseTo(0.5);
+    expect(result['cholesterol test']['Lipid profile']).toBeCloseTo(0.8);
+    expect(mockClient.responses.create).toHaveBeenCalledTimes(2);
+  });
+
+  test('calls LLM correct number of times (batches × samples)', async () => {
+    const flattenedCandidates = Array.from({ length: 120 }, (_, i) => ({
+      key: `k${i}`,
+      candidate: `c${i}`,
+    }));
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({ results: [] }),
+    });
+    await zeroShotCandidateConfidenceWithLLM(
+      flattenedCandidates,
+      slotName,
+      slotDescription,
+      mockClient,
+      50,
+      3
+    );
+    // 120 items → 3 batches × 3 samples = 9 calls
+    expect(mockClient.responses.create).toHaveBeenCalledTimes(9);
+  });
+
+  test('splits batches correctly with no off-by-one bugs', async () => {
+    const flattenedCandidates = Array.from({ length: 60 }, (_, i) => ({
+      key: `k${i}`,
+      candidate: `c${i}`,
+    }));
+    mockClient.responses.create.mockResolvedValue({
+      output_text: JSON.stringify({ results: [] }),
+    });
+    await zeroShotCandidateConfidenceWithLLM(
+      flattenedCandidates,
+      slotName,
+      slotDescription,
+      mockClient,
+      50,
+      1
+    );
+    const firstCall = JSON.stringify(
+      mockClient.responses.create.mock.calls[0][0]
+    );
+    const secondCall = JSON.stringify(
+      mockClient.responses.create.mock.calls[1][0]
+    );
+    expect(firstCall).toContain('k0');
+    expect(firstCall).toContain('k49');
+    expect(secondCall).toContain('k50');
+    expect(secondCall).toContain('k59');
+  });
+
+  test('handles missing candidates across samples', async () => {
+    const flattenedCandidates = [
+      { key: 'blood sugar check', candidate: 'Glucose monitoring' },
+      { key: 'blood sugar check', candidate: 'Blood test' },
+    ];
+    mockLLMResponses([
+      [
+        {
+          key: 'blood sugar check',
+          candidate: 'Glucose monitoring',
+          confidence: 0.8,
+        },
+      ],
+      [{ key: 'blood sugar check', candidate: 'Blood test', confidence: 0.6 }],
+    ]);
+    const result = await zeroShotCandidateConfidenceWithLLM(
+      flattenedCandidates,
+      slotName,
+      slotDescription,
+      mockClient,
+      2
+    );
+    expect(result['blood sugar check']).toBeDefined();
+    expect(Object.keys(result['blood sugar check']).length).toBeGreaterThan(0);
+  });
+
+  test('returns empty object for empty input', async () => {
+    const result = await zeroShotCandidateConfidenceWithLLM(
+      [],
+      slotName,
+      slotDescription,
+      mockClient
+    );
+    expect(result).toEqual({});
+    expect(mockClient.responses.create).not.toHaveBeenCalled();
+  });
+
+  test('throws if LLM client errors', async () => {
+    const flattenedCandidates = [{ key: 'k', candidate: 'c' }];
+    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+
+    await expect(
+      zeroShotCandidateConfidenceWithLLM(
+        flattenedCandidates,
+        slotName,
+        slotDescription,
+        mockClient
+      )
+    ).rejects.toThrow('LLM down');
+  });
+
+  test('fails when any LLM output is malformed', async () => {
+    const flattenedCandidates = [
+      { key: 'blood sugar check', candidate: 'Glucose monitoring' },
+      { key: 'blood sugar check', candidate: 'Blood test' },
+    ];
+    mockLLMResponses([
+      ['not-valid-json'],
+      [{ key: 'blood sugar check', candidate: 'Blood test', confidence: 0.6 }],
+    ]);
+    await expect(
+      zeroShotCandidateConfidenceWithLLM(
+        flattenedCandidates,
+        slotName,
+        slotDescription,
+        mockClient,
+        2
+      )
+    ).rejects.toThrow();
   });
 });
 
