@@ -331,6 +331,48 @@ const zeroShotCandidateConfidenceWithLLM = async (
 
 /**
  * TODO
+ * @param {{string: number}} candidateConfidences - TODO
+ * @param {number} margin - TODO
+ * @param {number} topN - TODO
+ * @returns {string[]} TODO
+ */
+// TODO similar to bucketizeSimilarities; abstract if third occurrence
+const bucketSortCandidateConfidences = (candidateConfidences, margin, topN) => {
+  const items = Object.entries(candidateConfidences).map(
+    ([candidate, confidence]) => ({
+      candidate,
+      confidence,
+    })
+  );
+
+  const sorted = items.sort((a, b) => b.confidence - a.confidence);
+
+  let prevConfidence = null;
+  const buckets = [];
+
+  sorted.forEach((item) => {
+    if (
+      prevConfidence === null ||
+      Math.abs(prevConfidence - item.confidence) > margin
+    ) {
+      buckets.push([item]);
+      prevConfidence = item.confidence;
+    } else {
+      buckets[buckets.length - 1].push(item);
+    }
+  });
+
+  return buckets
+    .map((bucket) =>
+      bucket.sort((a, b) => a.candidate.localeCompare(b.candidate))
+    )
+    .flat()
+    .slice(0, topN)
+    .map(({ candidate }) => candidate);
+};
+
+/**
+ * TODO
  * @param {{[key: string]: string[]}} candidates - TODO
  * @param {string} slotDescription - TODO
  * @returns {string} TODO
@@ -536,6 +578,7 @@ const hybridEmbeddingLlmMap = async (
 export {
   averageZeroShotConfidenceOutputs,
   batchRerankCandidatesWithLLM,
+  bucketSortCandidateConfidences,
   callLLMWithFixedKeysAndValues,
   flattenCandidates,
   retrieveCandidatesWithEmbeddings,

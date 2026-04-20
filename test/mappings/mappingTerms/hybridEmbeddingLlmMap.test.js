@@ -10,6 +10,7 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 const {
   averageZeroShotConfidenceOutputs,
   batchRerankCandidatesWithLLM,
+  bucketSortCandidateConfidences,
   callLLMWithFixedKeysAndValues,
   flattenCandidates,
   retrieveCandidatesWithEmbeddings,
@@ -821,6 +822,112 @@ describe('zeroShotCandidateConfidenceWithLLM', () => {
         2
       )
     ).rejects.toThrow();
+  });
+});
+
+// Similar to bucketizeSimilarities tests due to similar fn code
+describe('bucketSortCandidateConfidences', () => {
+  test('buckets within margin and sorts lexicographically', () => {
+    const confidences = {
+      b: 0.95,
+      a: 0.96,
+      c: 0.94,
+    };
+    const bucketMargin = 0.02;
+    const topN = 10;
+    const result = bucketSortCandidateConfidences(
+      confidences,
+      bucketMargin,
+      topN
+    );
+    expect(result).toEqual(['a', 'b', 'c']);
+  });
+
+  test('splits items into separate buckets when outside margin', () => {
+    const confidences = {
+      b: 0.9,
+      a: 0.8,
+      c: 0.7,
+    };
+    const bucketMargin = 0.05;
+    const topN = 10;
+    const result = bucketSortCandidateConfidences(
+      confidences,
+      bucketMargin,
+      topN
+    );
+    expect(result).toEqual(['b', 'a', 'c']);
+  });
+
+  test('truncates results to topN after flattening buckets', () => {
+    const confidences = {
+      a: 0.95,
+      b: 0.94,
+      c: 0.93,
+      d: 0.92,
+    };
+    const bucketMargin = 0.05;
+    const topN = 2;
+    const result = bucketSortCandidateConfidences(
+      confidences,
+      bucketMargin,
+      topN
+    );
+    expect(result).toEqual(['a', 'b']);
+  });
+
+  test('handles empty input gracefully', () => {
+    const result = bucketSortCandidateConfidences({}, 0.1, 5);
+    expect(result).toEqual([]);
+  });
+
+  test('works when all confidences are equal', () => {
+    const confidences = {
+      b: 0.5,
+      a: 0.5,
+      c: 0.5,
+    };
+    const bucketMargin = 0.1;
+    const topN = 10;
+    const result = bucketSortCandidateConfidences(
+      confidences,
+      bucketMargin,
+      topN
+    );
+    expect(result).toEqual(['a', 'b', 'c']);
+  });
+
+  test('returns fewer than topN if fewer items are available', () => {
+    const confidences = {
+      a: 0.9,
+      b: 0.85,
+    };
+    const bucketMargin = 0.1;
+    const topN = 10;
+    const result = bucketSortCandidateConfidences(
+      confidences,
+      bucketMargin,
+      topN
+    );
+    expect(result).toEqual(['a', 'b']);
+  });
+
+  test('linkage is complete and not single', () => {
+    const confidences = {
+      b: 0.9,
+      a: 0.8,
+      c: 0.7,
+      e: 0.6,
+      d: 0.5,
+    };
+    const bucketMargin = 0.1;
+    const topN = 10;
+    const result = bucketSortCandidateConfidences(
+      confidences,
+      bucketMargin,
+      topN
+    );
+    expect(result).toEqual(['a', 'b', 'c', 'e', 'd']);
   });
 });
 
