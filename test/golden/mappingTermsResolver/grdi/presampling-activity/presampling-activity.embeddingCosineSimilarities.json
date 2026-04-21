@@ -16,13 +16,13 @@
       {
         "input": "Antimicrobial pre-treatment [GENEPIO:0100537]",
         "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
-          "Microbial pre-treatment [GENEPIO:0100546]",
-          "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Probiotic pre-treatment [GENEPIO:0100547]",
-          "Addition of substances to food/water [GENEPIO:0100536]"
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Change in storage conditions [GENEPIO:0100540]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "Certified animal husbandry practices [GENEPIO:0100538]",
@@ -39,10 +39,10 @@
         "input": "Cleaning/disinfection [GENEPIO:0100541]",
         "output": [
           "Cleaning/disinfection [GENEPIO:0100541]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
-          "Change in storage conditions [GENEPIO:0100540]",
-          "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Microbial pre-treatment [GENEPIO:0100546]"
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Change in storage conditions [GENEPIO:0100540]"
         ],
         "transformed": false
       },
@@ -57,10 +57,10 @@
         "input": "Wastewater microbial treatment [GENEPIO:0100883]",
         "output": [
           "Wastewater microbial treatment [GENEPIO:0100883]",
-          "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Microbial pre-treatment [GENEPIO:0100546]",
-          "Wastewater filtration [GENEPIO:0100881]",
-          "Wastewater grit removal [GENEPIO:0100882]"
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified organic farming practices [GENEPIO:0100539]"
         ],
         "transformed": false
       }
@@ -359,9 +359,9 @@
         "output": [
           "Wastewater filtration [GENEPIO:0100881]",
           "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
           "Wastewater primary sedimentation [GENEPIO:0100884]",
-          "Wastewater secondary sedimentation [GENEPIO:0100885]",
-          "Wastewater treatment process [ENVO:06105300]"
+          "Wastewater secondary sedimentation [GENEPIO:0100885]"
         ],
         "transformed": true
       }
@@ -380,11 +380,11 @@
       {
         "input": " Antimicrobial pre-treatment [GENEPIO:0100537]",
         "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
-          "Microbial pre-treatment [GENEPIO:0100546]",
-          "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Probiotic pre-treatment [GENEPIO:0100547]",
-          "Addition of substances to food/water [GENEPIO:0100536]"
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Change in storage conditions [GENEPIO:0100540]"
         ],
         "transformed": true
       },
