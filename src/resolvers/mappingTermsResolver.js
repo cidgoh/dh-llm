@@ -25,7 +25,6 @@ export default class MappingTermsResolver {
     'fuzzyMap',
     'embeddingCosineSimilarities',
     'llmMap',
-    'hybridEmbeddingLlmMap',
     'embedLlmMap',
   ];
 
