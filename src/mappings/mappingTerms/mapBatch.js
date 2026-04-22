@@ -30,19 +30,12 @@ const mapBatch = async (singleInputTermFn, mappingTerms) => {
         inputTerms.map(async (inputTerm) => {
           try {
             const rawOutputArr = await singleInputTermFn(inputTerm);
-            // filtered is an array of strings, or []
-            const filtered = Array.isArray(rawOutputArr)
-              ? // if condition is true: filter array and keep strings only
-                rawOutputArr.filter((t) => typeof t === 'string')
-              : // if condition is false: return empty array (length = 0)
-                [];
+            const filtered =
+              Array.isArray(rawOutputArr) && rawOutputArr.length > 0
+                ? rawOutputArr.filter((t) => typeof t === 'string')
+                : [];
             // outputArr is a non-empty array of strings, or [inputTerm]
-            const outputArr =
-              filtered.length > 0
-                ? // if condition is true: outputArr = filtered
-                  filtered
-                : // if condition is false: fallback to [inputTerm]
-                  [inputTerm];
+            const outputArr = filtered.length > 0 ? filtered : [inputTerm];
             return {
               input: inputTerm,
               output: outputArr,
