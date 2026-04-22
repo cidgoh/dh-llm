@@ -6,53 +6,23 @@
         "input": "Addition of substances to food/water [GENEPIO:0100536]",
         "output": [
           "Addition of substances to food/water [GENEPIO:0100536]",
-          "Antimicrobial pre-treatment [GENEPIO:0100537]",
           "Microbial pre-treatment [GENEPIO:0100546]",
           "Probiotic pre-treatment [GENEPIO:0100547]",
-          "Certified organic farming practices [GENEPIO:0100539]",
-          "Cleaning/disinfection [GENEPIO:0100541]",
-          "Conventional farming practices [GENEPIO:0100895]",
-          "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Wastewater microbial treatment [GENEPIO:0100883]",
           "Change in storage conditions [GENEPIO:0100540]",
-          "Genetic mutation [GENEPIO:0100544]",
-          "Logistic slaughter [GENEPIO:0100545]",
-          "Missing [GENEPIO:0001618]",
-          "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
-          "Wastewater filtration [GENEPIO:0100881]",
-          "Wastewater grit removal [GENEPIO:0100882]",
-          "Wastewater primary sedimentation [GENEPIO:0100884]",
-          "Wastewater secondary sedimentation [GENEPIO:0100885]"
+          "Fertilizer pre-treatment [GENEPIO:0100543]"
         ],
         "transformed": false
       },
       {
         "input": "Antimicrobial pre-treatment [GENEPIO:0100537]",
         "output": [
-          "Addition of substances to food/water [GENEPIO:0100536]",
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
-          "Cleaning/disinfection [GENEPIO:0100541]",
-          "Certified organic farming practices [GENEPIO:0100539]",
-          "Change in storage conditions [GENEPIO:0100540]",
-          "Extended downtime between activities [GENEPIO:0100542]",
           "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Genetic mutation [GENEPIO:0100544]",
           "Microbial pre-treatment [GENEPIO:0100546]",
-          "Missing [GENEPIO:0001618]",
-          "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
           "Probiotic pre-treatment [GENEPIO:0100547]",
-          "Restricted Access [GENEPIO:0001810]",
-          "Wastewater filtration [GENEPIO:0100881]",
-          "Wastewater grit removal [GENEPIO:0100882]",
-          "Wastewater microbial treatment [GENEPIO:0100883]",
-          "Wastewater primary sedimentation [GENEPIO:0100884]",
-          "Wastewater secondary sedimentation [GENEPIO:0100885]"
+          "Wastewater microbial treatment [GENEPIO:0100883]"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Certified animal husbandry practices [GENEPIO:0100538]",
@@ -61,17 +31,7 @@
           "Certified humane animal husbandry practices [GENEPIO:0100894]",
           "Certified organic farming practices [GENEPIO:0100539]",
           "Conventional farming practices [GENEPIO:0100895]",
-          "Logistic slaughter [GENEPIO:0100545]",
-          "Antimicrobial pre-treatment [GENEPIO:0100537]",
-          "Change in storage conditions [GENEPIO:0100540]",
-          "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Microbial pre-treatment [GENEPIO:0100546]",
-          "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
-          "Probiotic pre-treatment [GENEPIO:0100547]",
-          "Restricted Access [GENEPIO:0001810]",
-          "Wastewater microbial treatment [GENEPIO:0100883]"
+          "Logistic slaughter [GENEPIO:0100545]"
         ],
         "transformed": false
       },
@@ -79,25 +39,10 @@
         "input": "Cleaning/disinfection [GENEPIO:0100541]",
         "output": [
           "Cleaning/disinfection [GENEPIO:0100541]",
-          "Addition of substances to food/water [GENEPIO:0100536]",
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
-          "Change in storage conditions [GENEPIO:0100540]",
-          "Microbial pre-treatment [GENEPIO:0100546]",
-          "Wastewater microbial treatment [GENEPIO:0100883]",
-          "Certified organic farming practices [GENEPIO:0100539]",
-          "Conventional farming practices [GENEPIO:0100895]",
           "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Genetic mutation [GENEPIO:0100544]",
-          "Logistic slaughter [GENEPIO:0100545]",
-          "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
-          "Probiotic pre-treatment [GENEPIO:0100547]",
-          "Restricted Access [GENEPIO:0001810]",
-          "Wastewater filtration [GENEPIO:0100881]",
-          "Wastewater grit removal [GENEPIO:0100882]",
-          "Wastewater primary sedimentation [GENEPIO:0100884]",
-          "Wastewater secondary sedimentation [GENEPIO:0100885]"
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Wastewater microbial treatment [GENEPIO:0100883]"
         ],
         "transformed": false
       },
@@ -113,24 +58,9 @@
         "output": [
           "Microbial pre-treatment [GENEPIO:0100546]",
           "Wastewater microbial treatment [GENEPIO:0100883]",
-          "Wastewater treatment process [ENVO:06105300]",
-          "Antimicrobial pre-treatment [GENEPIO:0100537]",
-          "Cleaning/disinfection [GENEPIO:0100541]",
           "Wastewater filtration [GENEPIO:0100881]",
-          "Wastewater grit removal [GENEPIO:0100882]",
           "Wastewater primary sedimentation [GENEPIO:0100884]",
-          "Wastewater secondary sedimentation [GENEPIO:0100885]",
-          "Addition of substances to food/water [GENEPIO:0100536]",
-          "Certified organic farming practices [GENEPIO:0100539]",
-          "Change in storage conditions [GENEPIO:0100540]",
-          "Conventional farming practices [GENEPIO:0100895]",
-          "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Genetic mutation [GENEPIO:0100544]",
-          "Logistic slaughter [GENEPIO:0100545]",
-          "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
-          "Probiotic pre-treatment [GENEPIO:0100547]"
+          "Wastewater secondary sedimentation [GENEPIO:0100885]"
         ],
         "transformed": true
       }
@@ -180,9 +110,9 @@
         "input": "microbial pretretment",
         "output": [
           "Microbial pre-treatment [GENEPIO:0100546]",
-          "Antimicrobial pre-treatment [GENEPIO:0100537]",
           "Probiotic pre-treatment [GENEPIO:0100547]",
-          "Wastewater microbial treatment [GENEPIO:0100883]"
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]"
         ],
         "transformed": true
       }
@@ -430,7 +360,6 @@
           "Wastewater filtration [GENEPIO:0100881]",
           "Wastewater grit removal [GENEPIO:0100882]",
           "Wastewater treatment process [ENVO:06105300]",
-          "Wastewater microbial treatment [GENEPIO:0100883]",
           "Wastewater primary sedimentation [GENEPIO:0100884]",
           "Wastewater secondary sedimentation [GENEPIO:0100885]"
         ],
@@ -451,26 +380,11 @@
       {
         "input": " Antimicrobial pre-treatment [GENEPIO:0100537]",
         "output": [
-          "Addition of substances to food/water [GENEPIO:0100536]",
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
-          "Cleaning/disinfection [GENEPIO:0100541]",
-          "Microbial pre-treatment [GENEPIO:0100546]",
-          "Certified organic farming practices [GENEPIO:0100539]",
-          "Change in storage conditions [GENEPIO:0100540]",
-          "Extended downtime between activities [GENEPIO:0100542]",
           "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Genetic mutation [GENEPIO:0100544]",
-          "Missing [GENEPIO:0001618]",
-          "Not Applicable [GENEPIO:0001619]",
-          "Not Collected [GENEPIO:0001620]",
-          "Not Provided [GENEPIO:0001668]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
           "Probiotic pre-treatment [GENEPIO:0100547]",
-          "Restricted Access [GENEPIO:0001810]",
-          "Wastewater filtration [GENEPIO:0100881]",
-          "Wastewater grit removal [GENEPIO:0100882]",
-          "Wastewater microbial treatment [GENEPIO:0100883]",
-          "Wastewater primary sedimentation [GENEPIO:0100884]",
-          "Wastewater secondary sedimentation [GENEPIO:0100885]"
+          "Wastewater microbial treatment [GENEPIO:0100883]"
         ],
         "transformed": true
       },
@@ -502,11 +416,9 @@
         "output": [
           "Microbial pre-treatment [GENEPIO:0100546]",
           "Wastewater microbial treatment [GENEPIO:0100883]",
-          "Wastewater treatment process [ENVO:06105300]",
-          "Wastewater filtration [GENEPIO:0100881]",
-          "Wastewater grit removal [GENEPIO:0100882]",
           "Wastewater primary sedimentation [GENEPIO:0100884]",
-          "Wastewater secondary sedimentation [GENEPIO:0100885]"
+          "Wastewater secondary sedimentation [GENEPIO:0100885]",
+          "Wastewater treatment process [ENVO:06105300]"
         ],
         "transformed": true
       }

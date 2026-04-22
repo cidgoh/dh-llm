@@ -9,7 +9,6 @@
           "Australia",
           "India",
           "Japan",
-          "Mexico",
           "Norway"
         ],
         "transformed": false
@@ -19,15 +18,9 @@
         "output": [
           "India",
           "Bassas da India",
-          "Canada",
-          "China",
           "Indonesia",
-          "Ireland",
           "Japan",
-          "Mexico",
-          "Nepal",
-          "Pakistan",
-          "Thailand"
+          "Pakistan"
         ],
         "transformed": false
       },
@@ -36,18 +29,9 @@
         "output": [
           "Germany",
           "Austria",
-          "Czech Republic",
           "Denmark",
           "France",
-          "Greece",
-          "Japan",
-          "Netherlands",
-          "Norway",
-          "Poland",
-          "Russia",
-          "Sweden",
-          "Switzerland",
-          "United Kingdom"
+          "Japan"
         ],
         "transformed": false
       },
@@ -66,17 +50,9 @@
         "input": "South Africa",
         "output": [
           "South Africa",
-          "Angola",
-          "Botswana",
-          "Malawi",
-          "Mozambique",
           "Namibia",
-          "Senegal",
           "South Korea",
-          "South Sudan",
-          "Sudan",
           "Swaziland",
-          "Zambia",
           "Zimbabwe"
         ],
         "transformed": false
@@ -129,15 +105,9 @@
         "output": [
           "South Africa",
           "Angola",
-          "Botswana",
-          "Lesotho",
-          "Mozambique",
           "Namibia",
-          "Senegal",
           "South Korea",
-          "South Sudan",
-          "Sudan",
-          "Swaziland"
+          "South Sudan"
         ],
         "transformed": true
       },
@@ -413,7 +383,6 @@
           "Australia",
           "India",
           "Japan",
-          "Mexico",
           "Norway"
         ],
         "transformed": true
@@ -423,15 +392,9 @@
         "output": [
           "India",
           "Bassas da India",
-          "Canada",
-          "China",
           "Indonesia",
-          "Ireland",
           "Japan",
-          "Mexico",
-          "Nepal",
-          "Pakistan",
-          "Thailand"
+          "Pakistan"
         ],
         "transformed": true
       },
@@ -440,18 +403,9 @@
         "output": [
           "Germany",
           "Austria",
-          "Czech Republic",
           "Denmark",
           "France",
-          "Greece",
-          "Japan",
-          "Netherlands",
-          "Norway",
-          "Poland",
-          "Russia",
-          "Sweden",
-          "Switzerland",
-          "United Kingdom"
+          "Japan"
         ],
         "transformed": true
       },
@@ -470,17 +424,9 @@
         "input": "south  africa",
         "output": [
           "South Africa",
-          "Angola",
-          "Botswana",
-          "Malawi",
-          "Mozambique",
           "Namibia",
-          "Senegal",
           "South Korea",
-          "South Sudan",
-          "Sudan",
           "Swaziland",
-          "Zambia",
           "Zimbabwe"
         ],
         "transformed": true

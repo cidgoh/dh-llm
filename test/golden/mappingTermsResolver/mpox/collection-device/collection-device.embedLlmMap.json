@@ -6,9 +6,8 @@
         "input": "Blood Collection Tube",
         "output": [
           "Blood Collection Tube",
-          "Serum Collection Tube",
           "Collection Container",
-          "Collection Cup",
+          "Serum Collection Tube",
           "Sputum Collection Tube",
           "Urine Collection Tube"
         ],
@@ -25,25 +24,22 @@
       {
         "input": "Collection Container",
         "output": [
-          "Collection Container",
           "Blood Collection Tube",
+          "Collection Container",
           "Collection Cup",
-          "Serum Collection Tube",
           "Sputum Collection Tube",
           "Urine Collection Tube"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "Collection Cup",
         "output": [
           "Collection Container",
           "Collection Cup",
+          "Urine Collection Tube",
           "Blood Collection Tube",
-          "Serum Collection Tube",
-          "Sputum Collection Tube",
-          "Suction Catheter",
-          "Urine Collection Tube"
+          "Serum Collection Tube"
         ],
         "transformed": true
       },
@@ -65,11 +61,9 @@
         "input": "Serum Collection Tube",
         "output": [
           "Blood Collection Tube",
-          "Serum Collection Tube",
           "Collection Container",
-          "Collection Cup",
+          "Serum Collection Tube",
           "Sputum Collection Tube",
-          "Suction Catheter",
           "Urine Collection Tube"
         ],
         "transformed": true
@@ -78,11 +72,9 @@
         "input": "Sputum Collection Tube",
         "output": [
           "Sputum Collection Tube",
-          "Collection Container",
-          "Suction Catheter",
           "Blood Collection Tube",
-          "Dry swab",
           "Serum Collection Tube",
+          "Suction Catheter",
           "Urine Collection Tube"
         ],
         "transformed": false
@@ -91,10 +83,9 @@
         "input": "Suction Catheter",
         "output": [
           "Suction Catheter",
-          "Collection Cup",
-          "Sputum Collection Tube",
           "Dry swab",
           "Serum Collection Tube",
+          "Sputum Collection Tube",
           "Urine Collection Tube"
         ],
         "transformed": false
@@ -119,15 +110,13 @@
       {
         "input": "Urine Collection Tube",
         "output": [
-          "Urine Collection Tube",
           "Collection Container",
-          "Collection Cup",
+          "Urine Collection Tube",
           "Blood Collection Tube",
           "Serum Collection Tube",
-          "Sputum Collection Tube",
-          "Suction Catheter"
+          "Sputum Collection Tube"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "Universal Transport Medium (UTM)",
@@ -153,8 +142,8 @@
         "input": "blood colection tube",
         "output": [
           "Blood Collection Tube",
-          "Collection Container",
           "Serum Collection Tube",
+          "Collection Container",
           "Sputum Collection Tube",
           "Urine Collection Tube"
         ],
@@ -186,11 +175,9 @@
         "output": [
           "Collection Container",
           "Urine Collection Tube",
-          "Collection Cup",
           "Blood Collection Tube",
           "Serum Collection Tube",
-          "Sputum Collection Tube",
-          "Suction Catheter"
+          "Sputum Collection Tube"
         ],
         "transformed": true
       }
@@ -339,9 +326,9 @@
       {
         "input": "Not Available",
         "output": [
+          "Not Collected",
           "Not Provided",
-          "Not Applicable",
-          "Not Collected"
+          "Not Applicable"
         ],
         "transformed": true
       }
@@ -363,12 +350,9 @@
       {
         "input": "sputum collector",
         "output": [
-          "Collection Cup",
+          "Collection Container",
           "Sputum Collection Tube",
           "Suction Catheter",
-          "Collection Container",
-          "Blood Collection Tube",
-          "Dry swab",
           "Serum Collection Tube",
           "Urine Collection Tube"
         ],
@@ -495,8 +479,8 @@
       {
         "input": "swab",
         "output": [
-          "Swab",
-          "Dry swab"
+          "Dry swab",
+          "Swab"
         ],
         "transformed": true
       },
@@ -514,7 +498,6 @@
           "Collection Container",
           "Blood Collection Tube",
           "Collection Cup",
-          "Serum Collection Tube",
           "Sputum Collection Tube",
           "Urine Collection Tube"
         ],
@@ -523,13 +506,11 @@
       {
         "input": "collection cup",
         "output": [
-          "Collection Container",
           "Collection Cup",
+          "Collection Container",
           "Blood Collection Tube",
           "Serum Collection Tube",
-          "Sputum Collection Tube",
-          "Urine Collection Tube",
-          "Suction Catheter"
+          "Urine Collection Tube"
         ],
         "transformed": true
       },
@@ -539,9 +520,7 @@
           "Blood Collection Tube",
           "Serum Collection Tube",
           "Collection Container",
-          "Collection Cup",
           "Sputum Collection Tube",
-          "Suction Catheter",
           "Urine Collection Tube"
         ],
         "transformed": true

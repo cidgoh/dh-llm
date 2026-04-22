@@ -7,24 +7,9 @@
         "output": [
           "Hospital [ENVO:00002173]",
           "Building [ENVO:00000073]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Aquarium [ENVO:00002196]",
-          "Farm [ENVO:00000078]",
-          "Fish farm [ENVO:00000294]",
-          "Hatchery [ENVO:01001873]",
           "Laboratory facility [ENVO:01001406]",
-          "Manure pit [ENVO:01001872]",
           "Park [ENVO:00000562]",
-          "Pond [ENVO:00000033]",
-          "Research farm [ENVO:03501417]",
-          "Reservoir [ENVO:00000025]",
-          "River [ENVO:00000022]",
-          "Rural area [ENVO:01000772]",
-          "Shop [ENVO:00002221]",
-          "Stream [ENVO:00000023]",
-          "Wastewater treatment plant [ENVO:00002272]",
-          "Zoo [ENVO:00010625]"
+          "Shop [ENVO:00002221]"
         ],
         "transformed": false
       },
@@ -32,25 +17,10 @@
         "input": "Laboratory facility [ENVO:01001406]",
         "output": [
           "Laboratory facility [ENVO:01001406]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Artificial wetland [ENVO:03501406]",
-          "Benthic zone [ENVO:03501440]",
-          "Building floor [ENVO:01000486]",
-          "Feedlot [ENVO:01000627]",
-          "Freshwater environment [ENVO:01000306]",
-          "Hatchery [ENVO:01001873]",
           "Hospital [ENVO:00002173]",
           "Manure digester facility [ENVO:03501422]",
-          "Manure lagoon (Anaerobic lagoon) [ENVO:03501423]",
           "Manure pit [ENVO:01001872]",
-          "Marine environment [ENVO:01000320]",
-          "Poultry hatchery [ENVO:01001874]",
-          "Research farm [ENVO:03501417]",
-          "Retail environment [ENVO:01001448]",
-          "Rural area [ENVO:01000772]",
-          "Shop [ENVO:00002221]",
-          "Wastewater treatment plant [ENVO:00002272]"
+          "Research farm [ENVO:03501417]"
         ],
         "transformed": false
       },
@@ -58,73 +28,32 @@
         "input": "Abattoir [ENVO:01000925]",
         "output": [
           "Abattoir [ENVO:01000925]",
-          "Animal cage [ENVO:01000922]",
-          "Animal pen [ENVO:03501387]",
-          "Beef cattle feedlot [ENVO:03501444]",
-          "Beef farm [ENVO:03501443]",
           "Butcher shop [ENVO:03501396]",
           "Feedlot [ENVO:01000627]",
-          "Hatchery [ENVO:01001873]",
-          "Manure digester facility [ENVO:03501422]",
-          "Manure lagoon (Anaerobic lagoon) [ENVO:03501423]",
           "Manure pit [ENVO:01001872]",
-          "Poultry hatchery [ENVO:01001874]",
-          "Shop [ENVO:00002221]",
-          "Supermarket [ENVO:01000984]",
-          "Wastewater treatment plant [ENVO:00002272]",
-          "Zoo [ENVO:00010625]",
-          "Fish farm [ENVO:00000294]",
-          "Laboratory facility [ENVO:01001406]",
-          "Park [ENVO:00000562]",
-          "Slough [ENVO:03501438]"
+          "Hatchery [ENVO:01001873]"
         ],
         "transformed": false
       },
       {
         "input": "Retail environment [ENVO:01001448]",
         "output": [
-          "Butcher shop [ENVO:03501396]",
-          "Pet store [ENVO:03501395]",
           "Retail environment [ENVO:01001448]",
           "Shop [ENVO:00002221]",
           "Supermarket [ENVO:01000984]",
-          "Building floor [ENVO:01000486]",
-          "Countertop [ENVO:03501404]",
-          "Shelf [ENVO:03501403]",
-          "Urban area [ENVO:03501437]",
-          "Benthic zone [ENVO:03501440]",
           "Freshwater environment [ENVO:01000306]",
-          "Laboratory facility [ENVO:01001406]",
-          "Marine environment [ENVO:01000320]",
-          "Park [ENVO:00000562]",
-          "Research farm [ENVO:03501417]",
-          "Rural area [ENVO:01000772]"
+          "Marine environment [ENVO:01000320]"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Broiler barn [ENVO:03501386]",
         "output": [
-          "Animal pen [ENVO:03501387]",
           "Barn [ENVO:03501257]",
           "Broiler barn [ENVO:03501386]",
           "Breeder barn [ENVO:03501383]",
           "Breeder farm [ENVO:03501384]",
-          "Hatchery [ENVO:01001873]",
-          "Poultry hatchery [ENVO:01001874]",
-          "Sheep barn [ENVO:03501385]",
-          "Air intake [ENVO:03501380]",
-          "Animal cage [ENVO:01000922]",
-          "Beef cattle feedlot [ENVO:03501444]",
-          "Beef farm [ENVO:03501443]",
-          "Biodome [ENVO:03501397]",
-          "Breeding ground [ENVO:03501441]",
-          "Butcher shop [ENVO:03501396]",
-          "Countertop [ENVO:03501404]",
-          "Dairy farm [ENVO:03501416]",
-          "Feedlot [ENVO:01000627]",
-          "Roost (bird) [ENVO:03501439]",
-          "Shelf [ENVO:03501403]"
+          "Sheep barn [ENVO:03501385]"
         ],
         "transformed": true
       },
@@ -135,22 +64,7 @@
           "Animal cage [ENVO:01000922]",
           "Animal pen [ENVO:03501387]",
           "Aquarium [ENVO:00002196]",
-          "Biodome [ENVO:03501397]",
-          "Breeding ground [ENVO:03501441]",
-          "Park [ENVO:00000562]",
-          "Pet store [ENVO:03501395]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Dairy [ENVO:00003862]",
-          "Farm [ENVO:00000078]",
-          "Feedlot [ENVO:01000627]",
-          "Fish farm [ENVO:00000294]",
-          "Hatchery [ENVO:01001873]",
-          "Pond [ENVO:00000033]",
-          "Reservoir [ENVO:00000025]",
-          "River [ENVO:00000022]",
-          "Shop [ENVO:00002221]",
-          "Woodland area [ENVO:00000109]"
+          "Park [ENVO:00000562]"
         ],
         "transformed": false
       }
@@ -456,52 +370,22 @@
       {
         "input": "hospital [envo:00002173]",
         "output": [
-          "Hospital [ENVO:00002173]",
           "Building [ENVO:00000073]",
+          "Hospital [ENVO:00002173]",
           "Laboratory facility [ENVO:01001406]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Aquarium [ENVO:00002196]",
-          "Farm [ENVO:00000078]",
-          "Fish farm [ENVO:00000294]",
-          "Hatchery [ENVO:01001873]",
-          "Manure pit [ENVO:01001872]",
           "Park [ENVO:00000562]",
-          "Pond [ENVO:00000033]",
-          "Research farm [ENVO:03501417]",
-          "Reservoir [ENVO:00000025]",
-          "River [ENVO:00000022]",
-          "Rural area [ENVO:01000772]",
-          "Shop [ENVO:00002221]",
-          "Stream [ENVO:00000023]",
-          "Wastewater treatment plant [ENVO:00002272]",
-          "Zoo [ENVO:00010625]"
+          "Shop [ENVO:00002221]"
         ],
         "transformed": true
       },
       {
         "input": "Hospital[ENVO:00002173]",
         "output": [
-          "Hospital [ENVO:00002173]",
           "Building [ENVO:00000073]",
+          "Hospital [ENVO:00002173]",
           "Laboratory facility [ENVO:01001406]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Aquarium [ENVO:00002196]",
-          "Farm [ENVO:00000078]",
-          "Fish farm [ENVO:00000294]",
-          "Hatchery [ENVO:01001873]",
-          "Manure pit [ENVO:01001872]",
           "Park [ENVO:00000562]",
-          "Pond [ENVO:00000033]",
-          "Research farm [ENVO:03501417]",
-          "Reservoir [ENVO:00000025]",
-          "River [ENVO:00000022]",
-          "Rural area [ENVO:01000772]",
-          "Shop [ENVO:00002221]",
-          "Stream [ENVO:00000023]",
-          "Wastewater treatment plant [ENVO:00002272]",
-          "Zoo [ENVO:00010625]"
+          "Shop [ENVO:00002221]"
         ],
         "transformed": true
       },
@@ -509,25 +393,10 @@
         "input": " laboratory facility [ENVO:01001406]",
         "output": [
           "Laboratory facility [ENVO:01001406]",
-          "Building floor [ENVO:01000486]",
           "Hospital [ENVO:00002173]",
-          "Research farm [ENVO:03501417]",
-          "Wastewater treatment plant [ENVO:00002272]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Artificial wetland [ENVO:03501406]",
-          "Benthic zone [ENVO:03501440]",
-          "Feedlot [ENVO:01000627]",
-          "Freshwater environment [ENVO:01000306]",
-          "Hatchery [ENVO:01001873]",
           "Manure digester facility [ENVO:03501422]",
-          "Manure lagoon (Anaerobic lagoon) [ENVO:03501423]",
           "Manure pit [ENVO:01001872]",
-          "Marine environment [ENVO:01000320]",
-          "Poultry hatchery [ENVO:01001874]",
-          "Retail environment [ENVO:01001448]",
-          "Rural area [ENVO:01000772]",
-          "Shop [ENVO:00002221]"
+          "Research farm [ENVO:03501417]"
         ],
         "transformed": true
       },
@@ -545,22 +414,7 @@
           "Animal cage [ENVO:01000922]",
           "Animal pen [ENVO:03501387]",
           "Aquarium [ENVO:00002196]",
-          "Biodome [ENVO:03501397]",
-          "Park [ENVO:00000562]",
-          "Abattoir [ENVO:01000925]",
-          "Agricultural Field [ENVO:00000114]",
-          "Breeding ground [ENVO:03501441]",
-          "Dairy [ENVO:00003862]",
-          "Farm [ENVO:00000078]",
-          "Feedlot [ENVO:01000627]",
-          "Fish farm [ENVO:00000294]",
-          "Hatchery [ENVO:01001873]",
-          "Pet store [ENVO:03501395]",
-          "Pond [ENVO:00000033]",
-          "Reservoir [ENVO:00000025]",
-          "River [ENVO:00000022]",
-          "Shop [ENVO:00002221]",
-          "Woodland area [ENVO:00000109]"
+          "Park [ENVO:00000562]"
         ],
         "transformed": true
       }

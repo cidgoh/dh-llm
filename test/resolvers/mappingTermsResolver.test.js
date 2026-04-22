@@ -335,8 +335,8 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       slotPermissibleVals,
       slotDescription,
       client,
-      20,
-      20,
+      5,
+      5,
       0.5,
       0.2,
       0.3

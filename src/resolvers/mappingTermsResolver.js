@@ -192,8 +192,8 @@ export default class MappingTermsResolver {
    * @returns {Promise<Types.MappingTermsResults>} TODO
    */
   embedLlmMap = (
-    topN = 20,
-    topK = 20,
+    topN = 5,
+    topK = 5,
     minSimilarity = 0.5,
     contextWeight = 0.2,
     bucketMargin = 0.3
