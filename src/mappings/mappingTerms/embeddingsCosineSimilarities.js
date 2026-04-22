@@ -123,19 +123,22 @@ function bucketizeSimilarities(similarities, margin, topN) {
   // Sort descending by score first
   const sorted = [...similarities].sort((a, b) => b.score - a.score);
 
+  // Group items into buckets with a complete linkage constraint
   let prevScore = null;
   const buckets = [];
 
   sorted.forEach((item) => {
-    if (prevScore === null || Math.abs(prevScore - item.score) <= margin) {
-      // add to current bucket
-      if (buckets.length === 0) buckets.push([]);
-      buckets[buckets.length - 1].push(item);
-    } else {
-      // start new bucket
+    if (prevScore === null || Math.abs(prevScore - item.score) > margin) {
+      // Branch: the current item's score is not in range of prevScore
+      // make a new bucket containing the current item
       buckets.push([item]);
+      // update prevScore to be the current item's score
+      prevScore = item.score;
+    } else {
+      // Branch: the current item's score is in range of prevScore
+      // place the current item into the current bucket
+      buckets[buckets.length - 1].push(item);
     }
-    prevScore = item.score;
   });
 
   // Deterministic sort within each bucket and flatten
