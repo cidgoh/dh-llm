@@ -1,0 +1,515 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Addition of substances to food/water [GENEPIO:0100536]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Change in storage conditions [GENEPIO:0100540]",
+          "Genetic mutation [GENEPIO:0100544]",
+          "Logistic slaughter [GENEPIO:0100545]",
+          "Missing [GENEPIO:0001618]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]",
+          "Wastewater secondary sedimentation [GENEPIO:0100885]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Change in storage conditions [GENEPIO:0100540]",
+          "Extended downtime between activities [GENEPIO:0100542]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Genetic mutation [GENEPIO:0100544]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Missing [GENEPIO:0001618]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Restricted Access [GENEPIO:0001810]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]",
+          "Wastewater secondary sedimentation [GENEPIO:0100885]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Certified animal husbandry practices [GENEPIO:0100538]",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Logistic slaughter [GENEPIO:0100545]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Change in storage conditions [GENEPIO:0100540]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Restricted Access [GENEPIO:0001810]",
+          "Wastewater microbial treatment [GENEPIO:0100883]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Cleaning/disinfection [GENEPIO:0100541]",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Change in storage conditions [GENEPIO:0100540]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Genetic mutation [GENEPIO:0100544]",
+          "Logistic slaughter [GENEPIO:0100545]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Restricted Access [GENEPIO:0001810]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]",
+          "Wastewater secondary sedimentation [GENEPIO:0100885]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Vaccination [NCIT:C15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Wastewater microbial treatment [GENEPIO:0100883]",
+        "output": [
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater treatment process [ENVO:06105300]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]",
+          "Wastewater secondary sedimentation [GENEPIO:0100885]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Change in storage conditions [GENEPIO:0100540]",
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Genetic mutation [GENEPIO:0100544]",
+          "Logistic slaughter [GENEPIO:0100545]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+          "Probiotic pre-treatment [GENEPIO:0100547]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Additon of substances to food/water",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Antimicrbial pre-treatment",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "certfied organic farming",
+        "output": [
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Conventional farming practices [GENEPIO:0100895]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Cleanin/disenfection",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Vacinaton",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "microbial pretretment",
+        "output": [
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Wastewater microbial treatment [GENEPIO:0100883]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dog"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "123",
+        "output": [
+          "123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "<activity>",
+        "output": [
+          "<activity>"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "apple",
+        "output": [
+          "apple"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "eating lunch",
+        "output": [
+          "eating lunch"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "DNA sequencer",
+        "output": [
+          "DNA sequencer"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "SpongeBob mode",
+        "output": [
+          "SpongeBob mode"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "null",
+        "output": [
+          "null"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "-",
+        "output": [
+          "-"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Activity before sample was taken",
+        "output": [
+          "Activity before sample was taken"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Intentional food modification",
+        "output": [
+          "Intentional food modification"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Lab-induced bacterial exposure",
+        "output": [
+          "Lab-induced bacterial exposure"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Animal was vaccinated",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Changes before sampling",
+        "output": [
+          "Changes before sampling"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Farm intervention step",
+        "output": [
+          "Farm intervention step"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "animal care protocol",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "water chlorination",
+        "output": [
+          "water chlorination"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "food additive trial",
+        "output": [
+          "food additive trial"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "farm antibiotic treatment",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "immunization",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "wastewater filtering step",
+        "output": [
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater treatment process [ENVO:06105300]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]",
+          "Wastewater secondary sedimentation [GENEPIO:0100885]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "addition of substances to food/water",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": " Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Change in storage conditions [GENEPIO:0100540]",
+          "Extended downtime between activities [GENEPIO:0100542]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Genetic mutation [GENEPIO:0100544]",
+          "Missing [GENEPIO:0001618]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Restricted Access [GENEPIO:0001810]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]",
+          "Wastewater secondary sedimentation [GENEPIO:0100885]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "certified animal husbandry practices",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Cleaning / disinfection",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "vaccination [ncit:c15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "wastewater microbial treatment",
+        "output": [
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater treatment process [ENVO:06105300]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]",
+          "Wastewater secondary sedimentation [GENEPIO:0100885]"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

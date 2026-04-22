@@ -134,7 +134,7 @@ const formatRBODiffs = (rboScoreRecords) => {
  *  threshold and validation passes. If validation fails, `pass` is false and
  *  `message()` contains the error.
  */
-const toMatchRBOSnapshot = (received, expected, threshold = 0.7, p = 0.9) => {
+const toMatchRBOSnapshot = (received, expected, threshold = 0.7, p = 0.98) => {
   try {
     validateStructureAndOrder(received, expected);
 

@@ -335,11 +335,11 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       slotPermissibleVals,
       slotDescription,
       client,
-      5,
+      20,
       20,
       0.5,
       0.2,
-      0.1
+      0.3
     );
     expect(result).toBe('mockResult');
   });
