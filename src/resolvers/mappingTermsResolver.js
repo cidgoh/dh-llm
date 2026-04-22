@@ -3,15 +3,13 @@ import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
 import Types from '../types';
 import createOpenAIClient from '../lib/openaiClient';
 import embeddingCosineSimilaritiesFn from '../mappings/mappingTerms/embeddingsCosineSimilarities';
+import embedLlmMapFn from '../mappings/mappingTerms/hybridEmbeddingLlmMap';
 import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping';
 import llmMapFn from '../mappings/mappingTerms/llmMapping';
 import mapBatch from '../mappings/mappingTerms/mapBatch';
 import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping';
 import parsePermissibleVals from '../parsers/permissibleValsParser';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser';
-
-const { embedLlmMap: embedLlmMapFn, default: hybridEmbeddingLlmMapFn } =
-  await import('../mappings/mappingTerms/hybridEmbeddingLlmMap');
 
 /**
  * Resolves MappingTerms data against DHSchema target vocabularies.
@@ -155,31 +153,6 @@ export default class MappingTermsResolver {
       this.slotDescription,
       this.client,
       topN
-    );
-
-  /**
-   * TODO
-   * @param {number} [topN] - TODO
-   * @param {number} [topK] - TODO
-   * @param {number} [minSimilarity] - TODO
-   * @param {number} [contextWeight] - TODO
-   * @returns {Promise<Types.MappingTermsResults>} TODO
-   */
-  hybridEmbeddingLlmMap = (
-    topN = 5,
-    topK = 20,
-    minSimilarity = 0.3,
-    contextWeight = 0.2
-  ) =>
-    hybridEmbeddingLlmMapFn(
-      this.mappingTerms,
-      this.slotPermissibleVals,
-      this.slotDescription,
-      this.client,
-      topN,
-      topK,
-      minSimilarity,
-      contextWeight
     );
 
   /**
