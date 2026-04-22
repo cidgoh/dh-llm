@@ -6,10 +6,10 @@
         "input": "Cough [HP:0012735]",
         "output": [
           "Cough [HP:0012735]",
-          "Coma [HP:0001259]",
-          "Dyspnea (breathing difficulty) [HP:0002094]",
-          "Fatigue (tiredness) [HP:0012378]",
-          "Fever [HP:0001945]"
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
         ],
         "transformed": false
       },
@@ -17,10 +17,10 @@
         "input": "Fever [HP:0001945]",
         "output": [
           "Fever [HP:0001945]",
-          "Chills (sudden cold sensation) [HP:0025143]",
-          "Coma [HP:0001259]",
-          "Confusion [HP:0001289]",
-          "Cough [HP:0012735]"
+          "Abdominal pain [HP:0002027]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acrocyanosis [HP:0001063]"
         ],
         "transformed": false
       },
@@ -28,10 +28,10 @@
         "input": "Fatigue (tiredness) [HP:0012378]",
         "output": [
           "Fatigue (tiredness) [HP:0012378]",
-          "Asthenia (generalized weakness) [HP:0025406]",
-          "Confusion [HP:0001289]",
-          "Cough [HP:0012735]",
-          "Dyspnea (breathing difficulty) [HP:0002094]"
+          "Abdominal pain [HP:0002027]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acute Respiratory Distress Syndrome [HP:0033677]"
         ],
         "transformed": false
       },
@@ -40,9 +40,9 @@
         "output": [
           "Dyspnea (breathing difficulty) [HP:0002094]",
           "Abdominal pain [HP:0002027]",
-          "Acute Respiratory Distress Syndrome [HP:0033677]",
-          "Asthenia (generalized weakness) [HP:0025406]",
-          "Chest pain [HP:0100749]"
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
         ],
         "transformed": false
       },
@@ -50,10 +50,10 @@
         "input": "Loss of speech [HP:0002371]",
         "output": [
           "Loss of speech [HP:0002371]",
-          "Hypogeusia (reduced sense of taste) [HP:0000224]",
-          "Slurred speech [HP:0001350]",
           "Abdominal pain [HP:0002027]",
-          "Abnormality of taste sensation [HP:0000223]"
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
         ],
         "transformed": false
       },
@@ -62,9 +62,9 @@
         "output": [
           "Nausea [HP:0002018]",
           "Abdominal pain [HP:0002027]",
-          "Coma [HP:0001259]",
-          "Cough [HP:0012735]",
-          "Diarrhea (watery stool) [HP:0002014]"
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]",
+          "Acute Respiratory Distress Syndrome [HP:0033677]"
         ],
         "transformed": false
       }
@@ -329,10 +329,10 @@
         "input": "cough [hp:0012735]",
         "output": [
           "Cough [HP:0012735]",
-          "Coma [HP:0001259]",
-          "Dyspnea (breathing difficulty) [HP:0002094]",
-          "Fatigue (tiredness) [HP:0012378]",
-          "Fever [HP:0001945]"
+          "Abdominal pain [HP:0002027]",
+          "Abnormal lung auscultation [HP:0030829]",
+          "Abnormality of taste sensation [HP:0000223]",
+          "Abnormality of the sense of smell [HP:0004408]"
         ],
         "transformed": true
       },

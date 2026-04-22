@@ -71,7 +71,7 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
           if (longMappingFns.includes(mappingFnName)) {
             timeout = 300000;
           }
-          test(
+          test.concurrent(
             mappingFnName,
             async () => {
               const instance = new MappingTermsResolver(mappingTerms, dhSchema);

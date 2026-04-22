@@ -7,9 +7,9 @@
         "output": [
           "Hospital [ENVO:00002173]",
           "Abattoir [ENVO:01000925]",
-          "Building [ENVO:00000073]",
-          "Farm [ENVO:00000078]",
-          "Laboratory facility [ENVO:01001406]"
+          "Agricultural Field [ENVO:00000114]",
+          "Aquarium [ENVO:00002196]",
+          "Building [ENVO:00000073]"
         ],
         "transformed": false
       },
@@ -19,8 +19,8 @@
           "Laboratory facility [ENVO:01001406]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Benthic zone [ENVO:03501440]",
-          "Building floor [ENVO:01000486]"
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]"
         ],
         "transformed": false
       },
@@ -28,10 +28,10 @@
         "input": "Abattoir [ENVO:01000925]",
         "output": [
           "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
           "Animal cage [ENVO:01000922]",
           "Animal pen [ENVO:03501387]",
-          "Aquarium [ENVO:00002196]",
-          "Barn [ENVO:03501257]"
+          "Aquarium [ENVO:00002196]"
         ],
         "transformed": false
       },
@@ -39,10 +39,10 @@
         "input": "Retail environment [ENVO:01001448]",
         "output": [
           "Retail environment [ENVO:01001448]",
-          "Freshwater environment [ENVO:01000306]",
-          "Laboratory facility [ENVO:01001406]",
-          "Marine environment [ENVO:01000320]",
-          "Pet store [ENVO:03501395]"
+          "Benthic zone [ENVO:03501440]",
+          "Building floor [ENVO:01000486]",
+          "Butcher shop [ENVO:03501396]",
+          "Countertop [ENVO:03501404]"
         ],
         "transformed": false
       },
@@ -50,10 +50,10 @@
         "input": "Broiler barn [ENVO:03501386]",
         "output": [
           "Broiler barn [ENVO:03501386]",
-          "Barn [ENVO:03501257]",
-          "Breeder barn [ENVO:03501383]",
-          "Sheep barn [ENVO:03501385]",
-          "Air intake [ENVO:03501380]"
+          "Abattoir [ENVO:01000925]",
+          "Air intake [ENVO:03501380]",
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]"
         ],
         "transformed": false
       },
@@ -63,8 +63,8 @@
           "Zoo [ENVO:00010625]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Animal cage [ENVO:01000922]",
-          "Animal pen [ENVO:03501387]"
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]"
         ],
         "transformed": false
       }
@@ -372,9 +372,9 @@
         "output": [
           "Hospital [ENVO:00002173]",
           "Abattoir [ENVO:01000925]",
-          "Building [ENVO:00000073]",
-          "Farm [ENVO:00000078]",
-          "Laboratory facility [ENVO:01001406]"
+          "Agricultural Field [ENVO:00000114]",
+          "Aquarium [ENVO:00002196]",
+          "Building [ENVO:00000073]"
         ],
         "transformed": true
       },
@@ -383,9 +383,9 @@
         "output": [
           "Hospital [ENVO:00002173]",
           "Abattoir [ENVO:01000925]",
-          "Building [ENVO:00000073]",
-          "Farm [ENVO:00000078]",
-          "Laboratory facility [ENVO:01001406]"
+          "Agricultural Field [ENVO:00000114]",
+          "Aquarium [ENVO:00002196]",
+          "Building [ENVO:00000073]"
         ],
         "transformed": true
       },
@@ -395,8 +395,8 @@
           "Laboratory facility [ENVO:01001406]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Benthic zone [ENVO:03501440]",
-          "Building floor [ENVO:01000486]"
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]"
         ],
         "transformed": true
       },
@@ -413,8 +413,8 @@
           "Zoo [ENVO:00010625]",
           "Abattoir [ENVO:01000925]",
           "Agricultural Field [ENVO:00000114]",
-          "Animal cage [ENVO:01000922]",
-          "Animal pen [ENVO:03501387]"
+          "Alluvial fan [ENVO:00000314]",
+          "Animal cage [ENVO:01000922]"
         ],
         "transformed": true
       }
