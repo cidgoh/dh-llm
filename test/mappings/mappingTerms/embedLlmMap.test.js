@@ -17,7 +17,7 @@ const {
   zeroShotCandidateConfidencePrompt,
   zeroShotCandidateConfidenceWithLLM,
   default: embedLlmMap,
-} = await import('../../../src/mappings/mappingTerms/hybridEmbeddingLlmMap');
+} = await import('../../../src/mappings/mappingTerms/embedLlmMap');
 
 const { default: similarity } = await import('compute-cosine-similarity');
 

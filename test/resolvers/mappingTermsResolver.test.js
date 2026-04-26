@@ -24,12 +24,9 @@ jest.unstable_mockModule(
 jest.unstable_mockModule('../../src/mappings/mappingTerms/llmMapping', () => ({
   default: jest.fn(() => 'mockResult'),
 }));
-jest.unstable_mockModule(
-  '../../src/mappings/mappingTerms/hybridEmbeddingLlmMap',
-  () => ({
-    default: jest.fn(() => 'mockResult'),
-  })
-);
+jest.unstable_mockModule('../../src/mappings/mappingTerms/embedLlmMap', () => ({
+  default: jest.fn(() => 'mockResult'),
+}));
 
 const { default: mapBatch } = await import(
   '../../src/mappings/mappingTerms/mapBatch'
@@ -41,7 +38,7 @@ const { default: llmMap } = await import(
   '../../src/mappings/mappingTerms/llmMapping'
 );
 const { default: embedLlmMap } = await import(
-  '../../src/mappings/mappingTerms/hybridEmbeddingLlmMap'
+  '../../src/mappings/mappingTerms/embedLlmMap'
 );
 const { default: MappingTermsResolver } = await import(
   '../../src/resolvers/mappingTermsResolver'

@@ -3,7 +3,7 @@ import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
 import Types from '../types';
 import createOpenAIClient from '../lib/openaiClient';
 import embeddingCosineSimilaritiesFn from '../mappings/mappingTerms/embeddingsCosineSimilarities';
-import embedLlmMapFn from '../mappings/mappingTerms/hybridEmbeddingLlmMap';
+import embedLlmMapFn from '../mappings/mappingTerms/embedLlmMap';
 import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping';
 import llmMapFn from '../mappings/mappingTerms/llmMapping';
 import mapBatch from '../mappings/mappingTerms/mapBatch';
