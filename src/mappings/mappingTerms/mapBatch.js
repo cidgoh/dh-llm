@@ -2,7 +2,7 @@ import MappingTermsResultsSchema from '../../schemas/mappingTermsResultsSchema.z
 import Types from '../../types';
 
 /**
- * Maps all terms in `mappingTerms` using a single-term mapping function.
+ * Use a single-term mapping function on a {@link Types.MappingTerms} object.
  *
  * This utility provides a standardized way to transform terms across the
  * `mappingTerms` categories, handling async mapping, fallback logic, and schema
@@ -12,9 +12,8 @@ import Types from '../../types';
  *   Function that maps a single input term into an array of one or more output
  *   terms. Only the first outputted term is considered when determining if a
  *   transformation took place.
- * @param {Types.MappingTerms} mappingTerms MappingTerms with terms to map.
- * @returns {Promise<Types.MappingTermsResults>} Mapping results validated
- *  against the schema.
+ * @param {Types.MappingTerms} mappingTerms MappingTerms input.
+ * @returns {Promise<Types.MappingTermsResults>} MappingTermsResults output.
  * @example
  * const results = await mapBatch(async (term) => {
  * // Return array of mapped terms

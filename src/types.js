@@ -172,6 +172,71 @@
  * }
  */
 
+/**
+ * Mapping of input terms to a list of focused candidate mappings.
+ * @typedef {{[term: string]: string[]}} TermCandidates
+ * @example
+ * {
+ *   "canada": ["Canada", "CAN", "Canadian"],
+ *   "usa": ["United States", "USA", "US"]
+ * }
+ */
+
+/**
+ * A flattened term–candidate pair from {@link TermCandidates}.
+ * @typedef {{term: string, candidate: string}} TermCandidatePair
+ * @example
+ * [
+ *   { term: "canada", candidate: "Canada" },
+ *   { term: "canada", candidate: "CAN" },
+ *   { term: "usa", candidate: "United States" }
+ * ]
+ */
+
+/**
+ * A {@link TermCandidatePair} with an associated confidence score.
+ * @typedef {{term: string,
+ *            candidate: string,
+ *            confidence: number}} ScoredTermCandidatePair
+ * @example
+ * [
+ *   { term: "canada", candidate: "Canada", confidence: 0.98 },
+ *   { term: "canada", candidate: "CAN", confidence: 0.72 },
+ *   { term: "usa", candidate: "United States", confidence: 0.95 }
+ * ]
+ */
+
+/**
+ * Aggregated confidence scores for a list of {@link ScoredTermCandidatePair}
+ * arrays generated across multiple runs for the same term-candidate pairings
+ * (e.g., repeated LLM scoring).
+ *
+ * In this structure, we group by term and candidate, and averaging the
+ * confidence values.
+ *
+ * Unlike {@link ScoredTermCandidatePair}[], which is a flat list, this is an
+ * object that provides a direct lookup of a term-candidate averaged score.
+ * @typedef {{[term: string]:
+ *            {[candidate: string]: number}}} AveragedTermCandidateScores
+ * @example
+ * // From multiple scoring runs:
+ * // [
+ * //   [{ term: "canada", candidate: "Canada", confidence: 0.9 }],
+ * //   [{ term: "canada", candidate: "Canada", confidence: 1.0 }]
+ * // ]
+ *
+ * // Result:
+ * {
+ *   "canada": {
+ *     "Canada": 0.95,
+ *     "CAN": 0.72
+ *   },
+ *   "usa": {
+ *     "United States": 0.93
+ *   }
+ * }
+ */
+
 const Types = {};
 
 /** @type {DHSchema} */
@@ -197,5 +262,17 @@ Types.DHSlotDescriptions = null;
 
 /** @type {PermissibleVals} */
 Types.PermissibleVals = null;
+
+/** @type {TermCandidates} */
+Types.TermCandidates = null;
+
+/** @type {TermCandidatePair} */
+Types.TermCandidatePair = null;
+
+/** @type {ScoredTermCandidatePair} */
+Types.ScoredTermCandidatePair = null;
+
+/** @type {AveragedTermCandidateScores} */
+Types.AveragedTermCandidateScores = null;
 
 export default Types;
