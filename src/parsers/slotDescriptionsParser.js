@@ -3,7 +3,7 @@ import Types from '../types';
 /**
  * Generates a map of slot descriptions for all slots in the DHSchema.
  * @param {Types.DHSchema} dhSchema - DHSchema object.
- * @returns {Types.SlotDescriptions} Mapping from slot names to their
+ * @returns {Types.DHSlotDescriptions} Mapping from slot names to their
  *  descriptions.
  */
 const parseSlotDescriptions = (dhSchema) =>

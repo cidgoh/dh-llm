@@ -1,12 +1,14 @@
 /**
  * @typedef {object} DHSchema
+ * @description
+ *  Represents a subset of data from a schema defined by the
+ *  {@link https://github.com/cidgoh/DataHarmonizer|DataHarmonizer}.
  * @property {{[key: string]: {
- *   description: string,
+ *   description: DHSlotDescription,
  *   any_of?: {range: string}[]
  * }}} slots - Mapping of slot names to their definitions. Each slot includes a
- *  human-readable `description` string and may specify an `any_of` array of
- *  `range` objects, where each `range` string should match a type defined
- *  elsewhere in DataHarmonizer.
+ *  description and optional `any_of` array of `range` objects, where each
+ *  `range` string should match a type defined elsewhere in DataHarmonizer.
  * @property {{[key: string]: {
  *   permissible_values: {[key: string]: any}
  * }}} enums - Mapping of enum names to their definitions. Each enum contains a
@@ -36,13 +38,27 @@
  */
 
 /**
+ * @typedef {string} DHSlotDescription
+ * @description
+ *  Human-readable description of a {@link DHSchema} `slot`.
+ */
+
+/**
  * @typedef {object} MappingTerms
- * @property {string} slot - Identifies a column in a DH schema.
- * @property {number} path - Path to the DH schema yaml file.
+ * @description
+ *  Represents a structured set of example input terms for a given
+ *  {@link DHSchema} slot.
+ *
+ *  This object is primarily used for testing and evaluation of mapping
+ *  strategies. It groups together different kinds of values a user might enter
+ *  into a single DataHarmonizer column (slot), including valid terms,
+ *  variations, and invalid inputs.
+ * @property {string} slot - Identifies a column in a {@link DHSchema}.
+ * @property {number} path - Path to the {@link DHSchema} YAML file.
  * @property {object} terms - Collection of potential values a user could input
- *  into the column identified by {@link slot}.
+ *  into the column identified by `slot`.
  * @property {string[]} terms.canonical - Terms that are direct matches to a
- *  subset of the menu items for {@link slot}, or other valid values.
+ *  subset of the menu items for `slot`, or other valid values.
  * @property {string[]} terms.variantSpellingsCaseSpacing - Variations
  *  in spelling, capitalization, or spacing that reference canonical terms.
  * @property {string[]} terms.synonymsAbbreviations - Common synonyms or
@@ -96,7 +112,8 @@
 /**
  * @typedef {object} MappingTermsResultsComparableOutput
  * @description
- *  A flattened record extracted from MappingTermsResults for RBO comparison.
+ *  A flattened record extracted from {@link MappingTermsResults} for RBO
+ *  comparison.
  * @property {string} category - The category name this result belongs to.
  * @property {string} input - The original input string for the mapping.
  * @property {string[]} output - The ranked output list to compare with RBO.
@@ -127,10 +144,9 @@
  */
 
 /**
- * Creates a mapping from slot names to their human-readable descriptions
- * as defined in {@link DHSchema.slots}. Each key corresponds to a slot name,
- * and each value is the `description` string for that slot.
- * @typedef {{[key: string]: string}} SlotDescriptions
+ * Creates a mapping from slot names to {@link DHSlotDescription} values.
+ * Derived from {@link DHSchema} `slots`.
+ * @typedef {{[key: string]: string}} DHSlotDescriptions
  * @example
  * // Extracted from the DHSchema example:
  * {
@@ -142,9 +158,9 @@
  */
 
 /**
- * Creates a mapping from slot names to the permissible values defined in their
- * associated enums. Only includes slots whose `range` refers to an enum in
- * {@link DHSchema.enums} that contains at least one permissible value.
+ * Creates a mapping from {@link DHSchema} `slots` to the permissible values
+ * defined in their associated `enums`. Only includes `slots` whose `range`
+ * refers to an existing enum with at least one permissible value.
  * @typedef {{[key: string]: string[] }} PermissibleVals
  * @example
  * // Extracted from the DHSchema example:
@@ -161,6 +177,9 @@ const Types = {};
 /** @type {DHSchema} */
 Types.DHSchema = null;
 
+/** @type {DHSlotDescription} */
+Types.DHSlotDescription = null;
+
 /** @type {MappingTerms} */
 Types.MappingTerms = null;
 
@@ -173,8 +192,8 @@ Types.MappingTermsResultsComparableOutput = null;
 /** @type {RBOScoreRecord} */
 Types.RBOScoreRecord = null;
 
-/** @type {SlotDescriptions} */
-Types.SlotDescriptions = null;
+/** @type {DHSlotDescriptions} */
+Types.DHSlotDescriptions = null;
 
 /** @type {PermissibleVals} */
 Types.PermissibleVals = null;

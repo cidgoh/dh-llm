@@ -12,8 +12,8 @@ import parsePermissibleVals from '../parsers/permissibleValsParser';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser';
 
 /**
- * Resolves MappingTerms data against DHSchema target vocabularies.
- * Inherits from BaseResolver.
+ * Resolves {@link Types.MappingTerms} against {@link Types.DHSchema} target
+ * vocabularies.
  */
 export default class MappingTermsResolver {
   /**
@@ -31,8 +31,8 @@ export default class MappingTermsResolver {
   /**
    * Initializes a MappingTerms resolver.
    * @param {Types.MappingTerms} mappingTerms - MappingTerms to resolve.
-   * @param {Types.DHSchema} dhSchema - DHSchema containing MappingTerms slot
-   *  data to resolve against.
+   * @param {Types.DHSchema} dhSchema
+   *   DH schema used for resolving slots and values.
    * @param {string} [apiKey] - Optional OpenAI key, falls back to
    *  `process.env.OPENAI_API_KEY`.
    */
@@ -42,7 +42,6 @@ export default class MappingTermsResolver {
     const permissibleVals = parsePermissibleVals(dhSchema);
 
     /**
-     * MappingTerms to resolve.
      * @type {Types.MappingTerms}
      * @public
      */
@@ -50,13 +49,14 @@ export default class MappingTermsResolver {
 
     /**
      * Description for the slot referenced by {@link this.mappingTerms}.
-     * @type {Array|string}
+     * @type {Types.DHSlotDescription}
      */
     this.slotDescription = slotDescriptions[parsedMappingTerms.slot];
 
     /**
-     * Permissible values for the slot referenced by {@link this.mappingTerms}.
-     * @type {Array|string[]}
+     * Permissible values for the resolved slot.
+     * Derived from {@link Types.PermissibleVals}.
+     * @type {string[]}
      */
     this.slotPermissibleVals = permissibleVals[parsedMappingTerms.slot];
 
@@ -142,8 +142,7 @@ export default class MappingTermsResolver {
    * variables.
    * @param {number} [topN]
    *  See [llmMap]{@link llmMapFn} `topN` parameter.
-   * @returns {Promise<Types.MappingTermsResults>}
-   *  Embedding cosine similarity mapped results.
+   * @returns {Promise<Types.MappingTermsResults>} Llm mapped results.
    */
   llmMap = (topN = 5) =>
     llmMapFn(
@@ -155,13 +154,19 @@ export default class MappingTermsResolver {
     );
 
   /**
-   * TODO
-   * @param {number} [topN] - TODO
-   * @param {number} [topK] - TODO
-   * @param {number} [minSimilarity] - TODO
-   * @param {number} [contextWeight] - TODO
-   * @param {number} [bucketMargin] - TODO
-   * @returns {Promise<Types.MappingTermsResults>} TODO
+   * Call inherited [embedLlmMap]{@link embedLlmMapFn}. Closure provides
+   * additional variables.
+   * @param {number} [topN]
+   *  See [embedLlmMap]{@link embedLlmMapFn} `topN` parameter.
+   * @param {number} [topK]
+   *  See [embedLlmMap]{@link embedLlmMapFn} `topK` parameter.
+   * @param {number} [minSimilarity]
+   *  See [embedLlmMap]{@link embedLlmMapFn} `minSimilarity` parameter.
+   * @param {number} [contextWeight]
+   *  See [embedLlmMap]{@link embedLlmMapFn} `contextWeight` parameter.
+   * @param {number} [bucketMargin]
+   *  See [embedLlmMap]{@link embedLlmMapFn} `bucketMargin` parameter.
+   * @returns {Promise<Types.MappingTermsResults>} Embedding+llm mapped results.
    */
   embedLlmMap = (
     topN = 5,
