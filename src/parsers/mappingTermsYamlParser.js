@@ -4,7 +4,7 @@ import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
 import Types from '../types';
 
 /**
- * Parses a YAML file into a MappingTerms object.
+ * Parses a YAML file into a {@link Types.MappingTerms} object.
  * @param {string} path - Filesystem path to the YAML file containing a
  *  MappingTerms fixture.
  * @returns {Types.MappingTerms} The parsed MappingTerms object.

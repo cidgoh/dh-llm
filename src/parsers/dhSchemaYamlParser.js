@@ -4,7 +4,7 @@ import DHSchemaSchema from '../schemas/dhSchemaSchema.zod';
 import Types from '../types';
 
 /**
- * Parses a YAML file into a DHSchema object.
+ * Parses a YAML file into a {@link Types.DHSchema} object.
  * @param {string} path - Filesystem path to the YAML file containing a
  *  DHSchema.
  * @returns {Types.DHSchema} The parsed DHSchema object.

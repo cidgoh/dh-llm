@@ -1,11 +1,9 @@
 import Types from '../types';
 
 /**
- * Generates a map of permissible values for any slots whose any_of ranges point
- * to enum properties with at least one permissible value.
+ * Parses a {@link Types.DHSchema} into a {@link Types.PermissibleVals}.
  * @param {Types.DHSchema} dhSchema - DHSchema object.
- * @returns {Types.PermissibleVals} Permissible values for slots with
- *  ranges pointing to enums.
+ * @returns {Types.PermissibleVals} Parsed permissible values object.
  */
 const parsePermissibleVals = (dhSchema) =>
   Object.fromEntries(
