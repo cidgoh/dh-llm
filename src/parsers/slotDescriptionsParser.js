@@ -1,10 +1,9 @@
 import Types from '../types';
 
 /**
- * Generates a map of slot descriptions for all slots in the DHSchema.
+ * Parses a {@link Types.DHSchema} into a {@link Types.DHSlotDescriptions}.
  * @param {Types.DHSchema} dhSchema - DHSchema object.
- * @returns {Types.SlotDescriptions} Mapping from slot names to their
- *  descriptions.
+ * @returns {Types.DHSlotDescriptions} Parsed DHSlotDescriptions object.
  */
 const parseSlotDescriptions = (dhSchema) =>
   // TODO similar to parsePermissibleVals; abstract if third occurrence

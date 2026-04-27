@@ -2,7 +2,6 @@ import z from 'zod';
 import { OpenAI } from 'openai';
 import similarity from 'compute-cosine-similarity';
 import Types from '../../types';
-import createOpenAIClient from '../../lib/openaiClient';
 import mapBatch from './mapBatch';
 import preprocessStr from '../../utils/preprocessing';
 
@@ -26,6 +25,7 @@ import preprocessStr from '../../utils/preprocessing';
  *  corresponds positionally to an input term. Empty or invalid terms are
  *  represented by zero vectors of the appropriate length.
  */
+// TODO used elsewhere in another file; pull out of file if used a third time
 const embedTerms = async (terms, client, batchSize = 100) => {
   const allEmbeddings = new Array(terms.length).fill(null);
   // OpenAI text-embedding-3-large
@@ -81,17 +81,17 @@ const embedTerms = async (terms, client, batchSize = 100) => {
 };
 
 /**
- * Computes cosine similarity scores between a given term embedding and a list
- * of permissible value embeddings.
+ * Computes cosine similarity scores between `termEmbedding` and each value in
+ * `slotPermissibleValsEmbeddings`.
+ * TODO used elsewhere in another file; pull out of file if used a third time
  * @param {number[]} termEmbedding - Embedding vector of the term to compare.
- * @param {string[]} slotPermissibleVals - The list of permissible string values
- *  corresponding to each embedding in `slotPermissibleValsEmbeddings`. See
- *  {@link MappingTermsResolver#slotPermissibleVals}.
+ * @param {string[]} slotPermissibleVals - A list of valid target strings to map
+ *  the embedded term against. Derived from {@link Types.PermissibleVals}.
  * @param {number[][]} slotPermissibleValsEmbeddings - A list of embedding
- *  vectors, one per permissible value.
- * @returns {{value: string, score: number}[]} An array of objects containing
- *  each permissible value and its cosine similarity score to the input term
- *  embedding.
+ *  vectors, one per value in `slotPermissibleVals`.
+ * @returns {{value: string, score: number}[]} An array of objects referencing a
+ * value in `slotPermissibleVals`, and its cosine similarity score to the
+ * embedded term.
  */
 const computeSimilarities = (
   termEmbedding,
@@ -104,14 +104,13 @@ const computeSimilarities = (
   }));
 
 /**
- * Groups similarity scores into buckets based on a given margin and returns
- * the top N values in descending order of similarity. Items within the same
- * bucket are sorted lexicographically by their value.
+ * Groups `computeSimilarities` output into buckets based on a given margin and
+ * returns the top N values in descending order of similarity. Items within the
+ * same bucket are sorted lexicographically by their value.
  *
  * This function is useful when you want to treat values with very similar
  * scores as equivalent and ensure deterministic ordering within those groups.
- * @param {{value: string, score: number}[]} similarities - Array of objects
- *  containing values and their similarity scores. Typically the output of
+ * @param {{value: string, score: number}[]} similarities - See the output of
  *  {@link computeSimilarities}.
  * @param {number} margin - Maximum allowed difference between scores for
  *  values to be considered in the same bucket.
@@ -147,44 +146,37 @@ function bucketizeSimilarities(similarities, margin, topN) {
 }
 
 /**
- * Maps a set of terms to their most similar values from a list of permissible
- * values using OpenAI embeddings and cosine similarity.
+ * Map a {@link Types.MappingTerms} object against `slotPermissibleVals`, using
+ * OpenAI embeddings and cosine similarity.
  *
- * The function embeds all input terms and permissible values, applies optional
- * contextual weighting using the slot description, and computes cosine
- * similarities for each term against all permissible values. Similar results
- * are grouped into buckets using `bucketMargin`, and up to `topN` buckets are
- * returned. Values inside each bucket are sorted lexicographically.
+ * For each input term in `mappingTerms`, the function:
+ * 1. Computes embeddings for the term, optionally incorporating
+ *    `slotDescription` as context (weighted by `contextWeight`).
+ * 2. Computes cosine similarity against all `slotPermissibleVals`.
+ * 3. Filters candidates below `minSimilarity`.
+ * 4. Returns the top `topN` most similar values, grouping near-equal scores
+ *    using `bucketMargin`. Near-equal matches are ultimately sorted
+ *    lexigraphically.
  *
- * Terms with no permissible values meeting the `minSimilarity` threshold
- * receive their original term as the output.
- *
- * Embeddings are reused for normalized duplicate terms to improve consistency.
  * All results are processed through [`mapBatch`]{@link mapBatch}.
- * @param {Types.MappingTerms} mappingTerms - MappingTerms with terms to map.
- * @param {string[]} slotPermissibleVals - A list of valid target strings to
- *  compare the input terms against. Each term will be mapped to the closest
- *  matches in this list. See {@link MappingTermsResolver#slotPermissibleVals}.
- * @param {string} slotDescription - A human-readable description of the slot or
- *  column corresponding to `slotPermissibleVals`. This text provides additional
- *  context to the embedding model, helping it disambiguate terms when computing
- *  cosine similarity. Typically, this is the same description used in the
- *  DHSchema for the slot. See {@link MappingTermsResolver#slotDescription}.
- * @param {OpenAI} client - Configured OpenAI client. See
- *  {@link createOpenAIClient}.
+ * @param {Types.MappingTerms} mappingTerms - MappingTerms input.
+ * @param {string[]} slotPermissibleVals - A list of valid target strings to map
+ *  against. Derived from {@link Types.PermissibleVals}.
+ * @param {Types.DHSlotDescription} slotDescription - A DHSlotDescription
+ *  string. Typically, this is the description for `mappingTerms.slot`.
+ * @param {OpenAI} client - Configured OpenAI client.
  * @param {number} [topN] - Maximum number of top similar values to return
- *  for each term.
+ *  for each term in the MappingTermsResults output.
  * @param {number} [bucketMargin] - Maximum allowed difference between scores
  *  for values to be considered in the same similarity bucket.
  * @param {number} [minSimilarity] - Minimum similarity score required for a
  *  value to be included in the output. Values below this threshold are ignored.
- * @param {number} [contextWeight] - The weight of the slot description
- *  (context) when combining it with the term embeddings. The contribution of
- *  the term is implicitly (1 - contextWeight).
- * @returns {Promise<Types.MappingTermsResults>} Mapping results validated
- *  against the schema.
- * @throws {z.ZodError} Throws if the final results do not conform to the
- *  `MappingTermsResultsSchema`.
+ * @param {number} [contextWeight] - The weight of the `slotDescription` when
+ *  combined with the term embeddings. The contribution of the term is
+ *  implicitly (1 - contextWeight).
+ * @returns {Promise<Types.MappingTermsResults>} MappingTermsResults output.
+ * @throws {z.ZodError}
+ *  Throws if output does not conform to `MappingTermsResultsSchema`.
  */
 const embeddingCosineSimilarities = async (
   mappingTerms,

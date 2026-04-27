@@ -558,7 +558,8 @@ describe('toMatchRBOSnapshot (golden fixtures)', () => {
       rboAlteredFixture,
       rboGoldenFixture,
       // High threshold; just for these two golden test files
-      0.95
+      0.95,
+      0.9
     );
     expect(result.pass).toBe(false);
     expect(result.message()).toMatchSnapshot();

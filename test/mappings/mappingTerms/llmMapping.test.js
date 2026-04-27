@@ -115,7 +115,7 @@ describe('callLLM', () => {
         'cholesterol test': ['Lipid profile'],
       }),
     });
-    const result = await callLLM(prompt, topN, mockClient);
+    const result = await callLLM(prompt, mockClient, topN);
     expect(result).toEqual({
       'blood sugar check': ['Glucose monitoring', 'Blood test'],
       'cholesterol test': ['Lipid profile'],
@@ -124,7 +124,15 @@ describe('callLLM', () => {
 
   test('throws if LLM client errors', async () => {
     mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
-    await expect(callLLM(prompt, topN, mockClient)).rejects.toThrow('LLM down');
+    await expect(callLLM(prompt, mockClient, topN)).rejects.toThrow('LLM down');
+  });
+
+  test('throws if output_text is invalid JSON', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: 'not-json',
+    });
+
+    await expect(callLLM(prompt, mockClient, topN)).rejects.toThrow();
   });
 
   // llmOutputSchema validates that in llmMap
@@ -135,7 +143,7 @@ describe('callLLM', () => {
         'cholesterol test': ['Lipid profile'],
       }),
     });
-    const result = await callLLM(prompt, topN, mockClient);
+    const result = await callLLM(prompt, mockClient, topN);
     expect(result).toEqual({
       'blood sugar check': ['A', 'B', 'C', 'D'],
       'cholesterol test': ['Lipid profile'],
@@ -144,7 +152,7 @@ describe('callLLM', () => {
 
   test('handles empty input gracefully', async () => {
     mockClient.responses.create.mockResolvedValue({ output_text: '{}' });
-    const result = await callLLM('', topN, mockClient);
+    const result = await callLLM('', mockClient, topN);
     expect(result).toEqual({});
   });
 
@@ -155,7 +163,7 @@ describe('callLLM', () => {
         'cholesterol test': [],
       }),
     });
-    const result = await callLLM(prompt, topN, mockClient);
+    const result = await callLLM(prompt, mockClient, topN);
     expect(result).toEqual({
       'blood sugar check': ['Glucose monitoring'],
       'cholesterol test': [],

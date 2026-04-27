@@ -24,6 +24,9 @@ jest.unstable_mockModule(
 jest.unstable_mockModule('../../src/mappings/mappingTerms/llmMapping', () => ({
   default: jest.fn(() => 'mockResult'),
 }));
+jest.unstable_mockModule('../../src/mappings/mappingTerms/embedLlmMap', () => ({
+  default: jest.fn(() => 'mockResult'),
+}));
 
 const { default: mapBatch } = await import(
   '../../src/mappings/mappingTerms/mapBatch'
@@ -33,6 +36,9 @@ const { default: embeddingCosineSimilarities } = await import(
 );
 const { default: llmMap } = await import(
   '../../src/mappings/mappingTerms/llmMapping'
+);
+const { default: embedLlmMap } = await import(
+  '../../src/mappings/mappingTerms/embedLlmMap'
 );
 const { default: MappingTermsResolver } = await import(
   '../../src/resolvers/mappingTermsResolver'
@@ -268,6 +274,38 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       slotDescription,
       client,
       10 // expect specified topN
+    );
+    expect(result).toBe('mockResult');
+  });
+
+  test('embedLlmMap', () => {
+    const result = instance.embedLlmMap(10, 40, 1, 0.4, 0.2);
+    expect(embedLlmMap).toHaveBeenCalledWith(
+      simpleMappingTerms,
+      slotPermissibleVals,
+      slotDescription,
+      client,
+      10,
+      40,
+      1,
+      0.4,
+      0.2
+    );
+    expect(result).toBe('mockResult');
+  });
+
+  test('embedLlmMap - user specified variables', () => {
+    const result = instance.embedLlmMap();
+    expect(embedLlmMap).toHaveBeenCalledWith(
+      simpleMappingTerms,
+      slotPermissibleVals,
+      slotDescription,
+      client,
+      5,
+      5,
+      0.5,
+      0.2,
+      0.3
     );
     expect(result).toBe('mockResult');
   });

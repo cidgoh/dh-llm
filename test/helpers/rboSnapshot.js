@@ -2,12 +2,13 @@ import RBO from 'rbo';
 import Types from '../../src/types';
 
 /**
- * Extracts comparable outputs for RBO comparison.
+ * Extracts {@link Types.MappingTermsResultsComparableOutput} values from
+ * {@link Types.MappingTermsResults}.
  * @param {Types.MappingTermsResults} mappingTermsResults - Validated
- *  MappingTermsResults object to extract outputs from.
+ *  MappingTermsResults object.
  * @returns {Types.MappingTermsResultsComparableOutput[]}
- *  A flat array of comparable records, preserving the original order of
- *  categories and results.
+ *  Array of MappingTermsResultsComparableOutput values, preserving the original
+ *  order of categories and results.
  */
 const extractComparableOutputs = (mappingTermsResults) =>
   mappingTermsResults.flatMap((categoryBlock) =>
@@ -19,8 +20,9 @@ const extractComparableOutputs = (mappingTermsResults) =>
   );
 
 /**
- * Validates that the received and expected MappingTermsResults objects have the
- * same structure and ordering, so they can be compared element-by-element.
+ * Validates that the received and expected {@link Types.MappingTermsResults}
+ * objects have the same structure and ordering, so they can be compared
+ * element-by-element.
  * @param {Types.MappingTermsResults} received
  *  Actual results from the matcher.
  * @param {Types.MappingTermsResults} expected
@@ -62,15 +64,18 @@ const validateStructureAndOrder = (received, expected) => {
 };
 
 /**
- * Computes RBO scores for each comparable output pair, used by the matcher
- * to determine if the received output matches the expected output.
- * Assumes comparable output structures have already been validated.
+ * Computes RBO scores for pairs of
+ * {@link Types.MappingTermsResultsComparableOutput}, used by the matcher to
+ * determine if the received output matches the expected output. Assumes
+ * comparable output structures have already been validated.
  * @param {Types.MappingTermsResultsComparableOutput[]} received
- *  Flattened outputs extracted from the received MappingTermsResults.
+ *  MappingTermsResultsComparableOutput values from the received
+ *  MappingTermsResults.
  * @param {Types.MappingTermsResultsComparableOutput[]} expected
- *  Flattened outputs extracted from the expected MappingTermsResults.
- * @param {number} p
- *  RBO weighting parameter (default 0.9).
+ *  MappingTermsResultsComparableOutput values from the expected
+ *  MappingTermsResults.
+ * @param {number} [p]
+ *  RBO weighting parameter.
  * @returns {Types.RBOScoreRecord[]}
  *  RBO scores with their corresponding received and expected outputs.
  */
@@ -87,11 +92,10 @@ const computeRBOScores = (received, expected, p = 0.9) =>
   });
 
 /**
- * Formats a list of RBO score records into a human-readable diff.
+ * Formats a list of {@link Types.RBOScoreRecord} into a human-readable diff.
  * Scores are formatted to two decimal places.
  * @param {Types.RBOScoreRecord[]} rboScoreRecords
- *  Records containing category, input, score, and both received and expected
- *  outputs.
+ *  List of RBOScoreRecord values.
  * @returns {string[]}
  *  Formatted diff lines describing mismatches for the provided records.
  */
@@ -114,9 +118,9 @@ const formatRBODiffs = (rboScoreRecords) => {
 };
 
 /**
- * Compares two MappingTermsResults using RBO and returns a Jest matcher result.
- * This is intended for "snapshot-like" comparisons where ranking order may
- * vary, so a strict equality snapshot would be too brittle.
+ * Compares two {@link Types.MappingTermsResults} using RBO and returns a Jest
+ * matcher result. This is intended for "snapshot-like" comparisons where
+ * ranking order may vary, so a strict equality snapshot would be too brittle.
  *
  * Validation is performed first. If the received and expected structures
  * differ, the function returns `pass: false` and includes the validation error
@@ -125,16 +129,16 @@ const formatRBODiffs = (rboScoreRecords) => {
  *  The actual results to validate.
  * @param {Types.MappingTermsResults} expected
  *  The expected snapshot results.
- * @param {number} threshold
+ * @param {number} [threshold]
  *  Minimum RBO score required for each comparison to pass (0–1).
- * @param {number} p
+ * @param {number} [p]
  *  RBO weighting parameter controlling top-weighted emphasis (0–1).
  * @returns {{ pass: boolean, message: () => string }}
  *  Jest matcher result object. `pass` is true only if all comparisons meet the
  *  threshold and validation passes. If validation fails, `pass` is false and
  *  `message()` contains the error.
  */
-const toMatchRBOSnapshot = (received, expected, threshold = 0.7, p = 0.9) => {
+const toMatchRBOSnapshot = (received, expected, threshold = 0.7, p = 0.98) => {
   try {
     validateStructureAndOrder(received, expected);
 

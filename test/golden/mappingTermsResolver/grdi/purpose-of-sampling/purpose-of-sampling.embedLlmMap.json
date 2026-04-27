@@ -1,0 +1,490 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Cluster/Outbreak investigation [GENEPIO:0100001]",
+        "output": [
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Field experiment [GENEPIO:0100550]",
+          "Research [GENEPIO:0100003]",
+          "Surveillance [GENEPIO:0100004]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Diagnostic testing [GENEPIO:0100002]",
+        "output": [
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+          "Research [GENEPIO:0100003]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Environmental testing [GENEPIO:0100548]",
+        "output": [
+          "Environmental testing [GENEPIO:0100548]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Field experiment [GENEPIO:0100550]",
+          "Research [GENEPIO:0100003]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Research [GENEPIO:0100003]",
+        "output": [
+          "Research [GENEPIO:0100003]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Field experiment [GENEPIO:0100550]",
+          "Survey study [GENEPIO:0100582]",
+          "Not Provided [GENEPIO:0001668]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Clinical trial [GENEPIO:0100549]",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Research [GENEPIO:0100003]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Field experiment [GENEPIO:0100550]",
+        "output": [
+          "Field experiment [GENEPIO:0100550]",
+          "Research [GENEPIO:0100003]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Not Collected [GENEPIO:0001620]",
+          "Survey study [GENEPIO:0100582]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Survey study [GENEPIO:0100582]",
+        "output": [
+          "Survey study [GENEPIO:0100582]",
+          "Research [GENEPIO:0100003]",
+          "Surveillance [GENEPIO:0100004]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Field experiment [GENEPIO:0100550]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Surveillance [GENEPIO:0100004]",
+        "output": [
+          "Surveillance [GENEPIO:0100004]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Field experiment [GENEPIO:0100550]",
+          "Research [GENEPIO:0100003]",
+          "Survey study [GENEPIO:0100582]"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Cluser/outbreak investgation",
+        "output": [
+          "Cluster/Outbreak investigation [GENEPIO:0100001]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Dianostic testng",
+        "output": [
+          "Diagnostic testing [GENEPIO:0100002]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "environmnetal tesing",
+        "output": [
+          "Environmental testing [GENEPIO:0100548]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Reserch",
+        "output": [
+          "Reserch"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Clinical trail",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Filed experiment",
+        "output": [
+          "Field experiment [GENEPIO:0100550]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "survay study",
+        "output": [
+          "Survey study [GENEPIO:0100582]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "survelance",
+        "output": [
+          "Surveillance [GENEPIO:0100004]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "tree",
+        "output": [
+          "tree"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "9999",
+        "output": [
+          "9999"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "???",
+        "output": [
+          "???"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "sampled for fun",
+        "output": [
+          "sampled for fun"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "why not",
+        "output": [
+          "why not"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "testing mic",
+        "output": [
+          "testing mic"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "abcd123",
+        "output": [
+          "abcd123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "covid LOL",
+        "output": [
+          "covid LOL"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "none of ur business",
+        "output": [
+          "none of ur business"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "XXX"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "n/a"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "null",
+        "output": [
+          "null"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "–",
+        "output": [
+          "–"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Testing for disease",
+        "output": [
+          "Diagnostic testing [GENEPIO:0100002]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Environmental sampling",
+        "output": [
+          "Environmental testing [GENEPIO:0100548]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Scientific analysis",
+        "output": [
+          "Scientific analysis"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Epidemiological study",
+        "output": [
+          "Survey study [GENEPIO:0100582]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Public health monitoring",
+        "output": [
+          "Public health monitoring"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Medical research purpose",
+        "output": [
+          "Medical research purpose"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Trial recruitment",
+        "output": [
+          "Trial recruitment"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "outbreak response",
+        "output": [
+          "Cluster/Outbreak investigation [GENEPIO:0100001]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "diagnosis",
+        "output": [
+          "Diagnostic testing [GENEPIO:0100002]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "env monitoring",
+        "output": [
+          "Surveillance [GENEPIO:0100004]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "scientific study",
+        "output": [
+          "scientific study"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "RCT",
+        "output": [
+          "RCT"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "pilot experiment",
+        "output": [
+          "pilot experiment"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "sample survey",
+        "output": [
+          "Survey study [GENEPIO:0100582]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "monitoring program",
+        "output": [
+          "monitoring program"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "cluster/outbreak investigation",
+        "output": [
+          "Cluster/Outbreak investigation [GENEPIO:0100001]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "diagnostic Testing",
+        "output": [
+          "Diagnostic testing [GENEPIO:0100002]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "environmental-testing",
+        "output": [
+          "Environmental testing [GENEPIO:0100548]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "RESEARCH",
+        "output": [
+          "RESEARCH"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "clinical trial [genepio:0100549]",
+        "output": [
+          "Clinical trial [GENEPIO:0100549]",
+          "Research [GENEPIO:0100003]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Field  experiment",
+        "output": [
+          "Field experiment [GENEPIO:0100550]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "survey study",
+        "output": [
+          "Survey study [GENEPIO:0100582]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "surveillance [GENEPIO:0100004]",
+        "output": [
+          "Surveillance [GENEPIO:0100004]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Field experiment [GENEPIO:0100550]",
+          "Research [GENEPIO:0100003]",
+          "Survey study [GENEPIO:0100582]"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]
