@@ -300,14 +300,29 @@ const averageZeroShotConfidenceOutputs = (zeroShotConfidenceOutputs) => {
 };
 
 /**
- * TODO
- * @param {Array<{key: string, candidate: string}>} flattenedCandidates - TODO
- * @param {string} slotName - TODO
- * @param {string} slotDescription - TODO
- * @param {OpenAI} client - TODO
- * @param {number} [batchSize] - TODO
- * @param {number} [samplesPerBatch] - TODO
- * @returns {Promise<object>} - TODO
+ * Orchestration function responsible for eventually converting
+ * a list of {@link Types.TermCandidatePair} values into a
+ * {@link Types.AveragedTermCandidateScores} object.
+ *
+ * The function processes the input list as follows:
+ * 1. Split the input into batches of size `batchSize`.
+ * 2. For each batch, construct a prompt using
+ *    {@link zeroShotCandidateConfidencePrompt}.
+ * 3. Invoke {@link zeroShotCandidateConfidenceOpenAICall} `samplesPerBatch`
+ *    times per batch.
+ * 4. Aggregate batches and run {@link averageZeroShotConfidenceOutputs}.
+ * @param {Types.TermCandidatePair[]} flattenedCandidates
+ *  TermCandidatePair input
+ * @param {string} slotName
+ *  Typically, a MappingTerms slot name relevant to `flattenedCandidates`.
+ *  Mainly used for logging.
+ * @param {Types.DHSlotDescription} slotDescription
+ *  A DHSlotDescription string. Typically, this would correspond to `slotName`.
+ * @param {OpenAI} client - Configured OpenAI client.
+ * @param {number} [batchSize] - Number of pairs scored per batch.
+ * @param {number} [samplesPerBatch] - Number of repeated LLM calls per batch.
+ * @returns {Promise<Types.AveragedTermCandidateScores>}
+ *  AveragedTermCandidateScores output.
  */
 const zeroShotCandidateConfidenceWithLLM = async (
   flattenedCandidates,
@@ -354,11 +369,21 @@ const zeroShotCandidateConfidenceWithLLM = async (
 };
 
 /**
- * TODO
- * @param {{string: number}} candidateConfidences - TODO
- * @param {number} margin - TODO
- * @param {number} topN - TODO
- * @returns {string[]} TODO
+ * Groups {@link Types.AveragedTermCandidateScores} into buckets based on a
+ * given margin and returns the `topN` values in descending order of confidence.
+ * Items within the same bucket are sorted lexicographically by their key.
+ *
+ * This function is useful when you want to treat values with very similar
+ * confidences as equivalent and ensure deterministic ordering within those
+ * groups.
+ * @param {Types.AveragedTermCandidateScores} candidateConfidences
+ *  AveragedTermCandidateScores input.
+ * @param {number} margin - Maximum allowed difference between confidences for
+ *  values to be considered in the same bucket.
+ * @param {number} topN - Maximum number of top results to return.
+ * @returns {string[]}
+ *  Array of `candidateConfidences` keys corresponding to the `topN` results,
+ *  bucketed by margin and sorted lexicographically within buckets.
  */
 // TODO similar to bucketizeSimilarities; abstract if third occurrence
 const bucketSortCandidateConfidences = (candidateConfidences, margin, topN) => {
