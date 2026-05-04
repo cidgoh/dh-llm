@@ -29,11 +29,12 @@ const mapBatch = async (singleInputTermFn, mappingTerms) => {
         inputTerms.map(async (inputTerm) => {
           try {
             const rawOutputArr = await singleInputTermFn(inputTerm);
-            // outputArr is a non-empty array of strings, or [inputTerm]
-            const outputArr =
+            const filtered =
               Array.isArray(rawOutputArr) && rawOutputArr.length > 0
                 ? rawOutputArr.filter((t) => typeof t === 'string')
-                : [inputTerm];
+                : [];
+            // outputArr is a non-empty array of strings, or [inputTerm]
+            const outputArr = filtered.length > 0 ? filtered : [inputTerm];
             return {
               input: inputTerm,
               output: outputArr,
