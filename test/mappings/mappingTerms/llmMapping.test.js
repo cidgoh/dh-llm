@@ -1,32 +1,12 @@
 import { jest } from '@jest/globals';
+import { ZodError } from 'zod';
 import llmMap, {
   zeroShotLlmMapOpenAICall,
   llmOutputSchema,
-  zeroShotLlmMapOutputSchema,
   zeroShotLlmMapPrompt,
 } from '../../../src/mappings/mappingTerms/llmMapping';
 import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
 import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
-
-describe('zeroShotLlmMapOutputSchema', () => {
-  test('accepts valid LLM output', () => {
-    const input = {
-      'blood sugar check': ['Glucose monitoring', 'Blood test'],
-      'cholesterol test': ['Lipid profile'],
-    };
-    const result = zeroShotLlmMapOutputSchema.safeParse(input);
-    expect(result.success).toBe(true);
-  });
-
-  test('wrong type fails', () => {
-    const input = {
-      'blood sugar check': 'Glucose monitoring',
-      'cholesterol test': ['Lipid profile'],
-    };
-    const result = zeroShotLlmMapOutputSchema.safeParse(input);
-    expect(result.success).toBe(false);
-  });
-});
 
 describe('zeroShotLlmMapPrompt', () => {
   test('returns string with input terms, slot desc/permissible vals', () => {
@@ -160,19 +140,17 @@ describe('zeroShotLlmMapOpenAICall', () => {
     ).rejects.toThrow();
   });
 
-  // llmOutputSchema validates that in llmMap
-  test('passes outputs even if they violate topN constraints', async () => {
+  test('rejects invalid schema output from LLM (zod integration)', async () => {
     mockClient.responses.create.mockResolvedValue({
       output_text: JSON.stringify({
+        // larger than topN
         'blood sugar check': ['A', 'B', 'C', 'D'],
         'cholesterol test': ['Lipid profile'],
       }),
     });
-    const result = await zeroShotLlmMapOpenAICall(prompt, mockClient, topN);
-    expect(result).toEqual({
-      'blood sugar check': ['A', 'B', 'C', 'D'],
-      'cholesterol test': ['Lipid profile'],
-    });
+    await expect(
+      zeroShotLlmMapOpenAICall(prompt, mockClient, topN)
+    ).rejects.toThrow(ZodError);
   });
 
   test('handles empty input gracefully', async () => {

@@ -3,8 +3,6 @@ import { OpenAI } from 'openai';
 import Types from '../../types';
 import mapBatch from './mapBatch';
 
-const zeroShotLlmMapOutputSchema = z.record(z.string(), z.array(z.string()));
-
 /**
  * Generate a zero-shot prompt for mapping `inputTerms` against `vocabTerms`.
  * @param {string[]} inputTerms - Input terms to map.
@@ -89,7 +87,11 @@ const zeroShotLlmMapOpenAICall = async (prompt, client, topN) => {
     },
   });
 
-  return JSON.parse(response.output_text);
+  const zeroShotLlmMapOutputSchema = z.record(
+    z.string(),
+    z.array(z.string()).max(topN)
+  );
+  return zeroShotLlmMapOutputSchema.parse(JSON.parse(response.output_text));
 };
 
 /**
@@ -182,11 +184,6 @@ const llmMap = async (
   return mapBatch((term) => validatedLLMResponse[term], mappingTerms);
 };
 
-export {
-  zeroShotLlmMapOpenAICall,
-  llmOutputSchema,
-  zeroShotLlmMapOutputSchema,
-  zeroShotLlmMapPrompt,
-};
+export { zeroShotLlmMapOpenAICall, llmOutputSchema, zeroShotLlmMapPrompt };
 
 export default llmMap;
