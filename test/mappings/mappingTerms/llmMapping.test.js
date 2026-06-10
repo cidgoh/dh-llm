@@ -2,10 +2,31 @@ import { jest } from '@jest/globals';
 import llmMap, {
   callLLM,
   llmOutputSchema,
+  zeroShotLlmMapOutputSchema,
   zeroShotPrompt,
 } from '../../../src/mappings/mappingTerms/llmMapping';
 import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
 import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
+
+describe('zeroShotLlmMapOutputSchema', () => {
+  test('accepts valid LLM output', () => {
+    const input = {
+      'blood sugar check': ['Glucose monitoring', 'Blood test'],
+      'cholesterol test': ['Lipid profile'],
+    };
+    const result = zeroShotLlmMapOutputSchema.safeParse(input);
+    expect(result.success).toBe(true);
+  });
+
+  test('wrong type fails', () => {
+    const input = {
+      'blood sugar check': 'Glucose monitoring',
+      'cholesterol test': ['Lipid profile'],
+    };
+    const result = zeroShotLlmMapOutputSchema.safeParse(input);
+    expect(result.success).toBe(false);
+  });
+});
 
 describe('zeroShotPrompt', () => {
   test('returns string with input terms, slot desc/permissible vals', () => {

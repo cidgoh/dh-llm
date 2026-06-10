@@ -3,6 +3,8 @@ import { OpenAI } from 'openai';
 import Types from '../../types';
 import mapBatch from './mapBatch';
 
+const zeroShotLlmMapOutputSchema = z.record(z.string(), z.array(z.string()));
+
 /**
  * Generate a zero-shot prompt for mapping `inputTerms` against `vocabTerms`.
  * @param {string[]} inputTerms - Input terms to map.
@@ -95,6 +97,7 @@ const callLLM = async (prompt, client, topN) => {
  * @returns {z.ZodObject}
  * A Zod object schema for validating LLM output.
  */
+// TODO remove
 const llmOutputSchema = (inputTerms, topN) =>
   z.strictObject(
     Object.fromEntries(
@@ -174,6 +177,6 @@ const llmMap = async (
   return mapBatch((term) => validatedLLMResponse[term], mappingTerms);
 };
 
-export { callLLM, llmOutputSchema, zeroShotPrompt };
+export { callLLM, llmOutputSchema, zeroShotLlmMapOutputSchema, zeroShotPrompt };
 
 export default llmMap;
