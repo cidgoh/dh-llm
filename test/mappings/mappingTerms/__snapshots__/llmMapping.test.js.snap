@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`zeroShotPrompt empty arrays and slot desc still generate a valid string 1`] = `
+exports[`zeroShotLlmMapPrompt empty arrays and slot desc still generate a valid string 1`] = `
 "
 You are a vocabulary alignment assistant.
 
@@ -41,7 +41,7 @@ Output:
 "
 `;
 
-exports[`zeroShotPrompt returns string with input terms, slot desc/permissible vals 1`] = `
+exports[`zeroShotLlmMapPrompt returns string with input terms, slot desc/permissible vals 1`] = `
 "
 You are a vocabulary alignment assistant.
 
@@ -89,7 +89,7 @@ Output:
 "
 `;
 
-exports[`zeroShotPrompt topN parameter is reflected correctly 1`] = `
+exports[`zeroShotLlmMapPrompt topN parameter is reflected correctly 1`] = `
 "
 You are a vocabulary alignment assistant.
 

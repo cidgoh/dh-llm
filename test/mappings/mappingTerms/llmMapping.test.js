@@ -3,7 +3,7 @@ import llmMap, {
   callLLM,
   llmOutputSchema,
   zeroShotLlmMapOutputSchema,
-  zeroShotPrompt,
+  zeroShotLlmMapPrompt,
 } from '../../../src/mappings/mappingTerms/llmMapping';
 import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
 import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
@@ -28,13 +28,13 @@ describe('zeroShotLlmMapOutputSchema', () => {
   });
 });
 
-describe('zeroShotPrompt', () => {
+describe('zeroShotLlmMapPrompt', () => {
   test('returns string with input terms, slot desc/permissible vals', () => {
     const inputs = ['blood sugar check', 'cholesterol test'];
     const vocab = ['Glucose monitoring', 'Lipid profile', 'Blood test'];
     const slotDescription =
       'Medical tests used to evaluate a patient’s health status.';
-    const prompt = zeroShotPrompt(inputs, vocab, slotDescription);
+    const prompt = zeroShotLlmMapPrompt(inputs, vocab, slotDescription);
     expect(prompt).toContain(slotDescription);
     expect(typeof prompt).toBe('string');
     inputs.forEach((term) => {
@@ -51,13 +51,13 @@ describe('zeroShotPrompt', () => {
     const inputs = ['x'];
     const vocab = ['y'];
     const slotDescription = 'z';
-    const prompt = zeroShotPrompt(inputs, vocab, slotDescription, 5);
+    const prompt = zeroShotLlmMapPrompt(inputs, vocab, slotDescription, 5);
     expect(prompt).toContain('up to 5 results');
     expect(prompt).toMatchSnapshot();
   });
 
   test('empty arrays and slot desc still generate a valid string', () => {
-    const prompt = zeroShotPrompt([], [], '', 2);
+    const prompt = zeroShotLlmMapPrompt([], [], '', 2);
     expect(typeof prompt).toBe('string');
     expect(prompt).toContain(
       'The input strings represent the following type of data:'

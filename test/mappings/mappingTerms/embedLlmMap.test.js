@@ -389,7 +389,7 @@ describe('flattenCandidates', () => {
   });
 });
 
-// Similar to zeroShotPrompt tests due to similar fn code
+// Similar to zeroShotLlmMapPrompt tests due to similar fn code
 describe('zeroShotCandidateConfidencePrompt', () => {
   test('returns string with flattened candidates obj and slot desc', () => {
     const flattenedCandidates = [
