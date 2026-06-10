@@ -66,7 +66,7 @@ Output:
  * @param {number} topN - Maximum number of matches per input term.
  * @returns {Promise<object>} - Parsed and validated JSON output from the LLM.
  */
-const callLLM = async (prompt, client, topN) => {
+const zeroShotLlmMapOpenAICall = async (prompt, client, topN) => {
   const response = await client.responses.create({
     model: 'gpt-5-mini',
     input: prompt,
@@ -156,7 +156,7 @@ const llmMap = async (
     `[llmMap] Calling LLM (model=gpt-5-mini, topN=${topN}, slot=${slotName})`
   );
 
-  const llmResponse = await callLLM(prompt, client, topN);
+  const llmResponse = await zeroShotLlmMapOpenAICall(prompt, client, topN);
 
   let validatedLLMResponse;
   try {
@@ -183,7 +183,7 @@ const llmMap = async (
 };
 
 export {
-  callLLM,
+  zeroShotLlmMapOpenAICall,
   llmOutputSchema,
   zeroShotLlmMapOutputSchema,
   zeroShotLlmMapPrompt,
