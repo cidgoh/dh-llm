@@ -213,24 +213,6 @@ const zeroShotMappingCandidatesWithLLM = async (
 };
 
 /**
- * Generates a Zod schema for validating LLM output described in the return
- * string of {@link zeroShotLlmMapPrompt}.
- * @param {string[]} inputTerms
- *  See {@link zeroShotLlmMapPrompt} `inputTerms` parameter.
- * @param {number} topN
- *  See {@link zeroShotLlmMapPrompt} `topN` parameter.
- * @returns {z.ZodObject}
- * A Zod object schema for validating LLM output.
- */
-// TODO remove
-const llmOutputSchema = (inputTerms, topN) =>
-  z.strictObject(
-    Object.fromEntries(
-      inputTerms.map((inputTerm) => [inputTerm, z.array(z.string()).max(topN)])
-    )
-  );
-
-/**
  * Maps a {@link Types.MappingTerms} object against `slotPermissibleVals`
  * using an OpenAI-assisted LLM workflow.
  *
@@ -294,7 +276,6 @@ const llmMap = async (
 export {
   combineTermCandidatesOutputs,
   zeroShotLlmMapOpenAICall,
-  llmOutputSchema,
   zeroShotLlmMapPrompt,
   zeroShotMappingCandidatesWithLLM,
 };
