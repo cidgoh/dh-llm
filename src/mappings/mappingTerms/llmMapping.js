@@ -110,7 +110,8 @@ const zeroShotLlmMapOpenAICall = async (prompt, client, topN) => {
  * This is useful for aggregating results across multiple calls to the same
  * LLM while preserving candidate ranking information. Candidates that
  * consistently rank highly across multiple outputs will be prioritized.
- * @param {Types.TermCandidates[]} termCandidatesOutputs - TODO
+ * @param {Types.TermCandidates[]} termCandidatesOutputs
+ *  List of {@link Types.TermCandidates[]} objects across runs.
  * @param {number} topN - Maximum number of candidates per term.
  * @returns {Types.TermCandidates} - TermCandidates output.
  */
