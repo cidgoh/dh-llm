@@ -1,6 +1,7 @@
 import { jest } from '@jest/globals';
 import { ZodError } from 'zod';
 import llmMap, {
+  combineTermCandidatesOutputs,
   zeroShotLlmMapOpenAICall,
   llmOutputSchema,
   zeroShotLlmMapPrompt,
@@ -171,6 +172,53 @@ describe('zeroShotLlmMapOpenAICall', () => {
       'blood sugar check': ['Glucose monitoring'],
       'cholesterol test': [],
     });
+  });
+});
+
+describe('combineTermCandidatesOutputs', () => {
+  test('combine multiple outputs for same key-candidate combinations', () => {
+    const input = [{ apple: ['apple'] }, { apple: ['apple'] }];
+    const result = combineTermCandidatesOutputs(input, 99);
+    expect(result).toEqual({ apple: ['apple'] });
+  });
+
+  test('keeps separate candidates independent under same key', () => {
+    const input = [{ apple: ['apple'] }, { apple: ['grape'] }];
+    const result = combineTermCandidatesOutputs(input, 99);
+    expect(result).toEqual({ apple: ['apple', 'grape'] });
+  });
+
+  test('keeps separate keys isolated', () => {
+    const input = [{ apple: ['banana'] }, { banana: ['banana'] }];
+    const result = combineTermCandidatesOutputs(input, 99);
+    expect(result).toEqual({ apple: ['banana'], banana: ['banana'] });
+  });
+
+  test('handles single entry correctly', () => {
+    const input = [{ apple: ['melon'] }];
+    const result = combineTermCandidatesOutputs(input, 99);
+    expect(result).toEqual({ apple: ['melon'] });
+  });
+
+  test('handles empty input gracefully', () => {
+    const result = combineTermCandidatesOutputs([]);
+    expect(result).toEqual({});
+  });
+
+  test('alphabetically sorts combined output', () => {
+    const input = [
+      { apple: ['banana'] },
+      { apple: ['apple'] },
+      { apple: ['mango'] },
+    ];
+    const result = combineTermCandidatesOutputs(input, 99);
+    expect(result).toEqual({ apple: ['apple', 'banana', 'mango'] });
+  });
+
+  test('respects topN parameter', () => {
+    const input = [{ apple: ['apple'] }, { apple: ['banana'] }];
+    const result = combineTermCandidatesOutputs(input, 1);
+    expect(result).toEqual({ apple: ['apple'] });
   });
 });
 

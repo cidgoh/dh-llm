@@ -95,6 +95,37 @@ const zeroShotLlmMapOpenAICall = async (prompt, client, topN) => {
 };
 
 /**
+ * Given a list of {@link Types.TermCandidates} objects, combine into one
+ * {@link Types.TermCandidates} value via the following workflow:
+ *
+ * 1. For each unique key, combine all candidates found for that key in each
+ *    {@link Types.TermCandidates} object into a single array
+ * 2. Alphabetically sort the candidates for each key
+ * 3. Retain the `topN` candidates for each key
+ *
+ * This is a useful function for aggregating results across multiple calls to
+ * the same LLM, while respecting the `topN` parameter.
+ * @param {Types.TermCandidates[]} termCandidatesOutputs - TODO
+ * @param {number} topN - Maximum number of candidates per term.
+ * @returns {Types.TermCandidates} - TermCandidates output.
+ */
+const combineTermCandidatesOutputs = (termCandidatesOutputs, topN) => {
+  const combined = termCandidatesOutputs.reduce((map, output) => {
+    Object.entries(output).forEach(([key, candidates]) => {
+      const set = map.get(key) ?? new Set();
+      candidates.forEach(set.add, set);
+      map.set(key, set);
+    });
+
+    return map;
+  }, new Map());
+
+  return Object.fromEntries(
+    Array.from(combined, ([key, set]) => [key, [...set].sort().slice(0, topN)])
+  );
+};
+
+/**
  * Generates a Zod schema for validating LLM output described in the return
  * string of {@link zeroShotLlmMapPrompt}.
  * @param {string[]} inputTerms
@@ -184,6 +215,11 @@ const llmMap = async (
   return mapBatch((term) => validatedLLMResponse[term], mappingTerms);
 };
 
-export { zeroShotLlmMapOpenAICall, llmOutputSchema, zeroShotLlmMapPrompt };
+export {
+  combineTermCandidatesOutputs,
+  zeroShotLlmMapOpenAICall,
+  llmOutputSchema,
+  zeroShotLlmMapPrompt,
+};
 
 export default llmMap;
