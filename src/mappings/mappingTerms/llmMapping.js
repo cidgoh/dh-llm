@@ -98,13 +98,18 @@ const zeroShotLlmMapOpenAICall = async (prompt, client, topN) => {
  * Given a list of {@link Types.TermCandidates} objects, combine into one
  * {@link Types.TermCandidates} value via the following workflow:
  *
- * 1. For each unique key, combine all candidates found for that key in each
- *    {@link Types.TermCandidates} object into a single array
- * 2. Alphabetically sort the candidates for each key
- * 3. Retain the `topN` candidates for each key
+ * 1. For each term, collect all candidate values generated across the input
+ *   {@link Types.TermCandidates} objects.
+ * 2. Assign each candidate a normalized rank score based on its position
+ *    within each candidate list, such that every input list contributes equal
+ *    total weight regardless of its length.
+ * 3. Sum scores for candidates appearing in multiple lists.
+ * 4. Sort candidates for each term by descending aggregate score.
+ * 5. Retain the `topN` highest-scoring candidates for each term.
  *
- * This is a useful function for aggregating results across multiple calls to
- * the same LLM, while respecting the `topN` parameter.
+ * This is useful for aggregating results across multiple calls to the same
+ * LLM while preserving candidate ranking information. Candidates that
+ * consistently rank highly across multiple outputs will be prioritized.
  * @param {Types.TermCandidates[]} termCandidatesOutputs - TODO
  * @param {number} topN - Maximum number of candidates per term.
  * @returns {Types.TermCandidates} - TermCandidates output.
@@ -112,16 +117,28 @@ const zeroShotLlmMapOpenAICall = async (prompt, client, topN) => {
 const combineTermCandidatesOutputs = (termCandidatesOutputs, topN) => {
   const combined = termCandidatesOutputs.reduce((map, output) => {
     Object.entries(output).forEach(([key, candidates]) => {
-      const set = map.get(key) ?? new Set();
-      candidates.forEach(set.add, set);
-      map.set(key, set);
+      const scores = map.get(key) ?? new Map();
+
+      candidates.forEach((candidate, index) => {
+        // Simplified Borda-style rank (normalized by length)
+        const score = (candidates.length - index) / candidates.length;
+        scores.set(candidate, (scores.get(candidate) ?? 0) + score);
+      });
+
+      map.set(key, scores);
     });
 
     return map;
   }, new Map());
 
   return Object.fromEntries(
-    Array.from(combined, ([key, set]) => [key, [...set].sort().slice(0, topN)])
+    Array.from(combined, ([key, scores]) => [
+      key,
+      Array.from(scores.entries())
+        .sort(([, scoreA], [, scoreB]) => scoreB - scoreA)
+        .slice(0, topN)
+        .map(([candidate]) => candidate),
+    ])
   );
 };
 

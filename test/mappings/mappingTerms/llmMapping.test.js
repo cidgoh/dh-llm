@@ -205,14 +205,15 @@ describe('combineTermCandidatesOutputs', () => {
     expect(result).toEqual({});
   });
 
-  test('alphabetically sorts combined output', () => {
+  test('respects normalized borda rank scores', () => {
     const input = [
-      { apple: ['banana'] },
-      { apple: ['apple'] },
-      { apple: ['mango'] },
+      { apple: ['banana', 'orange', 'kiwi'] },
+      { apple: ['orange', 'mango'] },
     ];
     const result = combineTermCandidatesOutputs(input, 99);
-    expect(result).toEqual({ apple: ['apple', 'banana', 'mango'] });
+    expect(result).toEqual({
+      apple: ['orange', 'banana', 'mango', 'kiwi'],
+    });
   });
 
   test('respects topN parameter', () => {
