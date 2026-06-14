@@ -144,6 +144,72 @@ const combineTermCandidatesOutputs = (termCandidatesOutputs, topN) => {
 };
 
 /**
+ * Orchestration function responsible for eventually converting
+ * all terms in a {@link Types.MappingTerms} object into a
+ * {@link Types.TermCandidates} object.
+ *
+ * The function processes the input list as follows:
+ * 1. Split the input into batches of size `batchSize`.
+ * 2. For each batch, construct a prompt using {@link zeroShotLlmMapPrompt}.
+ * 3. Invoke {@link zeroShotLlmMapOpenAICall} `samplesPerBatch` times per batch.
+ * 4. Aggregate batches using {@link combineTermCandidatesOutputs}.
+ * @param {Types.MappingTerms} mappingTerms - MappingTerms input.
+ * @param {string[]} slotPermissibleVals - A list of valid target strings to map
+ *  against. Derived from {@link Types.PermissibleVals}.
+ * @param {Types.DHSlotDescription} slotDescription
+ *  A DHSlotDescription string. Typically, this would correspond to
+ *  `mappingTerms`.
+ * @param {OpenAI} client - Configured OpenAI client.
+ * @param {number} [topN] - Number of top matches to request per input term.
+ * @param {number} [batchSize] - Number of terms mapped per batch.
+ * @param {number} [samplesPerBatch] - Number of repeated LLM calls per batch.
+ * @returns {Types.TermCandidates} TermCandidates output.
+ */
+const zeroShotMappingCandidatesWithLLM = async (
+  mappingTerms,
+  slotPermissibleVals,
+  slotDescription,
+  client,
+  topN,
+  batchSize = 50,
+  samplesPerBatch = 3
+) => {
+  // eslint-disable-next-line no-console
+  console.log(
+    '[zeroShotMappingCandidatesWithLLM]',
+    `Calling LLM (model=gpt-5-mini, slot=${mappingTerms.slot})`
+  );
+
+  const allInputTerms = Object.values(mappingTerms.terms).flat();
+
+  if (allInputTerms.length === 0) {
+    return {};
+  }
+
+  const batches = [];
+  for (let i = 0; i < allInputTerms.length; i += batchSize) {
+    batches.push(allInputTerms.slice(i, i + batchSize));
+  }
+
+  const llmCalls = batches.flatMap((batch) => {
+    const prompt = zeroShotLlmMapPrompt(
+      batch,
+      slotPermissibleVals,
+      slotDescription,
+      topN
+    );
+
+    return Array.from({ length: samplesPerBatch }, () =>
+      zeroShotLlmMapOpenAICall(prompt, client, topN)
+    );
+  });
+
+  const candidateOutputs = await Promise.all(llmCalls);
+
+  return combineTermCandidatesOutputs(candidateOutputs, topN);
+};
+
+/**
  * Generates a Zod schema for validating LLM output described in the return
  * string of {@link zeroShotLlmMapPrompt}.
  * @param {string[]} inputTerms
@@ -238,6 +304,7 @@ export {
   zeroShotLlmMapOpenAICall,
   llmOutputSchema,
   zeroShotLlmMapPrompt,
+  zeroShotMappingCandidatesWithLLM,
 };
 
 export default llmMap;
