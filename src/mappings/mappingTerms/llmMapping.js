@@ -164,6 +164,9 @@ const combineTermCandidatesOutputs = (termCandidatesOutputs, topN) => {
  * @param {number} [batchSize] - Number of terms mapped per batch.
  * @param {number} [samplesPerBatch] - Number of repeated LLM calls per batch.
  * @returns {Types.TermCandidates} TermCandidates output.
+ * @throws {z.ZodError}
+ *  Throws if output does not conform to `MappingTermsResultsSchema`.
+ * @throws {Error} May throw if the LLM call fails or returns invalid JSON.
  */
 const zeroShotMappingCandidatesWithLLM = async (
   mappingTerms,
@@ -228,14 +231,14 @@ const llmOutputSchema = (inputTerms, topN) =>
   );
 
 /**
- * Map a {@link Types.MappingTerms} object against `slotPermissibleVals`, using
- * an OpenAI LLM.
+ * Maps a {@link Types.MappingTerms} object against `slotPermissibleVals`
+ * using an OpenAI-assisted LLM workflow.
  *
- * The LLM is prompted once with all input terms using
+ * The LLM is prompted multiple times in parallel with all input terms using
  * {@link zeroShotLlmMapPrompt}, and returns up to `topN` matches per term.
- * Schema validation is applied to ensure that each term maps to an array of
- * strings of length ≤ `topN`. If a term is missing or invalid in the LLM
- * response, it is treated as having no matches.
+ * Parallel results for the same term are aggregated using a normalized and
+ * simplified Bondra count. Schema validation is applied to ensure that each
+ * term maps to an array of strings of length ≤ `topN`.
  *
  * All results are processed through [`mapBatch`]{@link mapBatch}.
  * @param {Types.MappingTerms} mappingTerms - MappingTerms input.
@@ -248,9 +251,6 @@ const llmOutputSchema = (inputTerms, topN) =>
  * @param {number} [topN] - Maximum number of top similar values to return
  *  for each term in the MappingTermsResults output.
  * @returns {Promise<Types.MappingTermsResults>} MappingTermsResults output.
- * @throws {z.ZodError}
- *  Throws if output does not conform to `MappingTermsResultsSchema`.
- * @throws {Error} May throw if the LLM call fails or returns invalid JSON.
  */
 const llmMap = async (
   mappingTerms,
@@ -259,44 +259,36 @@ const llmMap = async (
   client,
   topN = 3
 ) => {
-  const allInputTerms = Object.values(mappingTerms.terms).flat();
-  const prompt = zeroShotLlmMapPrompt(
-    allInputTerms,
-    slotPermissibleVals,
-    slotDescription,
-    topN
-  );
-  const slotName = mappingTerms.slot;
-
-  // eslint-disable-next-line no-console
-  console.log(
-    `[llmMap] Calling LLM (model=gpt-5-mini, topN=${topN}, slot=${slotName})`
-  );
-
-  const llmResponse = await zeroShotLlmMapOpenAICall(prompt, client, topN);
-
-  let validatedLLMResponse;
+  let mappingCandidates = {};
   try {
-    validatedLLMResponse = llmOutputSchema(allInputTerms, topN).parse(
-      llmResponse
+    mappingCandidates = await zeroShotMappingCandidatesWithLLM(
+      mappingTerms,
+      slotPermissibleVals,
+      slotDescription,
+      client,
+      topN
     );
-  } catch (schemaErr) {
+  } catch (err) {
     // eslint-disable-next-line no-console
     console.warn(
-      `[llmMap] Schema validation failed for slot "${slotName}",` +
-        `returning [] for missing mappings. Error: ${schemaErr.message}`
-    );
-    validatedLLMResponse = Object.fromEntries(
-      allInputTerms.map((term) => [
-        term,
-        Array.isArray(llmResponse[term])
-          ? llmResponse[term].slice(0, topN)
-          : [],
-      ])
+      `[llmMap] LLM mapping step failed for slot "${mappingTerms.slot}".`,
+      err
     );
   }
 
-  return mapBatch((term) => validatedLLMResponse[term], mappingTerms);
+  return mapBatch((term) => {
+    const hasCandidates = Object.prototype.hasOwnProperty.call(
+      mappingCandidates,
+      term
+    );
+
+    const candidates = hasCandidates ? mappingCandidates[term] : null;
+
+    if (!candidates || Object.keys(candidates).length === 0) {
+      return [];
+    }
+    return candidates;
+  }, mappingTerms);
 };
 
 export {
