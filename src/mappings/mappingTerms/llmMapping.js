@@ -191,7 +191,15 @@ const zeroShotMappingCandidatesWithLLM = async (
 
   const batches = [];
   for (let i = 0; i < allInputTerms.length; i += batchSize) {
-    batches.push(allInputTerms.slice(i, i + batchSize));
+    const batch = allInputTerms.slice(i, i + batchSize);
+    // eslint-disable-next-line no-console
+    console.log(
+      `[zeroShotMappingCandidatesWithLLM] (slot=${mappingTerms.slot}) ` +
+        `Batch ${i / batchSize + 1} of ` +
+        `${Math.ceil(allInputTerms.length / batchSize)} ` +
+        `(size ${batch.length})`
+    );
+    batches.push(batch);
   }
 
   const llmCalls = batches.flatMap((batch) => {
