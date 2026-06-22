@@ -149,65 +149,83 @@
       {
         "input": "computer virus",
         "output": [
-          "computer virus"
+          "Not Applicable",
+          "Missing",
+          "Not Provided"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "XYZ123",
         "output": [
-          "XYZ123"
+          "Not Applicable",
+          "Missing",
+          "Not Provided"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "NaCl",
         "output": [
-          "NaCl"
+          "Not Applicable",
+          "Missing",
+          "Not Provided"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "SpongeBob",
         "output": [
-          "SpongeBob"
+          "Not Applicable",
+          "Missing",
+          "Not Provided"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "cat",
         "output": [
-          "cat"
+          "Not Applicable",
+          "Missing",
+          "Not Provided"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "rdkfjg",
         "output": [
-          "rdkfjg"
+          "Not Applicable",
+          "Missing",
+          "Not Provided"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "superstore",
         "output": [
-          "superstore"
+          "Not Applicable",
+          "Missing",
+          "Not Provided"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "baking sheet",
         "output": [
-          "baking sheet"
+          "Not Applicable",
+          "Missing",
+          "Not Provided"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "homunculus",
         "output": [
-          "homunculus"
+          "Not Applicable",
+          "Missing",
+          "Not Provided"
         ],
-        "transformed": false
+        "transformed": true
       }
     ]
   },
@@ -252,27 +270,34 @@
       {
         "input": "",
         "output": [
-          "Missing"
+          "Missing",
+          "Not Collected",
+          "Not Provided"
         ],
         "transformed": true
       },
       {
         "input": "N/A",
         "output": [
-          "Missing"
+          "Not Applicable",
+          "Missing",
+          "Not Provided"
         ],
         "transformed": true
       },
       {
         "input": "null",
         "output": [
-          "Missing"
+          "Missing",
+          "Not Collected",
+          "Not Provided"
         ],
         "transformed": true
       },
       {
         "input": "unknown",
         "output": [
+          "Not Provided",
           "Missing"
         ],
         "transformed": true
@@ -280,6 +305,7 @@
       {
         "input": "Not Available",
         "output": [
+          "Not Provided",
           "Missing"
         ],
         "transformed": true
@@ -326,8 +352,8 @@
       {
         "input": "The Territories",
         "output": [
-          "Nunavut",
           "Northwest Territories",
+          "Nunavut",
           "Yukon"
         ],
         "transformed": true

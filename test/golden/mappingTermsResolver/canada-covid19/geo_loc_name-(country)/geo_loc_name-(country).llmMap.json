@@ -162,9 +162,9 @@
       {
         "input": "<country>",
         "output": [
-          "<country>"
+          "Not Provided"
         ],
-        "transformed": false
+        "transformed": true
       }
     ]
   },
@@ -237,7 +237,8 @@
       {
         "input": "unknown",
         "output": [
-          "Missing"
+          "Missing",
+          "Not Provided"
         ],
         "transformed": true
       }

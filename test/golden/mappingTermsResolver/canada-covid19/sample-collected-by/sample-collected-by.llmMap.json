@@ -216,13 +216,14 @@
       {
         "input": "null",
         "output": [
-          "Not Provided"
+          "Missing"
         ],
         "transformed": true
       },
       {
         "input": "-",
         "output": [
+          "Missing",
           "Not Provided"
         ],
         "transformed": true
@@ -242,14 +243,19 @@
       {
         "input": "Canadian public health lab",
         "output": [
-          "National Microbiology Laboratory (NML)"
+          "National Microbiology Laboratory (NML)",
+          "Public Health Ontario (PHO)"
         ],
         "transformed": true
       },
       {
         "input": "Hospital in Toronto",
         "output": [
-          "Shared Hospital Laboratory"
+          "Mount Sinai Hospital",
+          "Sunnybrook Health Sciences Centre",
+          "The Hospital for Sick Children (SickKids)",
+          "Unity Health Toronto",
+          "William Osler Health System"
         ],
         "transformed": true
       },
@@ -270,7 +276,11 @@
       {
         "input": "Microbiology research facility",
         "output": [
-          "National Microbiology Laboratory (NML)"
+          "National Microbiology Laboratory (NML)",
+          "McMaster University",
+          "Mount Sinai Hospital",
+          "Ontario Institute for Cancer Research (OICR)",
+          "Queen's University / Kingston Health Sciences Centre"
         ],
         "transformed": true
       }
@@ -343,7 +353,8 @@
       {
         "input": "Dynacare (brampton)",
         "output": [
-          "Dynacare (Brampton)"
+          "Dynacare (Brampton)",
+          "Dynacare"
         ],
         "transformed": true
       },

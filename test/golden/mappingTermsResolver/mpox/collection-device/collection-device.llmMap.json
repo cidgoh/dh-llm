@@ -148,65 +148,79 @@
       {
         "input": "computer virus",
         "output": [
-          "computer virus"
+          "Not Applicable",
+          "Virus Transport Medium",
+          "Universal Transport Medium (UTM)"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "XYZ123",
         "output": [
-          "XYZ123"
+          "Missing",
+          "Not Provided",
+          "Not Collected",
+          "Not Applicable"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "NaCl",
         "output": [
-          "NaCl"
+          "Universal Transport Medium (UTM)",
+          "Virus Transport Medium",
+          "Not Applicable"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "SpongeBob",
         "output": [
-          "SpongeBob"
+          "Not Applicable"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "cat",
         "output": [
-          "cat"
+          "Not Applicable",
+          "Swab",
+          "Collection Container",
+          "Collection Cup",
+          "Blood Collection Tube"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "rdkfjg",
         "output": [
-          "rdkfjg"
+          "Missing",
+          "Not Provided",
+          "Not Collected",
+          "Not Applicable"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "superstore",
         "output": [
-          "superstore"
+          "Not Applicable"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "baking sheet",
         "output": [
-          "baking sheet"
+          "Not Applicable"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "homunculus",
         "output": [
-          "homunculus"
+          "Not Applicable"
         ],
-        "transformed": false
+        "transformed": true
       }
     ]
   },
@@ -251,9 +265,9 @@
       {
         "input": "",
         "output": [
-          ""
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "N/A",
@@ -272,14 +286,18 @@
       {
         "input": "unknown",
         "output": [
-          "Missing"
+          "Missing",
+          "Not Provided"
         ],
         "transformed": true
       },
       {
         "input": "Not Available",
         "output": [
-          "Not Provided"
+          "Not Provided",
+          "Missing",
+          "Not Collected",
+          "Not Applicable"
         ],
         "transformed": true
       }
@@ -319,9 +337,9 @@
       {
         "input": "medical device",
         "output": [
-          "medical device"
+          "Collection Container"
         ],
-        "transformed": false
+        "transformed": true
       }
     ]
   },
