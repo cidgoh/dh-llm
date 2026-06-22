@@ -155,9 +155,9 @@
       {
         "input": "NaCl",
         "output": [
-          "NaCl"
+          "Addition of substances to food/water [GENEPIO:0100536]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "SpongeBob mode",
@@ -209,9 +209,9 @@
       {
         "input": "",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "N/A",
@@ -237,7 +237,8 @@
       {
         "input": "unknown",
         "output": [
-          "Missing [GENEPIO:0001618]"
+          "Missing [GENEPIO:0001618]",
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       }
@@ -284,9 +285,9 @@
       {
         "input": "Farm intervention step",
         "output": [
-          "Conventional farming practices [GENEPIO:0100895]"
+          "Farm intervention step"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -303,6 +304,8 @@
       {
         "input": "water chlorination",
         "output": [
+          "Wastewater treatment process [ENVO:06105300]",
+          "Cleaning/disinfection [GENEPIO:0100541]",
           "Addition of substances to food/water [GENEPIO:0100536]"
         ],
         "transformed": true

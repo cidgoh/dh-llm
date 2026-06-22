@@ -209,9 +209,9 @@
       {
         "input": "",
         "output": [
-          ""
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "N/A",
@@ -230,13 +230,14 @@
       {
         "input": "-",
         "output": [
-          "-"
+          "Missing [GENEPIO:0001618]"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "unknown",
         "output": [
+          "Not Provided [GENEPIO:0001668]",
           "Missing [GENEPIO:0001618]"
         ],
         "transformed": true
@@ -249,21 +250,24 @@
       {
         "input": "Place where animals are killed",
         "output": [
-          "Abattoir [ENVO:01000925]"
+          "Abattoir [ENVO:01000925]",
+          "Butcher shop [ENVO:03501396]"
         ],
         "transformed": true
       },
       {
         "input": "Building used for scientific experiments",
         "output": [
-          "Laboratory facility [ENVO:01001406]"
+          "Laboratory facility [ENVO:01001406]",
+          "Building [ENVO:00000073]"
         ],
         "transformed": true
       },
       {
         "input": "Healthcare facility",
         "output": [
-          "Hospital [ENVO:00002173]"
+          "Hospital [ENVO:00002173]",
+          "Building [ENVO:00000073]"
         ],
         "transformed": true
       },
@@ -279,7 +283,8 @@
       {
         "input": "Place with live animals for public viewing",
         "output": [
-          "Zoo [ENVO:00010625]"
+          "Zoo [ENVO:00010625]",
+          "Aquarium [ENVO:00002196]"
         ],
         "transformed": true
       },
@@ -306,16 +311,15 @@
         "input": "wet market",
         "output": [
           "Retail environment [ENVO:01001448]",
-          "Butcher shop [ENVO:03501396]",
-          "Shop [ENVO:00002221]"
+          "Shop [ENVO:00002221]",
+          "Butcher shop [ENVO:03501396]"
         ],
         "transformed": true
       },
       {
         "input": "livestock barn",
         "output": [
-          "Barn [ENVO:03501257]",
-          "Animal pen [ENVO:03501387]"
+          "Barn [ENVO:03501257]"
         ],
         "transformed": true
       },

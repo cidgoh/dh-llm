@@ -92,9 +92,9 @@
       {
         "input": "<organism>",
         "output": [
-          "<organism>"
+          "Not Provided"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "apple",
@@ -202,14 +202,16 @@
       {
         "input": "-",
         "output": [
-          "Missing"
+          "Missing",
+          "Not Collected"
         ],
         "transformed": true
       },
       {
         "input": "unknown",
         "output": [
-          "Missing"
+          "Missing",
+          "Not Provided"
         ],
         "transformed": true
       }
@@ -301,9 +303,9 @@
       {
         "input": "severe acute respiratory syndrome coronavirus 2",
         "output": [
-          "severe acute respiratory syndrome coronavirus 2"
+          "Severe acute respiratory syndrome coronavirus 2"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "Severe Acute Respiratory Syndrome Coronavirus 2",

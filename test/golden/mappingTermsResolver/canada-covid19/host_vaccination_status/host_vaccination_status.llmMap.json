@@ -80,65 +80,65 @@
       {
         "input": "computer virus",
         "output": [
-          "computer virus"
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "XYZ123",
         "output": [
-          "XYZ123"
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "NaCl",
         "output": [
-          "NaCl"
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "SpongeBob",
         "output": [
-          "SpongeBob"
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "cat",
         "output": [
-          "cat"
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "rdkfjg",
         "output": [
-          "rdkfjg"
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "superstore",
         "output": [
-          "superstore"
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "baking sheet",
         "output": [
-          "baking sheet"
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "homunculus",
         "output": [
-          "homunculus"
+          "Missing"
         ],
-        "transformed": false
+        "transformed": true
       }
     ]
   },
@@ -211,7 +211,8 @@
       {
         "input": "Not Available",
         "output": [
-          "Not Provided"
+          "Not Provided",
+          "Missing"
         ],
         "transformed": true
       }
@@ -246,7 +247,8 @@
       {
         "input": "vaccination status",
         "output": [
-          "Not Applicable"
+          "Not Applicable",
+          "Missing"
         ],
         "transformed": true
       },
@@ -260,6 +262,7 @@
       {
         "input": "not boosted",
         "output": [
+          "Partially Vaccinated",
           "Fully Vaccinated"
         ],
         "transformed": true
@@ -309,8 +312,8 @@
       {
         "input": "not fully immunized",
         "output": [
-          "Not Vaccinated",
-          "Partially Vaccinated"
+          "Partially Vaccinated",
+          "Not Vaccinated"
         ],
         "transformed": true
       },

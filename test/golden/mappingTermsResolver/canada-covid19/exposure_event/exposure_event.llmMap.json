@@ -246,9 +246,9 @@
       {
         "input": "superstore",
         "output": [
-          "superstore"
+          "Other exposure event"
         ],
-        "transformed": false
+        "transformed": true
       },
       {
         "input": "baking sheet",
@@ -314,9 +314,9 @@
       {
         "input": "",
         "output": [
-          "Missing"
+          ""
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "N/A",
@@ -354,7 +354,8 @@
       {
         "input": "Parade",
         "output": [
-          "Mass Gathering"
+          "Mass Gathering",
+          "Community Event"
         ],
         "transformed": true
       },
@@ -410,7 +411,10 @@
       {
         "input": "consumption of contaminated food products",
         "output": [
-          "Other exposure event"
+          "Other exposure event",
+          "Potluck",
+          "Party",
+          "Social Gathering"
         ],
         "transformed": true
       },
@@ -431,14 +435,20 @@
       {
         "input": "private parties",
         "output": [
-          "Party"
+          "Party",
+          "Social Gathering",
+          "Other exposure event"
         ],
         "transformed": true
       },
       {
         "input": "large event with sexual contacts (private party, club, sauna)",
         "output": [
-          "Party"
+          "Mass Gathering",
+          "Party",
+          "Recreational Event",
+          "Social Gathering",
+          "Other exposure event"
         ],
         "transformed": true
       },
