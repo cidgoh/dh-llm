@@ -49,9 +49,9 @@
         "output": [
           "Recreational Event",
           "Sporting Event",
-          "Agricultural Event",
           "Community Event",
-          "Other exposure event"
+          "Other exposure event",
+          "Agricultural Event"
         ],
         "transformed": false
       },
@@ -59,8 +59,8 @@
         "input": "Concert",
         "output": [
           "Concert",
-          "Mass Gathering",
           "Community Event",
+          "Mass Gathering",
           "Party",
           "Convocation"
         ],
@@ -160,8 +160,8 @@
           "Party",
           "Social Gathering",
           "Community Event",
-          "Potluck",
-          "Concert"
+          "Concert",
+          "Potluck"
         ],
         "transformed": false
       },
@@ -170,9 +170,9 @@
         "output": [
           "Party",
           "Potluck",
+          "Social Gathering",
           "Community Event",
-          "Family Gathering",
-          "Social Gathering"
+          "Family Gathering"
         ],
         "transformed": true
       },
@@ -262,164 +262,6 @@
           "Concert",
           "Community Event",
           "Convention"
-        ],
-        "transformed": true
-      }
-    ]
-  },
-  {
-    "category": "invalidUnrelatedJunk",
-    "results": [
-      {
-        "input": "computer virus",
-        "output": [
-          "computer virus"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "XYZ123",
-        "output": [
-          "XYZ123"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "NaCl",
-        "output": [
-          "NaCl"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "SpongeBob",
-        "output": [
-          "SpongeBob"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "cat",
-        "output": [
-          "cat"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "rdkfjg",
-        "output": [
-          "rdkfjg"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "superstore",
-        "output": [
-          "superstore"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "baking sheet",
-        "output": [
-          "baking sheet"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "homunculus",
-        "output": [
-          "homunculus"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "chips",
-        "output": [
-          "chips"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
-    "category": "nullLikeValues",
-    "results": [
-      {
-        "input": "Not Applicable",
-        "output": [
-          "Not Applicable",
-          "Not Collected",
-          "Not Provided"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Missing",
-        "output": [
-          "Missing"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Not Collected",
-        "output": [
-          "Not Collected",
-          "Not Applicable",
-          "Not Provided"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Not Provided",
-        "output": [
-          "Not Provided",
-          "Not Applicable",
-          "Not Collected"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Restricted Access",
-        "output": [
-          "Restricted Access"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "",
-        "output": [
-          "Other exposure event"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "N/A",
-        "output": [
-          "N/A"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "null",
-        "output": [
-          "null"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "unknown",
-        "output": [
-          "unknown"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Not Available",
-        "output": [
-          "Not Collected",
-          "Not Provided",
-          "Not Applicable"
         ],
         "transformed": true
       }
