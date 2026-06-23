@@ -94,164 +94,12 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
-    "results": [
-      {
-        "input": "Dog",
-        "output": [
-          "Dog"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "123",
-        "output": [
-          "123"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "asdf",
-        "output": [
-          "asdf"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "<location>",
-        "output": [
-          "<location>"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "apple",
-        "output": [
-          "apple"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "dungeon",
-        "output": [
-          "dungeon"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "time travel portal",
-        "output": [
-          "time travel portal"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "XYZ123",
-        "output": [
-          "XYZ123"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "NaCl",
-        "output": [
-          "NaCl"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Minecraft base",
-        "output": [
-          "Minecraft base"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
-    "category": "nullLikeValues",
-    "results": [
-      {
-        "input": "Not Applicable",
-        "output": [
-          "Not Applicable [GENEPIO:0001619]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Missing",
-        "output": [
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Not Collected",
-        "output": [
-          "Not Collected [GENEPIO:0001620]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Not Provided",
-        "output": [
-          "Not Provided [GENEPIO:0001668]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Restricted Access",
-        "output": [
-          "Restricted Access [GENEPIO:0001810]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "",
-        "output": [
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "N/A",
-        "output": [
-          "Not Applicable [GENEPIO:0001619]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "null",
-        "output": [
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "-",
-        "output": [
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "unknown",
-        "output": [
-          "Not Provided [GENEPIO:0001668]",
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      }
-    ]
-  },
-  {
     "category": "semanticallyRelated",
     "results": [
       {
         "input": "Place where animals are killed",
         "output": [
-          "Abattoir [ENVO:01000925]",
-          "Butcher shop [ENVO:03501396]"
+          "Abattoir [ENVO:01000925]"
         ],
         "transformed": true
       },
@@ -266,8 +114,7 @@
       {
         "input": "Healthcare facility",
         "output": [
-          "Hospital [ENVO:00002173]",
-          "Building [ENVO:00000073]"
+          "Hospital [ENVO:00002173]"
         ],
         "transformed": true
       },
@@ -275,8 +122,7 @@
         "input": "Store selling meat",
         "output": [
           "Butcher shop [ENVO:03501396]",
-          "Retail environment [ENVO:01001448]",
-          "Shop [ENVO:00002221]"
+          "Retail environment [ENVO:01001448]"
         ],
         "transformed": true
       },
@@ -311,15 +157,16 @@
         "input": "wet market",
         "output": [
           "Retail environment [ENVO:01001448]",
-          "Shop [ENVO:00002221]",
-          "Butcher shop [ENVO:03501396]"
+          "Butcher shop [ENVO:03501396]",
+          "Shop [ENVO:00002221]"
         ],
         "transformed": true
       },
       {
         "input": "livestock barn",
         "output": [
-          "Barn [ENVO:03501257]"
+          "Barn [ENVO:03501257]",
+          "Animal pen [ENVO:03501387]"
         ],
         "transformed": true
       },
@@ -341,8 +188,8 @@
         "input": "grocery store",
         "output": [
           "Supermarket [ENVO:01000984]",
-          "Retail environment [ENVO:01001448]",
-          "Shop [ENVO:00002221]"
+          "Shop [ENVO:00002221]",
+          "Retail environment [ENVO:01001448]"
         ],
         "transformed": true
       }

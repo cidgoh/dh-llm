@@ -199,163 +199,12 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
-    "results": [
-      {
-        "input": "computer virus",
-        "output": [
-          "computer virus"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "XYZ123",
-        "output": [
-          "XYZ123"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "NaCl",
-        "output": [
-          "NaCl"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "SpongeBob",
-        "output": [
-          "SpongeBob"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "cat",
-        "output": [
-          "cat"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "rdkfjg",
-        "output": [
-          "rdkfjg"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "superstore",
-        "output": [
-          "Other exposure event"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "baking sheet",
-        "output": [
-          "baking sheet"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "homunculus",
-        "output": [
-          "homunculus"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "chips",
-        "output": [
-          "chips"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
-    "category": "nullLikeValues",
-    "results": [
-      {
-        "input": "Not Applicable",
-        "output": [
-          "Not Applicable"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Missing",
-        "output": [
-          "Missing"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Not Collected",
-        "output": [
-          "Not Collected"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Not Provided",
-        "output": [
-          "Not Provided"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Restricted Access",
-        "output": [
-          "Restricted Access"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "",
-        "output": [
-          ""
-        ],
-        "transformed": false
-      },
-      {
-        "input": "N/A",
-        "output": [
-          "Not Applicable"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "null",
-        "output": [
-          "Missing"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "unknown",
-        "output": [
-          "Missing"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Not Available",
-        "output": [
-          "Not Provided"
-        ],
-        "transformed": true
-      }
-    ]
-  },
-  {
     "category": "semanticallyRelated",
     "results": [
       {
         "input": "Parade",
         "output": [
-          "Mass Gathering",
-          "Community Event"
+          "Mass Gathering"
         ],
         "transformed": true
       },
@@ -411,10 +260,7 @@
       {
         "input": "consumption of contaminated food products",
         "output": [
-          "Other exposure event",
-          "Potluck",
-          "Party",
-          "Social Gathering"
+          "Other exposure event"
         ],
         "transformed": true
       },
@@ -447,8 +293,8 @@
           "Mass Gathering",
           "Party",
           "Recreational Event",
-          "Social Gathering",
-          "Other exposure event"
+          "Other exposure event",
+          "Social Gathering"
         ],
         "transformed": true
       },
@@ -523,7 +369,9 @@
       {
         "input": "Block party",
         "output": [
-          "Community Event"
+          "Community Event",
+          "Party",
+          "Social Gathering"
         ],
         "transformed": true
       },

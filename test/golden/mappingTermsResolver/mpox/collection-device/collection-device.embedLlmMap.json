@@ -24,13 +24,13 @@
       {
         "input": "Collection Container",
         "output": [
-          "Blood Collection Tube",
           "Collection Container",
           "Collection Cup",
+          "Blood Collection Tube",
           "Sputum Collection Tube",
           "Urine Collection Tube"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Collection Cup",
@@ -72,9 +72,9 @@
         "input": "Sputum Collection Tube",
         "output": [
           "Sputum Collection Tube",
+          "Suction Catheter",
           "Blood Collection Tube",
           "Serum Collection Tube",
-          "Suction Catheter",
           "Urine Collection Tube"
         ],
         "transformed": false
@@ -83,9 +83,9 @@
         "input": "Suction Catheter",
         "output": [
           "Suction Catheter",
+          "Sputum Collection Tube",
           "Dry swab",
           "Serum Collection Tube",
-          "Sputum Collection Tube",
           "Urine Collection Tube"
         ],
         "transformed": false
@@ -184,166 +184,15 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
-    "results": [
-      {
-        "input": "computer virus",
-        "output": [
-          "computer virus"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "XYZ123",
-        "output": [
-          "XYZ123"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "NaCl",
-        "output": [
-          "NaCl"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "SpongeBob",
-        "output": [
-          "SpongeBob"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "cat",
-        "output": [
-          "cat"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "rdkfjg",
-        "output": [
-          "rdkfjg"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "superstore",
-        "output": [
-          "superstore"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "baking sheet",
-        "output": [
-          "baking sheet"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "homunculus",
-        "output": [
-          "homunculus"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
-    "category": "nullLikeValues",
-    "results": [
-      {
-        "input": "Not Applicable",
-        "output": [
-          "Not Applicable",
-          "Not Collected",
-          "Not Provided"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Missing",
-        "output": [
-          "Missing"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Not Collected",
-        "output": [
-          "Not Collected",
-          "Not Provided"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Not Provided",
-        "output": [
-          "Not Provided",
-          "Not Applicable",
-          "Not Collected"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Restricted Access",
-        "output": [
-          "Restricted Access"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "",
-        "output": [
-          "Dry swab",
-          "Swab"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "N/A",
-        "output": [
-          "N/A"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "null",
-        "output": [
-          "null"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "unknown",
-        "output": [
-          "unknown"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Not Available",
-        "output": [
-          "Not Collected",
-          "Not Provided",
-          "Not Applicable"
-        ],
-        "transformed": true
-      }
-    ]
-  },
-  {
     "category": "semanticallyRelated",
     "results": [
       {
         "input": "collected whole blood",
         "output": [
           "Blood Collection Tube",
+          "Serum Collection Tube",
           "Collection Cup",
-          "Not Collected",
-          "Serum Collection Tube"
+          "Not Collected"
         ],
         "transformed": true
       },
@@ -361,8 +210,8 @@
       {
         "input": "swab device",
         "output": [
-          "Dry swab",
-          "Swab"
+          "Swab",
+          "Dry swab"
         ],
         "transformed": true
       },
@@ -487,8 +336,8 @@
       {
         "input": "swabs",
         "output": [
-          "Swab",
-          "Dry swab"
+          "Dry swab",
+          "Swab"
         ],
         "transformed": true
       },
@@ -506,8 +355,8 @@
       {
         "input": "collection cup",
         "output": [
-          "Collection Cup",
           "Collection Container",
+          "Collection Cup",
           "Blood Collection Tube",
           "Serum Collection Tube",
           "Urine Collection Tube"
@@ -518,8 +367,8 @@
         "input": "Serum collection tube",
         "output": [
           "Blood Collection Tube",
-          "Serum Collection Tube",
           "Collection Container",
+          "Serum Collection Tube",
           "Sputum Collection Tube",
           "Urine Collection Tube"
         ],
