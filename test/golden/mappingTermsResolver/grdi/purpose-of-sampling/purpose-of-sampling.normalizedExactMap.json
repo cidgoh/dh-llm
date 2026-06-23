@@ -122,6 +122,156 @@
     ]
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "tree",
+        "output": [
+          "tree"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "9999",
+        "output": [
+          "9999"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "???",
+        "output": [
+          "???"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "sampled for fun",
+        "output": [
+          "sampled for fun"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "why not",
+        "output": [
+          "why not"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "testing mic",
+        "output": [
+          "testing mic"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "abcd123",
+        "output": [
+          "abcd123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "covid LOL",
+        "output": [
+          "covid LOL"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "none of ur business",
+        "output": [
+          "none of ur business"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "XXX"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "n/a"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "null",
+        "output": [
+          "null"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "–",
+        "output": [
+          "–"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {

@@ -122,6 +122,160 @@
     ]
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "tree",
+        "output": [
+          "tree"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "9999",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "???",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "sampled for fun",
+        "output": [
+          "Research [GENEPIO:0100003]",
+          "Not Applicable [GENEPIO:0001619]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "why not",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Provided [GENEPIO:0001668]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "testing mic",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Environmental testing [GENEPIO:0100548]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "abcd123",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "covid LOL",
+        "output": [
+          "Diagnostic testing [GENEPIO:0100002]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "none of ur business",
+        "output": [
+          "Not Provided [GENEPIO:0001668]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "null",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "–",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -148,8 +302,7 @@
       {
         "input": "Epidemiological study",
         "output": [
-          "Research [GENEPIO:0100003]",
-          "Survey study [GENEPIO:0100582]"
+          "Research [GENEPIO:0100003]"
         ],
         "transformed": true
       },

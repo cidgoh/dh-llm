@@ -115,6 +115,166 @@
     ]
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dog"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "123",
+        "output": [
+          "123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "<lab>",
+        "output": [
+          "LifeLabs",
+          "LifeLabs (Ontario)",
+          "Laboratoire de santé publique du Québec (LSPQ)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Not Applicable",
+          "Alberta Precision Labs (APL)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "hospitality services",
+        "output": [
+          "The Hospital for Sick Children (SickKids)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "healthcare.com",
+        "output": [
+          "St. Joseph's Healthcare Hamilton",
+          "Unity Health Toronto",
+          "Public Health Ontario (PHO)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "N",
+        "output": [
+          "Nunavut",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "Dynacare"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Dynacare",
+          "Nunavut",
+          "Dynacare (Manitoba)",
+          "Dynacare (Brampton)",
+          "Not Applicable"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "null",
+        "output": [
+          "Nunavut",
+          "Public Health Ontario (PHO)",
+          "William Osler Health System"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "-",
+        "output": [
+          "-"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {

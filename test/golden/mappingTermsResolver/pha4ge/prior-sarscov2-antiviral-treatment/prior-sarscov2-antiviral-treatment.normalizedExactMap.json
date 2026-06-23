@@ -66,6 +66,121 @@
     ]
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "banana",
+        "output": [
+          "banana"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown status",
+        "output": [
+          "unknown status"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "42",
+        "output": [
+          "42"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "maybe",
+        "output": [
+          "maybe"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "n/a"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "???",
+        "output": [
+          "???"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "--",
+        "output": [
+          "--"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "none of your business",
+        "output": [
+          "none of your business"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "x",
+        "output": [
+          "x"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "prior flu",
+        "output": [
+          "prior flu"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {

@@ -138,6 +138,176 @@
     ]
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dominica",
+          "Togo",
+          "Andorra",
+          "Indonesia",
+          "Madagascar"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "123",
+        "output": [
+          "123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Earth",
+        "output": [
+          "Ethiopia",
+          "Martinique",
+          "Lesotho",
+          "Netherlands",
+          "Marshall Islands"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "@@@",
+        "output": [
+          "@@@"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Afghanistan",
+          "Andorra",
+          "Ashmore and Cartier Islands"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "foo",
+        "output": [
+          "Cameroon",
+          "Cook Islands",
+          "Norfolk Island"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "lorem ipsum",
+        "output": [
+          "lorem ipsum"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "planet9",
+        "output": [
+          "planet9"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "abc123",
+        "output": [
+          "abc123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "<country>",
+        "output": [
+          "<country>"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+          "Singapore"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Johnston Atoll",
+          "Kerguelen Archipelago",
+          "Namibia",
+          "Nauru",
+          "Antarctica"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "null",
+        "output": [
+          "Bulgaria",
+          "Wallis and Futuna"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "-",
+        "output": [
+          "-"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Reunion"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {

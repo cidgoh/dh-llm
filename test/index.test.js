@@ -79,16 +79,7 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
             mappingFnName,
             async () => {
               const instance = new MappingTermsResolver(mappingTerms, dhSchema);
-              let output = await instance[mappingFnName]();
-
-              // These are unstable mappings. Let's ignore them.
-              const categoriesToIgnore = new Set([
-                'nullLikeValues',
-                'invalidUnrelatedJunk',
-              ]);
-              output = output.filter(
-                (item) => !categoriesToIgnore.has(item.category)
-              );
+              const output = await instance[mappingFnName]();
 
               const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName, slot);
               const goldenFilePath = path.join(

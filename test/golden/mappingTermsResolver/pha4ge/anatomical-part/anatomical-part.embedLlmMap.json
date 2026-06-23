@@ -7,9 +7,9 @@
         "output": [
           "Anus [UBERON:0001245]",
           "Rectum [UBERON:0001052]",
+          "Skin [UBERON:0001003]",
           "Eye [UBERON:0000970]",
-          "Lung [UBERON:0002048]",
-          "Skin [UBERON:0001003]"
+          "Lung [UBERON:0002048]"
         ],
         "transformed": false
       },
@@ -94,8 +94,8 @@
         "input": "Bronchiole [UBERON:0002186]",
         "output": [
           "Bronchiole [UBERON:0002186]",
-          "Bronchus [UBERON:0002185]",
           "Lower respiratory tract [UBERON:0001558]",
+          "Bronchus [UBERON:0002185]",
           "Trachea [UBERON:0003126]",
           "Upper respiratory tract [UBERON:0001557]"
         ],
@@ -107,8 +107,8 @@
           "Alveolar sac [UBERON:0002169]",
           "Bronchiole [UBERON:0002186]",
           "Bronchus [UBERON:0002185]",
-          "Pleural cavity [UBERON:0002402]",
-          "Pleural sac [UBERON:0009778]"
+          "Pleural sac [UBERON:0009778]",
+          "Pleural cavity [UBERON:0002402]"
         ],
         "transformed": false
       },
@@ -259,9 +259,9 @@
         "input": "Nasopharynx (NP) [UBERON:0001728]",
         "output": [
           "Nasopharynx (NP) [UBERON:0001728]",
-          "Nasal Cavity [UBERON:0001707]",
           "Upper respiratory tract [UBERON:0001557]",
           "Middle Nasal Turbinate [UBERON:0005921]",
+          "Nasal Cavity [UBERON:0001707]",
           "Oropharynx (OP) [UBERON:0001729]"
         ],
         "transformed": false
@@ -418,6 +418,163 @@
     ]
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "car",
+        "output": [
+          "car"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "apple",
+        "output": [
+          "apple"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "987654",
+        "output": [
+          "987654"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "what is this",
+        "output": [
+          "what is this"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "banana peel",
+        "output": [
+          "banana peel"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "leftover",
+        "output": [
+          "leftover"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "abcdefg",
+        "output": [
+          "abcdefg"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "??!!",
+        "output": [
+          "??!!"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "asap",
+        "output": [
+          "asap"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "freezer",
+        "output": [
+          "freezer"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "XXX"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "n/a"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "null",
+        "output": [
+          "null"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "–",
+        "output": [
+          "–"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -534,8 +691,8 @@
       {
         "input": "bronchial tubes",
         "output": [
-          "Bronchus [UBERON:0002185]",
           "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
           "Trachea [UBERON:0003126]"
         ],
         "transformed": true

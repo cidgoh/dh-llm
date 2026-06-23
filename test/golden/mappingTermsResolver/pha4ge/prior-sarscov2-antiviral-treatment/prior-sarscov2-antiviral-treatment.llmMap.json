@@ -66,6 +66,123 @@
     ]
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "banana",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "unknown status",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "42",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "maybe",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "???",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "--",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "none of your business",
+        "output": [
+          "Not Provided [GENEPIO:0001668]",
+          "Restricted Access [GENEPIO:0001810]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "x",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "prior flu",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "No prior antiviral treatment [GENEPIO:0100233]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {

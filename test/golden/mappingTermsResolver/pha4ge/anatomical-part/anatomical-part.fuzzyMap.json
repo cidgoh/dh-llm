@@ -431,6 +431,180 @@
     ]
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "car",
+        "output": [
+          "Buccal mucosa [UBERON:0006956]",
+          "Oropharynx (OP) [UBERON:0001729]",
+          "Alveolar sac [UBERON:0002169]",
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Nasal Cavity [UBERON:0001707]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Pleural sac [UBERON:0009778]",
+          "Pleural cavity [UBERON:0002402]",
+          "Upper respiratory tract [UBERON:0001557]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "987654",
+        "output": [
+          "987654"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "what is this",
+        "output": [
+          "what is this"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "banana peel",
+        "output": [
+          "banana peel"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "leftover",
+        "output": [
+          "Lower respiratory tract [UBERON:0001558]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "abcdefg",
+        "output": [
+          "abcdefg"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "??!!",
+        "output": [
+          "??!!"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "asap",
+        "output": [
+          "Nasal Cavity [UBERON:0001707]",
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Middle Nasal Turbinate [UBERON:0005921]",
+          "Inferior Nasal Turbinate [UBERON:0005922]",
+          "Esophagus [UBERON:0001043]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "freezer",
+        "output": [
+          "freezer"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "XXX"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "Skin [UBERON:0001003]",
+          "Nasal Cavity [UBERON:0001707]",
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Eye [UBERON:0000970]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "null",
+        "output": [
+          "null"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "–",
+        "output": [
+          "–"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {

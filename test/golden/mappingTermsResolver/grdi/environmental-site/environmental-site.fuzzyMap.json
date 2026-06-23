@@ -127,6 +127,178 @@
     ]
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Biodome [ENVO:03501397]",
+          "Window sill [ENVO:03501381]",
+          "Not Provided [GENEPIO:0001668]",
+          "Manure digester facility [ENVO:03501422]",
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "123",
+        "output": [
+          "Barn [ENVO:03501257]",
+          "Slough [ENVO:03501438]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "<location>",
+        "output": [
+          "<location>"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Trailer [ENVO:03501394]",
+          "Beef cattle feedlot [ENVO:03501444]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "dungeon",
+        "output": [
+          "Building [ENVO:00000073]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "time travel portal",
+        "output": [
+          "time travel portal"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Alluvial fan [ENVO:00000314]",
+          "Building part (organizational term)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Minecraft base",
+        "output": [
+          "Minecraft base"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "Building [ENVO:00000073]",
+          "Building part (organizational term)",
+          "Building floor [ENVO:01000486]",
+          "Building wall [ENVO:01000465]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Urban area [ENVO:03501437]",
+          "Manure lagoon (Anaerobic lagoon) [ENVO:03501423]",
+          "Barn [ENVO:03501257]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Drainage ditch [ENVO:00000140]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "null",
+        "output": [
+          "Building [ENVO:00000073]",
+          "Alluvial fan [ENVO:00000314]",
+          "Building part (organizational term)",
+          "Building floor [ENVO:01000486]",
+          "Building wall [ENVO:01000465]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "-",
+        "output": [
+          "-"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {

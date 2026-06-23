@@ -39,9 +39,9 @@
         "input": "Research [GENEPIO:0100003]",
         "output": [
           "Research [GENEPIO:0100003]",
+          "Diagnostic testing [GENEPIO:0100002]",
           "Field experiment [GENEPIO:0100550]",
           "Survey study [GENEPIO:0100582]",
-          "Diagnostic testing [GENEPIO:0100002]",
           "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": false
@@ -150,6 +150,156 @@
           "Surveillance [GENEPIO:0100004]"
         ],
         "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "tree",
+        "output": [
+          "tree"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "9999",
+        "output": [
+          "9999"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "???",
+        "output": [
+          "???"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "sampled for fun",
+        "output": [
+          "sampled for fun"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "why not",
+        "output": [
+          "why not"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "testing mic",
+        "output": [
+          "testing mic"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "abcd123",
+        "output": [
+          "abcd123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "covid LOL",
+        "output": [
+          "covid LOL"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "none of ur business",
+        "output": [
+          "none of ur business"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "XXX"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "n/a"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "null",
+        "output": [
+          "null"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "–",
+        "output": [
+          "–"
+        ],
+        "transformed": false
       }
     ]
   },
@@ -328,10 +478,10 @@
         "input": "surveillance [GENEPIO:0100004]",
         "output": [
           "Surveillance [GENEPIO:0100004]",
-          "Survey study [GENEPIO:0100582]",
           "Diagnostic testing [GENEPIO:0100002]",
           "Field experiment [GENEPIO:0100550]",
-          "Research [GENEPIO:0100003]"
+          "Research [GENEPIO:0100003]",
+          "Survey study [GENEPIO:0100582]"
         ],
         "transformed": true
       }

@@ -84,8 +84,8 @@
         "input": "Dynacrae",
         "output": [
           "Dynacare",
-          "Dynacare (Brampton)",
-          "Dynacare (Manitoba)"
+          "Dynacare (Manitoba)",
+          "Dynacare (Brampton)"
         ],
         "transformed": true
       },
@@ -114,10 +114,10 @@
         "input": "Sunybroke Health Centre",
         "output": [
           "Sunnybrook Health Sciences Centre",
+          "St. John's Rehab at Sunnybrook Hospital",
           "Hamilton Health Sciences",
           "Kingston Health Sciences Centre",
-          "Queen's University / Kingston Health Sciences Centre",
-          "St. John's Rehab at Sunnybrook Hospital"
+          "Queen's University / Kingston Health Sciences Centre"
         ],
         "transformed": true
       },
@@ -131,6 +131,154 @@
           "Ontario Institute for Cancer Research (OICR)"
         ],
         "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dog"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "123",
+        "output": [
+          "123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "<lab>",
+        "output": [
+          "LifeLabs"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "apple",
+        "output": [
+          "apple"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "hospitality services",
+        "output": [
+          "hospitality services"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "healthcare.com",
+        "output": [
+          "healthcare.com"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "N",
+        "output": [
+          "N"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Not Provided"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Applicable",
+          "Not Collected"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "",
+        "output": [
+          ""
+        ],
+        "transformed": false
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "null",
+        "output": [
+          "null"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "-",
+        "output": [
+          "-"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown"
+        ],
+        "transformed": false
       }
     ]
   },
@@ -163,10 +311,10 @@
         "input": "COVID testing lab in BC",
         "output": [
           "BCCDC Public Health Laboratory",
+          "Shared Hospital Laboratory",
           "Alberta Precision Labs (APL)",
           "LifeLabs (Ontario)",
-          "Manitoba Cadham Provincial Laboratory",
-          "Saskatchewan - Roy Romanow Provincial Laboratory (RRPL)"
+          "Manitoba Cadham Provincial Laboratory"
         ],
         "transformed": true
       },
@@ -227,8 +375,8 @@
         "input": "Dynacare Labs",
         "output": [
           "Dynacare",
-          "Dynacare (Brampton)",
           "Dynacare (Manitoba)",
+          "Dynacare (Brampton)",
           "BCCDC Public Health Laboratory",
           "LifeLabs"
         ],
@@ -304,10 +452,10 @@
         "input": "sunnybrook health sciences center",
         "output": [
           "Sunnybrook Health Sciences Centre",
+          "St. John's Rehab at Sunnybrook Hospital",
           "Hamilton Health Sciences",
           "Kingston Health Sciences Centre",
-          "Queen's University / Kingston Health Sciences Centre",
-          "St. John's Rehab at Sunnybrook Hospital"
+          "Queen's University / Kingston Health Sciences Centre"
         ],
         "transformed": true
       }

@@ -244,6 +244,166 @@ exports[`canada-covid19 exposure_event fuzzyMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Recreational Event",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "Convocation",
+          "Recreational Event",
+          "Mass Gathering",
+          "Restricted Access",
+          "Social Gathering",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "chips",
+        "output": [
+          "chips",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+          "Mass Gathering",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Not Applicable",
+          "Recreational Event",
+          "Restricted Access",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -713,6 +873,156 @@ exports[`canada-covid19 exposure_event normalizedExactMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "chips",
+        "output": [
+          "chips",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Available",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -1095,6 +1405,176 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dominica",
+          "Togo",
+          "Andorra",
+          "Indonesia",
+          "Madagascar",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "123",
+        "output": [
+          "123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Earth",
+        "output": [
+          "Ethiopia",
+          "Martinique",
+          "Lesotho",
+          "Netherlands",
+          "Marshall Islands",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "@@@",
+        "output": [
+          "@@@",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Afghanistan",
+          "Andorra",
+          "Ashmore and Cartier Islands",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "foo",
+        "output": [
+          "Cameroon",
+          "Cook Islands",
+          "Norfolk Island",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "lorem ipsum",
+        "output": [
+          "lorem ipsum",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "planet9",
+        "output": [
+          "planet9",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "abc123",
+        "output": [
+          "abc123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "<country>",
+        "output": [
+          "<country>",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+          "Singapore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Johnston Atoll",
+          "Kerguelen Archipelago",
+          "Namibia",
+          "Nauru",
+          "Antarctica",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Bulgaria",
+          "Wallis and Futuna",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "-",
+        "output": [
+          "-",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Reunion",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -1385,6 +1865,156 @@ exports[`canada-covid19 geo_loc_name-(country) normalizedExactMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dog",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "123",
+        "output": [
+          "123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Earth",
+        "output": [
+          "Earth",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "@@@",
+        "output": [
+          "@@@",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "foo",
+        "output": [
+          "foo",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "lorem ipsum",
+        "output": [
+          "lorem ipsum",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "planet9",
+        "output": [
+          "planet9",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "abc123",
+        "output": [
+          "abc123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "<country>",
+        "output": [
+          "<country>",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "-",
+        "output": [
+          "-",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -1615,6 +2245,162 @@ exports[`canada-covid19 host_vaccination_status fuzzyMap 1`] = `
           "Partially Vaccinated",
           "Fully Vaccinated",
           "Not Vaccinated",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "Restricted Access",
+          "Not Vaccinated",
+          "Not Applicable",
+          "Not Collected",
+          "Fully Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Vaccinated",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Not Applicable",
+          "Not Vaccinated",
+          "Restricted Access",
+          "Fully Vaccinated",
+          "Partially Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Fully Vaccinated",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Vaccinated",
+          "Not Collected",
         ],
         "transformed": true,
       },
@@ -1887,6 +2673,149 @@ exports[`canada-covid19 host_vaccination_status normalizedExactMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Available",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -2120,6 +3049,160 @@ exports[`canada-covid19 organism fuzzyMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dog",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "123",
+        "output": [
+          "RaTG13",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "<organism>",
+        "output": [
+          "<organism>",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "influenza virus",
+        "output": [
+          "influenza virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Not Applicable",
+          "Restricted Access",
+          "Severe acute respiratory syndrome coronavirus 2",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "-",
+        "output": [
+          "-",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -2305,6 +3388,156 @@ exports[`canada-covid19 organism normalizedExactMap 1`] = `
         "input": "RmYNO2",
         "output": [
           "RmYNO2",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dog",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "123",
+        "output": [
+          "123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "<organism>",
+        "output": [
+          "<organism>",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "apple",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "influenza virus",
+        "output": [
+          "influenza virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "-",
+        "output": [
+          "-",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
         ],
         "transformed": false,
       },
@@ -2547,6 +3780,166 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
           "Public Health Ontario (PHO)",
         ],
         "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dog",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "123",
+        "output": [
+          "123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "<lab>",
+        "output": [
+          "LifeLabs",
+          "LifeLabs (Ontario)",
+          "Laboratoire de santé publique du Québec (LSPQ)",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Not Applicable",
+          "Alberta Precision Labs (APL)",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "hospitality services",
+        "output": [
+          "The Hospital for Sick Children (SickKids)",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "healthcare.com",
+        "output": [
+          "St. Joseph's Healthcare Hamilton",
+          "Unity Health Toronto",
+          "Public Health Ontario (PHO)",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N",
+        "output": [
+          "Nunavut",
+          "Not Applicable",
+          "Not Collected",
+          "Not Provided",
+          "Dynacare",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Dynacare",
+          "Nunavut",
+          "Dynacare (Manitoba)",
+          "Dynacare (Brampton)",
+          "Not Applicable",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Nunavut",
+          "Public Health Ontario (PHO)",
+          "William Osler Health System",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "-",
+        "output": [
+          "-",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
       },
     ],
   },
@@ -2811,6 +4204,149 @@ exports[`canada-covid19 sample-collected-by normalizedExactMap 1`] = `
         "input": "Ontario Publich Health",
         "output": [
           "Ontario Publich Health",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dog",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "123",
+        "output": [
+          "123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "<lab>",
+        "output": [
+          "<lab>",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "apple",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "hospitality services",
+        "output": [
+          "hospitality services",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "healthcare.com",
+        "output": [
+          "healthcare.com",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N",
+        "output": [
+          "N",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "-",
+        "output": [
+          "-",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
         ],
         "transformed": false,
       },
@@ -3083,6 +4619,178 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Biodome [ENVO:03501397]",
+          "Window sill [ENVO:03501381]",
+          "Not Provided [GENEPIO:0001668]",
+          "Manure digester facility [ENVO:03501422]",
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "123",
+        "output": [
+          "Barn [ENVO:03501257]",
+          "Slough [ENVO:03501438]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "<location>",
+        "output": [
+          "<location>",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Trailer [ENVO:03501394]",
+          "Beef cattle feedlot [ENVO:03501444]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "dungeon",
+        "output": [
+          "Building [ENVO:00000073]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "time travel portal",
+        "output": [
+          "time travel portal",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Alluvial fan [ENVO:00000314]",
+          "Building part (organizational term)",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Minecraft base",
+        "output": [
+          "Minecraft base",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "Building [ENVO:00000073]",
+          "Building part (organizational term)",
+          "Building floor [ENVO:01000486]",
+          "Building wall [ENVO:01000465]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Urban area [ENVO:03501437]",
+          "Manure lagoon (Anaerobic lagoon) [ENVO:03501423]",
+          "Barn [ENVO:03501257]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Drainage ditch [ENVO:00000140]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Building [ENVO:00000073]",
+          "Alluvial fan [ENVO:00000314]",
+          "Building part (organizational term)",
+          "Building floor [ENVO:01000486]",
+          "Building wall [ENVO:01000465]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "-",
+        "output": [
+          "-",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -3327,6 +5035,156 @@ exports[`grdi environmental-site normalizedExactMap 1`] = `
         "input": "Retale enviroment",
         "output": [
           "Retale enviroment",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dog",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "123",
+        "output": [
+          "123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "<location>",
+        "output": [
+          "<location>",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "apple",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "dungeon",
+        "output": [
+          "dungeon",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "time travel portal",
+        "output": [
+          "time travel portal",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Minecraft base",
+        "output": [
+          "Minecraft base",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "-",
+        "output": [
+          "-",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
         ],
         "transformed": false,
       },
@@ -3596,6 +5454,167 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Logistic slaughter [GENEPIO:0100545]",
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+          "Extended downtime between activities [GENEPIO:0100542]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "123",
+        "output": [
+          "123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "<activity>",
+        "output": [
+          "<activity>",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "eating lunch",
+        "output": [
+          "eating lunch",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "DNA sequencer",
+        "output": [
+          "DNA sequencer",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Conventional farming practices [GENEPIO:0100895]",
+          "Vaccination [NCIT:C15346]",
+          "Cleaning/disinfection [GENEPIO:0100541]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SpongeBob mode",
+        "output": [
+          "SpongeBob mode",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Extended downtime between activities [GENEPIO:0100542]",
+          "Vaccination [NCIT:C15346]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Restricted Access [GENEPIO:0001810]",
+          "Conventional farming practices [GENEPIO:0100895]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "-",
+        "output": [
+          "-",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -3848,6 +5867,156 @@ exports[`grdi presampling-activity normalizedExactMap 1`] = `
         "input": "microbial pretretment",
         "output": [
           "microbial pretretment",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Dog",
+        "output": [
+          "Dog",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "123",
+        "output": [
+          "123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "<activity>",
+        "output": [
+          "<activity>",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "apple",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "eating lunch",
+        "output": [
+          "eating lunch",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "DNA sequencer",
+        "output": [
+          "DNA sequencer",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob mode",
+        "output": [
+          "SpongeBob mode",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "-",
+        "output": [
+          "-",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
         ],
         "transformed": false,
       },
@@ -4149,6 +6318,162 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
           "Survey study [GENEPIO:0100582]",
         ],
         "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "tree",
+        "output": [
+          "Research [GENEPIO:0100003]",
+          "Restricted Access [GENEPIO:0001810]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "9999",
+        "output": [
+          "9999",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "???",
+        "output": [
+          "???",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "sampled for fun",
+        "output": [
+          "sampled for fun",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "why not",
+        "output": [
+          "why not",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "testing mic",
+        "output": [
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "abcd123",
+        "output": [
+          "abcd123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "covid LOL",
+        "output": [
+          "covid LOL",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "none of ur business",
+        "output": [
+          "none of ur business",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "XXX",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Restricted Access [GENEPIO:0001810]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "–",
+        "output": [
+          "–",
+        ],
+        "transformed": false,
       },
     ],
   },
@@ -4462,6 +6787,156 @@ exports[`grdi purpose-of-sampling normalizedExactMap 1`] = `
         "input": "survelance",
         "output": [
           "survelance",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "tree",
+        "output": [
+          "tree",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "9999",
+        "output": [
+          "9999",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "???",
+        "output": [
+          "???",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "sampled for fun",
+        "output": [
+          "sampled for fun",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "why not",
+        "output": [
+          "why not",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "testing mic",
+        "output": [
+          "testing mic",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "abcd123",
+        "output": [
+          "abcd123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "covid LOL",
+        "output": [
+          "covid LOL",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "none of ur business",
+        "output": [
+          "none of ur business",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "XXX",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "n/a",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "–",
+        "output": [
+          "–",
         ],
         "transformed": false,
       },
@@ -4786,6 +7261,160 @@ exports[`influenza geo_loc_name-(state-province-territory) fuzzyMap 1`] = `
         "input": "Saskachewan",
         "output": [
           "Saskatchewan",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "Alberta",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "Saskatchewan",
+          "Nova Scotia",
+          "Restricted Access",
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Ontario",
+          "Nunavut",
+          "Not Applicable",
+          "Restricted Access",
+          "Newfoundland and Labrador",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Nunavut",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "Yukon",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
         ],
         "transformed": true,
       },
@@ -5162,6 +7791,149 @@ exports[`influenza geo_loc_name-(state-province-territory) normalizedExactMap 1`
         "input": "Saskachewan",
         "output": [
           "Saskachewan",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Available",
         ],
         "transformed": false,
       },
@@ -5550,6 +8322,165 @@ exports[`mpox collection-device fuzzyMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "Suction Catheter",
+          "Collection Container",
+          "Collection Cup",
+          "Restricted Access",
+          "Not Applicable",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+          "Blood Collection Tube",
+          "Urine Collection Tube",
+          "Collection Container",
+          "Collection Cup",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "Not Applicable",
+          "Suction Catheter",
+          "Collection Container",
+          "Collection Cup",
+          "Restricted Access",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "null",
+        "output": [
+          "Collection Container",
+          "Collection Cup",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Applicable",
+          "Not Collected",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -5885,6 +8816,149 @@ exports[`mpox collection-device normalizedExactMap 1`] = `
         "input": "Urine Collection Tub",
         "output": [
           "Urine Collection Tub",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "computer virus",
+        "output": [
+          "computer virus",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XYZ123",
+        "output": [
+          "XYZ123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "NaCl",
+        "output": [
+          "NaCl",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "SpongeBob",
+        "output": [
+          "SpongeBob",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "cat",
+        "output": [
+          "cat",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "rdkfjg",
+        "output": [
+          "rdkfjg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "superstore",
+        "output": [
+          "superstore",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "baking sheet",
+        "output": [
+          "baking sheet",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "homunculus",
+        "output": [
+          "homunculus",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "N/A",
+        "output": [
+          "N/A",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Available",
+        "output": [
+          "Not Available",
         ],
         "transformed": false,
       },
@@ -6496,6 +9570,180 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "car",
+        "output": [
+          "Buccal mucosa [UBERON:0006956]",
+          "Oropharynx (OP) [UBERON:0001729]",
+          "Alveolar sac [UBERON:0002169]",
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Nasal Cavity [UBERON:0001707]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Pleural sac [UBERON:0009778]",
+          "Pleural cavity [UBERON:0002402]",
+          "Upper respiratory tract [UBERON:0001557]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "987654",
+        "output": [
+          "987654",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "what is this",
+        "output": [
+          "what is this",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "banana peel",
+        "output": [
+          "banana peel",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "leftover",
+        "output": [
+          "Lower respiratory tract [UBERON:0001558]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "abcdefg",
+        "output": [
+          "abcdefg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "??!!",
+        "output": [
+          "??!!",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "asap",
+        "output": [
+          "Nasal Cavity [UBERON:0001707]",
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Middle Nasal Turbinate [UBERON:0005921]",
+          "Inferior Nasal Turbinate [UBERON:0005922]",
+          "Esophagus [UBERON:0001043]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "freezer",
+        "output": [
+          "freezer",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "XXX",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "Skin [UBERON:0001003]",
+          "Nasal Cavity [UBERON:0001707]",
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Eye [UBERON:0000970]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "–",
+        "output": [
+          "–",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -7057,6 +10305,163 @@ exports[`pha4ge anatomical-part normalizedExactMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "car",
+        "output": [
+          "car",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "apple",
+        "output": [
+          "apple",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "987654",
+        "output": [
+          "987654",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "what is this",
+        "output": [
+          "what is this",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "banana peel",
+        "output": [
+          "banana peel",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "leftover",
+        "output": [
+          "leftover",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "abcdefg",
+        "output": [
+          "abcdefg",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "??!!",
+        "output": [
+          "??!!",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "asap",
+        "output": [
+          "asap",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "freezer",
+        "output": [
+          "freezer",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "XXX",
+        "output": [
+          "XXX",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "",
+        "output": [
+          "",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "n/a",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "null",
+        "output": [
+          "null",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "–",
+        "output": [
+          "–",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -7351,6 +10756,128 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "banana",
+        "output": [
+          "banana",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown status",
+        "output": [
+          "unknown status",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "42",
+        "output": [
+          "42",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "maybe",
+        "output": [
+          "maybe",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "Restricted Access [GENEPIO:0001810]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "???",
+        "output": [
+          "???",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "--",
+        "output": [
+          "--",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "none of your business",
+        "output": [
+          "none of your business",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "x",
+        "output": [
+          "x",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "prior flu",
+        "output": [
+          "Prior antiviral treatment [GENEPIO:0100037]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+          "No prior antiviral treatment [GENEPIO:0100233]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -7576,6 +11103,121 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment normalizedExactMap 1`] = `
         "input": "Prioor infection",
         "output": [
           "Prioor infection",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "banana",
+        "output": [
+          "banana",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown status",
+        "output": [
+          "unknown status",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "42",
+        "output": [
+          "42",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "maybe",
+        "output": [
+          "maybe",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "n/a",
+        "output": [
+          "n/a",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "???",
+        "output": [
+          "???",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "--",
+        "output": [
+          "--",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "none of your business",
+        "output": [
+          "none of your business",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "x",
+        "output": [
+          "x",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "prior flu",
+        "output": [
+          "prior flu",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
         ],
         "transformed": false,
       },
@@ -7867,6 +11509,133 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
     ],
   },
   {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Banana",
+        "output": [
+          "Nasal obstruction (stuffy nose) [HP:0001742]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "123",
+        "output": [
+          "Fatigue (tiredness) [HP:0012378]",
+          "Pain [HP:0012531]",
+          "Coma [HP:0001259]",
+          "Cough [HP:0012735]",
+          "Stroke [HP:0001297]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "Abdominal pain [HP:0002027]",
+          "Asthenia (generalized weakness) [HP:0025406]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "<symptom>",
+        "output": [
+          "<symptom>",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Apple",
+        "output": [
+          "Low appetite [HP:0004396]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Pleural effusion [HP:0002202]",
+          "Pleuritic chest pain [HP:0033771]",
+          "Ageusia (complete loss of taste) [HP:0041051]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "xyz",
+        "output": [
+          "Coryza (rhinitis) [MP:0001867]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "none",
+        "output": [
+          "Nose bleed [HP:0000421]",
+          "Nonproductive cough (dry cough) [HP:0031246]",
+          "Swollen Lymph Nodes [HP:0002716]",
+          "Confusion [HP:0001289]",
+          "Pneumonia [HP:0002090]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "???",
+        "output": [
+          "???",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing [GENEPIO:0001618]",
+          "Vomiting (throwing up) [HP:0002013]",
+          "Meningismus/nuchal rigidity [HP:0031179]",
+          "Glossitis (inflammation of the tongue) [HP:0000206]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected [GENEPIO:0001620]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided [GENEPIO:0001668]",
+          "Not Collected [GENEPIO:0001620]",
+          "Nonproductive cough (dry cough) [HP:0031246]",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access [GENEPIO:0001810]",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -8120,6 +11889,114 @@ exports[`pha4ge signs-and-symptoms normalizedExactMap 1`] = `
         "input": "Nasea",
         "output": [
           "Nasea",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "invalidUnrelatedJunk",
+    "results": [
+      {
+        "input": "Banana",
+        "output": [
+          "Banana",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "123",
+        "output": [
+          "123",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "asdf",
+        "output": [
+          "asdf",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "<symptom>",
+        "output": [
+          "<symptom>",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Apple",
+        "output": [
+          "Apple",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "xyz",
+        "output": [
+          "xyz",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "unknown",
+        "output": [
+          "unknown",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "none",
+        "output": [
+          "none",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "???",
+        "output": [
+          "???",
+        ],
+        "transformed": false,
+      },
+    ],
+  },
+  {
+    "category": "nullLikeValues",
+    "results": [
+      {
+        "input": "Not Applicable",
+        "output": [
+          "Not Applicable",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Missing",
+        "output": [
+          "Missing",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Collected",
+        "output": [
+          "Not Collected",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Not Provided",
+        "output": [
+          "Not Provided",
+        ],
+        "transformed": false,
+      },
+      {
+        "input": "Restricted Access",
+        "output": [
+          "Restricted Access",
         ],
         "transformed": false,
       },
