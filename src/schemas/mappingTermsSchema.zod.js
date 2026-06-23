@@ -8,8 +8,6 @@ const MappingTermsSchema = z.strictObject({
     synonymsAbbreviations: z.array(z.string()),
     humanErrorsTyposPhonetics: z.array(z.string()),
     semanticallyRelated: z.array(z.string()),
-    nullLikeValues: z.array(z.string()),
-    invalidUnrelatedJunk: z.array(z.string()),
   }),
 });
 

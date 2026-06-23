@@ -84,8 +84,8 @@
         "input": "Dynacrae",
         "output": [
           "Dynacare",
-          "Dynacare (Manitoba)",
-          "Dynacare (Brampton)"
+          "Dynacare (Brampton)",
+          "Dynacare (Manitoba)"
         ],
         "transformed": true
       },
@@ -135,154 +135,6 @@
     ]
   },
   {
-    "category": "invalidUnrelatedJunk",
-    "results": [
-      {
-        "input": "Dog",
-        "output": [
-          "Dog"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "123",
-        "output": [
-          "123"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "asdf",
-        "output": [
-          "asdf"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "<lab>",
-        "output": [
-          "LifeLabs"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "apple",
-        "output": [
-          "apple"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "hospitality services",
-        "output": [
-          "hospitality services"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "healthcare.com",
-        "output": [
-          "healthcare.com"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "XYZ123",
-        "output": [
-          "XYZ123"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "N",
-        "output": [
-          "N"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
-    "category": "nullLikeValues",
-    "results": [
-      {
-        "input": "Not Applicable",
-        "output": [
-          "Not Applicable",
-          "Not Collected",
-          "Not Provided"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Missing",
-        "output": [
-          "Missing"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Not Collected",
-        "output": [
-          "Not Collected",
-          "Not Provided"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Not Provided",
-        "output": [
-          "Not Provided",
-          "Not Applicable",
-          "Not Collected"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "Restricted Access",
-        "output": [
-          "Restricted Access"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "",
-        "output": [
-          ""
-        ],
-        "transformed": false
-      },
-      {
-        "input": "N/A",
-        "output": [
-          "N/A"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "null",
-        "output": [
-          "null"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "-",
-        "output": [
-          "-"
-        ],
-        "transformed": false
-      },
-      {
-        "input": "unknown",
-        "output": [
-          "unknown"
-        ],
-        "transformed": false
-      }
-    ]
-  },
-  {
     "category": "semanticallyRelated",
     "results": [
       {
@@ -322,8 +174,8 @@
         "input": "Health agency in Ontario",
         "output": [
           "Eastern Ontario Regional Laboratory Association",
-          "Public Health Ontario (PHO)",
           "LifeLabs (Ontario)",
+          "Public Health Ontario (PHO)",
           "Ontario Institute for Cancer Research (OICR)",
           "Nova Scotia Health Authority"
         ],
@@ -375,8 +227,8 @@
         "input": "Dynacare Labs",
         "output": [
           "Dynacare",
-          "Dynacare (Manitoba)",
           "Dynacare (Brampton)",
+          "Dynacare (Manitoba)",
           "BCCDC Public Health Laboratory",
           "LifeLabs"
         ],
