@@ -21,8 +21,6 @@ export const arbMappingTermsFixture = fc.record({
     synonymsAbbreviations: fc.array(fc.string()),
     humanErrorsTyposPhonetics: fc.array(fc.string()),
     semanticallyRelated: fc.array(fc.string()),
-    nullLikeValues: fc.array(fc.string()),
-    invalidUnrelatedJunk: fc.array(fc.string()),
   }),
 });
 
