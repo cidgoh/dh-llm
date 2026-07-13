@@ -28,6 +28,22 @@ const mergePermissibleVals = (...permissibleValsObjects) =>
   }, {});
 
 /**
+ * TODO
+ * @param {Types.DHSlots} slots - DHSlots object.
+ * @param {Types.DHEnums} enums - DHEnums object.
+ * @returns {Types.PermissibleVals} TODO
+ */
+const parseSlotPermissibleVals = (slots, enums) =>
+  Object.fromEntries(
+    Object.entries(slots)
+      .map(([slotName, { any_of: anyOf }]) => [
+        slotName,
+        anyOfToVals(anyOf, enums),
+      ])
+      .filter(([, vals]) => vals.length)
+  );
+
+/**
  * Parses a {@link Types.DHSchema} into a {@link Types.PermissibleVals}.
  * @param {Types.DHSchema} dhSchema - DHSchema object.
  * @returns {Types.PermissibleVals} Parsed permissible values object.
@@ -45,6 +61,6 @@ const parsePermissibleVals = (dhSchema) =>
       .filter(([, vals]) => vals.length)
   );
 
-export { anyOfToVals, mergePermissibleVals };
+export { anyOfToVals, mergePermissibleVals, parseSlotPermissibleVals };
 
 export default parsePermissibleVals;

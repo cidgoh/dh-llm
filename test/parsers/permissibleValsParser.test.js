@@ -3,6 +3,7 @@ import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures';
 import parsePermissibleVals, {
   anyOfToVals,
   mergePermissibleVals,
+  parseSlotPermissibleVals,
 } from '../../src/parsers/permissibleValsParser';
 
 describe('anyOfToVals', () => {
@@ -155,6 +156,94 @@ test('single slot, single enum', () => {
   };
 
   expect(parsePermissibleVals(fixture)).toEqual(expected);
+});
+
+describe('parseSlotPermissibleVals', () => {
+  const enums = {
+    FirstMenu: {
+      permissible_values: {
+        one: {},
+        two: {},
+      },
+    },
+    SecondMenu: {
+      permissible_values: {
+        three: {},
+      },
+    },
+  };
+
+  test('slots with distinct any_of ranges', () => {
+    const slots = {
+      firstSlot: {
+        description: 'First slot',
+        any_of: [{ range: 'FirstMenu' }],
+      },
+      secondSlot: {
+        description: 'Second slot',
+        any_of: [{ range: 'SecondMenu' }],
+      },
+    };
+    expect(parseSlotPermissibleVals(slots, enums)).toEqual({
+      firstSlot: ['one', 'two'],
+      secondSlot: ['three'],
+    });
+  });
+
+  test('multiple ranges for one slot', () => {
+    const slots = {
+      firstSlot: {
+        description: 'First slot',
+        any_of: [{ range: 'FirstMenu' }, { range: 'SecondMenu' }],
+      },
+    };
+    expect(parseSlotPermissibleVals(slots, enums)).toEqual({
+      firstSlot: ['one', 'two', 'three'],
+    });
+  });
+
+  test('slots without any_of', () => {
+    const slots = {
+      firstSlot: {
+        description: 'First slot',
+      },
+    };
+    expect(parseSlotPermissibleVals(slots, enums)).toEqual({});
+  });
+
+  test('slots whose ranges have no permissible values', () => {
+    const slots = {
+      firstSlot: {
+        description: 'First slot',
+        any_of: [{ range: 'MissingMenu' }],
+      },
+    };
+    expect(parseSlotPermissibleVals(slots, enums)).toEqual({});
+  });
+
+  test('slots with an empty any_of array', () => {
+    const slots = {
+      firstSlot: {
+        description: 'First slot',
+        any_of: [],
+      },
+    };
+    expect(parseSlotPermissibleVals(slots, enums)).toEqual({});
+  });
+
+  test('empty slots', () => {
+    expect(parseSlotPermissibleVals({}, enums)).toEqual({});
+  });
+
+  test('undefined enums', () => {
+    const slots = {
+      firstSlot: {
+        description: 'First slot',
+        any_of: [{ range: 'FirstMenu' }],
+      },
+    };
+    expect(parseSlotPermissibleVals(slots, undefined)).toEqual({});
+  });
 });
 
 test('slot with multiple enums', () => {
