@@ -2,6 +2,7 @@ import fc from 'fast-check';
 import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures';
 import parsePermissibleVals, {
   anyOfToVals,
+  mergePermissibleVals,
 } from '../../src/parsers/permissibleValsParser';
 
 describe('anyOfToVals', () => {
@@ -53,6 +54,84 @@ describe('anyOfToVals', () => {
 
   test('anyOf is undefined', () => {
     expect(anyOfToVals(undefined, enums)).toEqual([]);
+  });
+});
+
+describe('mergePermissibleVals', () => {
+  test('no objects', () => {
+    expect(mergePermissibleVals()).toEqual({});
+  });
+
+  test('one permissibleVals object', () => {
+    expect(
+      mergePermissibleVals({
+        slotOne: ['a', 'b'],
+      })
+    ).toEqual({
+      slotOne: ['a', 'b'],
+    });
+  });
+
+  test('entries with different slot names', () => {
+    expect(
+      mergePermissibleVals(
+        {
+          slotOne: ['a'],
+        },
+        {
+          slotTwo: ['b'],
+        }
+      )
+    ).toEqual({
+      slotOne: ['a'],
+      slotTwo: ['b'],
+    });
+  });
+
+  test('values belonging to the same slot', () => {
+    expect(
+      mergePermissibleVals(
+        {
+          slotOne: ['a', 'b'],
+        },
+        {
+          slotOne: ['c'],
+        }
+      )
+    ).toEqual({
+      slotOne: ['a', 'b', 'c'],
+    });
+  });
+
+  test('duplicate values', () => {
+    expect(
+      mergePermissibleVals(
+        {
+          slotOne: ['a', 'b'],
+        },
+        {
+          slotOne: ['b', 'c', 'a'],
+        }
+      )
+    ).toEqual({
+      slotOne: ['a', 'b', 'c'],
+    });
+  });
+
+  test('no modifications to input objects or arrays', () => {
+    const first = {
+      slotOne: ['a', 'b'],
+    };
+    const second = {
+      slotOne: ['b', 'c'],
+    };
+    mergePermissibleVals(first, second);
+    expect(first).toEqual({
+      slotOne: ['a', 'b'],
+    });
+    expect(second).toEqual({
+      slotOne: ['b', 'c'],
+    });
   });
 });
 

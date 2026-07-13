@@ -12,6 +12,22 @@ const anyOfToVals = (anyOf, enums) =>
   ) || [];
 
 /**
+ * TODO
+ * @param {...Types.PermissibleVals} permissibleValsObjects
+ *  Zero or more PermissibleVals objects.
+ * @returns {Types.PermissibleVals} TODO
+ */
+const mergePermissibleVals = (...permissibleValsObjects) =>
+  permissibleValsObjects.reduce((merged, permissibleVals) => {
+    Object.entries(permissibleVals).forEach(([slotName, vals]) => {
+      // eslint-disable-next-line no-param-reassign
+      merged[slotName] = [...new Set([...(merged[slotName] || []), ...vals])];
+    });
+
+    return merged;
+  }, {});
+
+/**
  * Parses a {@link Types.DHSchema} into a {@link Types.PermissibleVals}.
  * @param {Types.DHSchema} dhSchema - DHSchema object.
  * @returns {Types.PermissibleVals} Parsed permissible values object.
@@ -29,6 +45,6 @@ const parsePermissibleVals = (dhSchema) =>
       .filter(([, vals]) => vals.length)
   );
 
-export { anyOfToVals };
+export { anyOfToVals, mergePermissibleVals };
 
 export default parsePermissibleVals;
