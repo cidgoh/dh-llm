@@ -44,6 +44,23 @@ const parseSlotPermissibleVals = (slots, enums) =>
   );
 
 /**
+ * TODO
+ * @param {Types.DHClasses} classes - DHClasses object.
+ * @param {Types.DHEnums} enums - DHEnums object.
+ * @returns {Types.PermissibleVals} TODO
+ */
+const parseClassSlotUsagePermissibleVals = (classes, enums) =>
+  Object.fromEntries(
+    Object.values(classes)
+      .flatMap(({ slot_usage: slotUsage }) => Object.entries(slotUsage || {}))
+      .map(([slotName, { any_of: anyOf }]) => [
+        slotName,
+        anyOfToVals(anyOf, enums),
+      ])
+      .filter(([, vals]) => vals.length)
+  );
+
+/**
  * Parses a {@link Types.DHSchema} into a {@link Types.PermissibleVals}.
  * @param {Types.DHSchema} dhSchema - DHSchema object.
  * @returns {Types.PermissibleVals} Parsed permissible values object.
@@ -61,6 +78,11 @@ const parsePermissibleVals = (dhSchema) =>
       .filter(([, vals]) => vals.length)
   );
 
-export { anyOfToVals, mergePermissibleVals, parseSlotPermissibleVals };
+export {
+  anyOfToVals,
+  mergePermissibleVals,
+  parseClassSlotUsagePermissibleVals,
+  parseSlotPermissibleVals,
+};
 
 export default parsePermissibleVals;

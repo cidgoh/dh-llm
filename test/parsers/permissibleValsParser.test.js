@@ -3,6 +3,7 @@ import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures';
 import parsePermissibleVals, {
   anyOfToVals,
   mergePermissibleVals,
+  parseClassSlotUsagePermissibleVals,
   parseSlotPermissibleVals,
 } from '../../src/parsers/permissibleValsParser';
 
@@ -243,6 +244,127 @@ describe('parseSlotPermissibleVals', () => {
       },
     };
     expect(parseSlotPermissibleVals(slots, undefined)).toEqual({});
+  });
+});
+
+describe('parseClassSlotUsagePermissibleVals', () => {
+  const enums = {
+    FirstMenu: {
+      permissible_values: {
+        one: {},
+        two: {},
+      },
+    },
+    SecondMenu: {
+      permissible_values: {
+        three: {},
+      },
+    },
+  };
+
+  test('defined and distinct class slot_usage entries', () => {
+    const classes = {
+      FirstClass: {
+        slot_usage: {
+          firstSlot: {
+            any_of: [{ range: 'FirstMenu' }],
+          },
+          secondSlot: {
+            any_of: [{ range: 'SecondMenu' }],
+          },
+        },
+      },
+    };
+    expect(parseClassSlotUsagePermissibleVals(classes, enums)).toEqual({
+      firstSlot: ['one', 'two'],
+      secondSlot: ['three'],
+    });
+  });
+
+  test('multiple ranges for one slot usage', () => {
+    const classes = {
+      FirstClass: {
+        slot_usage: {
+          firstSlot: {
+            any_of: [{ range: 'FirstMenu' }, { range: 'SecondMenu' }],
+          },
+        },
+      },
+    };
+    expect(parseClassSlotUsagePermissibleVals(classes, enums)).toEqual({
+      firstSlot: ['one', 'two', 'three'],
+    });
+  });
+
+  test('multiple classes', () => {
+    const classes = {
+      FirstClass: {
+        slot_usage: {
+          firstSlot: {
+            any_of: [{ range: 'FirstMenu' }],
+          },
+        },
+      },
+      SecondClass: {
+        slot_usage: {
+          secondSlot: {
+            any_of: [{ range: 'SecondMenu' }],
+          },
+        },
+      },
+    };
+    expect(parseClassSlotUsagePermissibleVals(classes, enums)).toEqual({
+      firstSlot: ['one', 'two'],
+      secondSlot: ['three'],
+    });
+  });
+
+  test('classes without slot_usage', () => {
+    const classes = {
+      FirstClass: {},
+    };
+    expect(parseClassSlotUsagePermissibleVals(classes, enums)).toEqual({});
+  });
+
+  test('slot usages without any_of', () => {
+    const classes = {
+      FirstClass: {
+        slot_usage: {
+          firstSlot: {},
+        },
+      },
+    };
+    expect(parseClassSlotUsagePermissibleVals(classes, enums)).toEqual({});
+  });
+
+  test('slot usages whose ranges have no permissible values', () => {
+    const classes = {
+      FirstClass: {
+        slot_usage: {
+          firstSlot: {
+            any_of: [{ range: 'MissingMenu' }],
+          },
+        },
+      },
+    };
+    expect(parseClassSlotUsagePermissibleVals(classes, enums)).toEqual({});
+  });
+
+  test('empty classes', () => {
+    expect(parseClassSlotUsagePermissibleVals({}, enums)).toEqual({});
+  });
+
+  test('undefined enums', () => {
+    const classes = {
+      FirstClass: {
+        slot_usage: {
+          firstSlot: {
+            any_of: [{ range: 'FirstMenu' }],
+          },
+        },
+      },
+    };
+    expect(parseClassSlotUsagePermissibleVals(classes, undefined)).toEqual({});
   });
 });
 
