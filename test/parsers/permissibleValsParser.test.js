@@ -1,6 +1,60 @@
 import fc from 'fast-check';
 import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures';
-import parsePermissibleVals from '../../src/parsers/permissibleValsParser';
+import parsePermissibleVals, {
+  anyOfToVals,
+} from '../../src/parsers/permissibleValsParser';
+
+describe('anyOfToVals', () => {
+  const enums = {
+    FirstMenu: {
+      permissible_values: {
+        one: {},
+        two: {},
+      },
+    },
+    SecondMenu: {
+      permissible_values: {
+        three: {},
+      },
+    },
+  };
+
+  test('one referenced enum', () => {
+    const anyOf = [{ range: 'FirstMenu' }];
+    expect(anyOfToVals(anyOf, enums)).toEqual(['one', 'two']);
+  });
+
+  test('multiple referenced enums', () => {
+    const anyOf = [{ range: 'FirstMenu' }, { range: 'SecondMenu' }];
+    expect(anyOfToVals(anyOf, enums)).toEqual(['one', 'two', 'three']);
+  });
+
+  test('anyOf is empty', () => {
+    expect(anyOfToVals([], enums)).toEqual([]);
+  });
+
+  test('range that does not exist in enums', () => {
+    const anyOf = [{ range: 'MissingMenu' }];
+    expect(anyOfToVals(anyOf, enums)).toEqual([]);
+  });
+
+  test('enum without permissible values', () => {
+    const anyOf = [{ range: 'EmptyMenu' }];
+    const enumsWithoutPermissibleVals = {
+      EmptyMenu: {},
+    };
+    expect(anyOfToVals(anyOf, enumsWithoutPermissibleVals)).toEqual([]);
+  });
+
+  test('enums is undefined', () => {
+    const anyOf = [{ range: 'FirstMenu' }];
+    expect(anyOfToVals(anyOf, undefined)).toEqual([]);
+  });
+
+  test('anyOf is undefined', () => {
+    expect(anyOfToVals(undefined, enums)).toEqual([]);
+  });
+});
 
 test('single slot, single enum', () => {
   const fixture = {
