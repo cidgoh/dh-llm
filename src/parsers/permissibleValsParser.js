@@ -31,54 +31,28 @@ const mergePermissibleVals = (...permissibleValsObjects) =>
   }, {});
 
 /**
- * TODO
- * @param {Types.DHSlots} slots - DHSlots object.
- * @param {Types.DHEnums} enums - DHEnums object.
- * @returns {Types.PermissibleVals} TODO
- */
-const parseSlotPermissibleVals = (slots, enums) =>
-  Object.fromEntries(
-    Object.entries(slots)
-      .map(([slotName, { any_of: anyOf }]) => [
-        slotName,
-        anyOfToVals(anyOf, enums),
-      ])
-      .filter(([, vals]) => vals.length)
-  );
-
-/**
- * TODO
- * @param {Types.DHClasses} classes - DHClasses object.
- * @param {Types.DHEnums} enums - DHEnums object.
- * @returns {Types.PermissibleVals} TODO
- */
-const parseClassSlotUsagePermissibleVals = (classes, enums) =>
-  Object.fromEntries(
-    Object.values(classes)
-      .flatMap(({ slot_usage: slotUsage }) => Object.entries(slotUsage || {}))
-      .map(([slotName, { any_of: anyOf }]) => [
-        slotName,
-        anyOfToVals(anyOf, enums),
-      ])
-      .filter(([, vals]) => vals.length)
-  );
-
-/**
  * Parses a {@link Types.DHSchema} into a {@link Types.PermissibleVals}.
  * @param {Types.DHSchema} dhSchema - DHSchema object.
  * @returns {Types.PermissibleVals} Parsed permissible values object.
  */
-const parsePermissibleVals = (dhSchema) =>
-  mergePermissibleVals(
-    parseSlotPermissibleVals(dhSchema.slots, dhSchema.enums),
-    parseClassSlotUsagePermissibleVals(dhSchema.classes, dhSchema.enums)
+const parsePermissibleVals = (dhSchema) => {
+  const slotEntries = Object.entries(dhSchema.slots);
+
+  const slotUsageEntries = Object.values(dhSchema.classes).flatMap(
+    ({ slot_usage: slotUsage }) => Object.entries(slotUsage || {})
   );
 
-export {
-  anyOfToVals,
-  mergePermissibleVals,
-  parseClassSlotUsagePermissibleVals,
-  parseSlotPermissibleVals,
+  const permissibleValsObjects = [...slotEntries, ...slotUsageEntries].map(
+    ([slotName, { any_of: anyOf }]) => {
+      const vals = anyOfToVals(anyOf, dhSchema.enums);
+
+      return vals.length ? { [slotName]: vals } : {};
+    }
+  );
+
+  return mergePermissibleVals(...permissibleValsObjects);
 };
+
+export { anyOfToVals, mergePermissibleVals };
 
 export default parsePermissibleVals;
