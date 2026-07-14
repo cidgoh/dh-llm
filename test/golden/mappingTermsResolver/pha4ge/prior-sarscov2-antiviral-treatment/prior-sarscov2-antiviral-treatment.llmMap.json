@@ -5,9 +5,9 @@
       {
         "input": "Prior infection",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Prior infection"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "No prior infection",
@@ -24,9 +24,9 @@
       {
         "input": "Prior infecton",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Prior infecton"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "No prior infectoin",
@@ -45,140 +45,23 @@
       {
         "input": "Previous covid infection",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Previous covid infection"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Prev. infection",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Prev. infection"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Prioor infection",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Prioor infection"
         ],
-        "transformed": true
-      }
-    ]
-  },
-  {
-    "category": "invalidUnrelatedJunk",
-    "results": [
-      {
-        "input": "banana",
-        "output": [
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "unknown status",
-        "output": [
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "42",
-        "output": [
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "maybe",
-        "output": [
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "n/a",
-        "output": [
-          "Not Applicable [GENEPIO:0001619]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "???",
-        "output": [
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "--",
-        "output": [
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "none of your business",
-        "output": [
-          "Not Provided [GENEPIO:0001668]",
-          "Restricted Access [GENEPIO:0001810]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "x",
-        "output": [
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "prior flu",
-        "output": [
-          "Missing [GENEPIO:0001618]",
-          "No prior antiviral treatment [GENEPIO:0100233]"
-        ],
-        "transformed": true
-      }
-    ]
-  },
-  {
-    "category": "nullLikeValues",
-    "results": [
-      {
-        "input": "Not Applicable",
-        "output": [
-          "Not Applicable [GENEPIO:0001619]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Missing",
-        "output": [
-          "Missing [GENEPIO:0001618]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Not Collected",
-        "output": [
-          "Not Collected [GENEPIO:0001620]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Not Provided",
-        "output": [
-          "Not Provided [GENEPIO:0001668]"
-        ],
-        "transformed": true
-      },
-      {
-        "input": "Restricted Access",
-        "output": [
-          "Restricted Access [GENEPIO:0001810]"
-        ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -188,37 +71,37 @@
       {
         "input": "Tested positive previously",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Tested positive previously"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "History of COVID-19",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "History of COVID-19"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Evidence of past infection",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Evidence of past infection"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "COVID antibodies present",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "COVID antibodies present"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Confirmed previous case",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Confirmed previous case"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -228,58 +111,58 @@
       {
         "input": "Previously infected",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Previously infected"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Recovered from COVID",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Recovered from COVID"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Had COVID before",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Had COVID before"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Past SARS-CoV-2 infection",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Past SARS-CoV-2 infection"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Tested positive before",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "Tested positive before"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "COVID survivor",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "COVID survivor"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "History of SARS-CoV-2",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "History of SARS-CoV-2"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "COVID-positive in past",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "COVID-positive in past"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -289,9 +172,9 @@
       {
         "input": "prior infection",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "prior infection"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "NoPriorInfection",
@@ -310,9 +193,9 @@
       {
         "input": "prior-infection",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "prior-infection"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "No_prior_infection",
@@ -324,9 +207,9 @@
       {
         "input": "PRIOR INFECTION",
         "output": [
-          "Prior antiviral treatment [GENEPIO:0100037]"
+          "PRIOR INFECTION"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "noPriorInfection",
