@@ -3,17 +3,9 @@
  * @description
  *  Represents a subset of data from a schema defined by the
  *  {@link https://github.com/cidgoh/DataHarmonizer|DataHarmonizer}.
- * @property {{[key: string]: {
- *   description: DHSlotDescription,
- *   any_of?: {range: string}[]
- * }}} slots - Mapping of slot names to their definitions. Each slot includes a
- *  description and optional `any_of` array of `range` objects, where each
- *  `range` string should match a type defined elsewhere in DataHarmonizer.
- * @property {{[key: string]: {
- *   permissible_values: {[key: string]: any}
- * }}} enums - Mapping of enum names to their definitions. Each enum contains a
- *   `permissible_values` object, where keys are value identifiers and values
- *   can be of any type.
+ * @property {DHClasses} classes - Schema {@link DHClasses} value.
+ * @property {DHSlots} slots - Schema {@link DHSlots} value.
+ * @property {DHEnums} enums - Schema {@link DHEnums} value.
  * @example
  * // One slot and one enum from pha4ge
  * {
@@ -38,9 +30,66 @@
  */
 
 /**
+ * @typedef {{[key:string]: DHClass}} DHClasses
+ * @description
+ *  Mapping of class names to {@link DHClass} values.
+ */
+
+/**
+ * @typedef {object} DHClass
+ * @description
+ *  Represents a "class" within the
+ *  {@link https://github.com/cidgoh/DataHarmonizer|DataHarmonizer}.
+ * @property {{[key: string]: {any_of?: DHAnyOf}}} slot_usage
+ *  Object that provides additional `any_of` values for slot that may not be in
+ *  the schema {@DHSlot} values. The outer keys are slot names.
+ */
+
+/**
+ * @typedef {{[key: string]: DHSlot}} DHSlots
+ * @description
+ *  Mapping of slot names to {@link DHSlot} values.
+ */
+
+/**
+ * @typedef {object} DHSlot
+ * @description
+ *  Represents a "slot" or column within the
+ *  {@link https://github.com/cidgoh/DataHarmonizer|DataHarmonizer}.
+ * @property {DHSlotDescription} description
+ *  Slot {@link DHSlotDescription} value.
+ * @property {DHAnyOf} [any_of]
+ *  Optional slot {@link DHAnyOf} value.
+ */
+
+/**
  * @typedef {string} DHSlotDescription
  * @description
- *  Human-readable description of a {@link DHSchema} `slot`.
+ *  Human-readable description of a {@link DHSlot}.
+ */
+
+/**
+ * @typedef {{range: string}[]} DHAnyOf
+ * @description
+ *  Acceptable value "types" for a {@link DHSlot}. Ideally, these types should
+ *  point to enumerations from the same schema. In other words, the value
+ *  of each object should equal a {@link DHEnums} key (enumeration name) from
+ *  the same schema.
+ */
+
+/**
+ * @typedef {{[key: string]: DHEnum}} DHEnums
+ * @description
+ *  Mapping of enumeration names to {@link DHEnum} values.
+ */
+
+/**
+ * @typedef {{permissible_values: {[key: string]: any}}} DHEnum
+ * @description
+ *  Represents an "enumeration" within the
+ *  {@link https://github.com/cidgoh/DataHarmonizer|DataHarmonizer}.
+ * @property {{[key: string]: any}} permissible_values
+ *  The keys of this object represent the values of this enumeration.
  */
 
 /**
@@ -242,8 +291,29 @@ const Types = {};
 /** @type {DHSchema} */
 Types.DHSchema = null;
 
+/** @type {DHClasses} */
+Types.DHClasses = null;
+
+/** @type {DHClass} */
+Types.DHClass = null;
+
+/** @type {DHSlots} */
+Types.DHSlots = null;
+
+/** @type {DHSlot} */
+Types.DHSlot = null;
+
 /** @type {DHSlotDescription} */
 Types.DHSlotDescription = null;
+
+/** @type {DHAnyOf} */
+Types.DHAnyOf = null;
+
+/** @type {DHEnums} */
+Types.DHEnums = null;
+
+/** @type {DHEnum} */
+Types.DHEnum = null;
 
 /** @type {MappingTerms} */
 Types.MappingTerms = null;

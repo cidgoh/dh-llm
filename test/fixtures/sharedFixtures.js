@@ -68,16 +68,40 @@ export const arbMappingTermsResultsFixture = fc.array(
  * Arbitrary generator for DHSchema-like objects.
  */
 export const arbDHSchemaSchemaFixture = fc.record({
+  classes: fc.dictionary(
+    fc.string(),
+    fc.record(
+      {
+        slot_usage: fc.dictionary(
+          fc.string(),
+          fc.record(
+            {
+              any_of: fc.array(
+                fc.record({
+                  range: fc.string(),
+                })
+              ),
+            },
+            { requiredKeys: [] }
+          )
+        ),
+      },
+      { requiredKeys: [] }
+    )
+  ),
   slots: fc.dictionary(
     fc.string(),
-    fc.record({
-      description: fc.string(),
-      any_of: fc.array(
-        fc.record({
-          range: fc.string(),
-        })
-      ),
-    })
+    fc.record(
+      {
+        description: fc.string(),
+        any_of: fc.array(
+          fc.record({
+            range: fc.string(),
+          })
+        ),
+      },
+      { requiredKeys: ['description'] }
+    )
   ),
   enums: fc.dictionary(
     fc.string(),
