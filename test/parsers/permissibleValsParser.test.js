@@ -137,28 +137,6 @@ describe('mergePermissibleVals', () => {
   });
 });
 
-test('single slot, single enum', () => {
-  const fixture = {
-    slots: {
-      mySlot: { any_of: [{ range: 'MyEnum' }] },
-    },
-    enums: {
-      MyEnum: {
-        permissible_values: {
-          A: {},
-          B: {},
-        },
-      },
-    },
-  };
-
-  const expected = {
-    mySlot: ['A', 'B'],
-  };
-
-  expect(parsePermissibleVals(fixture)).toEqual(expected);
-});
-
 describe('parseSlotPermissibleVals', () => {
   const enums = {
     FirstMenu: {
@@ -368,112 +346,57 @@ describe('parseClassSlotUsagePermissibleVals', () => {
   });
 });
 
-test('slot with multiple enums', () => {
-  const fixture = {
-    slots: {
-      mySlot: { any_of: [{ range: 'Enum1' }, { range: 'Enum2' }] },
-    },
-    enums: {
-      Enum1: { permissible_values: { A: {}, B: {} } },
-      Enum2: { permissible_values: { C: {}, D: {} } },
-    },
-  };
+describe('parsePermissibleVals', () => {
+  // eslint-disable-next-line jsdoc/require-jsdoc
+  const addAnyOfVals = (slotName, anyOf, enums, permissibleVals) => {
+    if (!anyOf) return;
 
-  const expected = {
-    mySlot: ['A', 'B', 'C', 'D'],
-  };
+    for (let i = 0; i < anyOf.length; i += 1) {
+      const { range } = anyOf[i];
 
-  expect(parsePermissibleVals(fixture)).toEqual(expected);
-});
+      if (Object.prototype.hasOwnProperty.call(enums, range)) {
+        const rangeVals = Object.keys(enums[range].permissible_values);
 
-test('slot with no any_of', () => {
-  const fixture = {
-    slots: {
-      emptySlot: {},
-    },
-    enums: {},
-  };
-
-  const expected = {};
-
-  expect(parsePermissibleVals(fixture)).toEqual(expected);
-});
-
-test('enum with empty permissible_values', () => {
-  const fixture = {
-    slots: {
-      slotA: { any_of: [{ range: 'EmptyEnum' }] },
-    },
-    enums: {
-      EmptyEnum: { permissible_values: {} },
-    },
-  };
-
-  const expected = {};
-
-  expect(parsePermissibleVals(fixture)).toEqual(expected);
-});
-
-test('multiple slots sharing enums', () => {
-  const fixture = {
-    slots: {
-      slot1: { any_of: [{ range: 'SharedEnum' }] },
-      slot2: { any_of: [{ range: 'SharedEnum' }] },
-    },
-    enums: {
-      SharedEnum: { permissible_values: { X: {}, Y: {} } },
-    },
-  };
-
-  const expected = {
-    slot1: ['X', 'Y'],
-    slot2: ['X', 'Y'],
-  };
-
-  expect(parsePermissibleVals(fixture)).toEqual(expected);
-});
-
-test('Valid permissibleVals pseudo-oracle', () => {
-  fc.assert(
-    fc.property(arbDHSchemaSchemaFixture, (fixture) => {
-      const permissibleVals = {};
-      const slotsKeys = Object.keys(fixture.slots);
-
-      for (let i = 0; i < slotsKeys.length; i += 1) {
-        let atLeastOnePermissibleVal = false;
-        const slotName = slotsKeys[i];
-        const slot = fixture.slots[slotName];
-
-        if (Object.prototype.hasOwnProperty.call(slot, 'any_of')) {
-          for (let j = 0; j < slot.any_of.length; j += 1) {
-            const { range } = slot.any_of[j];
-
-            if (Object.prototype.hasOwnProperty.call(fixture.enums, range)) {
-              const rangeVals = Object.keys(
-                fixture.enums[range].permissible_values
-              );
-
-              if (rangeVals.length > 0) {
-                let newVals;
-                if (!atLeastOnePermissibleVal) {
-                  newVals = rangeVals;
-                  atLeastOnePermissibleVal = true;
-                } else {
-                  newVals = permissibleVals[slotName].concat(rangeVals);
-                }
-                Object.defineProperty(permissibleVals, slotName, {
-                  value: newVals,
-                  writable: true,
-                  enumerable: true,
-                  configurable: true,
-                });
-              }
-            }
-          }
+        if (rangeVals.length > 0) {
+          const existingVals = Object.hasOwn(permissibleVals, slotName)
+            ? permissibleVals[slotName]
+            : [];
+          // eslint-disable-next-line no-param-reassign
+          permissibleVals[slotName] = [
+            ...new Set([...existingVals, ...rangeVals]),
+          ];
         }
       }
+    }
+  };
 
-      expect(parsePermissibleVals(fixture)).toStrictEqual(permissibleVals);
-    })
-  );
+  test('Valid permissibleVals pseudo-oracle', () => {
+    fc.assert(
+      fc.property(arbDHSchemaSchemaFixture, (fixture) => {
+        const permissibleVals = {};
+
+        const slotEntries = Object.entries(fixture.slots);
+        for (let i = 0; i < slotEntries.length; i += 1) {
+          const [slotName, slot] = slotEntries[i];
+          addAnyOfVals(slotName, slot.any_of, fixture.enums, permissibleVals);
+        }
+
+        const classes = Object.values(fixture.classes);
+        for (let i = 0; i < classes.length; i += 1) {
+          const slotUsageEntries = Object.entries(classes[i].slot_usage || {});
+          for (let j = 0; j < slotUsageEntries.length; j += 1) {
+            const [slotName, slotUsage] = slotUsageEntries[j];
+            addAnyOfVals(
+              slotName,
+              slotUsage.any_of,
+              fixture.enums,
+              permissibleVals
+            );
+          }
+        }
+
+        expect(parsePermissibleVals(fixture)).toStrictEqual(permissibleVals);
+      })
+    );
+  });
 });

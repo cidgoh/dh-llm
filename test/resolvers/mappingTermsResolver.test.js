@@ -49,6 +49,7 @@ const actualDHSchemaFixture = parseDHSchemaYaml(
 );
 
 const simpleDHSchema = {
+  classes: {},
   slots: {
     someSlot: {
       description: 'Some description',

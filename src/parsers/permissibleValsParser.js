@@ -20,8 +20,11 @@ const anyOfToVals = (anyOf, enums) =>
 const mergePermissibleVals = (...permissibleValsObjects) =>
   permissibleValsObjects.reduce((merged, permissibleVals) => {
     Object.entries(permissibleVals).forEach(([slotName, vals]) => {
+      const existingVals = Object.hasOwn(merged, slotName)
+        ? merged[slotName]
+        : [];
       // eslint-disable-next-line no-param-reassign
-      merged[slotName] = [...new Set([...(merged[slotName] || []), ...vals])];
+      merged[slotName] = [...new Set([...existingVals, ...vals])];
     });
 
     return merged;
@@ -66,16 +69,9 @@ const parseClassSlotUsagePermissibleVals = (classes, enums) =>
  * @returns {Types.PermissibleVals} Parsed permissible values object.
  */
 const parsePermissibleVals = (dhSchema) =>
-  Object.fromEntries(
-    Object.entries(dhSchema.slots)
-      .map(([slotName, { any_of: anyOf }]) => {
-        const vals =
-          anyOf?.flatMap(({ range }) =>
-            Object.keys(dhSchema.enums?.[range]?.permissible_values || [])
-          ) || [];
-        return [slotName, vals];
-      })
-      .filter(([, vals]) => vals.length)
+  mergePermissibleVals(
+    parseSlotPermissibleVals(dhSchema.slots, dhSchema.enums),
+    parseClassSlotUsagePermissibleVals(dhSchema.classes, dhSchema.enums)
   );
 
 export {
