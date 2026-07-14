@@ -1,10 +1,14 @@
 import Types from '../types';
 
 /**
- * TODO
+ * Convert a {@link Types.DHAnyOf} to a flat list of enumeration names.
  * @param {Types.DHAnyOf} anyOf - DHAnyOf object.
  * @param {Types.DHEnums } enums - DHEnums object.
- * @returns {string[]} TODO
+ * @returns {string[]} Flat list of enumeration names.
+ * @example
+ * const a = [{ range: 'fooMenu' }, { range: 'barMenu' }];
+ * // ['fooMenu', 'barMenu']
+ * anyOfToVals(a);
  */
 const anyOfToVals = (anyOf, enums) =>
   anyOf?.flatMap(({ range }) =>
@@ -12,10 +16,15 @@ const anyOfToVals = (anyOf, enums) =>
   ) || [];
 
 /**
- * TODO
+ * Merges multiple {@link Types.PermissibleVals} objects by key.
  * @param {...Types.PermissibleVals} permissibleValsObjects
  *  Zero or more PermissibleVals objects.
- * @returns {Types.PermissibleVals} TODO
+ * @returns {Types.PermissibleVals} Single merged PermissibleVals object.
+ * @example
+ * const a = { foo: ['ham', 'spam'], bar: ['x'] };
+ * const b = { foo: ['spam', 'eggs'] };
+ * // { foo: ['ham', 'spam', 'eggs'], bar: ['x'] }
+ * mergePermissibleVals(a, b);
  */
 const mergePermissibleVals = (...permissibleValsObjects) =>
   permissibleValsObjects.reduce((merged, permissibleVals) => {
@@ -33,7 +42,7 @@ const mergePermissibleVals = (...permissibleValsObjects) =>
 /**
  * Parses a {@link Types.DHSchema} into a {@link Types.PermissibleVals}.
  * @param {Types.DHSchema} dhSchema - DHSchema object.
- * @returns {Types.PermissibleVals} Parsed permissible values object.
+ * @returns {Types.PermissibleVals} Parsed PermissibleVals object.
  */
 const parsePermissibleVals = (dhSchema) => {
   const slotEntries = Object.entries(dhSchema.slots);
