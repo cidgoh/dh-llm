@@ -1,3 +1,4 @@
+import pLimit from 'p-limit';
 import z from 'zod';
 import { OpenAI } from 'openai';
 import Types from '../../types';
@@ -163,6 +164,8 @@ const combineTermCandidatesOutputs = (termCandidatesOutputs, topN) => {
  * @param {number} [topN] - Number of top matches to request per input term.
  * @param {number} [batchSize] - Number of terms mapped per batch.
  * @param {number} [samplesPerBatch] - Number of repeated LLM calls per batch.
+ * @param {number} [concurrency] - Max number of concurrent LLM calls across all
+ *  batches at any given time.
  * @returns {Types.TermCandidates} TermCandidates output.
  * @throws {z.ZodError}
  *  Throws if output does not conform to `MappingTermsResultsSchema`.
@@ -175,7 +178,8 @@ const zeroShotMappingCandidatesWithLLM = async (
   client,
   topN,
   batchSize = 50,
-  samplesPerBatch = 3
+  samplesPerBatch = 3,
+  concurrency = 3
 ) => {
   // eslint-disable-next-line no-console
   console.log(
@@ -202,6 +206,8 @@ const zeroShotMappingCandidatesWithLLM = async (
     batches.push(batch);
   }
 
+  const limit = pLimit(concurrency);
+
   const llmCalls = batches.flatMap((batch) => {
     const prompt = zeroShotLlmMapPrompt(
       batch,
@@ -211,7 +217,7 @@ const zeroShotMappingCandidatesWithLLM = async (
     );
 
     return Array.from({ length: samplesPerBatch }, () =>
-      zeroShotLlmMapOpenAICall(prompt, client, topN)
+      limit(() => zeroShotLlmMapOpenAICall(prompt, client, topN))
     );
   });
 
