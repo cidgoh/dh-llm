@@ -1,3 +1,4 @@
+import pLimit from 'p-limit';
 import z from 'zod';
 import { OpenAI } from 'openai';
 import Types from '../../types';
@@ -321,6 +322,8 @@ const averageZeroShotConfidenceOutputs = (zeroShotConfidenceOutputs) => {
  * @param {OpenAI} client - Configured OpenAI client.
  * @param {number} [batchSize] - Number of pairs scored per batch.
  * @param {number} [samplesPerBatch] - Number of repeated LLM calls per batch.
+ * @param {number} [concurrency] - Max number of concurrent LLM calls across all
+ *  batches at any given time.
  * @returns {Promise<Types.AveragedTermCandidateScores>}
  *  AveragedTermCandidateScores output.
  */
@@ -330,7 +333,8 @@ const zeroShotCandidateConfidenceWithLLM = async (
   slotDescription,
   client,
   batchSize = 50,
-  samplesPerBatch = 3
+  samplesPerBatch = 3,
+  concurrency = 15
 ) => {
   // eslint-disable-next-line no-console
   console.log(
@@ -338,6 +342,7 @@ const zeroShotCandidateConfidenceWithLLM = async (
     `Calling LLM (model=gpt-5-mini, slot=${slotName})`
   );
 
+  const limit = pLimit(concurrency);
   const batchPromises = [];
 
   for (let i = 0; i < flattenedCandidates.length; i += batchSize) {
@@ -355,7 +360,9 @@ const zeroShotCandidateConfidenceWithLLM = async (
 
     const batchPromise = Promise.all(
       Array.from({ length: samplesPerBatch }, () =>
-        zeroShotCandidateConfidenceOpenAICall(prompt, client, batch)
+        limit(() =>
+          zeroShotCandidateConfidenceOpenAICall(prompt, client, batch)
+        )
       )
     ).then((results) => results.flat());
 

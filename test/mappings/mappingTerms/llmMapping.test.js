@@ -368,6 +368,34 @@ describe('zeroShotMappingCandidatesWithLLM', () => {
       )
     ).rejects.toThrow();
   });
+
+  test('does not exceed configured concurrency', async () => {
+    let activeCalls = 0;
+    let maxActiveCalls = 0;
+    mockClient.responses.create.mockImplementation(async () => {
+      activeCalls += 1;
+      maxActiveCalls = Math.max(maxActiveCalls, activeCalls);
+      await new Promise((resolve) => {
+        setTimeout(resolve, 10);
+      });
+      activeCalls -= 1;
+      return {
+        output_text: JSON.stringify({}),
+      };
+    });
+    await zeroShotMappingCandidatesWithLLM(
+      someMappingTerms,
+      slotPermissibleVals,
+      slotDescription,
+      mockClient,
+      99,
+      1,
+      3,
+      2
+    );
+    expect(mockClient.responses.create).toHaveBeenCalledTimes(9);
+    expect(maxActiveCalls).toBe(2);
+  });
 });
 
 describe('llmMap', () => {

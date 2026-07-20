@@ -819,6 +819,37 @@ describe('zeroShotCandidateConfidenceWithLLM', () => {
       )
     ).rejects.toThrow();
   });
+
+  test('does not exceed configured concurrency', async () => {
+    const flattenedCandidates = Array.from({ length: 6 }, (_, i) => ({
+      key: `k${i}`,
+      candidate: `c${i}`,
+    }));
+    let activeCalls = 0;
+    let maxActiveCalls = 0;
+    mockClient.responses.create.mockImplementation(async () => {
+      activeCalls += 1;
+      maxActiveCalls = Math.max(maxActiveCalls, activeCalls);
+      await new Promise((resolve) => {
+        setTimeout(resolve, 10);
+      });
+      activeCalls -= 1;
+      return {
+        output_text: JSON.stringify({ results: [] }),
+      };
+    });
+    await zeroShotCandidateConfidenceWithLLM(
+      flattenedCandidates,
+      slotName,
+      slotDescription,
+      mockClient,
+      2,
+      2,
+      2
+    );
+    expect(mockClient.responses.create).toHaveBeenCalledTimes(6);
+    expect(maxActiveCalls).toBe(2);
+  });
 });
 
 // Similar to bucketizeSimilarities tests due to similar fn code

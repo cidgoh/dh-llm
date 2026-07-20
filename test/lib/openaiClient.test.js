@@ -24,6 +24,7 @@ describe('createOpenAIClient', () => {
     const client = createOpenAIClient(key);
     expect(client).toBeInstanceOf(OpenAI);
     expect(client.apiKey).toBe(key);
+    expect(client.timeout).toBe(60000);
   });
 
   test('uses env key', () => {
@@ -31,5 +32,13 @@ describe('createOpenAIClient', () => {
     const client = createOpenAIClient();
     expect(client).toBeInstanceOf(OpenAI);
     expect(client.apiKey).toBe('sk-env');
+    expect(client.timeout).toBe(60000);
+  });
+
+  test('uses explicit timeout', () => {
+    const client = createOpenAIClient('sk-explicit', 120000);
+    expect(client).toBeInstanceOf(OpenAI);
+    expect(client.apiKey).toBe('sk-explicit');
+    expect(client.timeout).toBe(120000);
   });
 });
