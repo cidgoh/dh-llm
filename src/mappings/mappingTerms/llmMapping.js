@@ -179,7 +179,7 @@ const zeroShotMappingCandidatesWithLLM = async (
   topN,
   batchSize = 50,
   samplesPerBatch = 3,
-  concurrency = 3
+  concurrency = 15
 ) => {
   // eslint-disable-next-line no-console
   console.log(
