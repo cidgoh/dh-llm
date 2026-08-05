@@ -20,12 +20,13 @@ export default class MappingTermsResolver {
    * Names of mapping functions available for this resolver.
    * @type {string[]}
    */
+  // TODO uncomment other fns
   static mappingFns = [
-    'normalizedExactMap',
-    'fuzzyMap',
-    'embeddingCosineSimilarities',
+    // 'normalizedExactMap',
+    // 'fuzzyMap',
+    // 'embeddingCosineSimilarities',
     'llmMap',
-    'embedLlmMap',
+    // 'embedLlmMap',
   ];
 
   /**
@@ -36,7 +37,11 @@ export default class MappingTermsResolver {
    * @param {string} [apiKey] - Optional OpenAI key, falls back to
    *  `process.env.OPENAI_API_KEY`.
    */
-  constructor(mappingTerms, dhSchema, apiKey = process.env.OPENAI_API_KEY) {
+  constructor(
+    mappingTerms,
+    dhSchema,
+    apiKey = process.env.CLIMATE_SMART_AGRIFOOD_API_KEY
+  ) {
     const parsedMappingTerms = MappingTermsSchema.parse(mappingTerms);
     const slotDescriptions = parseSlotDescriptions(dhSchema);
     const permissibleVals = parsePermissibleVals(dhSchema);

@@ -9,7 +9,7 @@ import { OpenAI } from 'openai';
  * @throws {Error} Throws if OpenAI API key is missing.
  */
 const createOpenAIClient = (
-  apiKey = process.env.OPENAI_API_KEY,
+  apiKey = process.env.CLIMATE_SMART_AGRIFOOD_API_KEY,
   timeout = 60000
 ) => {
   if (!apiKey) {
@@ -19,7 +19,9 @@ const createOpenAIClient = (
     );
   }
 
-  return new OpenAI({ apiKey, timeout });
+  // TODO should not be hardcoded
+  const baseURL = 'https://ai.climatesmartagrifood.ca/api';
+  return new OpenAI({ baseURL, apiKey, timeout });
 };
 
 export default createOpenAIClient;

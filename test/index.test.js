@@ -61,11 +61,15 @@ const buildTestTbl = () => {
   return testTbl;
 };
 
+// TODO remove runOnce logic later
+let runOnce = false;
 buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
   describe(dhSchemaName, () => {
     Object.entries(mappingTermsMap).forEach(([slot, mappingTerms]) => {
       describe(slot, () => {
         MappingTermsResolver.mappingFns.forEach((mappingFnName) => {
+          if (runOnce) return;
+          runOnce = true;
           let timeout = 5000;
           const longMappingFns = [
             'embeddingCosineSimilarities',
@@ -75,7 +79,8 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
           if (longMappingFns.includes(mappingFnName)) {
             timeout = 300000;
           }
-          test.concurrent(
+          // TODO update back to concurrent
+          test(
             mappingFnName,
             async () => {
               const instance = new MappingTermsResolver(mappingTerms, dhSchema);
@@ -101,7 +106,8 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
               try {
                 // Placeholder until we figure out what to do with LLMs
                 if (mappingFnName === 'llmMap') {
-                  expect(true).toBe(true);
+                  // TODO expect true when done fiddling around
+                  expect(true).toBe(false);
                 } else if (rboMappingFns.includes(mappingFnName)) {
                   if (!previousGolden) {
                     expect(true).toBe(true);

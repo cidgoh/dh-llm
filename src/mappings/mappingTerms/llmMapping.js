@@ -66,25 +66,24 @@ Output:
  * @returns {Promise<Types.TermCandidates>} TermCandidates output.
  */
 const zeroShotLlmMapOpenAICall = async (prompt, client, topN) => {
-  const response = await client.responses.create({
-    model: 'gpt-5-mini',
-    input: prompt,
-    text: {
-      format: {
+  const response = await client.chat.completions.create({
+    // TODO should not be hardcoded
+    model: 'Qwen2.5-Omni-7B-Q4_K_M',
+    messages: [{ role: 'user', content: prompt }],
+    response_format: {
+      type: 'json_schema',
+      json_schema: {
         name: 'llmMapping',
-        type: 'json_schema',
+        strict: true,
         schema: {
           type: 'object',
-          properties: {},
           additionalProperties: {
             type: 'array',
             items: { type: 'string' },
-            minItems: 0,
             maxItems: topN,
           },
         },
       },
-      verbosity: 'low',
     },
   });
 
@@ -92,7 +91,9 @@ const zeroShotLlmMapOpenAICall = async (prompt, client, topN) => {
     z.string(),
     z.array(z.string()).max(topN)
   );
-  return zeroShotLlmMapOutputSchema.parse(JSON.parse(response.output_text));
+  return zeroShotLlmMapOutputSchema.parse(
+    JSON.parse(response.choices[0].message.content)
+  );
 };
 
 /**
