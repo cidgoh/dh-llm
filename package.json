@@ -4,7 +4,7 @@
   "engines": {
     "node": ">=24"
   },
-  "description": "Testing integration of LLMs into DataHarmonizer use cases",
+  "description": "Utilities for mapping terms to schema permissible values using exact, fuzzy, embedding, and LLM-based methods",
   "type": "module",
   "main": "src/index.js",
   "scripts": {
