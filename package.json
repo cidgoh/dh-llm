@@ -7,6 +7,9 @@
   "description": "Utilities for mapping terms to schema permissible values using exact, fuzzy, embedding, and LLM-based methods",
   "type": "module",
   "main": "src/index.js",
+  "files": [
+    "src"
+  ],
   "scripts": {
     "format": "prettier --check .",
     "format:write": "prettier --write .",
