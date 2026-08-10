@@ -47,8 +47,13 @@
     "url": "git+https://github.com/ivansg44/dh-llm.git"
   },
   "keywords": [
-    "llm",
-    "dataharmonizer"
+    "dataharmonizer",
+    "data-harmonization",
+    "schema-mapping",
+    "term-mapping",
+    "fuzzy-matching",
+    "embeddings",
+    "llm"
   ],
   "author": "Ivan Gill <ivan_gill@sfu.ca>",
   "license": "MIT",
