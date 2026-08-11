@@ -50,7 +50,7 @@ jobs:
       - name: Smoke test Github installation
         # TODO remove github token after repo is public
         run: |
-          git config --global url."https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/".insteadOf "https://github.com/"
+          # git config --global url."https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/".insteadOf "https://github.com/"
           mkdir /tmp/dh-llm-github-smoke
           cd /tmp/dh-llm-github-smoke
           npm init -y
