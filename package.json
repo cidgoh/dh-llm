@@ -2,7 +2,7 @@
   "name": "dh-llm",
   "version": "0.1.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=22"
   },
   "description": "Utilities for mapping terms to schema permissible values using exact, fuzzy, embedding, and LLM-based methods",
   "type": "module",
