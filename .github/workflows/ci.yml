@@ -30,3 +30,19 @@ jobs:
 
       - name: Run Tests
         run: npm test
+
+      - name: Smoke test package installation
+        run: |
+          # npm pack command outputs relative path to tarball
+          TARBALL=$(npm pack --silent)
+          mkdir /tmp/dh-llm-smoke
+          cd /tmp/dh-llm-smoke
+          npm init -y
+          npm install "$GITHUB_WORKSPACE/$TARBALL"
+          node -e "
+            import('dh-llm').then(m => {
+              if (typeof m.MappingTermsResolver !== 'function') process.exit(1);
+              if (typeof m.parseDHSchemaYaml !== 'function') process.exit(1);
+              if (typeof m.parseMappingTermsYaml !== 'function') process.exit(1);
+            })
+          "
