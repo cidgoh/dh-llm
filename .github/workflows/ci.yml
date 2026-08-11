@@ -31,7 +31,7 @@ jobs:
       - name: Run Tests
         run: npm test
 
-      - name: Smoke test package installation
+      - name: Smoke test tarball installation
         run: |
           # npm pack command outputs relative path to tarball
           TARBALL=$(npm pack --silent)
@@ -39,6 +39,22 @@ jobs:
           cd /tmp/dh-llm-smoke
           npm init -y
           npm install "$GITHUB_WORKSPACE/$TARBALL"
+          node -e "
+            import('dh-llm').then(m => {
+              if (typeof m.MappingTermsResolver !== 'function') process.exit(1);
+              if (typeof m.parseDHSchemaYaml !== 'function') process.exit(1);
+              if (typeof m.parseMappingTermsYaml !== 'function') process.exit(1);
+            })
+          "
+
+      - name: Smoke test Github installation
+        # TODO remove github token after repo is public
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/".insteadOf "https://github.com/"
+          mkdir /tmp/dh-llm-github-smoke
+          cd /tmp/dh-llm-github-smoke
+          npm init -y
+          npm install "github:ivansg44/dh-llm#$GITHUB_SHA"
           node -e "
             import('dh-llm').then(m => {
               if (typeof m.MappingTermsResolver !== 'function') process.exit(1);
