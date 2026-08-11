@@ -1,4 +1,4 @@
-import fuzzyMap from '../../../src/mappings/singleInputTerm/fuzzyMapping';
+import fuzzyMap from '../../../src/mappings/singleInputTerm/fuzzyMapping.js';
 
 const vocabulary = ['Heart Attack', 'Stroke', 'Myocardial Infarction'];
 

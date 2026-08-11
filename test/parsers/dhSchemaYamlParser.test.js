@@ -3,8 +3,8 @@ import path from 'path';
 import fc from 'fast-check';
 import { jest } from '@jest/globals';
 import yaml from 'js-yaml';
-import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures';
-import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
+import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures.js';
+import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser.js';
 
 afterEach(() => {
   jest.restoreAllMocks();

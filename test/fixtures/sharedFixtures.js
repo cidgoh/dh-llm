@@ -4,7 +4,7 @@
  */
 
 import fc from 'fast-check';
-import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser';
+import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser.js';
 
 /* -------------------------------------------------------------------------- */
 /*                               Mapping Terms                                */

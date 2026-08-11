@@ -1,6 +1,6 @@
 import fs from 'fs';
-import MappingTermsResultsSchema from '../../src/schemas/mappingTermsResultsSchema.zod';
-import Types from '../../src/types';
+import MappingTermsResultsSchema from '../../src/schemas/mappingTermsResultsSchema.zod.js';
+import Types from '../../src/types.js';
 
 /**
  * Parses a JSON file into a {@link Types.MappingTermsResults} object.

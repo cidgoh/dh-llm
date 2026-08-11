@@ -1,4 +1,4 @@
-import Types from '../types';
+import Types from '../types.js';
 
 /**
  * Convert a {@link Types.DHAnyOf} to a flat list of enumeration names.

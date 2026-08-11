@@ -1,5 +1,5 @@
-import MappingTermsResultsSchema from '../../schemas/mappingTermsResultsSchema.zod';
-import Types from '../../types';
+import MappingTermsResultsSchema from '../../schemas/mappingTermsResultsSchema.zod.js';
+import Types from '../../types.js';
 
 /**
  * Use a single-term mapping function on a {@link Types.MappingTerms} object.

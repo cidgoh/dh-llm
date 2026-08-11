@@ -1,8 +1,8 @@
 import pLimit from 'p-limit';
 import z from 'zod';
 import { OpenAI } from 'openai';
-import Types from '../../types';
-import mapBatch from './mapBatch';
+import Types from '../../types.js';
+import mapBatch from './mapBatch.js';
 
 /**
  * Generate a zero-shot prompt for mapping `inputTerms` against `vocabTerms`.

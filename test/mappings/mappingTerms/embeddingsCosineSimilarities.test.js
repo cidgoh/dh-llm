@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals';
-import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
+import { simpleMappingTerms } from '../../fixtures/sharedFixtures.js';
 
 jest.unstable_mockModule('compute-cosine-similarity', () => ({
   default: jest.fn(),
@@ -11,7 +11,7 @@ const {
   bucketizeSimilarities,
   default: embeddingCosineSimilarities,
 } = await import(
-  '../../../src/mappings/mappingTerms/embeddingsCosineSimilarities'
+  '../../../src/mappings/mappingTerms/embeddingsCosineSimilarities.js'
 );
 
 const { default: similarity } = await import('compute-cosine-similarity');

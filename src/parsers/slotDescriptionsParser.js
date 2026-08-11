@@ -1,4 +1,4 @@
-import Types from '../types';
+import Types from '../types.js';
 
 /**
  * Parses a {@link Types.DHSchema} into a {@link Types.DHSlotDescriptions}.

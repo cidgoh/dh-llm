@@ -1,9 +1,9 @@
 import z from 'zod';
 import { OpenAI } from 'openai';
 import similarity from 'compute-cosine-similarity';
-import Types from '../../types';
-import mapBatch from './mapBatch';
-import preprocessStr from '../../utils/preprocessing';
+import Types from '../../types.js';
+import mapBatch from './mapBatch.js';
+import preprocessStr from '../../utils/preprocessing.js';
 
 /**
  * Generates vector embeddings for terms using the OpenAI embeddings API.

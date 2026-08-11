@@ -1,6 +1,6 @@
 import fc from 'fast-check';
-import { arbMappingTermsResultsFixture } from '../fixtures/sharedFixtures';
-import MappingTermsResultsSchema from '../../src/schemas/mappingTermsResultsSchema.zod';
+import { arbMappingTermsResultsFixture } from '../fixtures/sharedFixtures.js';
+import MappingTermsResultsSchema from '../../src/schemas/mappingTermsResultsSchema.zod.js';
 
 test('Valid MappingTermsResults shape', () => {
   fc.assert(

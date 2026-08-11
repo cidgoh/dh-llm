@@ -4,9 +4,9 @@ import {
   MappingTermsResolver,
   parseDHSchemaYaml,
   parseMappingTermsYaml,
-} from '../src/index';
-import parseMappingTermsResultsJSON from './helpers/mappingTermsResultsParser';
-import toMatchRBOSnapshot from './helpers/rboSnapshot';
+} from '../src/index.js';
+import parseMappingTermsResultsJSON from './helpers/mappingTermsResultsParser.js';
+import toMatchRBOSnapshot from './helpers/rboSnapshot.js';
 
 expect.extend({
   toMatchRBOSnapshot,

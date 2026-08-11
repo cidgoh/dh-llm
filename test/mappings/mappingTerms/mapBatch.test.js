@@ -3,9 +3,9 @@ import fc from 'fast-check';
 import {
   arbMappingTermsFixture,
   simpleMappingTerms,
-} from '../../fixtures/sharedFixtures';
-import mapBatch from '../../../src/mappings/mappingTerms/mapBatch';
-import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
+} from '../../fixtures/sharedFixtures.js';
+import mapBatch from '../../../src/mappings/mappingTerms/mapBatch.js';
+import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod.js';
 
 describe('mapBatch', () => {
   test('Wraps single term function correctly', async () => {

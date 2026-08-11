@@ -1,9 +1,9 @@
 import fc from 'fast-check';
-import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures';
+import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures.js';
 import parsePermissibleVals, {
   anyOfToVals,
   mergePermissibleVals,
-} from '../../src/parsers/permissibleValsParser';
+} from '../../src/parsers/permissibleValsParser.js';
 
 describe('anyOfToVals', () => {
   const enums = {

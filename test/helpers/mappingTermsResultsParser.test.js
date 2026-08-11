@@ -2,8 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import fc from 'fast-check';
 import { jest } from '@jest/globals';
-import { arbMappingTermsResultsFixture } from '../fixtures/sharedFixtures';
-import parseMappingTermsResultsJSON from './mappingTermsResultsParser';
+import { arbMappingTermsResultsFixture } from '../fixtures/sharedFixtures.js';
+import parseMappingTermsResultsJSON from './mappingTermsResultsParser.js';
 
 afterEach(() => {
   jest.restoreAllMocks();

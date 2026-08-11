@@ -1,7 +1,7 @@
 import { jest } from '@jest/globals';
 import { ZodError } from 'zod';
-import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
-import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
+import { simpleMappingTerms } from '../../fixtures/sharedFixtures.js';
+import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod.js';
 
 jest.unstable_mockModule('compute-cosine-similarity', () => ({
   default: jest.fn(),
@@ -17,7 +17,7 @@ const {
   zeroShotCandidateConfidencePrompt,
   zeroShotCandidateConfidenceWithLLM,
   default: embedLlmMap,
-} = await import('../../../src/mappings/mappingTerms/embedLlmMap');
+} = await import('../../../src/mappings/mappingTerms/embedLlmMap.js');
 
 const { default: similarity } = await import('compute-cosine-similarity');
 
