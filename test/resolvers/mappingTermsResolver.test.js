@@ -6,11 +6,11 @@ import {
   actualMappingTermsFixture,
   arbMappingTermsFixture,
   simpleMappingTerms,
-} from '../fixtures/sharedFixtures';
-import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod';
-import fuzzyMapFn from '../../src/mappings/singleInputTerm/fuzzyMapping';
-import normalizedExactMapFn from '../../src/mappings/singleInputTerm/normalizedExactMapping';
-import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser';
+} from '../fixtures/sharedFixtures.js';
+import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod.js';
+import fuzzyMapFn from '../../src/mappings/singleInputTerm/fuzzyMapping.js';
+import normalizedExactMapFn from '../../src/mappings/singleInputTerm/normalizedExactMapping.js';
+import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser.js';
 
 jest.unstable_mockModule('../../src/mappings/mappingTerms/mapBatch', () => ({
   default: jest.fn(),
@@ -29,19 +29,19 @@ jest.unstable_mockModule('../../src/mappings/mappingTerms/embedLlmMap', () => ({
 }));
 
 const { default: mapBatch } = await import(
-  '../../src/mappings/mappingTerms/mapBatch'
+  '../../src/mappings/mappingTerms/mapBatch.js'
 );
 const { default: embeddingCosineSimilarities } = await import(
-  '../../src/mappings/mappingTerms/embeddingsCosineSimilarities'
+  '../../src/mappings/mappingTerms/embeddingsCosineSimilarities.js'
 );
 const { default: llmMap } = await import(
-  '../../src/mappings/mappingTerms/llmMapping'
+  '../../src/mappings/mappingTerms/llmMapping.js'
 );
 const { default: embedLlmMap } = await import(
-  '../../src/mappings/mappingTerms/embedLlmMap'
+  '../../src/mappings/mappingTerms/embedLlmMap.js'
 );
 const { default: MappingTermsResolver } = await import(
-  '../../src/resolvers/mappingTermsResolver'
+  '../../src/resolvers/mappingTermsResolver.js'
 );
 
 const actualDHSchemaFixture = parseDHSchemaYaml(

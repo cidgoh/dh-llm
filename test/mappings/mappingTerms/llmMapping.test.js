@@ -5,9 +5,9 @@ import llmMap, {
   zeroShotLlmMapOpenAICall,
   zeroShotLlmMapPrompt,
   zeroShotMappingCandidatesWithLLM,
-} from '../../../src/mappings/mappingTerms/llmMapping';
-import { simpleMappingTerms } from '../../fixtures/sharedFixtures';
-import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod';
+} from '../../../src/mappings/mappingTerms/llmMapping.js';
+import { simpleMappingTerms } from '../../fixtures/sharedFixtures.js';
+import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod.js';
 
 describe('zeroShotLlmMapPrompt', () => {
   test('returns string with input terms, slot desc/permissible vals', () => {

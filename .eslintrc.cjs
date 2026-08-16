@@ -17,6 +17,7 @@ module.exports = {
         ignorePattern: '^import\\s.+\\sfrom\\s.+;$',
       },
     ],
+    'import/extensions': ['error', { js: 'always' }],
     'jsdoc/require-description': 'error',
     'jsdoc/require-returns-type': 'error',
     'jsdoc/check-tag-names': 'error',

@@ -1,6 +1,6 @@
 import fc from 'fast-check';
-import * as preprocessing from '../../src/utils/preprocessing';
-import preprocessStr from '../../src/utils/preprocessing';
+import * as preprocessing from '../../src/utils/preprocessing.js';
+import preprocessStr from '../../src/utils/preprocessing.js';
 
 const somePunctuationsSet = new Set([
   '!',

@@ -1,13 +1,13 @@
 import pLimit from 'p-limit';
 import z from 'zod';
 import { OpenAI } from 'openai';
-import Types from '../../types';
+import Types from '../../types.js';
 import {
   computeSimilarities,
   embedTerms,
-} from './embeddingsCosineSimilarities';
-import mapBatch from './mapBatch';
-import preprocessStr from '../../utils/preprocessing';
+} from './embeddingsCosineSimilarities.js';
+import mapBatch from './mapBatch.js';
+import preprocessStr from '../../utils/preprocessing.js';
 
 const zeroShotCandidateConfidenceOutputSchema = z.object({
   results: z.array(

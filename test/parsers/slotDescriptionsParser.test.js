@@ -1,6 +1,6 @@
 import fc from 'fast-check';
-import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures';
-import parseSlotDescriptions from '../../src/parsers/slotDescriptionsParser';
+import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures.js';
+import parseSlotDescriptions from '../../src/parsers/slotDescriptionsParser.js';
 
 test('Single slot', () => {
   const fixture = {

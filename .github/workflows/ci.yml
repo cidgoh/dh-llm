@@ -1,18 +1,26 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches:
+      - main
+  pull_request:
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
+    strategy:
+      matrix:
+        node-version: [22, 24, 26]
+
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: ${{ matrix.node-version }}
 
-      - run: npm ci
+      - run: npm ci --engine-strict
 
       - name: Prettier Check
         run: npm run format
@@ -22,3 +30,35 @@ jobs:
 
       - name: Run Tests
         run: npm test
+
+      - name: Smoke test tarball installation
+        run: |
+          # npm pack command outputs relative path to tarball
+          TARBALL=$(npm pack --silent)
+          mkdir /tmp/dh-llm-smoke
+          cd /tmp/dh-llm-smoke
+          npm init -y
+          npm install "$GITHUB_WORKSPACE/$TARBALL"
+          node -e "
+            import('dh-llm').then(m => {
+              if (typeof m.MappingTermsResolver !== 'function') process.exit(1);
+              if (typeof m.parseDHSchemaYaml !== 'function') process.exit(1);
+              if (typeof m.parseMappingTermsYaml !== 'function') process.exit(1);
+            })
+          "
+
+      - name: Smoke test Github installation
+        # TODO remove github token after repo is public
+        run: |
+          git config --global url."https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/".insteadOf "https://github.com/"
+          mkdir /tmp/dh-llm-github-smoke
+          cd /tmp/dh-llm-github-smoke
+          npm init -y
+          npm install "github:ivansg44/dh-llm#$GITHUB_SHA"
+          node -e "
+            import('dh-llm').then(m => {
+              if (typeof m.MappingTermsResolver !== 'function') process.exit(1);
+              if (typeof m.parseDHSchemaYaml !== 'function') process.exit(1);
+              if (typeof m.parseMappingTermsYaml !== 'function') process.exit(1);
+            })
+          "

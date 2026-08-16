@@ -1,7 +1,7 @@
 import { jest } from '@jest/globals';
 import fc from 'fast-check';
-import { arbMappingTermsResultsFixture } from '../fixtures/sharedFixtures';
-import parseMappingTermsResultsJSON from './mappingTermsResultsParser';
+import { arbMappingTermsResultsFixture } from '../fixtures/sharedFixtures.js';
+import parseMappingTermsResultsJSON from './mappingTermsResultsParser.js';
 
 jest.unstable_mockModule('rbo', () => ({
   default: jest.fn(),
@@ -13,7 +13,7 @@ const {
   formatRBODiffs,
   validateStructureAndOrder,
   default: toMatchRBOSnapshot,
-} = await import('./rboSnapshot');
+} = await import('./rboSnapshot.js');
 
 const { default: RBO } = await import('rbo');
 

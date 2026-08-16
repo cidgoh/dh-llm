@@ -1,4 +1,4 @@
-import normalizedExactMap from '../../../src/mappings/singleInputTerm/normalizedExactMapping';
+import normalizedExactMap from '../../../src/mappings/singleInputTerm/normalizedExactMapping.js';
 
 test('Failed normalized exact mapping', () => {
   expect(normalizedExactMap(' foo ', ['foop', 'bar', 'ham'])).toBe(' foo ');

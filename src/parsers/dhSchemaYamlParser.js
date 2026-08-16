@@ -1,7 +1,7 @@
 import fs from 'fs';
 import yaml from 'js-yaml';
-import DHSchemaSchema from '../schemas/dhSchemaSchema.zod';
-import Types from '../types';
+import DHSchemaSchema from '../schemas/dhSchemaSchema.zod.js';
+import Types from '../types.js';
 
 /**
  * Parses a YAML file into a {@link Types.DHSchema} object.

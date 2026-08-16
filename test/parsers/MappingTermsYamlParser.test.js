@@ -3,8 +3,8 @@ import path from 'path';
 import fc from 'fast-check';
 import { jest } from '@jest/globals';
 import yaml from 'js-yaml';
-import { arbMappingTermsFixture } from '../fixtures/sharedFixtures';
-import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser';
+import { arbMappingTermsFixture } from '../fixtures/sharedFixtures.js';
+import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser.js';
 
 afterEach(() => {
   jest.restoreAllMocks();

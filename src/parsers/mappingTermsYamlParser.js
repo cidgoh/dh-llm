@@ -1,7 +1,7 @@
 import fs from 'fs';
 import yaml from 'js-yaml';
-import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
-import Types from '../types';
+import MappingTermsSchema from '../schemas/mappingTermsSchema.zod.js';
+import Types from '../types.js';
 
 /**
  * Parses a YAML file into a {@link Types.MappingTerms} object.

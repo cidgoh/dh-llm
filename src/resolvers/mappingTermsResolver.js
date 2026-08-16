@@ -1,15 +1,15 @@
 import { OpenAI } from 'openai';
-import MappingTermsSchema from '../schemas/mappingTermsSchema.zod';
-import Types from '../types';
-import createOpenAIClient from '../lib/openaiClient';
-import embeddingCosineSimilaritiesFn from '../mappings/mappingTerms/embeddingsCosineSimilarities';
-import embedLlmMapFn from '../mappings/mappingTerms/embedLlmMap';
-import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping';
-import llmMapFn from '../mappings/mappingTerms/llmMapping';
-import mapBatch from '../mappings/mappingTerms/mapBatch';
-import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping';
-import parsePermissibleVals from '../parsers/permissibleValsParser';
-import parseSlotDescriptions from '../parsers/slotDescriptionsParser';
+import MappingTermsSchema from '../schemas/mappingTermsSchema.zod.js';
+import Types from '../types.js';
+import createOpenAIClient from '../lib/openaiClient.js';
+import embeddingCosineSimilaritiesFn from '../mappings/mappingTerms/embeddingsCosineSimilarities.js';
+import embedLlmMapFn from '../mappings/mappingTerms/embedLlmMap.js';
+import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping.js';
+import llmMapFn from '../mappings/mappingTerms/llmMapping.js';
+import mapBatch from '../mappings/mappingTerms/mapBatch.js';
+import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping.js';
+import parsePermissibleVals from '../parsers/permissibleValsParser.js';
+import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
 
 /**
  * Resolves {@link Types.MappingTerms} against {@link Types.DHSchema} target

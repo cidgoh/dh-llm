@@ -2,11 +2,14 @@
   "name": "dh-llm",
   "version": "0.1.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=22"
   },
-  "description": "Testing integration of LLMs into DataHarmonizer use cases",
+  "description": "Utilities for mapping terms to schema permissible values using exact, fuzzy, embedding, and LLM-based methods",
   "type": "module",
   "main": "src/index.js",
+  "files": [
+    "src"
+  ],
   "scripts": {
     "format": "prettier --check .",
     "format:write": "prettier --write .",
@@ -47,8 +50,13 @@
     "url": "git+https://github.com/ivansg44/dh-llm.git"
   },
   "keywords": [
-    "llm",
-    "dataharmonizer"
+    "dataharmonizer",
+    "data-harmonization",
+    "schema-mapping",
+    "term-mapping",
+    "fuzzy-matching",
+    "embeddings",
+    "llm"
   ],
   "author": "Ivan Gill <ivan_gill@sfu.ca>",
   "license": "MIT",
