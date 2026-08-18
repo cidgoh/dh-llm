@@ -7,6 +7,20 @@ import fc from 'fast-check';
 import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser.js';
 
 /* -------------------------------------------------------------------------- */
+/*                               Core Mapping                                 */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Arbitrary generator for `MappingRequest` objects.
+ */
+export const arbMappingRequestFixture = fc.record({
+  fieldName: fc.string(),
+  fieldDescription: fc.string(),
+  inputTerms: fc.array(fc.string()),
+  targetTerms: fc.array(fc.string()),
+});
+
+/* -------------------------------------------------------------------------- */
 /*                               Mapping Terms                                */
 /* -------------------------------------------------------------------------- */
 
