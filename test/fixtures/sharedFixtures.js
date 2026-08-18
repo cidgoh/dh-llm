@@ -20,6 +20,14 @@ export const arbMappingRequestFixture = fc.record({
   targetTerms: fc.array(fc.string()),
 });
 
+/**
+ * Arbitrary generator for `MappingResult` objects.
+ */
+export const arbMappingResultFixture = fc.dictionary(
+  fc.string(),
+  fc.array(fc.string())
+);
+
 /* -------------------------------------------------------------------------- */
 /*                               Mapping Terms                                */
 /* -------------------------------------------------------------------------- */
