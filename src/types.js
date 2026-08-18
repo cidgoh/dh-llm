@@ -1,3 +1,38 @@
+// TODO remove unused types
+// TODO finalize organization
+
+// -----------------------------------------------------------------------------
+// Core mapping types
+// -----------------------------------------------------------------------------
+
+/**
+ * @typedef {object} MappingRequest
+ * @description
+ * Core request object sent to mapping algorithms. Application-specific input
+ * data formats, including DataHarmonizer and {@link MappingTerms} inputs,
+ * should be adapted into this format before being passed to a mapping
+ * algorithm.
+ * @property {string} fieldName
+ * Name identifying the type of data being mapped.
+ * @property {string} fieldDescription
+ * Human-readable description of the data represented by the field.
+ * @property {string[]} inputTerms
+ * Terms to map.
+ * @property {string[]} targetTerms
+ * Terms that input terms may be mapped to.
+ * @example
+ * {
+ *  fieldName: 'country',
+ *  fieldDescription: 'Country where the sample was collected.',
+ *  inputTerms: ['Canada', 'USA', 'United States of America'],
+ *  targetTerms: ['Canada', 'United States']
+ * }
+ */
+
+// -----------------------------------------------------------------------------
+// DataHarmonizer types
+// -----------------------------------------------------------------------------
+
 /**
  * @typedef {object} DHSchema
  * @description
@@ -91,6 +126,10 @@
  * @property {{[key: string]: any}} permissible_values
  *  The keys of this object represent the values of this enumeration.
  */
+
+// -----------------------------------------------------------------------------
+// MappingTerms evaluation types
+// -----------------------------------------------------------------------------
 
 /**
  * @typedef {object} MappingTerms
@@ -222,6 +261,7 @@
  */
 
 /**
+ * TODO remove identical to MappingResult
  * Mapping of input terms to a list of focused candidate mappings.
  * @typedef {{[term: string]: string[]}} TermCandidates
  * @example
@@ -286,6 +326,9 @@
  * }
  */
 
+// TODO decide if these variables should be closer to their jsdoc, in their
+//  respective sections
+
 const Types = {};
 
 /** @type {DHSchema} */
@@ -314,6 +357,9 @@ Types.DHEnums = null;
 
 /** @type {DHEnum} */
 Types.DHEnum = null;
+
+/** @type {MappingRequest} */
+Types.MappingRequest = null;
 
 /** @type {MappingTerms} */
 Types.MappingTerms = null;
