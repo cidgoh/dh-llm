@@ -54,11 +54,17 @@ export const actualMappingTermsFixture = parseMappingTermsYaml(
 );
 
 /**
- * Simplified mapping-terms fixture with a predefined slot.
+ * Simplified mapping-terms fixture with a predefined slot and terms.
  */
 export const simpleMappingTerms = {
-  ...actualMappingTermsFixture,
   slot: 'someSlot',
+  terms: {
+    canonical: ['apple', 'banana'],
+    variantSpellingsCaseSpacing: ['Apple', 'BANANA'],
+    synonymsAbbreviations: ['appl', 'bnna'],
+    humanErrorsTyposPhonetics: [],
+    semanticallyRelated: [],
+  },
 };
 
 /* -------------------------------------------------------------------------- */

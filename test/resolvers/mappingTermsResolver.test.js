@@ -68,6 +68,7 @@ const arbLinkedFixtures = fc.string().chain((slotName) => {
     slots: {
       ...dhSchema.slots,
       [slotName]: {
+        description: 'Ham spam eggs',
         any_of: [{ range: `${slotName}Enum` }],
       },
     },
@@ -132,6 +133,19 @@ describe('MappingTermsResolverConstructor', () => {
       simpleDHSchema
     );
     expect(instance.slotPermissibleVals).toEqual(['foo', 'bar']);
+  });
+
+  test('Constructor sets mappingRequest values correctly', () => {
+    const instance = new MappingTermsResolver(
+      simpleMappingTerms,
+      simpleDHSchema
+    );
+    expect(instance.mappingRequest).toEqual({
+      fieldName: 'someSlot',
+      fieldDescription: 'Some description',
+      inputTerms: ['apple', 'banana', 'Apple', 'BANANA', 'appl', 'bnna'],
+      targetTerms: ['foo', 'bar'],
+    });
   });
 
   test('Constructor throws if mappingTerms slot not in permissibleVals', () => {

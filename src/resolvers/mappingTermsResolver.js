@@ -1,4 +1,5 @@
 import { OpenAI } from 'openai';
+import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import MappingTermsSchema from '../schemas/mappingTermsSchema.zod.js';
 import Types from '../types.js';
 import createOpenAIClient from '../lib/openaiClient.js';
@@ -10,6 +11,8 @@ import mapBatch from '../mappings/mappingTerms/mapBatch.js';
 import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
+
+// TODO remove unnecessary state variables
 
 /**
  * Resolves {@link Types.MappingTerms} against {@link Types.DHSchema} target
@@ -66,6 +69,17 @@ export default class MappingTermsResolver {
           'to enums in schema'
       );
     }
+
+    /**
+     * {@link Types.MappingRequest} object corresponding to `mappingTerms`.
+     * @type {Types.MappingRequest}
+     */
+    this.mappingRequest = MappingRequestSchema.parse({
+      fieldName: parsedMappingTerms.slot,
+      fieldDescription: this.slotDescription,
+      inputTerms: Object.values(parsedMappingTerms.terms).flat(),
+      targetTerms: this.slotPermissibleVals,
+    });
 
     /**
      * Configured OpenAI client.
