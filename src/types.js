@@ -1,5 +1,7 @@
 // TODO remove unused types
 // TODO finalize organization
+// TODO re-check downstream references
+// TODO rename MappingTerms* to MappingEvaluation*
 
 // -----------------------------------------------------------------------------
 // Core mapping types
@@ -26,6 +28,25 @@
  *  fieldDescription: 'Country where the sample was collected.',
  *  inputTerms: ['Canada', 'USA', 'United States of America'],
  *  targetTerms: ['Canada', 'United States']
+ * }
+ */
+
+/**
+ * @typedef {{[term: string]: string[]}} MappingResult
+ * @description
+ * Core result object produced by mapping algorithms, when provided a
+ * {@link MappingRequest}. The keys of this object correspond to the
+ * {@link MappingRequest} `inputTerms`, and the values are lists of mapping
+ * candidates from the {@link MappingRequest} `targetTerms`. Better-ranked
+ * candidates should appear earlier in each list. An empty array indicates that
+ * no mapping was found.
+ *
+ * If applications require a specific output format, that application-specific
+ * format should be adapted from {@link MappingResult}.
+ * @example
+ * {
+ *   "canada": ["Canada", "CAN", "Canadian"],
+ *   "usa": ["United States", "USA", "US"]
  * }
  */
 
@@ -360,6 +381,9 @@ Types.DHEnum = null;
 
 /** @type {MappingRequest} */
 Types.MappingRequest = null;
+
+/** @type {MappingResult} */
+Types.MappingResult = null;
 
 /** @type {MappingTerms} */
 Types.MappingTerms = null;
