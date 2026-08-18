@@ -71,7 +71,8 @@ export default class MappingTermsResolver {
     }
 
     /**
-     * {@link Types.MappingRequest} object corresponding to `mappingTerms`.
+     * [MappingRequest]{@link Types.MappingRequest} object corresponding to
+     * `this.mappingTerms`.
      * @type {Types.MappingRequest}
      */
     this.mappingRequest = MappingRequestSchema.parse({
