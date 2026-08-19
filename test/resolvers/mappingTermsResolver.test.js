@@ -9,12 +9,23 @@ import {
 } from '../fixtures/sharedFixtures.js';
 import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod.js';
 import fuzzyMapFn from '../../src/mappings/singleInputTerm/fuzzyMapping.js';
-import normalizedExactMapFn from '../../src/mappings/singleInputTerm/normalizedExactMapping.js';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser.js';
 
 jest.unstable_mockModule('../../src/mappings/mappingTerms/mapBatch', () => ({
   default: jest.fn(),
 }));
+jest.unstable_mockModule(
+  '../../src/mappings/mappingTermsResultsFromMappingResult',
+  () => ({
+    default: jest.fn(),
+  })
+);
+jest.unstable_mockModule(
+  '../../src/mappings/singleInputTerm/normalizedExactMapping.js',
+  () => ({
+    default: jest.fn(),
+  })
+);
 jest.unstable_mockModule(
   '../../src/mappings/mappingTerms/embeddingsCosineSimilarities',
   () => ({
@@ -30,6 +41,12 @@ jest.unstable_mockModule('../../src/mappings/mappingTerms/embedLlmMap', () => ({
 
 const { default: mapBatch } = await import(
   '../../src/mappings/mappingTerms/mapBatch.js'
+);
+const { default: mappingTermsResultsFromMappingResult } = await import(
+  '../../src/mappings/mappingTermsResultsFromMappingResult.js'
+);
+const { default: normalizedExactMapFn } = await import(
+  '../../src/mappings/singleInputTerm/normalizedExactMapping.js'
 );
 const { default: embeddingCosineSimilarities } = await import(
   '../../src/mappings/mappingTerms/embeddingsCosineSimilarities.js'
@@ -196,15 +213,17 @@ describe('MappingTermsResolver wrappers called correctly', () => {
   });
 
   test('normalizedExactMap', () => {
-    instance.normalizedExactMap();
-    expect(mapBatch).toHaveBeenCalledWith(
-      expect.any(Function),
-      simpleMappingTerms
+    normalizedExactMapFn.mockReturnValue('mockMappingResult');
+    mappingTermsResultsFromMappingResult.mockReturnValue(
+      'mockMappingTermsResults'
     );
-    const output = mapBatch.mock.calls[0][0]('someInput');
-    expect(output).toEqual([
-      normalizedExactMapFn('someInput', slotPermissibleVals),
-    ]);
+    const result = instance.normalizedExactMap();
+    expect(normalizedExactMapFn).toHaveBeenCalledWith(instance.mappingRequest);
+    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingTerms,
+      'mockMappingResult'
+    );
+    expect(result).toBe('mockMappingTermsResults');
   });
 
   test('fuzzyMap', () => {

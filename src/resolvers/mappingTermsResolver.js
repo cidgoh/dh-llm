@@ -8,6 +8,7 @@ import embedLlmMapFn from '../mappings/mappingTerms/embedLlmMap.js';
 import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping.js';
 import llmMapFn from '../mappings/mappingTerms/llmMapping.js';
 import mapBatch from '../mappings/mappingTerms/mapBatch.js';
+import mappingTermsResultsFromMappingResult from '../mappings/mappingTermsResultsFromMappingResult.js';
 import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
@@ -91,17 +92,15 @@ export default class MappingTermsResolver {
   }
 
   /**
-   * Call inherited [normalizedExactMap]{@link normalizedExactMapFn} using
-   * {@link mapBatch}. Closure provides additional variables.
-   * @returns {Promise<Types.MappingTermsResults>}
+   * Call inherited [normalizedExactMap]{@link normalizedExactMapFn}, and
+   * produce a [MappingTermsResults]{@link Types.MappingTermsResults} object.
+   * @returns {Types.MappingTermsResults}
    *  Normalized exact matched results.
    */
   normalizedExactMap = () =>
-    mapBatch(
-      (inputTerm) => [
-        normalizedExactMapFn(inputTerm, this.slotPermissibleVals),
-      ],
-      this.mappingTerms
+    mappingTermsResultsFromMappingResult(
+      this.mappingTerms,
+      normalizedExactMapFn(this.mappingRequest)
     );
 
   /**
