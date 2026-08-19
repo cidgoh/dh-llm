@@ -94,8 +94,7 @@ export default class MappingTermsResolver {
   /**
    * Call inherited [normalizedExactMap]{@link normalizedExactMapFn}, and
    * produce a [MappingTermsResults]{@link Types.MappingTermsResults} object.
-   * @returns {Types.MappingTermsResults}
-   *  Normalized exact matched results.
+   * @returns {Types.MappingTermsResults} MappingTermsResults output.
    */
   normalizedExactMap = () =>
     mappingTermsResultsFromMappingResult(
