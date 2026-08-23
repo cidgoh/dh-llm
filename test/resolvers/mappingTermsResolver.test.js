@@ -31,7 +31,7 @@ jest.unstable_mockModule(
 jest.unstable_mockModule(
   '../../src/mappings/mappingTerms/embeddingsCosineSimilarities',
   () => ({
-    default: jest.fn(() => 'mockResult'),
+    default: jest.fn(),
   })
 );
 jest.unstable_mockModule('../../src/mappings/mappingTerms/llmMapping', () => ({
@@ -257,33 +257,45 @@ describe('MappingTermsResolver wrappers called correctly', () => {
   });
 
   test('embeddingCosineSimilarities', () => {
+    embeddingCosineSimilarities.mockReturnValue('mockMappingResult');
+    mappingTermsResultsFromMappingResult.mockReturnValue(
+      'mockMappingTermsResults'
+    );
     const result = instance.embeddingCosineSimilarities();
     expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
-      simpleMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
+      instance.mappingRequest,
       client,
-      5, // default topN set in mappingTermsResolver.js
-      0.1, // bucketMargin
-      0.5, // minSimilarity
-      0.2 // contextWeight
+      5,
+      0.1,
+      0.5,
+      0.2
     );
-    expect(result).toBe('mockResult');
+    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingTerms,
+      'mockMappingResult'
+    );
+    expect(result).toBe('mockMappingTermsResults');
   });
 
   test('embeddingCosineSimilarities - user specified variables', () => {
+    embeddingCosineSimilarities.mockReturnValue('mockMappingResult');
+    mappingTermsResultsFromMappingResult.mockReturnValue(
+      'mockMappingTermsResults'
+    );
     const result = instance.embeddingCosineSimilarities(10, 0.2, 1, 0.4);
     expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
-      simpleMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
+      instance.mappingRequest,
       client,
-      10, // topN
-      0.2, // bucketMargin
-      1, // minSimilarity
-      0.4 // contextWeight
+      10,
+      0.2,
+      1,
+      0.4
     );
-    expect(result).toBe('mockResult');
+    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingTerms,
+      'mockMappingResult'
+    );
+    expect(result).toBe('mockMappingTermsResults');
   });
 
   test('llmMap', () => {

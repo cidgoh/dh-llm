@@ -115,8 +115,8 @@ export default class MappingTermsResolver {
 
   /**
    * Call inherited
-   * [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}. Closure
-   * provides additional variables.
+   * [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}, and
+   * produce a [MappingTermsResults]{@link Types.MappingTermsResults} object.
    * @param {number} [topN]
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
    *  `topN` parameter.
@@ -130,7 +130,7 @@ export default class MappingTermsResolver {
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
    *  `contextWeight` parameter.
    * @returns {Promise<Types.MappingTermsResults>}
-   *  Embedding cosine similarity mapped results.
+   *  `MappingTermsResults` output.
    */
   embeddingCosineSimilarities = (
     topN = 5,
@@ -138,15 +138,16 @@ export default class MappingTermsResolver {
     minSimilarity = 0.5,
     contextWeight = 0.2
   ) =>
-    embeddingCosineSimilaritiesFn(
+    mappingTermsResultsFromMappingResult(
       this.mappingTerms,
-      this.slotPermissibleVals,
-      this.slotDescription,
-      this.client,
-      topN,
-      bucketMargin,
-      minSimilarity,
-      contextWeight
+      embeddingCosineSimilaritiesFn(
+        this.mappingRequest,
+        this.client,
+        topN,
+        bucketMargin,
+        minSimilarity,
+        contextWeight
+      )
     );
 
   /**
