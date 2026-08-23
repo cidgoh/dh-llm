@@ -1,37 +1,40 @@
 import Fuse from 'fuse.js';
+import Types from '../../types.js';
 import preprocessStr from '../../utils/preprocessing.js';
 
 /**
- * Map a term to a controlled vocabulary using fuzzy matching.
+ * Transform a [MappingRequest]{@link Types.MappingRequest} into a
+ * [MappingResult]{@link Types.MappingResult} using fuzzy mapping.
  *
- * The term and vocabulary entries are normalized with {@link preprocessStr}
- * before fuzzy comparison.
- * @param {string} inputTerm - The term to map.
- * @param {string[]} targetVocabulary - Controlled vocabulary entries to match
- *  against.
- *  @param {number} [topN] - How many top matches to return.
- *  @returns {string[]} Array of top matched vocabulary entries.
- *    If no match is found, returns an array containing the original term.
+ * Normalization prior to mapping is handled by {@link preprocessStr}. This
+ * function assumes `MappingRequest.targetTerms` does not contain terms that
+ * normalize to the same value.
+ * @param {Types.MappingRequest} mappingRequest
+ *  `MappingRequest` input.
+ * @param {number} [topN]
+ *  Maximum number of mapping candidates to return for each input term.
+ * @returns {Types.MappingResult}
+ *  `MappingResult` output.
  */
-const fuzzyMap = (inputTerm, targetVocabulary, topN = 5) => {
-  const normalizedInput = preprocessStr(inputTerm);
-
-  const items = targetVocabulary.map((v) => ({
-    original: v,
-    normalized: preprocessStr(v),
-  }));
-
-  const fuse = new Fuse(items, {
-    keys: ['normalized'],
+const fuzzyMap = (mappingRequest, topN = 5) => {
+  const { inputTerms, targetTerms } = mappingRequest;
+  const normalizedTargetTermsMap = new Map(
+    targetTerms.map((term) => [preprocessStr(term), term])
+  );
+  const fuse = new Fuse([...normalizedTargetTermsMap.keys()], {
     threshold: 0.5,
   });
-
-  const results = fuse.search(normalizedInput);
-
-  if (!results.length) return [inputTerm];
-
-  // Return top N matches as an array
-  return results.slice(0, topN).map((r) => r.item.original);
+  return Object.fromEntries(
+    inputTerms.map((inputTerm) => {
+      const mappedTerms = fuse.search(preprocessStr(inputTerm));
+      return [
+        inputTerm,
+        mappedTerms
+          .slice(0, topN)
+          .map((r) => normalizedTargetTermsMap.get(r.item)),
+      ];
+    })
+  );
 };
 
 export default fuzzyMap;
