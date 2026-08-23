@@ -7,7 +7,6 @@ import embeddingCosineSimilaritiesFn from '../mappings/mappingTerms/embeddingsCo
 import embedLlmMapFn from '../mappings/mappingTerms/embedLlmMap.js';
 import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping.js';
 import llmMapFn from '../mappings/mappingTerms/llmMapping.js';
-import mapBatch from '../mappings/mappingTerms/mapBatch.js';
 import mappingTermsResultsFromMappingResult from '../mappings/mappingTermsResultsFromMappingResult.js';
 import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
@@ -103,15 +102,15 @@ export default class MappingTermsResolver {
     );
 
   /**
-   * Call inherited [fuzzyMap]{@link fuzzyMapFn} using {@link mapBatch}. Closure
-   * provides additional variables.
+   * Call inherited [fuzzyMap]{@link fuzzyMapFn}, and produce a
+   * [MappingTermsResults]{@link Types.MappingTermsResults} object.
    * @param {number} [topN] See {@link fuzzyMapFn} `topN` parameter.
-   * @returns {Promise<Types.MappingTermsResults>} Fuzzy matched results.
+   * @returns {Types.MappingTermsResults} `MappingTermsResults` output`.
    */
   fuzzyMap = (topN = 5) =>
-    mapBatch(
-      (inputTerm) => fuzzyMapFn(inputTerm, this.slotPermissibleVals, topN),
-      this.mappingTerms
+    mappingTermsResultsFromMappingResult(
+      this.mappingTerms,
+      fuzzyMapFn(this.mappingRequest, topN)
     );
 
   /**

@@ -8,12 +8,8 @@ import {
   simpleMappingTerms,
 } from '../fixtures/sharedFixtures.js';
 import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod.js';
-import fuzzyMapFn from '../../src/mappings/singleInputTerm/fuzzyMapping.js';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser.js';
 
-jest.unstable_mockModule('../../src/mappings/mappingTerms/mapBatch', () => ({
-  default: jest.fn(),
-}));
 jest.unstable_mockModule(
   '../../src/mappings/mappingTermsResultsFromMappingResult',
   () => ({
@@ -22,6 +18,12 @@ jest.unstable_mockModule(
 );
 jest.unstable_mockModule(
   '../../src/mappings/singleInputTerm/normalizedExactMapping.js',
+  () => ({
+    default: jest.fn(),
+  })
+);
+jest.unstable_mockModule(
+  '../../src/mappings/singleInputTerm/fuzzyMapping.js',
   () => ({
     default: jest.fn(),
   })
@@ -39,14 +41,14 @@ jest.unstable_mockModule('../../src/mappings/mappingTerms/embedLlmMap', () => ({
   default: jest.fn(() => 'mockResult'),
 }));
 
-const { default: mapBatch } = await import(
-  '../../src/mappings/mappingTerms/mapBatch.js'
-);
 const { default: mappingTermsResultsFromMappingResult } = await import(
   '../../src/mappings/mappingTermsResultsFromMappingResult.js'
 );
 const { default: normalizedExactMapFn } = await import(
   '../../src/mappings/singleInputTerm/normalizedExactMapping.js'
+);
+const { default: fuzzyMapFn } = await import(
+  '../../src/mappings/singleInputTerm/fuzzyMapping.js'
 );
 const { default: embeddingCosineSimilarities } = await import(
   '../../src/mappings/mappingTerms/embeddingsCosineSimilarities.js'
@@ -227,35 +229,31 @@ describe('MappingTermsResolver wrappers called correctly', () => {
   });
 
   test('fuzzyMap', () => {
-    instance.fuzzyMap();
-    expect(mapBatch).toHaveBeenCalledWith(
-      // First argument of mapBatch in fuzzyMap (the callback function)
-      expect.any(Function),
-      // Second argument of mapBatch
-      simpleMappingTerms
+    fuzzyMapFn.mockReturnValue('mockMappingResult');
+    mappingTermsResultsFromMappingResult.mockReturnValue(
+      'mockMappingTermsResults'
     );
-    /**
-     * Extract the callback function that fuzzyMap passed to mapBatch
-     *  .calls[0] - first time mapBatch was called in the test
-     *  [0]       - mapBatch first argument (the callback function)
-     * Run the callback function with 'someInput'
-     */
-    const output = mapBatch.mock.calls[0][0]('someInput');
-    // fuzzyMap default topN = 5
-    expect(output).toEqual(fuzzyMapFn('someInput', slotPermissibleVals, 5));
+    const result = instance.fuzzyMap();
+    expect(fuzzyMapFn).toHaveBeenCalledWith(instance.mappingRequest, 5);
+    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingTerms,
+      'mockMappingResult'
+    );
+    expect(result).toBe('mockMappingTermsResults');
   });
 
   test('fuzzyMap - user specified variables', () => {
-    // specify topN = 3
-    instance.fuzzyMap(3);
-    expect(mapBatch).toHaveBeenCalledWith(
-      expect.any(Function),
-      simpleMappingTerms
+    fuzzyMapFn.mockReturnValue('mockMappingResult');
+    mappingTermsResultsFromMappingResult.mockReturnValue(
+      'mockMappingTermsResults'
     );
-    // Extract the callback function passed to mapBatch and run it
-    const output = mapBatch.mock.calls[0][0]('someInput');
-    // expect specified topN = 3
-    expect(output).toEqual(fuzzyMapFn('someInput', slotPermissibleVals, 3));
+    const result = instance.fuzzyMap(3);
+    expect(fuzzyMapFn).toHaveBeenCalledWith(instance.mappingRequest, 3);
+    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingTerms,
+      'mockMappingResult'
+    );
+    expect(result).toBe('mockMappingTermsResults');
   });
 
   test('embeddingCosineSimilarities', () => {
