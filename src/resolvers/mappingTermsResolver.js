@@ -132,23 +132,25 @@ export default class MappingTermsResolver {
    * @returns {Promise<Types.MappingTermsResults>}
    *  `MappingTermsResults` output.
    */
-  embeddingCosineSimilarities = (
+  embeddingCosineSimilarities = async (
     topN = 5,
     bucketMargin = 0.1,
     minSimilarity = 0.5,
     contextWeight = 0.2
-  ) =>
-    mappingTermsResultsFromMappingResult(
-      this.mappingTerms,
-      embeddingCosineSimilaritiesFn(
-        this.mappingRequest,
-        this.client,
-        topN,
-        bucketMargin,
-        minSimilarity,
-        contextWeight
-      )
+  ) => {
+    const mappingResult = await embeddingCosineSimilaritiesFn(
+      this.mappingRequest,
+      this.client,
+      topN,
+      bucketMargin,
+      minSimilarity,
+      contextWeight
     );
+    return mappingTermsResultsFromMappingResult(
+      this.mappingTerms,
+      mappingResult
+    );
+  };
 
   /**
    * Call inherited [llmMap]{@link llmMapFn}. Closure provides additional
