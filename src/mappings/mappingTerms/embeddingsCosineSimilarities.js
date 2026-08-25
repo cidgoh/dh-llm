@@ -181,10 +181,14 @@ const embeddingCosineSimilarities = async (
   minSimilarity = 0.5,
   contextWeight = 0.2
 ) => {
-  const { fieldDescription, inputTerms, targetTerms } = mappingRequest;
+  const { fieldName, fieldDescription, inputTerms, targetTerms } =
+    mappingRequest;
 
   const normalizedInputTerms = inputTerms.map(preprocessStr);
-  // TODO pass fieldName to embedTerms and console log it
+  // eslint-disable-next-line no-console
+  console.log(
+    `[embeddingCosineSimilarities] Embedding terms from ${fieldName}`
+  );
   const normalizedInputTermEmbeddings = await embedTerms(
     normalizedInputTerms,
     client
