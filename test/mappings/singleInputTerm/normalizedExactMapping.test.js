@@ -11,7 +11,7 @@ describe('normalizedExactMap', () => {
     targetTerms: [' FOO', 'bar', 'ham'],
   };
 
-  test('arbMappingRequest pseudo-oracle', () => {
+  test('normalizedExactMap pseudo-oracle', () => {
     fc.assert(
       fc.property(arbMappingRequestFixture, (mappingRequest) => {
         const { targetTerms } = mappingRequest;

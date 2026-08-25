@@ -12,7 +12,7 @@ describe('fuzzyMap', () => {
     targetTerms: [' FOO', 'bar', 'ham'],
   };
 
-  test('arbMappingRequest pseudo-oracle', () => {
+  test('fuzzyMap pseudo-oracle', () => {
     fc.assert(
       fc.property(arbMappingRequestFixture, (mappingRequest) => {
         const { targetTerms } = mappingRequest;
