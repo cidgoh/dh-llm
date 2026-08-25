@@ -9,6 +9,7 @@ const {
   computeSimilarities,
   contextualizeEmbeddings,
   embedTerms,
+  getEmbeddableTerms,
   bucketizeSimilarities,
   default: embeddingCosineSimilarities,
 } = await import(
@@ -21,6 +22,44 @@ jest.unstable_unmockModule('compute-cosine-similarity');
 const { default: originalSimilarity } = await import(
   'compute-cosine-similarity'
 );
+
+describe('getEmbeddableTerms', () => {
+  test('Pseudo-oracle', () => {
+    const arbTerms = fc.array(fc.string());
+    fc.assert(
+      fc.property(arbTerms, (terms) => {
+        const expected = [];
+        for (let i = 0; i < terms.length; i += 1) {
+          const term = terms[i];
+          if (term.trim().length > 0) {
+            expected.push({ index: i, term });
+          }
+        }
+        const result = getEmbeddableTerms(terms);
+        expect(expected).toStrictEqual(result);
+      })
+    );
+  });
+
+  test('filters empty and whitespace-only terms', () => {
+    expect(getEmbeddableTerms(['apple', '', '   ', 'banana'])).toStrictEqual([
+      { index: 0, term: 'apple' },
+      { index: 3, term: 'banana' },
+    ]);
+  });
+
+  test('preserves original terms and duplicate indices', () => {
+    expect(getEmbeddableTerms([' apple ', 'apple', 'apple'])).toStrictEqual([
+      { index: 0, term: ' apple ' },
+      { index: 1, term: 'apple' },
+      { index: 2, term: 'apple' },
+    ]);
+  });
+
+  test('returns empty array when no terms are embeddable', () => {
+    expect(getEmbeddableTerms(['', ' ', '\t'])).toStrictEqual([]);
+  });
+});
 
 describe('embedTerms', () => {
   let mockClient;

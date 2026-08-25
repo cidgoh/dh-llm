@@ -4,6 +4,32 @@ import Types from '../../types.js';
 import preprocessStr from '../../utils/preprocessing.js';
 
 /**
+ * Identify terms suitable for embedding and return their values and original
+ * indices.
+ *
+ * Each suitable term is represented by an object containing the term and its
+ * index in the provided list. Terms unlikely to produce meaningful embeddings
+ * are excluded.
+ *
+ * A term is considered suitable for embedding when:
+ * - It is not an empty string.
+ * - It does not contain only whitespace.
+ * @param {string[]} terms - Terms to evaluate.
+ * @returns {{index: number, term: string}[]}
+ *  Suitable terms and their original indices.
+ * @example
+ * getEmbeddableTerms(['apple', '', 'banana']);
+ * // => [
+ * //   { index: 0, term: 'apple' },
+ * //   { index: 2, term: 'banana' }
+ * // ]
+ */
+const getEmbeddableTerms = (terms) =>
+  terms
+    .map((term, i) => (term.trim().length > 0 ? { index: i, term } : null))
+    .filter((e) => e !== null);
+
+/**
  * Generates vector embeddings for terms using the OpenAI embeddings API.
  *
  * This function safely handles empty or whitespace-only terms by skipping them
@@ -255,6 +281,7 @@ const embeddingCosineSimilarities = async (
 };
 
 export {
+  getEmbeddableTerms,
   embedTerms,
   contextualizeEmbeddings,
   computeSimilarities,
