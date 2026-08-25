@@ -1,4 +1,5 @@
-import { jest } from '@jest/globals';
+import fc from 'fast-check';
+import { expect, jest } from '@jest/globals';
 
 jest.unstable_mockModule('compute-cosine-similarity', () => ({
   default: jest.fn(),
@@ -6,6 +7,7 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 
 const {
   computeSimilarities,
+  contextualizeEmbeddings,
   embedTerms,
   bucketizeSimilarities,
   default: embeddingCosineSimilarities,
@@ -136,6 +138,87 @@ describe('embedTerms', () => {
     const result = await embedTerms(terms, mockClient, 10);
     expect(result[1]).toHaveLength(4);
     expect(result[1].every((v) => v === 0)).toBe(true);
+  });
+});
+
+describe('contextualizeEmbeddings', () => {
+  test('Pseudo-oracle', () => {
+    const arbEmbeddings = fc.integer({ min: 1, max: 10 }).chain((dim) =>
+      fc.record({
+        inputEmbeddings: fc.array(
+          fc.array(fc.float({ min: -1, max: 1, noNaN: true }), {
+            minLength: dim,
+            maxLength: dim,
+          })
+        ),
+        descriptionEmbedding: fc.array(
+          fc.float({ min: -1, max: 1, noNaN: true }),
+          {
+            minLength: dim,
+            maxLength: dim,
+          }
+        ),
+      })
+    );
+    const arbContextWeight = fc.float({ min: 0, max: 1, noNaN: true });
+    fc.assert(
+      fc.property(
+        arbEmbeddings,
+        arbContextWeight,
+        ({ inputEmbeddings, descriptionEmbedding }, contextWeight) => {
+          const numEmbeddings = inputEmbeddings.length;
+          const embeddingDim = descriptionEmbedding.length;
+          const expected = Array(numEmbeddings);
+          for (let i = 0; i < numEmbeddings; i += 1) {
+            const inputEmbedding = inputEmbeddings[i];
+            expected[i] = Array(embeddingDim);
+            for (let j = 0; j < embeddingDim; j += 1) {
+              const a = 1 - contextWeight;
+              const b = a * inputEmbedding[j];
+              const c = contextWeight * descriptionEmbedding[j];
+              expected[i][j] = b + c;
+            }
+          }
+          const result = contextualizeEmbeddings(
+            inputEmbeddings,
+            descriptionEmbedding,
+            contextWeight
+          );
+          expect(expected).toStrictEqual(result);
+        }
+      )
+    );
+  });
+
+  test('blends input and description embeddings', () => {
+    expect(contextualizeEmbeddings([[1, 3]], [3, 1], 0.5)).toStrictEqual([
+      [2, 2],
+    ]);
+  });
+
+  test('contextWeight = 0 returns input embeddings unchanged', () => {
+    const inputEmbeddings = [
+      [1, 2],
+      [3, 4],
+    ];
+    const descriptionEmbedding = [9, 9];
+    expect(
+      contextualizeEmbeddings(inputEmbeddings, descriptionEmbedding, 0)
+    ).toStrictEqual(inputEmbeddings);
+  });
+
+  test('contextWeight = 1 returns description embedding for each input', () => {
+    const inputEmbeddings = [
+      [1, 2],
+      [3, 4],
+    ];
+    const descriptionEmbedding = [9, 8];
+    expect(
+      contextualizeEmbeddings(inputEmbeddings, descriptionEmbedding, 1)
+    ).toStrictEqual([
+      [9, 8],
+      [9, 8],
+    ]);
   });
 });
 

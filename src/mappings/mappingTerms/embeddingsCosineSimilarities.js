@@ -79,6 +79,33 @@ const embedTerms = async (terms, client, batchSize = 100) => {
 };
 
 /**
+ * Contextualizes a list of input embeddings using a description embedding,
+ * providing additional information about what the input data represents.
+ * @param {number[][]} inputEmbeddings
+ *  Array of input embeddings.
+ * @param {number[]} descriptionEmbedding
+ *  Description embedding.
+ * @param {number} contextWeight
+ *  Weight of the description embedding when combined with each input
+ *  embedding. The contribution of the input embedding is implicitly
+ *  (1 - contextWeight).
+ * @returns {number[][]}
+ *  Contextualized embeddings corresponding positionally to the original input
+ *  embeddings.
+ */
+const contextualizeEmbeddings = (
+  inputEmbeddings,
+  descriptionEmbedding,
+  contextWeight
+) =>
+  inputEmbeddings.map((inputEmbedding) =>
+    inputEmbedding.map(
+      (v, i) =>
+        (1 - contextWeight) * v + contextWeight * descriptionEmbedding[i]
+    )
+  );
+
+/**
  * Computes cosine similarity scores between `termEmbedding` and each value in
  * `slotPermissibleValsEmbeddings`.
  * TODO used elsewhere in another file; pull out of file if used a third time
@@ -194,13 +221,11 @@ const embeddingCosineSimilarities = async (
     client
   );
 
-  const descriptionEmbedding = await embedTerms([fieldDescription], client);
-  const contextualizedInputTermEmbeddings = normalizedInputTermEmbeddings.map(
-    (vec) =>
-      vec.map(
-        (v, i) =>
-          (1 - contextWeight) * v + contextWeight * descriptionEmbedding[0][i]
-      )
+  const [descriptionEmbedding] = await embedTerms([fieldDescription], client);
+  const contextualizedInputTermEmbeddings = contextualizeEmbeddings(
+    normalizedInputTermEmbeddings,
+    descriptionEmbedding,
+    contextWeight
   );
 
   const normalizedTargetTerms = targetTerms.map(preprocessStr);
@@ -229,6 +254,11 @@ const embeddingCosineSimilarities = async (
   );
 };
 
-export { embedTerms, computeSimilarities, bucketizeSimilarities };
+export {
+  embedTerms,
+  contextualizeEmbeddings,
+  computeSimilarities,
+  bucketizeSimilarities,
+};
 
 export default embeddingCosineSimilarities;
