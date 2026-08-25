@@ -30,6 +30,44 @@ const getEmbeddableTerms = (terms) =>
     .filter((e) => e !== null);
 
 /**
+ * Requests embeddings for a list of non-empty terms using the OpenAI
+ * embeddings API, splitting the terms across requests according to `batchSize`.
+ *
+ * Embeddings are returned in the same order as the input terms.
+ * @param {string[]} terms
+ *  Non-empty terms to embed.
+ * @param {OpenAI} client
+ *  Configured OpenAI client.
+ * @param {number} batchSize
+ *  Positive integer specifying the maximum number of terms per request.
+ *  // todo validate this in embedTerms
+ * @returns {Promise<number[][]>}
+ *  Matrix of embeddings corresponding positionally to `terms`.
+ */
+const requestEmbeddingsInBatches = async (terms, client, batchSize) => {
+  const embeddings = [];
+  for (let i = 0; i < terms.length; i += batchSize) {
+    const batch = terms.slice(i, i + batchSize);
+
+    // eslint-disable-next-line no-console
+    console.log(
+      `[requestEmbeddingsInBatches] Embedding batch ${i / batchSize + 1} of ` +
+        `${Math.ceil(terms.length / batchSize)} ` +
+        `(size ${batch.length})`
+    );
+
+    // eslint-disable-next-line no-await-in-loop
+    const response = await client.embeddings.create({
+      model: 'text-embedding-3-small',
+      input: batch,
+    });
+
+    embeddings.push(...response.data.map((d) => d.embedding));
+  }
+  return embeddings;
+};
+
+/**
  * Generates vector embeddings for terms using the OpenAI embeddings API.
  *
  * This function safely handles empty or whitespace-only terms by skipping them
@@ -282,6 +320,7 @@ const embeddingCosineSimilarities = async (
 
 export {
   getEmbeddableTerms,
+  requestEmbeddingsInBatches,
   embedTerms,
   contextualizeEmbeddings,
   computeSimilarities,
