@@ -256,12 +256,12 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     expect(result).toBe('mockMappingTermsResults');
   });
 
-  test('embeddingCosineSimilarities', () => {
+  test('embeddingCosineSimilarities', async () => {
     embeddingCosineSimilarities.mockReturnValue('mockMappingResult');
     mappingTermsResultsFromMappingResult.mockReturnValue(
       'mockMappingTermsResults'
     );
-    const result = instance.embeddingCosineSimilarities();
+    const result = await instance.embeddingCosineSimilarities();
     expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
       instance.mappingRequest,
       client,
@@ -277,12 +277,12 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     expect(result).toBe('mockMappingTermsResults');
   });
 
-  test('embeddingCosineSimilarities - user specified variables', () => {
+  test('embeddingCosineSimilarities - user specified variables', async () => {
     embeddingCosineSimilarities.mockReturnValue('mockMappingResult');
     mappingTermsResultsFromMappingResult.mockReturnValue(
       'mockMappingTermsResults'
     );
-    const result = instance.embeddingCosineSimilarities(10, 0.2, 1, 0.4);
+    const result = await instance.embeddingCosineSimilarities(10, 0.2, 1, 0.4);
     expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
       instance.mappingRequest,
       client,
