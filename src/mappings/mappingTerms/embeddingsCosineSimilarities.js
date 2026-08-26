@@ -68,6 +68,37 @@ const requestEmbeddingsInBatches = async (terms, client, batchSize) => {
 };
 
 /**
+ * Reconstructs the original term-to-embedding alignment after non-embeddable
+ * terms have been excluded by `getEmbeddableTerms`.
+ *
+ * Combines the indexed terms returned by `getEmbeddableTerms` with the
+ * embeddings returned by `requestEmbeddingsInBatches`, inserting zero vectors
+ * at the positions of terms that were not embedded.
+ * @param {{index: number, term: string}[]} embeddableTerms
+ *  `getEmbeddableTerms` return value.
+ * @param {number[][]} termEmbeddings
+ *  `requestEmbeddingsInBatches` return value.
+ * @param {number} numTerms
+ *  Positive integer specifying number of terms originally passed to
+ *  `getEmbeddableTerms`.
+ * @returns {number[][]}
+ *  Embeddings corresponding positionally to the original term list.
+ */
+const reconstructEmbeddings = (embeddableTerms, termEmbeddings, numTerms) => {
+  const embeddingDim = termEmbeddings[0]?.length ?? 1536;
+
+  const embeddings = Array.from({ length: numTerms }, () =>
+    Array(embeddingDim).fill(0)
+  );
+
+  embeddableTerms.forEach(({ index }, i) => {
+    embeddings[index] = termEmbeddings[i];
+  });
+
+  return embeddings;
+};
+
+/**
  * Generates vector embeddings for terms using the OpenAI embeddings API.
  *
  * This function safely handles empty or whitespace-only terms by skipping them
@@ -321,6 +352,7 @@ const embeddingCosineSimilarities = async (
 export {
   getEmbeddableTerms,
   requestEmbeddingsInBatches,
+  reconstructEmbeddings,
   embedTerms,
   contextualizeEmbeddings,
   computeSimilarities,

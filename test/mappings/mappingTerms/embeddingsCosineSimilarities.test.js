@@ -10,6 +10,7 @@ const {
   contextualizeEmbeddings,
   embedTerms,
   getEmbeddableTerms,
+  reconstructEmbeddings,
   requestEmbeddingsInBatches,
   bucketizeSimilarities,
   default: embeddingCosineSimilarities,
@@ -127,6 +128,102 @@ describe('requestEmbeddingsInBatches', () => {
       expect.stringContaining('Embedding batch 2 of 3')
     );
     spy.mockRestore();
+  });
+});
+
+describe('reconstructEmbeddings', () => {
+  test('Pseudo-oracle', () => {
+    const arbParams = fc
+      .record({
+        numTerms: fc.integer({ min: 0, max: 10 }),
+        embeddingDim: fc.integer({ min: 1, max: 10 }),
+      })
+      .chain(({ numTerms, embeddingDim }) => {
+        const arbIndices = fc.uniqueArray(
+          // Avoid max === -1
+          fc.integer({ min: 0, max: Math.max(numTerms - 1, 0) }),
+          {
+            minLength: 0,
+            maxLength: numTerms,
+          }
+        );
+        return arbIndices.chain((generatedIndices) => {
+          const indices = generatedIndices.sort((a, b) => a - b);
+          return fc.record({
+            embeddableTerms: fc.tuple(
+              ...indices.map((index) =>
+                fc.record({
+                  index: fc.constant(index),
+                  term: fc.string(),
+                })
+              )
+            ),
+            termEmbeddings: fc.array(
+              fc.array(fc.float({ min: -1, max: 1, noNaN: true }), {
+                minLength: embeddingDim,
+                maxLength: embeddingDim,
+              }),
+              {
+                minLength: indices.length,
+                maxLength: indices.length,
+              }
+            ),
+            numTerms: fc.constant(numTerms),
+          });
+        });
+      });
+    fc.assert(
+      fc.property(
+        arbParams,
+        ({ embeddableTerms, termEmbeddings, numTerms }) => {
+          let embeddingDim = 1536;
+          if (termEmbeddings.length > 0) {
+            embeddingDim = termEmbeddings[0].length;
+          }
+          const expected = [];
+          for (let i = 0; i < numTerms; i += 1) {
+            expected.push(Array(embeddingDim).fill(0));
+          }
+          for (let i = 0; i < embeddableTerms.length; i += 1) {
+            const { index } = embeddableTerms[i];
+            expected[index] = termEmbeddings[i];
+          }
+          const result = reconstructEmbeddings(
+            embeddableTerms,
+            termEmbeddings,
+            numTerms
+          );
+          expect(expected).toStrictEqual(result);
+        }
+      )
+    );
+  });
+
+  test('reconstructs embeddings in their original positions', () => {
+    const embeddableTerms = [
+      { index: 0, term: 'apple' },
+      { index: 2, term: 'banana' },
+    ];
+    const termEmbeddings = [
+      [1, 2],
+      [3, 4],
+    ];
+    expect(
+      reconstructEmbeddings(embeddableTerms, termEmbeddings, 3)
+    ).toStrictEqual([
+      [1, 2],
+      [0, 0],
+      [3, 4],
+    ]);
+  });
+
+  test('uses zero vectors when no terms were embedded', () => {
+    const result = reconstructEmbeddings([], [], 2);
+    expect(result).toStrictEqual([Array(1536).fill(0), Array(1536).fill(0)]);
+  });
+
+  test('handles an empty original term list', () => {
+    expect(reconstructEmbeddings([], [], 0)).toStrictEqual([]);
   });
 });
 
