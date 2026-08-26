@@ -231,6 +231,7 @@ describe('retrieveCandidatesWithEmbeddings', () => {
       apple: [0],
       banana: [1],
       grape: [2],
+      'A simple description': [0],
     };
     mockClient.embeddings.create.mockImplementation(({ input }) => ({
       data: input.map((term) => ({ embedding: termEmbeddingsObj[term] })),

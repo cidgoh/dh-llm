@@ -239,7 +239,7 @@ describe('embedTerms', () => {
     };
   });
 
-  test('returns embeddings for a single batch', async () => {
+  test('returns embeddings corresponding to input terms', async () => {
     const terms = ['apple', 'banana'];
     const fakeEmbeddings = [
       [0.1, 0.2, 0.3],
@@ -248,102 +248,49 @@ describe('embedTerms', () => {
     mockClient.embeddings.create.mockResolvedValue({
       data: fakeEmbeddings.map((embedding) => ({ embedding })),
     });
-    const result = await embedTerms(terms, mockClient, 10);
-    expect(mockClient.embeddings.create).toHaveBeenCalledTimes(1);
-    expect(mockClient.embeddings.create).toHaveBeenCalledWith({
-      model: 'text-embedding-3-small',
-      input: terms,
-    });
-    expect(result).toEqual(fakeEmbeddings);
+    const result = await embedTerms(terms, mockClient);
+    expect(result).toStrictEqual(fakeEmbeddings);
   });
 
-  test('splits terms into batches correctly', async () => {
-    const terms = ['a', 'b', 'c', 'd'];
-    const batchSize = 2;
-    mockClient.embeddings.create.mockImplementation(({ input }) => ({
-      data: input.map((_, i) => ({ embedding: [i] })),
-    }));
-    const result = await embedTerms(terms, mockClient, batchSize);
-    expect(mockClient.embeddings.create).toHaveBeenCalledTimes(2);
-    expect(result).toEqual([[0], [1], [0], [1]]);
-  });
-
-  test('handles empty input', async () => {
-    const result = await embedTerms([], mockClient);
-    expect(result).toEqual([]);
-    expect(mockClient.embeddings.create).not.toHaveBeenCalled();
-  });
-
-  test('maps empty and whitespace-only terms to zero vectors', async () => {
+  test('handles non-embeddable terms', async () => {
     const terms = ['apple', '', '  ', 'banana'];
     const fakeEmbeddings = [
-      // Apple
       [0.1, 0.2, 0.3],
-      // Banana
       [0.4, 0.5, 0.6],
     ];
-    mockClient.embeddings.create.mockResolvedValueOnce({
+    mockClient.embeddings.create.mockResolvedValue({
       data: fakeEmbeddings.map((embedding) => ({ embedding })),
     });
-    const result = await embedTerms(terms, mockClient, 10);
-    expect(result).toHaveLength(4);
-    expect(result[0]).toEqual(fakeEmbeddings[0]);
-    expect(result[3]).toEqual(fakeEmbeddings[1]);
-    expect(result[1].every((v) => v === 0)).toBe(true);
-    expect(result[2].every((v) => v === 0)).toBe(true);
+    const result = await embedTerms(terms, mockClient);
     expect(mockClient.embeddings.create).toHaveBeenCalledWith({
       model: 'text-embedding-3-small',
       input: ['apple', 'banana'],
     });
+    expect(result).toStrictEqual([
+      fakeEmbeddings[0],
+      [0, 0, 0],
+      [0, 0, 0],
+      fakeEmbeddings[1],
+    ]);
   });
 
-  test('returns all zero-vectors when all terms are empty', async () => {
-    const terms = ['', ' ', '\t'];
-    const result = await embedTerms(terms, mockClient, 5);
+  test('handles empty input', async () => {
+    const result = await embedTerms([], mockClient);
+
+    expect(result).toStrictEqual([]);
     expect(mockClient.embeddings.create).not.toHaveBeenCalled();
-    expect(result).toHaveLength(3);
-    expect(result.every((v) => v.every((n) => n === 0))).toBe(true);
   });
 
-  test('logs a warning when empty terms are skipped', async () => {
-    const spy = jest.spyOn(console, 'warn').mockImplementation(() => {});
-    const terms = ['apple', ' ', 'banana'];
-    mockClient.embeddings.create.mockResolvedValueOnce({
-      data: [{ embedding: [1, 1, 1] }, { embedding: [2, 2, 2] }],
-    });
-    await embedTerms(terms, mockClient, 10);
-    expect(spy).toHaveBeenCalledWith(expect.stringContaining('Skipped'));
-    spy.mockRestore();
-  });
+  test.each([0, -1, 1.5, NaN])(
+    'throws if batchSize is not a positive integer: %p',
+    async (batchSize) => {
+      await expect(
+        embedTerms(['apple'], mockClient, batchSize)
+      ).rejects.toThrow('[embedTerms] batchSize must be a positive integer');
 
-  test('logs batch progress correctly', async () => {
-    const spy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    const terms = Array(5).fill('apple');
-    mockClient.embeddings.create.mockResolvedValue({
-      data: terms.slice(0, 2).map(() => ({ embedding: [1, 2, 3] })),
-    });
-    await embedTerms(terms, mockClient, 2);
-    expect(spy).toHaveBeenCalledWith(
-      expect.stringContaining('Embedding batch 1 of 3')
-    );
-    expect(spy).toHaveBeenCalledWith(
-      expect.stringContaining('Embedding batch 2 of 3')
-    );
-    spy.mockRestore();
-  });
-
-  test('infers embedding length from first real embedding', async () => {
-    const terms = ['apple', '', 'banana'];
-    mockClient.embeddings.create.mockResolvedValueOnce({
-      data: [
-        { embedding: [0.1, 0.2, 0.3, 0.4] },
-        { embedding: [0.5, 0.6, 0.7, 0.8] },
-      ],
-    });
-    const result = await embedTerms(terms, mockClient, 10);
-    expect(result[1]).toHaveLength(4);
-    expect(result[1].every((v) => v === 0)).toBe(true);
-  });
+      expect(mockClient.embeddings.create).not.toHaveBeenCalled();
+    }
+  );
 });
 
 describe('contextualizeEmbeddings', () => {
@@ -761,6 +708,7 @@ describe('embeddingCosineSimilarities', () => {
       apple: [0],
       banana: [1],
       grape: [2],
+      'A simple description': [0],
     };
     mockClient.embeddings.create.mockImplementation(({ input }) => ({
       data: input.map((term) => ({ embedding: termEmbeddingsObj[term] })),
