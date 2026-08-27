@@ -12,6 +12,7 @@ const {
   getEmbeddableTerms,
   reconstructEmbeddings,
   requestEmbeddingsInBatches,
+  groupSimilaritiesByMargin,
   bucketizeSimilarities,
   default: embeddingCosineSimilarities,
 } = await import(
@@ -436,6 +437,93 @@ describe('computeSimilarities', () => {
       termEmbedding,
       slotPermissibleValsEmbeddings[2]
     );
+  });
+});
+
+describe('groupSimilaritiesByMargin', () => {
+  test('Pseudo-oracle', () => {
+    const arbSimilarities = fc
+      .array(
+        fc.record({
+          value: fc.string(),
+          score: fc.float({
+            min: -1,
+            max: 1,
+            noNaN: true,
+          }),
+        })
+      )
+      .map((similarities) => similarities.sort((a, b) => b.score - a.score));
+    const arbMargin = fc.float({
+      min: 0,
+      max: 2,
+      noNaN: true,
+    });
+    fc.assert(
+      fc.property(arbSimilarities, arbMargin, (similarities, margin) => {
+        const expected = [];
+        let bucket = [];
+        for (let i = 0; i < similarities.length; i += 1) {
+          const thisSimilarity = similarities[i];
+          if (bucket.length === 0) {
+            bucket.push(thisSimilarity);
+          } else {
+            const prevSimilarity = bucket[bucket.length - 1];
+            if (prevSimilarity.score - thisSimilarity.score > margin) {
+              expected.push(bucket);
+              bucket = [thisSimilarity];
+            } else {
+              bucket.push(thisSimilarity);
+            }
+          }
+        }
+        if (bucket.length > 0) {
+          expected.push(bucket);
+        }
+        const result = groupSimilaritiesByMargin(similarities, margin);
+        expect(expected).toStrictEqual(result);
+      })
+    );
+  });
+
+  test('groups adjacent similarities within margin', () => {
+    const similarities = [
+      { value: 'apple', score: 0.95 },
+      { value: 'apples', score: 0.92 },
+      { value: 'pear', score: 0.8 },
+      { value: 'pears', score: 0.78 },
+    ];
+    expect(groupSimilaritiesByMargin(similarities, 0.05)).toStrictEqual([
+      [
+        { value: 'apple', score: 0.95 },
+        { value: 'apples', score: 0.92 },
+      ],
+      [
+        { value: 'pear', score: 0.8 },
+        { value: 'pears', score: 0.78 },
+      ],
+    ]);
+  });
+
+  test('includes similarities exactly at margin', () => {
+    const similarities = [
+      { value: 'apple', score: 0.9 },
+      { value: 'apples', score: 0.8 },
+    ];
+    expect(groupSimilaritiesByMargin(similarities, 0.1)).toStrictEqual([
+      similarities,
+    ]);
+  });
+
+  test('groups based on adjacent scores', () => {
+    const similarities = [
+      { value: 'a', score: 1.0 },
+      { value: 'b', score: 0.95 },
+      { value: 'c', score: 0.9 },
+    ];
+    expect(groupSimilaritiesByMargin(similarities, 0.05)).toStrictEqual([
+      similarities,
+    ]);
   });
 });
 

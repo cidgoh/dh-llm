@@ -184,6 +184,54 @@ const computeSimilarities = (
   }));
 
 /**
+ * Given a `computeSimilarities` return value ordered by descending score, group
+ * adjacent similarities whose scores differ by no more than `margin`.
+ * @param {{value: string, score: number}[]} similarities
+ *  `computeSimilarities` output, sorted by descending score.
+ * @param {number} margin
+ *  // TODO validate in outer fn
+ *  Non-negative number specifying the maximum allowed difference between
+ *  adjacent similarities grouped together in the return value.
+ * @returns {{value: string, score: number}[][]}
+ *  Groups of adjacent similarities whose scores fall within `margin` of the
+ *  preceding similarity in the ordered input.
+ * @example
+ *  const similarities = [
+ *  { value: 'apple', score: 0.95 },
+ *  { value: 'apples', score: 0.92 },
+ *  { value: 'pear', score: 0.80 },
+ *  { value: 'pears', score: 0.78 },
+ *  ];
+ *  groupSimilaritiesByMargin(similarities, 0.05);
+ *  // => [
+ *  //     [
+ *  //       { value: 'apple', score: 0.95 },
+ *  //       { value: 'apples', score: 0.92 },
+ *  //     ],
+ *  //     [
+ *  //       { value: 'pear', score: 0.80 },
+ *  //       { value: 'pears', score: 0.78 },
+ *  //     ],
+ *  //   ]
+ */
+const groupSimilaritiesByMargin = (similarities, margin) =>
+  similarities.reduce((groups, thisSimilarity) => {
+    const currentGroup = groups.at(-1);
+    const previousSimilarity = currentGroup?.at(-1);
+
+    if (
+      !previousSimilarity ||
+      previousSimilarity.score - thisSimilarity.score > margin
+    ) {
+      groups.push([thisSimilarity]);
+    } else {
+      currentGroup.push(thisSimilarity);
+    }
+
+    return groups;
+  }, []);
+
+/**
  * Groups `computeSimilarities` output into buckets based on a given margin and
  * returns the top N values in descending order of similarity. Items within the
  * same bucket are sorted lexicographically by their value.
@@ -316,6 +364,7 @@ export {
   embedTerms,
   contextualizeEmbeddings,
   computeSimilarities,
+  groupSimilaritiesByMargin,
   bucketizeSimilarities,
 };
 
