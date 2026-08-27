@@ -161,26 +161,26 @@ const contextualizeEmbeddings = (
   );
 
 /**
- * Computes cosine similarity scores between `termEmbedding` and each value in
- * `slotPermissibleValsEmbeddings`.
- * TODO used elsewhere in another file; pull out of file if used a third time
- * @param {number[]} termEmbedding - Embedding vector of the term to compare.
- * @param {string[]} slotPermissibleVals - A list of valid target strings to map
- *  the embedded term against. Derived from {@link Types.PermissibleVals}.
- * @param {number[][]} slotPermissibleValsEmbeddings - A list of embedding
- *  vectors, one per value in `slotPermissibleVals`.
- * @returns {{value: string, score: number}[]} An array of objects referencing a
- * value in `slotPermissibleVals`, and its cosine similarity score to the
- * embedded term.
+ * Computes cosine similarity scores between a term embedding and multiple
+ * target term embeddings.
+ * @param {number[]} termEmbedding
+ *  Embedding of a single term.
+ * @param {string[]} targetTerms
+ *  A list of target terms corresponding positionally to `targetTermEmbeddings`.
+ * @param {number[][]} targetTermEmbeddings
+ *  A list of target term embeddings to compare against `termEmbedding`.
+ * @returns {{value: string, score: number}[]}
+ *  Target terms and their cosine similarity scores relative to `termEmbedding`.
  */
+// TODO used elsewhere in another file; pull out of file if used a third time
 const computeSimilarities = (
   termEmbedding,
-  slotPermissibleVals,
-  slotPermissibleValsEmbeddings
+  targetTerms,
+  targetTermEmbeddings
 ) =>
-  slotPermissibleValsEmbeddings.map((embedding, j) => ({
-    value: slotPermissibleVals[j],
-    score: similarity(termEmbedding, embedding),
+  targetTermEmbeddings.map((targetTermEmbedding, i) => ({
+    value: targetTerms[i],
+    score: similarity(termEmbedding, targetTermEmbedding),
   }));
 
 /**
