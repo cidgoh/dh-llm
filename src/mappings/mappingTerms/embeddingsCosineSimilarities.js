@@ -232,42 +232,35 @@ const groupSimilaritiesByMargin = (similarities, margin) =>
   }, []);
 
 /**
- * Groups `computeSimilarities` output into buckets based on a given margin and
- * returns the top N values in descending order of similarity. Items within the
- * same bucket are sorted lexicographically by their value.
+ * Ranks {@link computeSimilarities} output by descending score, treating
+ * adjacent scores within `margin` as equivalent for ranking purposes.
  *
- * This function is useful when you want to treat values with very similar
- * scores as equivalent and ensure deterministic ordering within those groups.
- * @param {{value: string, score: number}[]} similarities - See the output of
- *  {@link computeSimilarities}.
- * @param {number} margin - Maximum allowed difference between scores for
- *  values to be considered in the same bucket.
- * @param {number} topN - Maximum number of top results to return.
- * @returns {string[]} Array of values corresponding to the top N results,
- *  bucketed by margin and sorted lexicographically within buckets.
+ * Similarities within the same group are ordered lexicographically by value to
+ * ensure deterministic results. The ranked values are then limited to `topN`.
+ * @param {{value: string, score: number}[]} similarities
+ *  `computeSimilarities` output to rank.
+ * @param {number} margin
+ *  Non-negative maximum score difference between adjacent similarities to
+ *  consider equivalent for ranking.
+ * @param {number} topN
+ *  Maximum number of ranked values to return.
+ * @returns {string[]}
+ *  Top ranked values, ordered by similarity group and lexicographically within
+ *  each group.
  */
-function bucketizeSimilarities(similarities, margin, topN) {
-  // Sort descending by score first
-  const sorted = [...similarities].sort((a, b) => b.score - a.score);
+function rankSimilarities(similarities, margin, topN) {
+  const sortedSimilarities = [...similarities].sort(
+    (a, b) => b.score - a.score
+  );
 
-  let prevScore = null;
-  const buckets = [];
+  const groupedSimilarities = groupSimilaritiesByMargin(
+    sortedSimilarities,
+    margin
+  );
 
-  sorted.forEach((item) => {
-    if (prevScore === null || Math.abs(prevScore - item.score) <= margin) {
-      // add to current bucket
-      if (buckets.length === 0) buckets.push([]);
-      buckets[buckets.length - 1].push(item);
-    } else {
-      // start new bucket
-      buckets.push([item]);
-    }
-    prevScore = item.score;
-  });
-
-  // Deterministic sort within each bucket and flatten
-  return buckets
-    .map((bucket) => bucket.sort((a, b) => a.value.localeCompare(b.value)))
+  // Deterministic sort within each group and flatten
+  return groupedSimilarities
+    .map((group) => [...group].sort((a, b) => a.value.localeCompare(b.value)))
     .flat()
     .slice(0, topN)
     .map(({ value }) => value);
@@ -350,7 +343,7 @@ const embeddingCosineSimilarities = async (
         );
         return [
           inputTerms[i],
-          bucketizeSimilarities(filteredSimilarities, bucketMargin, topN),
+          rankSimilarities(filteredSimilarities, bucketMargin, topN),
         ];
       }
     )
@@ -365,7 +358,7 @@ export {
   contextualizeEmbeddings,
   computeSimilarities,
   groupSimilaritiesByMargin,
-  bucketizeSimilarities,
+  rankSimilarities,
 };
 
 export default embeddingCosineSimilarities;

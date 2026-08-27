@@ -13,7 +13,7 @@ const {
   reconstructEmbeddings,
   requestEmbeddingsInBatches,
   groupSimilaritiesByMargin,
-  bucketizeSimilarities,
+  rankSimilarities,
   default: embeddingCosineSimilarities,
 } = await import(
   '../../../src/mappings/mappingTerms/embeddingsCosineSimilarities.js'
@@ -528,46 +528,46 @@ describe('groupSimilaritiesByMargin', () => {
   });
 });
 
-describe('bucketizeSimilarities', () => {
-  test('buckets within margin and sorts lexicographically', () => {
+describe('rankSimilarities', () => {
+  test('groups within margin and sorts lexicographically', () => {
     const similarities = [
       { value: 'b', score: 0.95 },
       { value: 'a', score: 0.96 },
       { value: 'c', score: 0.94 },
     ];
-    const bucketMargin = 0.02;
+    const margin = 0.02;
     const topN = 10;
-    const result = bucketizeSimilarities(similarities, bucketMargin, topN);
+    const result = rankSimilarities(similarities, margin, topN);
     expect(result).toEqual(['a', 'b', 'c']);
   });
 
-  test('splits items into separate buckets when outside margin', () => {
+  test('splits items into separate groups when outside margin', () => {
     const similarities = [
       { value: 'b', score: 0.9 },
       { value: 'a', score: 0.8 },
       { value: 'c', score: 0.7 },
     ];
-    const bucketMargin = 0.05;
+    const margin = 0.05;
     const topN = 10;
-    const result = bucketizeSimilarities(similarities, bucketMargin, topN);
+    const result = rankSimilarities(similarities, margin, topN);
     expect(result).toEqual(['b', 'a', 'c']);
   });
 
-  test('truncates results to topN after flattening buckets', () => {
+  test('truncates results to topN after flattening groups', () => {
     const similarities = [
       { value: 'a', score: 0.95 },
       { value: 'b', score: 0.94 },
       { value: 'c', score: 0.93 },
       { value: 'd', score: 0.92 },
     ];
-    const bucketMargin = 0.05;
+    const margin = 0.05;
     const topN = 2;
-    const result = bucketizeSimilarities(similarities, bucketMargin, topN);
+    const result = rankSimilarities(similarities, margin, topN);
     expect(result).toEqual(['a', 'b']);
   });
 
   test('handles empty input gracefully', () => {
-    const result = bucketizeSimilarities([], 0.1, 5);
+    const result = rankSimilarities([], 0.1, 5);
     expect(result).toEqual([]);
   });
 
@@ -577,9 +577,9 @@ describe('bucketizeSimilarities', () => {
       { value: 'a', score: 0.5 },
       { value: 'c', score: 0.5 },
     ];
-    const bucketMargin = 0.1;
+    const margin = 0.1;
     const topN = 10;
-    const result = bucketizeSimilarities(similarities, bucketMargin, topN);
+    const result = rankSimilarities(similarities, margin, topN);
     expect(result).toEqual(['a', 'b', 'c']);
   });
 
@@ -588,10 +588,19 @@ describe('bucketizeSimilarities', () => {
       { value: 'a', score: 0.9 },
       { value: 'b', score: 0.85 },
     ];
-    const bucketMargin = 0.1;
+    const margin = 0.1;
     const topN = 5;
-    const result = bucketizeSimilarities(similarities, bucketMargin, topN);
+    const result = rankSimilarities(similarities, margin, topN);
     expect(result).toEqual(['a', 'b']);
+  });
+
+  test('returns empty array when topN is 0', () => {
+    const similarities = [
+      { value: 'a', score: 0.9 },
+      { value: 'b', score: 0.8 },
+    ];
+    const result = rankSimilarities(similarities, 0.1, 0);
+    expect(result).toStrictEqual([]);
   });
 });
 
@@ -713,7 +722,7 @@ describe('embeddingCosineSimilarities', () => {
     expect(result).toStrictEqual({ apple: [] });
   });
 
-  test('bucketizeSimilarities groups values within margin', async () => {
+  test('rankSimilarities groups values within margin', async () => {
     const mappingRequest = {
       ...baseMappingRequest,
       inputTerms: ['apple'],

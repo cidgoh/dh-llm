@@ -853,7 +853,7 @@ describe('zeroShotCandidateConfidenceWithLLM', () => {
   });
 });
 
-// Similar to bucketizeSimilarities tests due to similar fn code
+// Similar to rankSimilarities tests due to similar fn code
 describe('bucketSortCandidateConfidences', () => {
   test('buckets within margin and sorts lexicographically', () => {
     const confidences = {
