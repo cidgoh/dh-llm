@@ -221,7 +221,7 @@ const groupSimilaritiesByMargin = (similarities, margin) =>
 
     if (
       !previousSimilarity ||
-      previousSimilarity.score - thisSimilarity.score > margin
+      previousSimilarity.score - thisSimilarity.score > margin + Number.EPSILON
     ) {
       groups.push([thisSimilarity]);
     } else {

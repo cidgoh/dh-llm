@@ -463,13 +463,14 @@ describe('groupSimilaritiesByMargin', () => {
       fc.property(arbSimilarities, arbMargin, (similarities, margin) => {
         const expected = [];
         let bucket = [];
+        const effectiveMargin = margin + Number.EPSILON;
         for (let i = 0; i < similarities.length; i += 1) {
           const thisSimilarity = similarities[i];
           if (bucket.length === 0) {
             bucket.push(thisSimilarity);
           } else {
             const prevSimilarity = bucket[bucket.length - 1];
-            if (prevSimilarity.score - thisSimilarity.score > margin) {
+            if (prevSimilarity.score - thisSimilarity.score > effectiveMargin) {
               expected.push(bucket);
               bucket = [thisSimilarity];
             } else {
