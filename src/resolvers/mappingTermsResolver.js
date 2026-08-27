@@ -120,9 +120,9 @@ export default class MappingTermsResolver {
    * @param {number} [topN]
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
    *  `topN` parameter.
-   * @param {number} [bucketMargin]
+   * @param {number} [groupMargin]
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
-   *  `bucketMargin` parameter.
+   *  `groupMargin` parameter.
    * @param {number} minSimilarity
    *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
    *  `minSimilarity` parameter.
@@ -134,7 +134,7 @@ export default class MappingTermsResolver {
    */
   embeddingCosineSimilarities = async (
     topN = 5,
-    bucketMargin = 0.1,
+    groupMargin = 0.1,
     minSimilarity = 0.5,
     contextWeight = 0.2
   ) => {
@@ -142,7 +142,7 @@ export default class MappingTermsResolver {
       this.mappingRequest,
       this.client,
       topN,
-      bucketMargin,
+      groupMargin,
       minSimilarity,
       contextWeight
     );

@@ -272,27 +272,31 @@ function rankSimilarities(similarities, margin, topN) {
  * similarity.
  *
  * For each input term in `mappingRequest`, the function:
- * 1. Computes embeddings for the term, optionally incorporating
- *    `fieldDescription` as context (weighted by `contextWeight`).
- * 2. Computes cosine similarity against all `targetTerms`.
- * 3. Filters candidates below `minSimilarity`.
- * 4. Returns the top `topN` most similar values, grouping near-equal scores
- *    using `bucketMargin`. Near-equal matches are ultimately sorted
- *    lexicographically.
+ * 1. Generates embeddings for the input and target terms using
+ *    {@link embedTerms}.
+ * 2. Contextualizes input embeddings with `fieldDescription` using
+ *    {@link contextualizeEmbeddings}.
+ * 3. Computes cosine similarity against each `targetTerm` using
+ *    {@link computeSimilarities}.
+ * 4. Excludes candidates with similarity scores below `minSimilarity`.
+ * 5. Ranks the remaining candidates using {@link rankSimilarities}.
  * @param {Types.MappingRequest} mappingRequest
  *  `MappingRequest` input.
  * @param {OpenAI} client
  *  Configured OpenAI client.
  * @param {number} [topN] -
- *  Maximum number of mapping candidates to return for each input term.
- * @param {number} [bucketMargin]
- *  Maximum allowed difference between scores for values to be considered in the
- *  same similarity bucket.
+ *  Maximum number of mapping candidates returned for each input term by
+ *  {@link rankSimilarities}.
+ * @param {number} [groupMargin]
+ *  Non-negative maximum score difference used by `rankSimilarities` when
+ *  grouping adjacent similarities.
  * @param {number} [minSimilarity]
- *  Minimum similarity score required for a value to be included in the output.
+ *  Minimum similarity score required for a target term to remain a mapping
+ *  candidate.
  * @param {number} [contextWeight]
- *  The weight of the `fieldDescription` when combined with the term embeddings.
- *  The contribution of the term is implicitly (1 - contextWeight).
+ *  Weight applied to the `fieldDescription` embedding by
+ *  `contextualizeEmbeddings`. The input-term embedding receives the
+ *  complementary weight (1 - contextWeight).
  * @returns {Promise<Types.MappingResult>}
  *  `MappingResult` output.
  */
@@ -300,7 +304,7 @@ const embeddingCosineSimilarities = async (
   mappingRequest,
   client,
   topN = 3,
-  bucketMargin = 0.1,
+  groupMargin = 0.1,
   minSimilarity = 0.5,
   contextWeight = 0.2
 ) => {
@@ -343,7 +347,7 @@ const embeddingCosineSimilarities = async (
         );
         return [
           inputTerms[i],
-          rankSimilarities(filteredSimilarities, bucketMargin, topN),
+          rankSimilarities(filteredSimilarities, groupMargin, topN),
         ];
       }
     )
