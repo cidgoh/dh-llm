@@ -69,11 +69,11 @@ const requestEmbeddingsInBatches = async (terms, client, batchSize) => {
 
 /**
  * Reconstructs the original term-to-embedding alignment after non-embeddable
- * terms have been excluded by `getEmbeddableTerms`.
+ * terms have been excluded by {@link getEmbeddableTerms}.
  *
- * Combines the indexed terms returned by `getEmbeddableTerms` with the
- * embeddings returned by `requestEmbeddingsInBatches`, inserting zero vectors
- * at the positions of terms that were not embedded.
+ * Combines the indexed terms returned by {@link getEmbeddableTerms} with the
+ * embeddings returned by {@link requestEmbeddingsInBatches}, inserting zero
+ * vectors at the positions of terms that were not embedded.
  * @param {{index: number, term: string}[]} embeddableTerms
  *  `getEmbeddableTerms` return value.
  * @param {number[][]} termEmbeddings
@@ -184,8 +184,8 @@ const computeSimilarities = (
   }));
 
 /**
- * Given a `computeSimilarities` return value ordered by descending score, group
- * adjacent similarities whose scores differ by no more than `margin`.
+ * Given a {@link computeSimilarities} return value ordered by descending score,
+ * group adjacent similarities whose scores differ by no more than `margin`.
  * @param {{value: string, score: number}[]} similarities
  *  `computeSimilarities` output, sorted by descending score.
  * @param {number} margin
