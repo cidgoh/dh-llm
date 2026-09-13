@@ -10,40 +10,46 @@ import { simpleMappingTerms } from '../../fixtures/sharedFixtures.js';
 import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod.js';
 
 describe('zeroShotCandidateMapPrompt', () => {
-  test('returns string with input terms, slot desc/permissible vals', () => {
-    const inputs = ['blood sugar check', 'cholesterol test'];
-    const vocab = ['Glucose monitoring', 'Lipid profile', 'Blood test'];
-    const slotDescription =
+  test('default prompt construction', () => {
+    const inputTerms = ['blood sugar check', 'cholesterol test'];
+    const targetTerms = ['Glucose monitoring', 'Lipid profile', 'Blood test'];
+    const fieldDescription =
       'Medical tests used to evaluate a patient’s health status.';
-    const prompt = zeroShotCandidateMapPrompt(inputs, vocab, slotDescription);
-    expect(prompt).toContain(slotDescription);
-    expect(typeof prompt).toBe('string');
-    inputs.forEach((term) => {
+    const prompt = zeroShotCandidateMapPrompt(
+      inputTerms,
+      targetTerms,
+      fieldDescription
+    );
+    expect(prompt).toContain(fieldDescription);
+    inputTerms.forEach((term) => {
       expect(prompt).toContain(term);
     });
-    vocab.forEach((term) => {
+    targetTerms.forEach((term) => {
       expect(prompt).toContain(term);
     });
     expect(prompt).toContain('up to 3 results');
     expect(prompt).toMatchSnapshot();
   });
 
-  test('topN parameter is reflected correctly', () => {
-    const inputs = ['x'];
-    const vocab = ['y'];
-    const slotDescription = 'z';
+  test('custom topN', () => {
+    const inputTerms = ['x'];
+    const targetTerms = ['y'];
+    const fieldDescription = 'z';
     const prompt = zeroShotCandidateMapPrompt(
-      inputs,
-      vocab,
-      slotDescription,
+      inputTerms,
+      targetTerms,
+      fieldDescription,
       5
     );
     expect(prompt).toContain('up to 5 results');
     expect(prompt).toMatchSnapshot();
   });
 
-  test('empty arrays and slot desc still generate a valid string', () => {
-    const prompt = zeroShotCandidateMapPrompt([], [], '', 2);
+  test('empty values', () => {
+    let prompt;
+    expect(() => {
+      prompt = zeroShotCandidateMapPrompt([], [], '', 2);
+    }).not.toThrow();
     expect(typeof prompt).toBe('string');
     expect(prompt).toContain(
       'The input strings represent the following type of data:'

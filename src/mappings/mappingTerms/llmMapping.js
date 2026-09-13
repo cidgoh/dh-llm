@@ -5,24 +5,29 @@ import Types from '../../types.js';
 import mapBatch from './mapBatch.js';
 
 /**
- * Generate a zero-shot prompt for mapping `inputTerms` against `vocabTerms`.
- * @param {string[]} inputTerms - Input terms to map.
- * @param {string[]} vocabTerms - Vocabulary terms to map against.
- * @param {Types.DHSlotDescription} slotDescription - A DHSlotDescription that
- *  ideally provides additional context to the prompt.
- * @param {number} [topN] - Number of top matches to request per input term.
- * @returns {string} A prompt to send to a LLM.
+ * Generate a zero-shot LLM prompt to map a collection of input terms against a
+ * controlled vocabulary.
+ * @param {string[]} inputTerms
+ *  Terms to map.
+ * @param {string[]} targetTerms
+ *  Candidate terms to map the input terms against.
+ * @param {string} fieldDescription
+ *  Description providing context for interpreting the input terms.
+ * @param {number} [topN]
+ *  Number of top mapping candidates to request per input term.
+ * @returns {string}
+ *  Prompt to send to an LLM.
  */
 const zeroShotCandidateMapPrompt = (
   inputTerms,
-  vocabTerms,
-  slotDescription,
+  targetTerms,
+  fieldDescription,
   topN = 3
 ) => `
 You are a vocabulary alignment assistant.
 
 The input strings represent the following type of data:
-"${slotDescription}"
+"${fieldDescription}"
 
 Use this description to better understand the intended meaning and context
 of each input string when selecting relevant vocabulary terms.
@@ -52,7 +57,7 @@ Input strings:
 ${JSON.stringify(inputTerms, null, 2)}
 
 Target vocabulary:
-${JSON.stringify(vocabTerms, null, 2)}
+${JSON.stringify(targetTerms, null, 2)}
 
 Output:
 `;
