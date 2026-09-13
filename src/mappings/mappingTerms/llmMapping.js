@@ -108,6 +108,29 @@ const zeroShotCandidateMapResponsesAPICall = async (prompt, client, topN) => {
 };
 
 /**
+ * Parses and validates output text returned by
+ * {@link zeroShotCandidateMapResponsesAPICall}.
+ *
+ * The parsed output must map input terms to arrays containing at most `topN`
+ * candidate terms.
+ * @param {string} outputText
+ * JSON-encoded output text returned by
+ * {@link zeroShotCandidateMapResponsesAPICall}.
+ * @param {number} topN
+ * Maximum number of candidate terms allowed per input term.
+ * @returns {Types.TermCandidates}
+ * Parsed and validated candidate mappings.
+ * @throws {SyntaxError}
+ * If `outputText` is not valid JSON.
+ * @throws {z.ZodError}
+ * If the parsed output does not satisfy the expected candidate mapping shape.
+ */
+const parseZeroShotCandidateMapOutput = (outputText, topN) =>
+  z
+    .record(z.string(), z.array(z.string()).max(topN))
+    .parse(JSON.parse(outputText));
+
+/**
  * Given a list of {@link Types.TermCandidates} objects, combine into one
  * {@link Types.TermCandidates} value via the following workflow:
  *
@@ -303,6 +326,7 @@ const llmMap = async (
 
 export {
   combineTermCandidatesOutputs,
+  parseZeroShotCandidateMapOutput,
   zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
   zeroShotMappingCandidatesWithLLM,

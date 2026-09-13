@@ -2,6 +2,7 @@ import { jest } from '@jest/globals';
 import { ZodError } from 'zod';
 import llmMap, {
   combineTermCandidatesOutputs,
+  parseZeroShotCandidateMapOutput,
   zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
   zeroShotMappingCandidatesWithLLM,
@@ -148,6 +149,60 @@ describe('zeroShotCandidateMapResponsesAPICall', () => {
       'blood sugar check': ['Glucose monitoring'],
       'cholesterol test': [],
     });
+  });
+});
+
+describe('parseZeroShotCandidateMapOutput', () => {
+  test('parses valid term candidates', () => {
+    const outputText = JSON.stringify({
+      canada: ['Canada', 'CAN'],
+      usa: ['United States'],
+    });
+    const result = parseZeroShotCandidateMapOutput(outputText, 3);
+    expect(result).toStrictEqual({
+      canada: ['Canada', 'CAN'],
+      usa: ['United States'],
+    });
+  });
+
+  test('accepts exactly topN candidates', () => {
+    const outputText = JSON.stringify({
+      canada: ['Canada', 'CAN', 'Canadian'],
+    });
+    const result = parseZeroShotCandidateMapOutput(outputText, 3);
+    expect(result).toStrictEqual({
+      canada: ['Canada', 'CAN', 'Canadian'],
+    });
+  });
+
+  test('rejects more than topN candidates', () => {
+    const outputText = JSON.stringify({
+      canada: ['Canada', 'CAN', 'Canadian', 'CA'],
+    });
+    expect(() => parseZeroShotCandidateMapOutput(outputText, 3)).toThrow(
+      ZodError
+    );
+  });
+
+  test('rejects invalid term candidate shape', () => {
+    const outputText = JSON.stringify({
+      canada: 'Canada',
+    });
+    expect(() => parseZeroShotCandidateMapOutput(outputText, 3)).toThrow(
+      ZodError
+    );
+  });
+
+  test('rejects malformed JSON', () => {
+    const outputText = '{"canada": ["Canada"]';
+    expect(() => parseZeroShotCandidateMapOutput(outputText, 3)).toThrow(
+      SyntaxError
+    );
+  });
+
+  test('accepts empty term candidates', () => {
+    const result = parseZeroShotCandidateMapOutput('{}', 3);
+    expect(result).toStrictEqual({});
   });
 });
 
