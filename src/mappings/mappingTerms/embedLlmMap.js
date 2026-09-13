@@ -272,11 +272,11 @@ const zeroShotCandidateConfidenceOpenAICall = async (
 
 /**
  * Convert a list of {@link Types.ScoredTermCandidatePair} arrays into an
- * {@link Types.AveragedTermCandidateScores}.
+ * {@link Types.AggregatedTermCandidateScores}.
  * @param {Types.ScoredTermCandidatePair[][]} zeroShotConfidenceOutputs
  *  List of ScoredTermCandidatePairs arrays across multiple runs.
- * @returns {Types.AveragedTermCandidateScores}
- *  AveragedTermCandidateScores output.
+ * @returns {Types.AggregatedTermCandidateScores}
+ *  AggregatedTermCandidateScores output.
  */
 const averageZeroShotConfidenceOutputs = (zeroShotConfidenceOutputs) => {
   // 1. collect all values
@@ -303,7 +303,7 @@ const averageZeroShotConfidenceOutputs = (zeroShotConfidenceOutputs) => {
 /**
  * Orchestration function responsible for eventually converting
  * a list of {@link Types.TermCandidatePair} values into a
- * {@link Types.AveragedTermCandidateScores} object.
+ * {@link Types.AggregatedTermCandidateScores} object.
  *
  * The function processes the input list as follows:
  * 1. Split the input into batches of size `batchSize`.
@@ -324,8 +324,8 @@ const averageZeroShotConfidenceOutputs = (zeroShotConfidenceOutputs) => {
  * @param {number} [samplesPerBatch] - Number of repeated LLM calls per batch.
  * @param {number} [concurrency] - Max number of concurrent LLM calls across all
  *  batches at any given time.
- * @returns {Promise<Types.AveragedTermCandidateScores>}
- *  AveragedTermCandidateScores output.
+ * @returns {Promise<Types.AggregatedTermCandidateScores>}
+ *  AggregatedTermCandidateScores output.
  */
 const zeroShotCandidateConfidenceWithLLM = async (
   flattenedCandidates,
@@ -376,15 +376,15 @@ const zeroShotCandidateConfidenceWithLLM = async (
 };
 
 /**
- * Groups {@link Types.AveragedTermCandidateScores} into buckets based on a
+ * Groups {@link Types.AggregatedTermCandidateScores} into buckets based on a
  * given margin and returns the `topN` values in descending order of confidence.
  * Items within the same bucket are sorted lexicographically by their key.
  *
  * This function is useful when you want to treat values with very similar
  * confidences as equivalent and ensure deterministic ordering within those
  * groups.
- * @param {Types.AveragedTermCandidateScores} candidateConfidences
- *  AveragedTermCandidateScores input.
+ * @param {Types.AggregatedTermCandidateScores} candidateConfidences
+ *  AggregatedTermCandidateScores input.
  * @param {number} margin - Maximum allowed difference between confidences for
  *  values to be considered in the same bucket.
  * @param {number} topN - Maximum number of top results to return.

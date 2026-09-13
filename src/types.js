@@ -313,42 +313,41 @@
  */
 
 /**
- * A {@link TermCandidatePair} with an associated confidence score.
+ * A {@link TermCandidatePair} with an associated score.
  * @typedef {{term: string,
  *            candidate: string,
- *            confidence: number}} ScoredTermCandidatePair
+ *            score: number}} ScoredTermCandidatePair
  * @example
  * [
- *   { term: "canada", candidate: "Canada", confidence: 0.98 },
- *   { term: "canada", candidate: "CAN", confidence: 0.72 },
- *   { term: "usa", candidate: "United States", confidence: 0.95 }
+ *   { term: "canada", candidate: "Canada", score: 0.98 },
+ *   { term: "canada", candidate: "CAN", score: 0.72 },
+ *   { term: "usa", candidate: "United States", score: 0.95 }
  * ]
  */
 
 /**
- * Averaged confidence scores for {@link ScoredTermCandidatePair} values across
- * repeated scoring runs.
+ * Aggregated scores for {@link ScoredTermCandidatePair} values.
  *
  * Scores are grouped by input term and candidate, providing direct lookup of
- * the average confidence score for each term-candidate pair.
+ * the average score for each term-candidate pair.
  * @typedef {{[term: string]:
- *            {[candidate: string]: number}}} AveragedTermCandidateScores
+ *            {[candidate: string]: number}}} AggregatedTermCandidateScores
  * @example
  * // Scored term-candidate pairs from two runs:
  * // [
  * //   [
- * //     { term: "canada", candidate: "Canada", confidence: 0.9 },
- * //     { term: "canada", candidate: "CAN", confidence: 0.7 },
- * //     { term: "usa", candidate: "United States", confidence: 0.9 }
+ * //     { term: "canada", candidate: "Canada", score: 0.9 },
+ * //     { term: "canada", candidate: "CAN", score: 0.7 },
+ * //     { term: "usa", candidate: "United States", score: 0.9 }
  * //   ],
  * //   [
- * //     { term: "canada", candidate: "Canada", confidence: 1.0 },
- * //     { term: "canada", candidate: "CAN", confidence: 0.74 },
- * //     { term: "usa", candidate: "United States", confidence: 0.96 }
+ * //     { term: "canada", candidate: "Canada", score: 1.0 },
+ * //     { term: "canada", candidate: "CAN", score: 0.74 },
+ * //     { term: "usa", candidate: "United States", score: 0.96 }
  * //   ]
  * // ]
  *
- * // Averaged scores:
+ * // Aggregated scores through averaging:
  * {
  *   "canada": {
  *     "Canada": 0.95,
@@ -425,7 +424,7 @@ Types.TermCandidatePair = null;
 /** @type {ScoredTermCandidatePair} */
 Types.ScoredTermCandidatePair = null;
 
-/** @type {AveragedTermCandidateScores} */
-Types.AveragedTermCandidateScores = null;
+/** @type {AggregatedTermCandidateScores} */
+Types.AggregatedTermCandidateScores = null;
 
 export default Types;
