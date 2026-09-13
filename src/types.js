@@ -281,9 +281,17 @@
  * }
  */
 
+// -----------------------------------------------------------------------------
+// Mapping candidate and scoring types
+// Used by helpers that are independent of the core mapping contract. Some types
+// currently overlap with core mapping types but remain separate to allow their
+// contracts to evolve independently.
+// -----------------------------------------------------------------------------
+
 /**
- * TODO remove identical to MappingResult
- * Mapping of input terms to a list of focused candidate mappings.
+ * Mapping of input terms to candidate target terms.
+ *
+ * Candidate terms are ordered from most to least preferred.
  * @typedef {{[term: string]: string[]}} TermCandidates
  * @example
  * {
@@ -293,7 +301,8 @@
  */
 
 /**
- * A flattened term–candidate pair from {@link TermCandidates}.
+ * A single input term paired with one candidate target term, flattened from
+ * {@link TermCandidates}.
  * @typedef {{term: string, candidate: string}} TermCandidatePair
  * @example
  * [
@@ -317,25 +326,29 @@
  */
 
 /**
- * Aggregated confidence scores for a list of {@link ScoredTermCandidatePair}
- * arrays generated across multiple runs for the same term-candidate pairings
- * (e.g., repeated LLM scoring).
+ * Averaged confidence scores for {@link ScoredTermCandidatePair} values across
+ * repeated scoring runs.
  *
- * In this structure, we group by term and candidate, and averaging the
- * confidence values.
- *
- * Unlike {@link ScoredTermCandidatePair}[], which is a flat list, this is an
- * object that provides a direct lookup of a term-candidate averaged score.
+ * Scores are grouped by input term and candidate, providing direct lookup of
+ * the average confidence score for each term-candidate pair.
  * @typedef {{[term: string]:
  *            {[candidate: string]: number}}} AveragedTermCandidateScores
  * @example
- * // From multiple scoring runs:
+ * // Scored term-candidate pairs from two runs:
  * // [
- * //   [{ term: "canada", candidate: "Canada", confidence: 0.9 }],
- * //   [{ term: "canada", candidate: "Canada", confidence: 1.0 }]
+ * //   [
+ * //     { term: "canada", candidate: "Canada", confidence: 0.9 },
+ * //     { term: "canada", candidate: "CAN", confidence: 0.7 },
+ * //     { term: "usa", candidate: "United States", confidence: 0.9 }
+ * //   ],
+ * //   [
+ * //     { term: "canada", candidate: "Canada", confidence: 1.0 },
+ * //     { term: "canada", candidate: "CAN", confidence: 0.74 },
+ * //     { term: "usa", candidate: "United States", confidence: 0.96 }
+ * //   ]
  * // ]
  *
- * // Result:
+ * // Averaged scores:
  * {
  *   "canada": {
  *     "Canada": 0.95,
