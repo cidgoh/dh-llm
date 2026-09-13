@@ -2,7 +2,7 @@ import { jest } from '@jest/globals';
 import { ZodError } from 'zod';
 import llmMap, {
   combineTermCandidatesOutputs,
-  zeroShotLlmMapOpenAICall,
+  zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
   zeroShotMappingCandidatesWithLLM,
 } from '../../../src/mappings/mappingTerms/llmMapping.js';
@@ -61,7 +61,7 @@ describe('zeroShotCandidateMapPrompt', () => {
   });
 });
 
-describe('zeroShotLlmMapOpenAICall', () => {
+describe('zeroShotCandidateMapResponsesAPICall', () => {
   const mockClient = {
     responses: {
       create: jest.fn(),
@@ -81,7 +81,11 @@ describe('zeroShotLlmMapOpenAICall', () => {
         'cholesterol test': ['Lipid profile'],
       }),
     });
-    const result = await zeroShotLlmMapOpenAICall(prompt, mockClient, topN);
+    const result = await zeroShotCandidateMapResponsesAPICall(
+      prompt,
+      mockClient,
+      topN
+    );
     expect(result).toEqual({
       'blood sugar check': ['Glucose monitoring', 'Blood test'],
       'cholesterol test': ['Lipid profile'],
@@ -91,7 +95,7 @@ describe('zeroShotLlmMapOpenAICall', () => {
   test('throws if LLM client errors', async () => {
     mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      zeroShotLlmMapOpenAICall(prompt, mockClient, topN)
+      zeroShotCandidateMapResponsesAPICall(prompt, mockClient, topN)
     ).rejects.toThrow('LLM down');
   });
 
@@ -101,7 +105,7 @@ describe('zeroShotLlmMapOpenAICall', () => {
     });
 
     await expect(
-      zeroShotLlmMapOpenAICall(prompt, mockClient, topN)
+      zeroShotCandidateMapResponsesAPICall(prompt, mockClient, topN)
     ).rejects.toThrow();
   });
 
@@ -114,13 +118,17 @@ describe('zeroShotLlmMapOpenAICall', () => {
       }),
     });
     await expect(
-      zeroShotLlmMapOpenAICall(prompt, mockClient, topN)
+      zeroShotCandidateMapResponsesAPICall(prompt, mockClient, topN)
     ).rejects.toThrow(ZodError);
   });
 
   test('handles empty input gracefully', async () => {
     mockClient.responses.create.mockResolvedValue({ output_text: '{}' });
-    const result = await zeroShotLlmMapOpenAICall('', mockClient, topN);
+    const result = await zeroShotCandidateMapResponsesAPICall(
+      '',
+      mockClient,
+      topN
+    );
     expect(result).toEqual({});
   });
 
@@ -131,7 +139,11 @@ describe('zeroShotLlmMapOpenAICall', () => {
         'cholesterol test': [],
       }),
     });
-    const result = await zeroShotLlmMapOpenAICall(prompt, mockClient, topN);
+    const result = await zeroShotCandidateMapResponsesAPICall(
+      prompt,
+      mockClient,
+      topN
+    );
     expect(result).toEqual({
       'blood sugar check': ['Glucose monitoring'],
       'cholesterol test': [],
