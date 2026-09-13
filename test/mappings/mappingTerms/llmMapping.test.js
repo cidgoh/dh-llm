@@ -75,80 +75,55 @@ describe('zeroShotCandidateMapResponsesAPICall', () => {
     jest.clearAllMocks();
   });
 
-  test('returns output_text as-is from the LLM client', async () => {
+  test('calls Responses API with expected request', async () => {
     mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({
-        'blood sugar check': ['Glucose monitoring', 'Blood test'],
-        'cholesterol test': ['Lipid profile'],
-      }),
+      output_text: '{}',
+    });
+    await zeroShotCandidateMapResponsesAPICall(prompt, mockClient, topN);
+    expect(mockClient.responses.create).toHaveBeenCalledWith({
+      model: 'gpt-5-mini',
+      input: prompt,
+      text: {
+        format: {
+          name: 'zeroShotCandidateMapResponsesAPICall',
+          type: 'json_schema',
+          schema: {
+            type: 'object',
+            properties: {},
+            additionalProperties: {
+              type: 'array',
+              items: { type: 'string' },
+              minItems: 0,
+              maxItems: topN,
+            },
+          },
+        },
+        verbosity: 'low',
+      },
+    });
+  });
+
+  test('returns output_text as-is from the LLM client', async () => {
+    const outputText = JSON.stringify({
+      'blood sugar check': ['Glucose monitoring', 'Blood test'],
+      'cholesterol test': ['Lipid profile'],
+    });
+    mockClient.responses.create.mockResolvedValue({
+      output_text: outputText,
     });
     const result = await zeroShotCandidateMapResponsesAPICall(
       prompt,
       mockClient,
       topN
     );
-    expect(result).toEqual({
-      'blood sugar check': ['Glucose monitoring', 'Blood test'],
-      'cholesterol test': ['Lipid profile'],
-    });
+    expect(result).toStrictEqual(outputText);
   });
 
-  test('throws if LLM client errors', async () => {
+  test('propagates LLM client errors', async () => {
     mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
     await expect(
       zeroShotCandidateMapResponsesAPICall(prompt, mockClient, topN)
     ).rejects.toThrow('LLM down');
-  });
-
-  test('throws if output_text is invalid JSON', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: 'not-json',
-    });
-
-    await expect(
-      zeroShotCandidateMapResponsesAPICall(prompt, mockClient, topN)
-    ).rejects.toThrow();
-  });
-
-  test('rejects invalid schema output from LLM (zod integration)', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({
-        // larger than topN
-        'blood sugar check': ['A', 'B', 'C', 'D'],
-        'cholesterol test': ['Lipid profile'],
-      }),
-    });
-    await expect(
-      zeroShotCandidateMapResponsesAPICall(prompt, mockClient, topN)
-    ).rejects.toThrow(ZodError);
-  });
-
-  test('handles empty input gracefully', async () => {
-    mockClient.responses.create.mockResolvedValue({ output_text: '{}' });
-    const result = await zeroShotCandidateMapResponsesAPICall(
-      '',
-      mockClient,
-      topN
-    );
-    expect(result).toEqual({});
-  });
-
-  test('passes arrays shorter than topN', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({
-        'blood sugar check': ['Glucose monitoring'],
-        'cholesterol test': [],
-      }),
-    });
-    const result = await zeroShotCandidateMapResponsesAPICall(
-      prompt,
-      mockClient,
-      topN
-    );
-    expect(result).toEqual({
-      'blood sugar check': ['Glucose monitoring'],
-      'cholesterol test': [],
-    });
   });
 });
 
