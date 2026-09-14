@@ -6,6 +6,7 @@ import llmMap, {
   combineTermCandidatesOutputs,
   normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,
+  rankAggregatedTermCandidateScores,
   zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
   zeroShotMappingCandidatesWithLLM,
@@ -411,6 +412,121 @@ describe('aggregateTermCandidateScores', () => {
         Canada: 1,
       },
     });
+  });
+});
+
+describe('rankAggregatedTermCandidateScores', () => {
+  test('ranks candidates by descending score', () => {
+    const aggregatedTermCandidateScores = {
+      canada: {
+        Canada: 2,
+        CAN: 1,
+        Canadian: 1.5,
+      },
+    };
+    const result = rankAggregatedTermCandidateScores(
+      aggregatedTermCandidateScores,
+      3
+    );
+    expect(result).toStrictEqual({
+      canada: ['Canada', 'Canadian', 'CAN'],
+    });
+  });
+
+  test('ranks candidates independently for each term', () => {
+    const aggregatedTermCandidateScores = {
+      canada: {
+        Canada: 2,
+        CAN: 1,
+      },
+      usa: {
+        USA: 1,
+        'United States': 2,
+      },
+    };
+    const result = rankAggregatedTermCandidateScores(
+      aggregatedTermCandidateScores,
+      2
+    );
+    expect(result).toStrictEqual({
+      canada: ['Canada', 'CAN'],
+      usa: ['United States', 'USA'],
+    });
+  });
+
+  test('returns only the topN candidates per term', () => {
+    const aggregatedTermCandidateScores = {
+      canada: {
+        Canada: 3,
+        CAN: 2,
+        Canadian: 1,
+      },
+    };
+    const result = rankAggregatedTermCandidateScores(
+      aggregatedTermCandidateScores,
+      2
+    );
+    expect(result).toStrictEqual({
+      canada: ['Canada', 'CAN'],
+    });
+  });
+
+  test('breaks equal-score ties lexicographically before applying topN', () => {
+    const aggregatedTermCandidateScores = {
+      canada: {
+        Canada: 2,
+        Canadian: 1,
+        CAN: 1,
+      },
+    };
+    const result = rankAggregatedTermCandidateScores(
+      aggregatedTermCandidateScores,
+      2
+    );
+    expect(result).toStrictEqual({
+      canada: ['Canada', 'CAN'],
+    });
+  });
+
+  test('returns all candidates when fewer than topN are available', () => {
+    const aggregatedTermCandidateScores = {
+      canada: {
+        Canada: 2,
+        CAN: 1,
+      },
+    };
+    const result = rankAggregatedTermCandidateScores(
+      aggregatedTermCandidateScores,
+      5
+    );
+    expect(result).toStrictEqual({
+      canada: ['Canada', 'CAN'],
+    });
+  });
+
+  test('returns empty candidate lists when topN is 0', () => {
+    const aggregatedTermCandidateScores = {
+      canada: {
+        Canada: 2,
+        CAN: 1,
+      },
+      usa: {
+        'United States': 1,
+      },
+    };
+    const result = rankAggregatedTermCandidateScores(
+      aggregatedTermCandidateScores,
+      0
+    );
+    expect(result).toStrictEqual({
+      canada: [],
+      usa: [],
+    });
+  });
+
+  test('returns an empty object for empty aggregated scores', () => {
+    const result = rankAggregatedTermCandidateScores({}, 3);
+    expect(result).toStrictEqual({});
   });
 });
 

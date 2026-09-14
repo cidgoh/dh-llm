@@ -182,6 +182,38 @@ const aggregateTermCandidateScores = (scoredTermCandidateOutputs) =>
     }, {});
 
 /**
+ * Transforms a
+ * {@link Types.AggregatedTermCandidateScores AggregatedTermCandidateScores}
+ * value into a {@link Types.TermCandidates TermCandidates} object by ranking
+ * candidates for each term by numerical score, highest to lowest, and returning
+ * only a maximum of `topN` candidates per term.
+ * @param {Types.AggregatedTermCandidateScores} aggregatedTermCandidateScores
+ * `aggregatedTermCandidateScores` input.
+ * @param {number} topN
+ * Maximum number of top results to return per term.
+ * @returns {Types.TermCandidates}
+ * `TermCandidates` output.
+ */
+const rankAggregatedTermCandidateScores = (
+  aggregatedTermCandidateScores,
+  topN
+) =>
+  Object.fromEntries(
+    Object.entries(aggregatedTermCandidateScores).map(
+      ([term, candidateScores]) => [
+        term,
+        Object.entries(candidateScores)
+          .sort(
+            ([candidateA, scoreA], [candidateB, scoreB]) =>
+              scoreB - scoreA || candidateA.localeCompare(candidateB)
+          )
+          .slice(0, topN)
+          .map(([candidate]) => candidate),
+      ]
+    )
+  );
+
+/**
  * Given a list of {@link Types.TermCandidates} objects, combine into one
  * {@link Types.TermCandidates} value via the following workflow:
  *
@@ -380,6 +412,7 @@ export {
   combineTermCandidatesOutputs,
   normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,
+  rankAggregatedTermCandidateScores,
   zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
   zeroShotMappingCandidatesWithLLM,
