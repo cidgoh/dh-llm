@@ -2,6 +2,7 @@ import { jest } from '@jest/globals';
 import { ZodError } from 'zod';
 import llmMap, {
   combineTermCandidatesOutputs,
+  normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,
   zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
@@ -178,6 +179,101 @@ describe('parseZeroShotCandidateMapOutput', () => {
   test('accepts empty term candidates', () => {
     const result = parseZeroShotCandidateMapOutput('{}', 3);
     expect(result).toStrictEqual({});
+  });
+});
+
+describe('normalizedBordaScoreTermCandidates', () => {
+  test('single term single candidate', () => {
+    const termCandidates = {
+      canada: ['Canada'],
+    };
+    const result = normalizedBordaScoreTermCandidates(termCandidates);
+    expect(result).toStrictEqual([
+      {
+        term: 'canada',
+        candidate: 'Canada',
+        score: 1,
+      },
+    ]);
+  });
+
+  test('single term multiple candidates', () => {
+    const termCandidates = {
+      canada: ['Canada', 'CAN', 'Canadian'],
+    };
+    const result = normalizedBordaScoreTermCandidates(termCandidates);
+    expect(result).toStrictEqual([
+      {
+        term: 'canada',
+        candidate: 'Canada',
+        score: 1,
+      },
+      {
+        term: 'canada',
+        candidate: 'CAN',
+        score: 2 / 3,
+      },
+      {
+        term: 'canada',
+        candidate: 'Canadian',
+        score: 1 / 3,
+      },
+    ]);
+  });
+
+  test('multiple terms multiple candidates', () => {
+    const termCandidates = {
+      canada: ['Canada', 'CAN', 'Canadian'],
+      usa: ['United States', 'USA'],
+    };
+    const result = normalizedBordaScoreTermCandidates(termCandidates);
+    expect(result).toStrictEqual([
+      {
+        term: 'canada',
+        candidate: 'Canada',
+        score: 1,
+      },
+      {
+        term: 'canada',
+        candidate: 'CAN',
+        score: 2 / 3,
+      },
+      {
+        term: 'canada',
+        candidate: 'Canadian',
+        score: 1 / 3,
+      },
+      {
+        term: 'usa',
+        candidate: 'United States',
+        score: 1,
+      },
+      {
+        term: 'usa',
+        candidate: 'USA',
+        score: 1 / 2,
+      },
+    ]);
+  });
+
+  test('ignores terms with no candidates', () => {
+    const termCandidates = {
+      canada: [],
+      usa: ['United States'],
+    };
+    const result = normalizedBordaScoreTermCandidates(termCandidates);
+    expect(result).toStrictEqual([
+      {
+        term: 'usa',
+        candidate: 'United States',
+        score: 1,
+      },
+    ]);
+  });
+
+  test('empty term candidates', () => {
+    const result = normalizedBordaScoreTermCandidates({});
+    expect(result).toStrictEqual([]);
   });
 });
 

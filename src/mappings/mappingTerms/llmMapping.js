@@ -126,6 +126,29 @@ const parseZeroShotCandidateMapOutput = (outputText, topN) =>
     .parse(JSON.parse(outputText));
 
 /**
+ * Transform a {@link Types.TermCandidates TermCandidates} directly into a list
+ * of {@link Types.ScoredTermCandidatePair ScoredTermCandidatePair} values by
+ * assigning normalized Borda-style scores to each term-candidate pair.
+ *
+ * For each term, candidates are scored according to their position in
+ * the candidate list, with the highest-ranked candidate receiving a score of
+ * 1 and subsequent candidates receiving progressively lower scores relative
+ * to the length of the candidate list.
+ * @param {Types.TermCandidates} termCandidates
+ *  `TermCandidates` input
+ * @returns {Types.ScoredTermCandidatePair[]}
+ *  List of `ScoredTermCandidatePair` outputs.
+ */
+const normalizedBordaScoreTermCandidates = (termCandidates) =>
+  Object.entries(termCandidates).flatMap(([term, candidates]) =>
+    candidates.map((candidate, index) => ({
+      term,
+      candidate,
+      score: (candidates.length - index) / candidates.length,
+    }))
+  );
+
+/**
  * Given a list of {@link Types.TermCandidates} objects, combine into one
  * {@link Types.TermCandidates} value via the following workflow:
  *
@@ -321,6 +344,7 @@ const llmMap = async (
 
 export {
   combineTermCandidatesOutputs,
+  normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,
   zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
