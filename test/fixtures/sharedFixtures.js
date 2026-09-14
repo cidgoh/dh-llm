@@ -138,3 +138,9 @@ export const arbDHSchemaSchemaFixture = fc.record({
     })
   ),
 });
+
+/* -------------------------------------------------------------------------- */
+/*                 Mapping candidate and scoring types                        */
+/* -------------------------------------------------------------------------- */
+
+export const arbTermCandidatesFixture = arbMappingResultFixture;

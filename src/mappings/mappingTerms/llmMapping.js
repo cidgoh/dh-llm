@@ -149,6 +149,39 @@ const normalizedBordaScoreTermCandidates = (termCandidates) =>
   );
 
 /**
+ * Aggregates a collection of {@link normalizedBordaScoreTermCandidates}
+ * outputs into an
+ * {@link Types.AggregatedTermCandidateScores AggregatedTermCandidateScores}
+ * object by summing scores for identical term-candidate pairs across outputs.
+ * @param {Types.ScoredTermCandidatePair[][]} scoredTermCandidateOutputs
+ * Collection of `normalizedBordaScoreTermCandidates` outputs.
+ * @returns {Types.AggregatedTermCandidateScores}
+ * `AggregatedTermCandidateScores` output.
+ */
+const aggregateTermCandidateScores = (scoredTermCandidateOutputs) =>
+  scoredTermCandidateOutputs
+    .flat()
+    .reduce((aggregated, { term, candidate, score }) => {
+      const result = aggregated;
+      if (!Object.hasOwn(result, term))
+        Object.defineProperty(result, term, {
+          value: {},
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
+      if (!Object.hasOwn(result[term], candidate))
+        Object.defineProperty(result[term], candidate, {
+          value: 0,
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
+      result[term][candidate] += score;
+      return result;
+    }, {});
+
+/**
  * Given a list of {@link Types.TermCandidates} objects, combine into one
  * {@link Types.TermCandidates} value via the following workflow:
  *
@@ -343,6 +376,7 @@ const llmMap = async (
 };
 
 export {
+  aggregateTermCandidateScores,
   combineTermCandidatesOutputs,
   normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,
