@@ -214,6 +214,28 @@ const rankAggregatedTermCandidateScores = (
   );
 
 /**
+ * Splits a list of terms into sequential batches of a specified maximum size.
+ * Terms retain their original order, and the final batch may contain fewer
+ * than `batchSize` terms.
+ * @param {string[]} terms
+ * Terms to split into batches.
+ * @param {number} batchSize
+ * Maximum number of terms per batch. Must be a positive integer.
+ * @returns {string[][]}
+ * List of term batches.
+ * @throws {TypeError}
+ * If `batchSize` is not a positive integer.
+ */
+const batchTerms = (terms, batchSize) => {
+  if (!Number.isInteger(batchSize) || batchSize <= 0) {
+    throw new TypeError('[batchTerms] batchSize must be a positive integer');
+  }
+  return Array.from({ length: Math.ceil(terms.length / batchSize) }, (_, i) =>
+    terms.slice(i * batchSize, (i + 1) * batchSize)
+  );
+};
+
+/**
  * Given a list of {@link Types.TermCandidates} objects, combine into one
  * {@link Types.TermCandidates} value via the following workflow:
  *
@@ -409,6 +431,7 @@ const llmMap = async (
 
 export {
   aggregateTermCandidateScores,
+  batchTerms,
   combineTermCandidatesOutputs,
   normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,
