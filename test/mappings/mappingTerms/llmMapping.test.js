@@ -4,19 +4,14 @@ import fc from 'fast-check';
 import llmMap, {
   aggregateTermCandidateScores,
   batchTerms,
-  combineTermCandidatesOutputs,
+  generateTermCandidateSamplesByBatch,
   normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,
   rankAggregatedTermCandidateScores,
   zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
-  zeroShotMappingCandidatesWithLLM,
 } from '../../../src/mappings/mappingTerms/llmMapping.js';
-import {
-  arbTermCandidatesFixture,
-  simpleMappingTerms,
-} from '../../fixtures/sharedFixtures.js';
-import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod.js';
+import { arbTermCandidatesFixture } from '../../fixtures/sharedFixtures.js';
 
 describe('zeroShotCandidateMapPrompt', () => {
   test('default prompt construction', () => {
@@ -572,75 +567,14 @@ describe('batchTerms', () => {
   );
 });
 
-describe('combineTermCandidatesOutputs', () => {
-  test('combine multiple outputs for same key-candidate combinations', () => {
-    const input = [{ apple: ['apple'] }, { apple: ['apple'] }];
-    const result = combineTermCandidatesOutputs(input, 99);
-    expect(result).toEqual({ apple: ['apple'] });
-  });
-
-  test('keeps separate candidates independent under same key', () => {
-    const input = [{ apple: ['apple'] }, { apple: ['grape'] }];
-    const result = combineTermCandidatesOutputs(input, 99);
-    expect(result).toEqual({ apple: ['apple', 'grape'] });
-  });
-
-  test('keeps separate keys isolated', () => {
-    const input = [{ apple: ['banana'] }, { banana: ['banana'] }];
-    const result = combineTermCandidatesOutputs(input, 99);
-    expect(result).toEqual({ apple: ['banana'], banana: ['banana'] });
-  });
-
-  test('handles single entry correctly', () => {
-    const input = [{ apple: ['melon'] }];
-    const result = combineTermCandidatesOutputs(input, 99);
-    expect(result).toEqual({ apple: ['melon'] });
-  });
-
-  test('handles empty input gracefully', () => {
-    const result = combineTermCandidatesOutputs([]);
-    expect(result).toEqual({});
-  });
-
-  test('respects normalized borda rank scores', () => {
-    const input = [
-      { apple: ['banana', 'orange', 'kiwi'] },
-      { apple: ['orange', 'mango'] },
-    ];
-    const result = combineTermCandidatesOutputs(input, 99);
-    expect(result).toEqual({
-      apple: ['orange', 'banana', 'mango', 'kiwi'],
-    });
-  });
-
-  test('respects topN parameter', () => {
-    const input = [{ apple: ['apple'] }, { apple: ['banana'] }];
-    const result = combineTermCandidatesOutputs(input, 1);
-    expect(result).toEqual({ apple: ['apple'] });
-  });
-});
-
-describe('zeroShotMappingCandidatesWithLLM', () => {
+describe('generateTermCandidateSamplesByBatch', () => {
   const mockClient = {
     responses: {
       create: jest.fn(),
     },
   };
-
-  const someMappingTerms = { ...simpleMappingTerms };
-  Object.keys(someMappingTerms).forEach((key) => {
-    someMappingTerms[key] = [];
-  });
-  someMappingTerms.terms.canonical = ['blood sugar check', 'cholesterol test'];
-  someMappingTerms.terms.synonyms = ['BS check'];
-
-  const slotPermissibleVals = [
-    'Glucose monitoring',
-    'Lipid profile',
-    'Blood test',
-  ];
-
-  const slotDescription =
+  const targetTerms = ['Glucose monitoring', 'Lipid profile', 'Blood test'];
+  const fieldDescription =
     'Medical tests used to evaluate a patient’s health status.';
 
   afterEach(() => {
@@ -649,168 +583,86 @@ describe('zeroShotMappingCandidatesWithLLM', () => {
 
   // eslint-disable-next-line
   const mockLLMResponses = (responses) => {
-    responses.forEach((r) => {
+    responses.forEach((response) => {
       mockClient.responses.create.mockResolvedValueOnce({
-        output_text: JSON.stringify(r),
+        output_text: JSON.stringify(response),
       });
     });
   };
 
-  test('combines multiple batches/samples correctly', async () => {
+  test('generates repeated samples for each batch', async () => {
+    const batches = [['blood sugar check', 'cholesterol test'], ['BS check']];
     mockLLMResponses([
       {
-        'blood sugar check': ['Glucose monitoring', 'Blood test'],
+        'blood sugar check': ['Glucose monitoring'],
         'cholesterol test': ['Lipid profile'],
       },
       {
-        'blood sugar check': ['Blood test', 'Glucose monitoring'],
+        'blood sugar check': ['Blood test'],
         'cholesterol test': ['Lipid profile'],
       },
       {
         'BS check': ['Blood test'],
       },
       {
-        'BS check': ['Glucose monitoring', 'Blood test'],
+        'BS check': ['Glucose monitoring'],
       },
     ]);
-    const result = await zeroShotMappingCandidatesWithLLM(
-      someMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
+    const result = await generateTermCandidateSamplesByBatch(
+      batches,
+      targetTerms,
+      fieldDescription,
       mockClient,
-      99,
+      3,
       2,
-      2
+      15
     );
-    expect(result).toEqual({
-      'blood sugar check': ['Glucose monitoring', 'Blood test'],
-      'cholesterol test': ['Lipid profile'],
-      'BS check': ['Blood test', 'Glucose monitoring'],
-    });
+    expect(result).toStrictEqual([
+      {
+        'blood sugar check': ['Glucose monitoring'],
+        'cholesterol test': ['Lipid profile'],
+      },
+      {
+        'blood sugar check': ['Blood test'],
+        'cholesterol test': ['Lipid profile'],
+      },
+      {
+        'BS check': ['Blood test'],
+      },
+      {
+        'BS check': ['Glucose monitoring'],
+      },
+    ]);
     expect(mockClient.responses.create).toHaveBeenCalledTimes(4);
   });
 
-  test('calls LLM correct number of times (batches × samples)', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({}),
-    });
-    await zeroShotMappingCandidatesWithLLM(
-      someMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
+  test('returns empty array when there are no batches', async () => {
+    const result = await generateTermCandidateSamplesByBatch(
+      [],
+      targetTerms,
+      fieldDescription,
       mockClient,
-      99,
+      3,
       2,
-      3
+      15
     );
-    expect(mockClient.responses.create).toHaveBeenCalledTimes(6);
-  });
-
-  test('splits batches correctly with no off-by-one bugs', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({}),
-    });
-    await zeroShotMappingCandidatesWithLLM(
-      someMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      mockClient,
-      99,
-      2,
-      1
-    );
-    const firstCall = JSON.stringify(
-      mockClient.responses.create.mock.calls[0][0]
-    );
-    const secondCall = JSON.stringify(
-      mockClient.responses.create.mock.calls[1][0]
-    );
-    expect(firstCall).toContain('blood sugar check');
-    expect(firstCall).toContain('cholesterol test');
-    expect(secondCall).toContain('BS check');
-  });
-
-  test('respects topN when aggregating candidates across samples', async () => {
-    mockLLMResponses([
-      {
-        'blood sugar check': ['Glucose monitoring', 'Blood test'],
-        'cholesterol test': ['Lipid profile'],
-      },
-      {
-        'blood sugar check': ['Lipid profile', 'Blood test'],
-        'cholesterol test': ['Lipid profile'],
-      },
-    ]);
-    const result = await zeroShotMappingCandidatesWithLLM(
-      someMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      mockClient,
-      2,
-      1,
-      2
-    );
-    expect(result['blood sugar check']).toHaveLength(2);
-    expect(result['blood sugar check']).toEqual([
-      'Glucose monitoring',
-      'Blood test',
-    ]);
-  });
-
-  test('returns empty object for empty input terms', async () => {
-    const emptyMappingTerms = {
-      ...someMappingTerms,
-      terms: {
-        canonical: [],
-        synonyms: [],
-      },
-    };
-    const result = await zeroShotMappingCandidatesWithLLM(
-      emptyMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      mockClient,
-      99
-    );
-    expect(result).toEqual({});
+    expect(result).toStrictEqual([]);
     expect(mockClient.responses.create).not.toHaveBeenCalled();
   });
 
   test('throws if LLM client errors', async () => {
     mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      zeroShotMappingCandidatesWithLLM(
-        someMappingTerms,
-        slotPermissibleVals,
-        slotDescription,
+      generateTermCandidateSamplesByBatch(
+        [['blood sugar check']],
+        targetTerms,
+        fieldDescription,
         mockClient,
-        99
+        3,
+        1,
+        15
       )
     ).rejects.toThrow('LLM down');
-  });
-
-  test('fails when any LLM output is malformed', async () => {
-    mockClient.responses.create
-      .mockResolvedValueOnce({
-        output_text: JSON.stringify({
-          'blood sugar check': ['Glucose monitoring'],
-          'cholesterol test': ['Lipid profile'],
-        }),
-      })
-      .mockResolvedValueOnce({
-        output_text: 'not-json',
-      });
-    await expect(
-      zeroShotMappingCandidatesWithLLM(
-        someMappingTerms,
-        slotPermissibleVals,
-        slotDescription,
-        mockClient,
-        99,
-        2,
-        1
-      )
-    ).rejects.toThrow();
   });
 
   test('does not exceed configured concurrency', async () => {
@@ -827,13 +679,12 @@ describe('zeroShotMappingCandidatesWithLLM', () => {
         output_text: JSON.stringify({}),
       };
     });
-    await zeroShotMappingCandidatesWithLLM(
-      someMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
+    await generateTermCandidateSamplesByBatch(
+      [['a'], ['b'], ['c']],
+      targetTerms,
+      fieldDescription,
       mockClient,
-      99,
-      1,
+      3,
       3,
       2
     );
@@ -848,158 +699,85 @@ describe('llmMap', () => {
       create: jest.fn(),
     },
   };
-  const someMappingTerms = { ...simpleMappingTerms };
-  Object.keys(someMappingTerms.terms).forEach((key) => {
-    someMappingTerms[key] = [];
-  });
-  someMappingTerms.terms.canonical = ['blood sugar check', 'cholesterol test'];
-  someMappingTerms.terms.synonyms = ['BS check'];
-  const slotPermissibleVals = [
-    'Glucose monitoring',
-    'Lipid profile',
-    'Blood test',
-  ];
-  const slotDescription =
-    'Medical tests used to evaluate a patient’s health status.';
+
+  const mappingRequest = {
+    fieldName: 'Medical Test Names',
+    fieldDescription:
+      'Medical tests used to evaluate a patient’s health status.',
+    inputTerms: ['blood sugar check', 'cholesterol test', 'BS check'],
+    targetTerms: ['Glucose monitoring', 'Lipid profile', 'Blood test'],
+  };
 
   afterEach(() => {
     jest.clearAllMocks();
   });
 
-  test('returns correct results for valid LLM response', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({
+  // eslint-disable-next-line
+  const mockLLMResponses = (responses) => {
+    responses.forEach((response) => {
+      mockClient.responses.create.mockResolvedValueOnce({
+        output_text: JSON.stringify(response),
+      });
+    });
+  };
+
+  test('returns ranked candidates aggregated across LLM samples', async () => {
+    mockLLMResponses([
+      {
         'blood sugar check': ['Glucose monitoring', 'Blood test'],
         'cholesterol test': ['Lipid profile'],
         'BS check': ['Blood test'],
-      }),
-    });
-    const result = await llmMap(
-      someMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      mockClient
-    );
-    expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
-    expect(result).toHaveLength(Object.keys(someMappingTerms.terms).length);
-    const { results: canonicalResults } = result.find(
-      (r) => r.category === 'canonical'
-    );
-    expect(canonicalResults).toEqual([
-      {
-        input: 'blood sugar check',
-        output: ['Glucose monitoring', 'Blood test'],
-        transformed: true,
       },
       {
-        input: 'cholesterol test',
-        output: ['Lipid profile'],
-        transformed: true,
-      },
-    ]);
-    const { results: synonymsResults } = result.find(
-      (r) => r.category === 'synonyms'
-    );
-    expect(synonymsResults).toEqual([
-      { input: 'BS check', output: ['Blood test'], transformed: true },
-    ]);
-  });
-
-  test('falls back to input term if LLM returns empty array', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({
-        'blood sugar check': [],
-        'cholesterol test': [],
-        'BS check': [],
-      }),
-    });
-    const result = await llmMap(
-      someMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      mockClient
-    );
-    const allResults = result.flatMap((r) => r.results);
-    allResults.forEach((res) => {
-      expect(res.output).toEqual([res.input]);
-      expect(res.transformed).toBe(false);
-    });
-  });
-
-  test('falls back to input terms if LLM output is malformed', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({
-        'blood sugar check': 'not-an-array',
+        'blood sugar check': ['Blood test', 'Glucose monitoring'],
         'cholesterol test': ['Lipid profile'],
-        'BS check': null,
-      }),
+        'BS check': ['Glucose monitoring'],
+      },
+    ]);
+    const result = await llmMap(mappingRequest, mockClient, 3, 50, 2, 15);
+    expect(result).toStrictEqual({
+      'blood sugar check': ['Blood test', 'Glucose monitoring'],
+      'cholesterol test': ['Lipid profile'],
+      'BS check': ['Blood test', 'Glucose monitoring'],
     });
-    const result = await llmMap(
-      someMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      mockClient
-    );
-    const allResults = result.flatMap((r) => r.results);
-    allResults.forEach((res) => {
-      expect(res.output).toEqual([res.input]);
-      expect(res.transformed).toBe(false);
-    });
+    expect(mockClient.responses.create).toHaveBeenCalledTimes(2);
   });
 
-  test('transformed is false when top match equals input term', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({
-        'blood sugar check': ['blood sugar check'],
-        'cholesterol test': ['cholesterol test'],
-        'BS check': ['BS check'],
-      }),
-    });
+  test('returns empty result for empty input terms', async () => {
     const result = await llmMap(
-      someMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
+      {
+        ...mappingRequest,
+        inputTerms: [],
+      },
       mockClient
     );
-    const allResults = result.flatMap((r) => r.results);
-    allResults.forEach((res) => {
-      expect(res.transformed).toBe(false);
-    });
+    expect(result).toStrictEqual({});
+    expect(mockClient.responses.create).not.toHaveBeenCalled();
   });
 
-  test('falls back to input terms if LLM client errors', async () => {
-    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
-    const result = await llmMap(
-      someMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      mockClient
-    );
-    const allResults = result.flatMap((r) => r.results);
-    allResults.forEach((res) => {
-      expect(res.output).toEqual([res.input]);
-      expect(res.transformed).toBe(false);
-    });
-  });
-
-  test('specified topN is successfully passed', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({
+  test('respects topN when ranking candidates across samples', async () => {
+    mockLLMResponses([
+      {
         'blood sugar check': ['Glucose monitoring'],
         'cholesterol test': ['Lipid profile'],
         'BS check': ['Blood test'],
-      }),
+      },
+      {
+        'blood sugar check': ['Blood test'],
+        'cholesterol test': ['Blood test'],
+        'BS check': ['Glucose monitoring'],
+      },
+    ]);
+    const result = await llmMap(mappingRequest, mockClient, 1, 50, 2, 15);
+    Object.values(result).forEach((candidates) => {
+      expect(candidates).toHaveLength(1);
     });
-    const result = await llmMap(
-      someMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      mockClient,
-      1
-    );
-    const allResults = result.flatMap((group) => group.results);
-    allResults.forEach((res) => {
-      expect(res.output).toHaveLength(1);
-    });
+  });
+
+  test('throws if LLM client errors', async () => {
+    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+    await expect(
+      llmMap(mappingRequest, mockClient, 3, 50, 1, 15)
+    ).rejects.toThrow('LLM down');
   });
 });

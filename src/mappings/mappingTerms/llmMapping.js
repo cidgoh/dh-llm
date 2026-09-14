@@ -1,8 +1,6 @@
 import pLimit from 'p-limit';
 import z from 'zod';
-import { OpenAI } from 'openai';
 import Types from '../../types.js';
-import mapBatch from './mapBatch.js';
 
 /**
  * Generate a zero-shot LLM prompt to map a collection of input terms against a
@@ -236,209 +234,149 @@ const batchTerms = (terms, batchSize) => {
 };
 
 /**
- * Given a list of {@link Types.TermCandidates} objects, combine into one
- * {@link Types.TermCandidates} value via the following workflow:
+ * Generates repeated {@link Types.TermCandidates TermCandidates} samples for
+ * each batch produced by {@link batchTerms}.
  *
- * 1. For each term, collect all candidate values generated across the input
- *   {@link Types.TermCandidates} objects.
- * 2. Assign each candidate a normalized rank score based on its position
- *    within each candidate list, such that every input list contributes equal
- *    total weight regardless of its length.
- * 3. Sum scores for candidates appearing in multiple lists.
- * 4. Sort candidates for each term by descending aggregate score.
- * 5. Retain the `topN` highest-scoring candidates for each term.
+ * For each batch, a prompt is generated using
+ * {@link zeroShotCandidateMapPrompt}, then
+ * {@link zeroShotCandidateMapResponsesAPICall} is invoked `samplesPerBatch`
+ * times.
  *
- * This is useful for aggregating results across multiple calls to the same
- * LLM while preserving candidate ranking information. Candidates that
- * consistently rank highly across multiple outputs will be prioritized.
- * @param {Types.TermCandidates[]} termCandidatesOutputs
- *  List of {@link Types.TermCandidates[]} objects across runs.
- * @param {number} topN - Maximum number of candidates per term.
- * @returns {Types.TermCandidates} - TermCandidates output.
+ * Calls across batches and samples are limited to `concurrency`
+ * concurrent requests, and each response is parsed using
+ * {@link parseZeroShotCandidateMapOutput}.
+ * @param {string[][]} batches
+ * Input term batches produced by `batchTerms`.
+ * @param {string[]} targetTerms
+ * Candidate target terms to map each input term against.
+ * @param {string} fieldDescription
+ * Description providing context for interpreting the input terms.
+ * @param {object} client
+ * LLM client with a Responses API interface.
+ * @param {number} topN
+ * Maximum number of candidate mappings per input term.
+ * @param {number} samplesPerBatch
+ * Number of repeated LLM calls to make for each batch.
+ * @param {number} concurrency
+ * Maximum number of concurrent LLM calls.
+ * @returns {Promise<Types.TermCandidates[]>}
+ * Parsed `TermCandidates` outputs across all batches and samples.
  */
-const combineTermCandidatesOutputs = (termCandidatesOutputs, topN) => {
-  const combined = termCandidatesOutputs.reduce((map, output) => {
-    Object.entries(output).forEach(([key, candidates]) => {
-      const scores = map.get(key) ?? new Map();
+const generateTermCandidateSamplesByBatch = async (
+  batches,
+  targetTerms,
+  fieldDescription,
+  client,
+  topN,
+  samplesPerBatch,
+  concurrency
+) => {
+  const limit = pLimit(concurrency);
 
-      candidates.forEach((candidate, index) => {
-        // Simplified Borda-style rank (normalized by length)
-        const score = (candidates.length - index) / candidates.length;
-        scores.set(candidate, (scores.get(candidate) ?? 0) + score);
-      });
+  const llmCalls = batches.flatMap((batch, batchIndex) => {
+    const prompt = zeroShotCandidateMapPrompt(
+      batch,
+      targetTerms,
+      fieldDescription,
+      topN
+    );
 
-      map.set(key, scores);
-    });
+    return Array.from({ length: samplesPerBatch }, (_, sampleIndex) =>
+      limit(async () => {
+        // eslint-disable-next-line no-console
+        console.log(
+          `[generateTermCandidateSamplesByBatch] ` +
+            `Batch ${batchIndex + 1} of ${batches.length}, ` +
+            `sample ${sampleIndex + 1} of ${samplesPerBatch} ` +
+            `(size ${batch.length})`
+        );
 
-    return map;
-  }, new Map());
+        const outputText = await zeroShotCandidateMapResponsesAPICall(
+          prompt,
+          client,
+          topN
+        );
 
-  return Object.fromEntries(
-    Array.from(combined, ([key, scores]) => [
-      key,
-      Array.from(scores.entries())
-        .sort(([, scoreA], [, scoreB]) => scoreB - scoreA)
-        .slice(0, topN)
-        .map(([candidate]) => candidate),
-    ])
-  );
+        return parseZeroShotCandidateMapOutput(outputText, topN);
+      })
+    );
+  });
+
+  return Promise.all(llmCalls);
 };
 
 /**
- * Orchestration function responsible for eventually converting
- * all terms in a {@link Types.MappingTerms} object into a
- * {@link Types.TermCandidates} object.
+ * Transforms a {@link Types.MappingRequest MappingRequest} into a
+ * {@link Types.MappingResult MappingResult} using repeated LLM candidate
+ * generation and rank aggregation.
  *
- * The function processes the input list as follows:
- * 1. Split the input into batches of size `batchSize`.
- * 2. For each batch, construct a prompt using
- *    {@link zeroShotCandidateMapPrompt}.
- * 3. Invoke {@link zeroShotCandidateMapResponsesAPICall} `samplesPerBatch`
- *    times per batch.
- * 4. Aggregate batches using {@link combineTermCandidatesOutputs}.
- * @param {Types.MappingTerms} mappingTerms - MappingTerms input.
- * @param {string[]} slotPermissibleVals - A list of valid target strings to map
- *  against. Derived from {@link Types.PermissibleVals}.
- * @param {Types.DHSlotDescription} slotDescription
- *  A DHSlotDescription string. Typically, this would correspond to
- *  `mappingTerms`.
- * @param {OpenAI} client - Configured OpenAI client.
- * @param {number} [topN] - Number of top matches to request per input term.
- * @param {number} [batchSize] - Number of terms mapped per batch.
- * @param {number} [samplesPerBatch] - Number of repeated LLM calls per batch.
- * @param {number} [concurrency] - Max number of concurrent LLM calls across all
- *  batches at any given time.
- * @returns {Types.TermCandidates} TermCandidates output.
- * @throws {z.ZodError}
- *  Throws if output does not conform to `MappingTermsResultsSchema`.
- * @throws {Error} May throw if the LLM call fails or returns invalid JSON.
+ * Input terms are processed in batches. For each batch, the LLM generates
+ * candidate target terms across multiple samples. Candidate rankings from
+ * these samples are converted to normalized Borda-style scores, aggregated,
+ * and ranked to produce the final candidates for each input term.
+ *
+ * A maximum of `topN` candidate target terms is returned for each input term.
+ * @param {Types.MappingRequest} mappingRequest
+ * `MappingRequest` input.
+ * @param {object} client
+ * LLM client with a Responses API interface.
+ * @param {number} [topN]
+ * Maximum number of candidate mappings to return per input term.
+ * @param {number} [batchSize]
+ * Maximum number of input terms included in each LLM request.
+ * @param {number} [samplesPerBatch]
+ * Number of repeated LLM calls to make for each batch.
+ * @param {number} [concurrency]
+ * Maximum number of concurrent LLM calls.
+ * @returns {Promise<Types.MappingResult>}
+ * `MappingResult` output.
  */
-const zeroShotMappingCandidatesWithLLM = async (
-  mappingTerms,
-  slotPermissibleVals,
-  slotDescription,
+const llmMap = async (
+  mappingRequest,
   client,
-  topN,
+  topN = 3,
   batchSize = 50,
   samplesPerBatch = 3,
   concurrency = 15
 ) => {
+  const { fieldName, fieldDescription, inputTerms, targetTerms } =
+    mappingRequest;
+
   // eslint-disable-next-line no-console
-  console.log(
-    '[zeroShotMappingCandidatesWithLLM]',
-    `Calling LLM (model=gpt-5-mini, slot=${mappingTerms.slot})`
+  console.log(`[llmMap] Mapping terms from ${fieldName}`);
+
+  if (inputTerms.length === 0) return {};
+
+  const batches = batchTerms(inputTerms, batchSize);
+
+  const termCandidateOutputs = await generateTermCandidateSamplesByBatch(
+    batches,
+    targetTerms,
+    fieldDescription,
+    client,
+    topN,
+    samplesPerBatch,
+    concurrency
   );
 
-  const allInputTerms = Object.values(mappingTerms.terms).flat();
+  const scoredOutputs = termCandidateOutputs.map(
+    normalizedBordaScoreTermCandidates
+  );
 
-  if (allInputTerms.length === 0) {
-    return {};
-  }
+  const aggregatedScores = aggregateTermCandidateScores(scoredOutputs);
 
-  const batches = [];
-  for (let i = 0; i < allInputTerms.length; i += batchSize) {
-    const batch = allInputTerms.slice(i, i + batchSize);
-    // eslint-disable-next-line no-console
-    console.log(
-      `[zeroShotMappingCandidatesWithLLM] (slot=${mappingTerms.slot}) ` +
-        `Batch ${i / batchSize + 1} of ` +
-        `${Math.ceil(allInputTerms.length / batchSize)} ` +
-        `(size ${batch.length})`
-    );
-    batches.push(batch);
-  }
-
-  const limit = pLimit(concurrency);
-
-  const llmCalls = batches.flatMap((batch) => {
-    const prompt = zeroShotCandidateMapPrompt(
-      batch,
-      slotPermissibleVals,
-      slotDescription,
-      topN
-    );
-
-    return Array.from({ length: samplesPerBatch }, () =>
-      limit(() => zeroShotCandidateMapResponsesAPICall(prompt, client, topN))
-    );
-  });
-
-  const candidateOutputs = await Promise.all(llmCalls);
-
-  return combineTermCandidatesOutputs(candidateOutputs, topN);
-};
-
-/**
- * Maps a {@link Types.MappingTerms} object against `slotPermissibleVals`
- * using an OpenAI-assisted LLM workflow.
- *
- * The LLM is prompted multiple times in parallel with all input terms using
- * {@link zeroShotCandidateMapPrompt}, and returns up to `topN` matches per
- * term. Parallel results for the same term are aggregated using a normalized
- * and simplified Bondra count. Schema validation is applied to ensure that each
- * term maps to an array of strings of length ≤ `topN`.
- *
- * All results are processed through [`mapBatch`]{@link mapBatch}.
- * @param {Types.MappingTerms} mappingTerms - MappingTerms input.
- * @param {string[]} slotPermissibleVals - A list of valid target strings to map
- *  against. Derived from {@link Types.PermissibleVals}.
- * @param {Types.DHSlotDescription} slotDescription - A DHSlotDescription
- *  string. Typically, this is the description for `mappingTerms.slot`.
- *  `mappingTerms.slot`.
- * @param {OpenAI} client - Configured OpenAI client.
- * @param {number} [topN] - Maximum number of top similar values to return
- *  for each term in the MappingTermsResults output.
- * @returns {Promise<Types.MappingTermsResults>} MappingTermsResults output.
- */
-const llmMap = async (
-  mappingTerms,
-  slotPermissibleVals,
-  slotDescription,
-  client,
-  topN = 3
-) => {
-  let mappingCandidates = {};
-  try {
-    mappingCandidates = await zeroShotMappingCandidatesWithLLM(
-      mappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      client,
-      topN
-    );
-  } catch (err) {
-    // eslint-disable-next-line no-console
-    console.warn(
-      `[llmMap] LLM mapping step failed for slot "${mappingTerms.slot}".`,
-      err
-    );
-  }
-
-  return mapBatch((term) => {
-    const hasCandidates = Object.prototype.hasOwnProperty.call(
-      mappingCandidates,
-      term
-    );
-
-    const candidates = hasCandidates ? mappingCandidates[term] : null;
-
-    if (!candidates || Object.keys(candidates).length === 0) {
-      return [];
-    }
-    return candidates;
-  }, mappingTerms);
+  return rankAggregatedTermCandidateScores(aggregatedScores, topN);
 };
 
 export {
   aggregateTermCandidateScores,
   batchTerms,
-  combineTermCandidatesOutputs,
+  generateTermCandidateSamplesByBatch,
   normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,
   rankAggregatedTermCandidateScores,
   zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
-  zeroShotMappingCandidatesWithLLM,
 };
 
 export default llmMap;
