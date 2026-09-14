@@ -35,7 +35,7 @@ jest.unstable_mockModule(
   })
 );
 jest.unstable_mockModule('../../src/mappings/mappingTerms/llmMapping', () => ({
-  default: jest.fn(() => 'mockResult'),
+  default: jest.fn(),
 }));
 jest.unstable_mockModule('../../src/mappings/mappingTerms/embedLlmMap', () => ({
   default: jest.fn(() => 'mockResult'),
@@ -298,28 +298,46 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     expect(result).toBe('mockMappingTermsResults');
   });
 
-  test('llmMap', () => {
-    const result = instance.llmMap(); // no topN passed
-    expect(llmMap).toHaveBeenCalledWith(
-      simpleMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      client,
-      5 // default topN set in mappingTermsResolver.js
+  test('llmMap', async () => {
+    llmMap.mockReturnValue('mockMappingResult');
+    mappingTermsResultsFromMappingResult.mockReturnValue(
+      'mockMappingTermsResults'
     );
-    expect(result).toBe('mockResult');
+    const result = await instance.llmMap();
+    expect(llmMap).toHaveBeenCalledWith(
+      instance.mappingRequest,
+      client,
+      5,
+      50,
+      3,
+      15
+    );
+    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingTerms,
+      'mockMappingResult'
+    );
+    expect(result).toBe('mockMappingTermsResults');
   });
 
-  test('llmMap - user specified variables', () => {
-    const result = instance.llmMap(10); // specify topN = 10
-    expect(llmMap).toHaveBeenCalledWith(
-      simpleMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      client,
-      10 // expect specified topN
+  test('llmMap - user specified variables', async () => {
+    llmMap.mockReturnValue('mockMappingResult');
+    mappingTermsResultsFromMappingResult.mockReturnValue(
+      'mockMappingTermsResults'
     );
-    expect(result).toBe('mockResult');
+    const result = await instance.llmMap(10, 25, 6, 3);
+    expect(llmMap).toHaveBeenCalledWith(
+      instance.mappingRequest,
+      client,
+      10,
+      25,
+      6,
+      3
+    );
+    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingTerms,
+      'mockMappingResult'
+    );
+    expect(result).toBe('mockMappingTermsResults');
   });
 
   test('embedLlmMap', () => {

@@ -153,20 +153,38 @@ export default class MappingTermsResolver {
   };
 
   /**
-   * Call inherited [llmMap]{@link llmMapFn}. Closure provides additional
-   * variables.
+   * Call inherited [llmMap]{@link llmMapFn}, and produce a
+   * [MappingTermsResults]{@link Types.MappingTermsResults} object.
    * @param {number} [topN]
    *  See [llmMap]{@link llmMapFn} `topN` parameter.
-   * @returns {Promise<Types.MappingTermsResults>} Llm mapped results.
+   * @param {number} batchSize
+   *  See [llmMap]{@link llmMapFn} `batchSize` parameter.
+   * @param {number} samplesPerBatch
+   *  See [llmMap]{@link llmMapFn} `samplesPerBatch` parameter.
+   * @param {number} concurrency
+   *  See [llmMap]{@link llmMapFn} `concurrency` parameter.
+   * @returns {Promise<Types.MappingTermsResults>}
+   *  `MappingTermsResults` output.
    */
-  llmMap = (topN = 5) =>
-    llmMapFn(
-      this.mappingTerms,
-      this.slotPermissibleVals,
-      this.slotDescription,
+  llmMap = async (
+    topN = 5,
+    batchSize = 50,
+    samplesPerBatch = 3,
+    concurrency = 15
+  ) => {
+    const mappingResult = await llmMapFn(
+      this.mappingRequest,
       this.client,
-      topN
+      topN,
+      batchSize,
+      samplesPerBatch,
+      concurrency
     );
+    return mappingTermsResultsFromMappingResult(
+      this.mappingTerms,
+      mappingResult
+    );
+  };
 
   /**
    * Call inherited [embedLlmMap]{@link embedLlmMapFn}. Closure provides
