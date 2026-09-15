@@ -115,16 +115,9 @@ const reconstructEmbeddings = (embeddableTerms, termEmbeddings, numTerms) => {
  *  Positive integer specifying the maximum number of terms per API request.
  * @returns {Promise<number[][]>}
  *  Embeddings corresponding positionally to the input terms.
- * @throws {TypeError}
- *  If `batchSize` is not a positive integer.
  */
 // TODO used elsewhere in another file; pull out of file if used a third time
 const embedTerms = async (terms, client, batchSize = 100) => {
-  const validBatchSize = Number.isInteger(batchSize) && batchSize > 0;
-  if (!validBatchSize) {
-    throw TypeError('[embedTerms] batchSize must be a positive integer');
-  }
-
   const embeddableTerms = getEmbeddableTerms(terms);
   const termEmbeddings = await requestEmbeddingsInBatches(
     embeddableTerms.map(({ term }) => term),

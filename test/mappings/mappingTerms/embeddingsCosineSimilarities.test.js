@@ -280,17 +280,6 @@ describe('embedTerms', () => {
     expect(result).toStrictEqual([]);
     expect(mockClient.embeddings.create).not.toHaveBeenCalled();
   });
-
-  test.each([0, -1, 1.5, NaN])(
-    'throws if batchSize is not a positive integer: %p',
-    async (batchSize) => {
-      await expect(
-        embedTerms(['apple'], mockClient, batchSize)
-      ).rejects.toThrow('[embedTerms] batchSize must be a positive integer');
-
-      expect(mockClient.embeddings.create).not.toHaveBeenCalled();
-    }
-  );
 });
 
 describe('contextualizeEmbeddings', () => {
