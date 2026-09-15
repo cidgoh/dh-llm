@@ -329,7 +329,7 @@
  * Aggregated scores for {@link ScoredTermCandidatePair} values.
  *
  * Scores are grouped by input term and candidate, providing direct lookup of
- * the average score for each term-candidate pair.
+ * the aggregated score for each term-candidate pair.
  * @typedef {{[term: string]:
  *            {[candidate: string]: number}}} AggregatedTermCandidateScores
  * @example
