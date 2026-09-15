@@ -1,5 +1,4 @@
 import { jest } from '@jest/globals';
-import { ZodError } from 'zod';
 import { simpleMappingTerms } from '../../fixtures/sharedFixtures.js';
 import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod.js';
 
@@ -12,7 +11,7 @@ const {
   bucketSortCandidateConfidences,
   retrieveCandidatesWithEmbeddings,
   termCandidatePairsFromTermCandidates,
-  zeroShotCandidateConfidenceOpenAICall,
+  zeroShotCandidateConfidenceResponsesAPICall,
   zeroShotCandidateConfidenceOutputSchema,
   zeroShotCandidateConfidencePrompt,
   zeroShotCandidateConfidenceWithLLM,
@@ -402,26 +401,18 @@ describe('zeroShotCandidateConfidencePrompt', () => {
   });
 });
 
-describe('zeroShotCandidateConfidenceOpenAICall', () => {
+describe('zeroShotCandidateConfidenceResponsesAPICall', () => {
   const mockClient = {
     responses: {
       create: jest.fn(),
     },
   };
   const prompt = 'some prompt';
-  const flattenedCandidates = [
-    { key: 'apple', candidate: 'apple' },
-    { key: 'apple', candidate: 'grape' },
-    { key: 'apple', candidate: 'melon' },
-    { key: 'apple', candidate: 'banana' },
-    { key: 'grapple', candidate: 'grape' },
-    { key: 'grapple', candidate: 'apple' },
-    { key: 'grapple', candidate: 'melon' },
-    { key: 'grapple', candidate: 'banana' },
-    { key: 'banana', candidate: 'banana' },
-    { key: 'banana', candidate: 'apple' },
-    { key: 'banana', candidate: 'grape' },
-    { key: 'banana', candidate: 'melon' },
+  const termCandidatePairs = [
+    { term: 'apple', candidate: 'apple' },
+    { term: 'apple', candidate: 'grape' },
+    { term: 'grapple', candidate: 'grape' },
+    { term: 'grapple', candidate: 'apple' },
   ];
 
   afterEach(() => {
@@ -429,122 +420,50 @@ describe('zeroShotCandidateConfidenceOpenAICall', () => {
   });
 
   test('returns output_text as-is from the LLM client', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      // Let's just sort the arrays for this example
-      output_text: JSON.stringify({
-        results: [
-          { key: 'apple', candidate: 'apple', confidence: 1.0 },
-          { key: 'apple', candidate: 'grape', confidence: 0.35 },
-          { key: 'apple', candidate: 'melon', confidence: 0.25 },
-          { key: 'apple', candidate: 'banana', confidence: 0.4 },
-          { key: 'grapple', candidate: 'grape', confidence: 0.85 },
-          { key: 'grapple', candidate: 'apple', confidence: 0.8 },
-          { key: 'grapple', candidate: 'melon', confidence: 0.2 },
-          { key: 'grapple', candidate: 'banana', confidence: 0.3 },
-          { key: 'banana', candidate: 'banana', confidence: 1.0 },
-          { key: 'banana', candidate: 'apple', confidence: 0.4 },
-          { key: 'banana', candidate: 'grape', confidence: 0.3 },
-          { key: 'banana', candidate: 'melon', confidence: 0.35 },
-        ],
-      }),
+    const outputText = JSON.stringify({
+      results: [
+        { term: 'apple', candidate: 'apple', score: 1.0 },
+        { term: 'apple', candidate: 'grape', score: 0.35 },
+        { term: 'grapple', candidate: 'grape', score: 0.85 },
+        { term: 'grapple', candidate: 'apple', score: 0.8 },
+      ],
     });
-    const result = await zeroShotCandidateConfidenceOpenAICall(
+    mockClient.responses.create.mockResolvedValue({
+      output_text: outputText,
+    });
+    const result = await zeroShotCandidateConfidenceResponsesAPICall(
       prompt,
       mockClient,
-      flattenedCandidates
+      termCandidatePairs
     );
-    expect(result).toEqual([
-      { key: 'apple', candidate: 'apple', confidence: 1.0 },
-      { key: 'apple', candidate: 'grape', confidence: 0.35 },
-      { key: 'apple', candidate: 'melon', confidence: 0.25 },
-      { key: 'apple', candidate: 'banana', confidence: 0.4 },
-      { key: 'grapple', candidate: 'grape', confidence: 0.85 },
-      { key: 'grapple', candidate: 'apple', confidence: 0.8 },
-      { key: 'grapple', candidate: 'melon', confidence: 0.2 },
-      { key: 'grapple', candidate: 'banana', confidence: 0.3 },
-      { key: 'banana', candidate: 'banana', confidence: 1.0 },
-      { key: 'banana', candidate: 'apple', confidence: 0.4 },
-      { key: 'banana', candidate: 'grape', confidence: 0.3 },
-      { key: 'banana', candidate: 'melon', confidence: 0.35 },
-    ]);
+    expect(result).toBe(outputText);
+  });
+
+  test('builds schema using number of term-candidate pairs', async () => {
+    mockClient.responses.create.mockResolvedValue({
+      output_text: '{"results":[]}',
+    });
+    await zeroShotCandidateConfidenceResponsesAPICall(
+      prompt,
+      mockClient,
+      termCandidatePairs
+    );
+    const callArgs = mockClient.responses.create.mock.calls[0][0];
+    const { schema } = callArgs.text.format;
+    expect(schema.required).toStrictEqual(['results']);
+    expect(schema.properties.results.minItems).toBe(termCandidatePairs.length);
+    expect(schema.properties.results.maxItems).toBe(termCandidatePairs.length);
   });
 
   test('throws if LLM client errors', async () => {
     mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      zeroShotCandidateConfidenceOpenAICall(
+      zeroShotCandidateConfidenceResponsesAPICall(
         prompt,
         mockClient,
-        flattenedCandidates
+        termCandidatePairs
       )
     ).rejects.toThrow('LLM down');
-  });
-
-  test('throws if output_text is invalid JSON', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: 'not-json',
-    });
-
-    await expect(
-      zeroShotCandidateConfidenceOpenAICall(
-        prompt,
-        mockClient,
-        flattenedCandidates
-      )
-    ).rejects.toThrow();
-  });
-
-  test('rejects invalid schema output from LLM (zod integration)', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({
-        results: [
-          { key: 'apple', candidate: 'apple' },
-          // missing confidence → invalid
-        ],
-      }),
-    });
-    await expect(
-      zeroShotCandidateConfidenceOpenAICall(
-        prompt,
-        mockClient,
-        flattenedCandidates
-      )
-    ).rejects.toThrow(ZodError);
-  });
-
-  test('handles empty inputs gracefully', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: '{ "results": [] }',
-    });
-    const result = await zeroShotCandidateConfidenceOpenAICall(
-      '',
-      mockClient,
-      []
-    );
-    expect(result).toEqual([]);
-  });
-
-  test('builds correct schema from flattened candidates', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: '{ "results" : [] }',
-    });
-
-    await zeroShotCandidateConfidenceOpenAICall(
-      prompt,
-      mockClient,
-      flattenedCandidates
-    );
-
-    const callArgs = mockClient.responses.create.mock.calls[0][0];
-    const { schema } = callArgs.text.format;
-
-    expect(schema.required).toEqual(['results']);
-    expect(schema.properties.results.minItems).toEqual(
-      flattenedCandidates.length
-    );
-    expect(schema.properties.results.maxItems).toEqual(
-      flattenedCandidates.length
-    );
   });
 });
 
