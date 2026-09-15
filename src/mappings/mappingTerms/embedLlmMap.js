@@ -95,15 +95,16 @@ const retrieveCandidatesWithEmbeddings = async (
 };
 
 /**
- * Flattens {@link Types.TermCandidates} into a list of
- * {@link Types.TermCandidatePair} values.
- * @param {Types.TermCandidates} candidates - TermCandidates input.
- * @returns {Array<Types.TermCandidatePair>}
- *  List of TermCandidatePair outputs.
+ * Converts {@link Types.TermCandidates TermCandidates} into a list of
+ * {@link Types.TermCandidatePair TermCandidatePair} values.
+ * @param {Types.TermCandidates} termCandidates
+ * `TermCandidates` input.
+ * @returns {Types.TermCandidatePair[]}
+ * List of `TermCandidatePair` outputs.
  */
-const flattenCandidates = (candidates) =>
-  Object.entries(candidates).flatMap(([key, arr]) =>
-    arr.map((candidate) => ({ key, candidate }))
+const termCandidatePairsFromTermCandidates = (termCandidates) =>
+  Object.entries(termCandidates).flatMap(([term, candidates]) =>
+    candidates.map((candidate) => ({ term, candidate }))
   );
 
 /**
@@ -490,7 +491,7 @@ const embedLlmMap = async (
   let candidateConfidences = {};
   try {
     candidateConfidences = await zeroShotCandidateConfidenceWithLLM(
-      flattenCandidates(candidates),
+      termCandidatePairsFromTermCandidates(candidates),
       slotName,
       slotDescription,
       client
@@ -527,7 +528,7 @@ const embedLlmMap = async (
 export {
   averageZeroShotConfidenceOutputs,
   bucketSortCandidateConfidences,
-  flattenCandidates,
+  termCandidatePairsFromTermCandidates,
   retrieveCandidatesWithEmbeddings,
   zeroShotCandidateConfidenceOpenAICall,
   zeroShotCandidateConfidenceOutputSchema,
