@@ -1,6 +1,7 @@
 import pLimit from 'p-limit';
 import z from 'zod';
 import Types from '../../types.js';
+import batchItems from '../../utils/batchItems.js';
 
 /**
  * Generate a zero-shot LLM prompt to map a collection of input terms against a
@@ -212,32 +213,11 @@ const rankAggregatedTermCandidateScores = (
   );
 
 /**
- * Splits a list of terms into sequential batches of a specified maximum size.
- * Terms retain their original order, and the final batch may contain fewer
- * than `batchSize` terms.
- * @param {string[]} terms
- * Terms to split into batches.
- * @param {number} batchSize
- * Maximum number of terms per batch. Must be a positive integer.
- * @returns {string[][]}
- * List of term batches.
- * @throws {TypeError}
- * If `batchSize` is not a positive integer.
- */
-const batchTerms = (terms, batchSize) => {
-  if (!Number.isInteger(batchSize) || batchSize <= 0) {
-    throw new TypeError('[batchTerms] batchSize must be a positive integer');
-  }
-  return Array.from({ length: Math.ceil(terms.length / batchSize) }, (_, i) =>
-    terms.slice(i * batchSize, (i + 1) * batchSize)
-  );
-};
-
-/**
  * Generates repeated {@link Types.TermCandidates TermCandidates} samples for
- * each batch produced by {@link batchTerms}.
+ * batches of input terms.
  *
- * For each batch, a prompt is generated using
+ * Each batch contains a sequential subset of the input terms, typically
+ * produced by {@link batchItems}. For each batch, a prompt is generated using
  * {@link zeroShotCandidateMapPrompt}, then
  * {@link zeroShotCandidateMapResponsesAPICall} is invoked `samplesPerBatch`
  * times.
@@ -246,7 +226,7 @@ const batchTerms = (terms, batchSize) => {
  * concurrent requests, and each response is parsed using
  * {@link parseZeroShotCandidateMapOutput}.
  * @param {string[][]} batches
- * Input term batches produced by `batchTerms`.
+ * Input terms divided into sequential batches.
  * @param {string[]} targetTerms
  * Candidate target terms to map each input term against.
  * @param {string} fieldDescription
@@ -347,7 +327,7 @@ const llmMap = async (
 
   if (inputTerms.length === 0) return {};
 
-  const batches = batchTerms(inputTerms, batchSize);
+  const batches = batchItems(inputTerms, batchSize);
 
   const termCandidateOutputs = await generateTermCandidateSamplesByBatch(
     batches,
@@ -370,7 +350,6 @@ const llmMap = async (
 
 export {
   aggregateTermCandidateScores,
-  batchTerms,
   generateTermCandidateSamplesByBatch,
   normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,

@@ -3,7 +3,6 @@ import { ZodError } from 'zod';
 import fc from 'fast-check';
 import llmMap, {
   aggregateTermCandidateScores,
-  batchTerms,
   generateTermCandidateSamplesByBatch,
   normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,
@@ -524,47 +523,6 @@ describe('rankAggregatedTermCandidateScores', () => {
     const result = rankAggregatedTermCandidateScores({}, 3);
     expect(result).toStrictEqual({});
   });
-});
-
-describe('batchTerms', () => {
-  test('splits terms into evenly sized batches', () => {
-    const terms = ['a', 'b', 'c', 'd'];
-    const result = batchTerms(terms, 2);
-    expect(result).toStrictEqual([
-      ['a', 'b'],
-      ['c', 'd'],
-    ]);
-  });
-
-  test('allows the final batch to contain fewer terms', () => {
-    const terms = ['a', 'b', 'c', 'd', 'e'];
-    const result = batchTerms(terms, 2);
-    expect(result).toStrictEqual([['a', 'b'], ['c', 'd'], ['e']]);
-  });
-
-  test('returns one batch when batchSize exceeds the number of terms', () => {
-    const terms = ['a', 'b'];
-    const result = batchTerms(terms, 5);
-    expect(result).toStrictEqual([['a', 'b']]);
-  });
-
-  test('creates one batch per term when batchSize is 1', () => {
-    const terms = ['a', 'b', 'c'];
-    const result = batchTerms(terms, 1);
-    expect(result).toStrictEqual([['a'], ['b'], ['c']]);
-  });
-
-  test('returns an empty array for empty terms', () => {
-    const result = batchTerms([], 3);
-    expect(result).toStrictEqual([]);
-  });
-
-  test.each([0, -1, 1.5])(
-    'throws when batchSize is not a positive integer: %p',
-    (batchSize) => {
-      expect(() => batchTerms(['a', 'b'], batchSize)).toThrow(TypeError);
-    }
-  );
 });
 
 describe('generateTermCandidateSamplesByBatch', () => {
