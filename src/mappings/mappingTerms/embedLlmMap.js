@@ -7,7 +7,7 @@ import {
   embedTerms,
 } from './embeddingsCosineSimilarities.js';
 import mapBatch from './mapBatch.js';
-import preprocessStr from '../../utils/preprocessing.js';
+import preprocessStr from '../../utils/preprocessStr.js';
 
 const zeroShotCandidateConfidenceOutputSchema = z.object({
   results: z.array(

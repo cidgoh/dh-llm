@@ -1,7 +1,7 @@
 import { OpenAI } from 'openai';
 import similarity from 'compute-cosine-similarity';
 import Types from '../../types.js';
-import preprocessStr from '../../utils/preprocessing.js';
+import preprocessStr from '../../utils/preprocessStr.js';
 
 /**
  * Identify terms suitable for embedding and return their values and original
