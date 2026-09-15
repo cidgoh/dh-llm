@@ -9,6 +9,7 @@ import {
 import mapBatch from './mapBatch.js';
 import preprocessStr from '../../utils/preprocessStr.js';
 
+// TODO remove
 const zeroShotCandidateConfidenceOutputSchema = z.object({
   results: z.array(
     z.object({
@@ -275,6 +276,33 @@ const zeroShotCandidateConfidenceResponsesAPICall = async (
 };
 
 /**
+ * Parses and validates output text returned by
+ * {@link zeroShotCandidateConfidenceResponsesAPICall}.
+ * @param {string} outputText
+ * JSON-encoded output text returned by
+ * {@link zeroShotCandidateConfidenceResponsesAPICall}.
+ * @returns {Types.ScoredTermCandidatePair[]}
+ * Parsed and validated `ScoredTermCandidatePair` values.
+ * @throws {SyntaxError}
+ * If `outputText` is not valid JSON.
+ * @throws {z.ZodError}
+ * If the parsed output does not satisfy the expected candidate confidence
+ * scoring shape.
+ */
+const parseZeroShotCandidateConfidenceOutput = (outputText) =>
+  z
+    .object({
+      results: z.array(
+        z.object({
+          term: z.string(),
+          candidate: z.string(),
+          score: z.number().min(0).max(1),
+        })
+      ),
+    })
+    .parse(JSON.parse(outputText)).results;
+
+/**
  * Convert a list of {@link Types.ScoredTermCandidatePair} arrays into an
  * {@link Types.AggregatedTermCandidateScores}.
  * @param {Types.ScoredTermCandidatePair[][]} zeroShotConfidenceOutputs
@@ -531,6 +559,7 @@ const embedLlmMap = async (
 export {
   averageZeroShotConfidenceOutputs,
   bucketSortCandidateConfidences,
+  parseZeroShotCandidateConfidenceOutput,
   termCandidatePairsFromTermCandidates,
   retrieveCandidatesWithEmbeddings,
   zeroShotCandidateConfidenceResponsesAPICall,

@@ -1,3 +1,4 @@
+import { ZodError } from 'zod';
 import { jest } from '@jest/globals';
 import { simpleMappingTerms } from '../../fixtures/sharedFixtures.js';
 import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod.js';
@@ -9,6 +10,7 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 const {
   averageZeroShotConfidenceOutputs,
   bucketSortCandidateConfidences,
+  parseZeroShotCandidateConfidenceOutput,
   retrieveCandidatesWithEmbeddings,
   termCandidatePairsFromTermCandidates,
   zeroShotCandidateConfidenceResponsesAPICall,
@@ -465,6 +467,71 @@ describe('zeroShotCandidateConfidenceResponsesAPICall', () => {
       )
     ).rejects.toThrow('LLM down');
   });
+});
+
+describe('parseZeroShotCandidateConfidenceOutput', () => {
+  test('returns parsed and validated scored term-candidate pairs', () => {
+    const outputText = JSON.stringify({
+      results: [
+        { term: 'apple', candidate: 'apple', score: 1 },
+        { term: 'apple', candidate: 'grape', score: 0.35 },
+        { term: 'grapple', candidate: 'grape', score: 0.85 },
+      ],
+    });
+    expect(parseZeroShotCandidateConfidenceOutput(outputText)).toStrictEqual([
+      { term: 'apple', candidate: 'apple', score: 1 },
+      { term: 'apple', candidate: 'grape', score: 0.35 },
+      { term: 'grapple', candidate: 'grape', score: 0.85 },
+    ]);
+  });
+
+  test('returns an empty list for empty results', () => {
+    const outputText = JSON.stringify({
+      results: [],
+    });
+    expect(parseZeroShotCandidateConfidenceOutput(outputText)).toStrictEqual(
+      []
+    );
+  });
+
+  test('throws if output is not valid JSON', () => {
+    expect(() => parseZeroShotCandidateConfidenceOutput('not-json')).toThrow(
+      SyntaxError
+    );
+  });
+
+  test('throws if results do not satisfy the expected shape', () => {
+    const outputText = JSON.stringify({
+      results: [
+        {
+          term: 'apple',
+          candidate: 'apple',
+          // missing score
+        },
+      ],
+    });
+    expect(() => parseZeroShotCandidateConfidenceOutput(outputText)).toThrow(
+      ZodError
+    );
+  });
+
+  test.each([-0.1, 1.1])(
+    'throws if score is outside the allowed range: %s',
+    (score) => {
+      const outputText = JSON.stringify({
+        results: [
+          {
+            term: 'apple',
+            candidate: 'apple',
+            score,
+          },
+        ],
+      });
+      expect(() => parseZeroShotCandidateConfidenceOutput(outputText)).toThrow(
+        ZodError
+      );
+    }
+  );
 });
 
 describe('averageZeroShotConfidenceOutputs', () => {
