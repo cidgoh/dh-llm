@@ -44,7 +44,7 @@ const zeroShotCandidateConfidenceOutputSchema = z.object({
  *  combined with the term embeddings. The contribution of the term is
  *  implicitly (1 - contextWeight).
  * @returns {Types.TermCandidates} TermCandidates output.
- * TODO similar to embeddingCosineSimilarities; abstract if third occurrence
+ * TODO remove
  */
 const retrieveCandidatesWithEmbeddings = async (
   mappingTerms,
@@ -475,6 +475,7 @@ const embedLlmMap = async (
   contextWeight = 0.2,
   bucketMargin = 0.1
 ) => {
+  // TODO just call embeddingsCosineSimilarities
   const candidates = await retrieveCandidatesWithEmbeddings(
     mappingTerms,
     slotPermissibleVals,
