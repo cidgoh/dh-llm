@@ -148,16 +148,16 @@ const normalizedBordaScoreTermCandidates = (termCandidates) =>
   );
 
 /**
- * Aggregates a collection of {@link normalizedBordaScoreTermCandidates}
- * outputs into an
+ * Aggregates {@link Types.ScoredTermCandidatePair ScoredTermCandidatePair}
+ * values into an
  * {@link Types.AggregatedTermCandidateScores AggregatedTermCandidateScores}
- * object by summing scores for identical term-candidate pairs across outputs.
+ * output by summing repeated term-candidate scores.
  * @param {Types.ScoredTermCandidatePair[][]} scoredTermCandidateOutputs
- * Collection of `normalizedBordaScoreTermCandidates` outputs.
+ * List of `ScoredTermCandidatePair` inputs.
  * @returns {Types.AggregatedTermCandidateScores}
  * `AggregatedTermCandidateScores` output.
  */
-const aggregateTermCandidateScores = (scoredTermCandidateOutputs) =>
+const sumTermCandidateScores = (scoredTermCandidateOutputs) =>
   scoredTermCandidateOutputs
     .flat()
     .reduce((aggregated, { term, candidate, score }) => {
@@ -343,13 +343,13 @@ const llmMap = async (
     normalizedBordaScoreTermCandidates
   );
 
-  const aggregatedScores = aggregateTermCandidateScores(scoredOutputs);
+  const summedTermCandidateScores = sumTermCandidateScores(scoredOutputs);
 
-  return rankAggregatedTermCandidateScores(aggregatedScores, topN);
+  return rankAggregatedTermCandidateScores(summedTermCandidateScores, topN);
 };
 
 export {
-  aggregateTermCandidateScores,
+  sumTermCandidateScores,
   generateTermCandidateSamplesByBatch,
   normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,

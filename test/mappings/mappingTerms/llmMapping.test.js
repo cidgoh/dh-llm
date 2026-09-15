@@ -2,7 +2,7 @@ import { jest } from '@jest/globals';
 import { ZodError } from 'zod';
 import fc from 'fast-check';
 import llmMap, {
-  aggregateTermCandidateScores,
+  sumTermCandidateScores,
   generateTermCandidateSamplesByBatch,
   normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,
@@ -278,7 +278,7 @@ describe('normalizedBordaScoreTermCandidates', () => {
   });
 });
 
-describe('aggregateTermCandidateScores', () => {
+describe('sumTermCandidateScores', () => {
   test('pseudo-oracle', () => {
     const arbScoredTermCandidateOutputs = fc
       .array(arbTermCandidatesFixture)
@@ -311,9 +311,7 @@ describe('aggregateTermCandidateScores', () => {
               expected[term][candidate] += score;
             }
           }
-          const result = aggregateTermCandidateScores(
-            scoredTermCandidateOutputs
-          );
+          const result = sumTermCandidateScores(scoredTermCandidateOutputs);
           expect(expected).toStrictEqual(result);
         }
       )
@@ -331,7 +329,7 @@ describe('aggregateTermCandidateScores', () => {
         { term: 'canada', candidate: 'CAN', score: 1 },
       ],
     ];
-    const result = aggregateTermCandidateScores(scoredTermCandidateOutputs);
+    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
     expect(result).toStrictEqual({
       canada: {
         Canada: 1.75,
@@ -347,7 +345,7 @@ describe('aggregateTermCandidateScores', () => {
         { term: 'canada', candidate: 'CAN', score: 0.5 },
       ],
     ];
-    const result = aggregateTermCandidateScores(scoredTermCandidateOutputs);
+    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
@@ -363,7 +361,7 @@ describe('aggregateTermCandidateScores', () => {
         { term: 'usa', candidate: 'North America', score: 0.5 },
       ],
     ];
-    const result = aggregateTermCandidateScores(scoredTermCandidateOutputs);
+    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
     expect(result).toStrictEqual({
       canada: {
         'North America': 1,
@@ -379,7 +377,7 @@ describe('aggregateTermCandidateScores', () => {
       [{ term: 'canada', candidate: 'Canada', score: 1 }],
       [{ term: 'usa', candidate: 'United States', score: 1 }],
     ];
-    const result = aggregateTermCandidateScores(scoredTermCandidateOutputs);
+    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
@@ -391,7 +389,7 @@ describe('aggregateTermCandidateScores', () => {
   });
 
   test('returns an empty object for empty outputs', () => {
-    const result = aggregateTermCandidateScores([]);
+    const result = sumTermCandidateScores([]);
     expect(result).toStrictEqual({});
   });
 
@@ -401,7 +399,7 @@ describe('aggregateTermCandidateScores', () => {
       [{ term: 'canada', candidate: 'Canada', score: 1 }],
       [],
     ];
-    const result = aggregateTermCandidateScores(scoredTermCandidateOutputs);
+    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
