@@ -1,5 +1,6 @@
 import { OpenAI } from 'openai';
 import similarity from 'compute-cosine-similarity';
+import { z } from 'zod';
 import Types from '../../types.js';
 import batchItems from '../../utils/batchItems.js';
 import preprocessStr from '../../utils/preprocessStr.js';
@@ -29,6 +30,35 @@ const getEmbeddableTerms = (terms) =>
   terms
     .map((term, i) => (term.trim().length > 0 ? { index: i, term } : null))
     .filter((e) => e !== null);
+
+/**
+ * Validates embeddings returned for a batch of terms.
+ *
+ * Ensures that the number of embeddings corresponds to the number of terms
+ * submitted for embedding and that all embeddings have consistent
+ * dimensionality.
+ * @param {number[][]} embeddings
+ * Embeddings returned by the embeddings API.
+ * @param {number} expectedLength
+ * Number of terms submitted for embedding.
+ * @returns {number[][]}
+ * Validated embeddings.
+ * @throws {z.ZodError}
+ * If the embeddings have an unexpected length or inconsistent dimensions.
+ */
+const validateEmbeddings = (embeddings, expectedLength) => {
+  const schema = z
+    .array(z.array(z.number()).min(1))
+    .length(expectedLength)
+    .refine(
+      (values) =>
+        values.length === 0 ||
+        values.every((embedding) => embedding.length === values[0].length),
+      'Embeddings must have consistent dimensions'
+    );
+
+  return schema.parse(embeddings);
+};
 
 /**
  * Requests embeddings for a list of non-empty terms using the OpenAI
@@ -357,6 +387,7 @@ export {
   computeSimilarities,
   groupSimilaritiesByMargin,
   rankSimilarities,
+  validateEmbeddings,
 };
 
 export default embeddingCosineSimilarities;

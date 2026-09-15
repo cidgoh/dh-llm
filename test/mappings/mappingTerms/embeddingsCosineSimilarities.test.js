@@ -1,3 +1,4 @@
+import { ZodError } from 'zod';
 import fc from 'fast-check';
 import { expect, jest } from '@jest/globals';
 
@@ -14,6 +15,7 @@ const {
   requestEmbeddingsInBatches,
   groupSimilaritiesByMargin,
   rankSimilarities,
+  validateEmbeddings,
   default: embeddingCosineSimilarities,
 } = await import(
   '../../../src/mappings/mappingTerms/embeddingsCosineSimilarities.js'
@@ -62,6 +64,49 @@ describe('getEmbeddableTerms', () => {
   test('returns empty array when no terms are embeddable', () => {
     expect(getEmbeddableTerms(['', ' ', '\t'])).toStrictEqual([]);
   });
+});
+
+describe('validateEmbeddings', () => {
+  test('returns valid embeddings', () => {
+    const embeddings = [
+      [0.1, 0.2, 0.3],
+      [0.4, 0.5, 0.6],
+    ];
+    expect(validateEmbeddings(embeddings, 2)).toStrictEqual(embeddings);
+  });
+
+  test('accepts an empty list when expected length is zero', () => {
+    expect(validateEmbeddings([], 0)).toStrictEqual([]);
+  });
+
+  test('throws if number of embeddings differs from expected length', () => {
+    const embeddings = [
+      [0.1, 0.2],
+      [0.3, 0.4],
+    ];
+    expect(() => validateEmbeddings(embeddings, 3)).toThrow(ZodError);
+  });
+
+  test('throws if an embedding is empty', () => {
+    const embeddings = [[0.1, 0.2], []];
+    expect(() => validateEmbeddings(embeddings, 2)).toThrow(ZodError);
+  });
+
+  test('throws if embeddings have inconsistent dimensions', () => {
+    const embeddings = [
+      [0.1, 0.2, 0.3],
+      [0.4, 0.5],
+    ];
+    expect(() => validateEmbeddings(embeddings, 2)).toThrow(ZodError);
+  });
+
+  test.each([NaN, Infinity, -Infinity])(
+    'throws if an embedding contains non-finite value %s',
+    (value) => {
+      const embeddings = [[0.1, value, 0.3]];
+      expect(() => validateEmbeddings(embeddings, 1)).toThrow(ZodError);
+    }
+  );
 });
 
 describe('requestEmbeddingsInBatches', () => {
