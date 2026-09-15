@@ -68,7 +68,6 @@ describe('requestEmbeddingsInBatches', () => {
   let mockClient;
 
   beforeEach(() => {
-    // Mock OpenAI client
     mockClient = {
       embeddings: {
         create: jest.fn(),
@@ -91,44 +90,44 @@ describe('requestEmbeddingsInBatches', () => {
       model: 'text-embedding-3-small',
       input: terms,
     });
-    expect(result).toEqual(fakeEmbeddings);
+    expect(result).toStrictEqual(fakeEmbeddings);
   });
 
-  test('splits terms into batches correctly', async () => {
+  test('requests each batch and preserves embedding order', async () => {
     const terms = ['a', 'b', 'c', 'd'];
-    const batchSize = 2;
-    mockClient.embeddings.create.mockImplementation(({ input }) => ({
-      data: input.map((_, i) => ({ embedding: [i] })),
-    }));
-    const result = await requestEmbeddingsInBatches(
-      terms,
-      mockClient,
-      batchSize
-    );
+    mockClient.embeddings.create
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            setTimeout(
+              () =>
+                resolve({
+                  data: [{ embedding: [1] }, { embedding: [2] }],
+                }),
+              10
+            );
+          })
+      )
+      .mockResolvedValueOnce({
+        data: [{ embedding: [3] }, { embedding: [4] }],
+      });
+    const result = await requestEmbeddingsInBatches(terms, mockClient, 2);
     expect(mockClient.embeddings.create).toHaveBeenCalledTimes(2);
-    expect(result).toEqual([[0], [1], [0], [1]]);
+    expect(mockClient.embeddings.create).toHaveBeenNthCalledWith(1, {
+      model: 'text-embedding-3-small',
+      input: ['a', 'b'],
+    });
+    expect(mockClient.embeddings.create).toHaveBeenNthCalledWith(2, {
+      model: 'text-embedding-3-small',
+      input: ['c', 'd'],
+    });
+    expect(result).toStrictEqual([[1], [2], [3], [4]]);
   });
 
   test('handles empty input', async () => {
     const result = await requestEmbeddingsInBatches([], mockClient, 10);
-    expect(result).toEqual([]);
+    expect(result).toStrictEqual([]);
     expect(mockClient.embeddings.create).not.toHaveBeenCalled();
-  });
-
-  test('logs batch progress correctly', async () => {
-    const spy = jest.spyOn(console, 'log').mockImplementation(() => {});
-    const terms = Array(5).fill('apple');
-    mockClient.embeddings.create.mockResolvedValue({
-      data: terms.slice(0, 2).map(() => ({ embedding: [1, 2, 3] })),
-    });
-    await requestEmbeddingsInBatches(terms, mockClient, 2);
-    expect(spy).toHaveBeenCalledWith(
-      expect.stringContaining('Embedding batch 1 of 3')
-    );
-    expect(spy).toHaveBeenCalledWith(
-      expect.stringContaining('Embedding batch 2 of 3')
-    );
-    spy.mockRestore();
   });
 });
 

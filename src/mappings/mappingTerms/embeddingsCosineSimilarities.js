@@ -1,6 +1,7 @@
 import { OpenAI } from 'openai';
 import similarity from 'compute-cosine-similarity';
 import Types from '../../types.js';
+import batchItems from '../../utils/batchItems.js';
 import preprocessStr from '../../utils/preprocessStr.js';
 
 /**
@@ -45,26 +46,26 @@ const getEmbeddableTerms = (terms) =>
  *  Matrix of embeddings corresponding positionally to `terms`.
  */
 const requestEmbeddingsInBatches = async (terms, client, batchSize) => {
-  const embeddings = [];
-  for (let i = 0; i < terms.length; i += batchSize) {
-    const batch = terms.slice(i, i + batchSize);
+  const batches = batchItems(terms, batchSize);
 
-    // eslint-disable-next-line no-console
-    console.log(
-      `[requestEmbeddingsInBatches] Embedding batch ${i / batchSize + 1} of ` +
-        `${Math.ceil(terms.length / batchSize)} ` +
-        `(size ${batch.length})`
-    );
+  const batchEmbeddings = await Promise.all(
+    batches.map(async (batch, i) => {
+      // eslint-disable-next-line no-console
+      console.log(
+        `[requestEmbeddingsInBatches] Embedding batch ${i + 1} of ` +
+          `${batches.length} (size ${batch.length})`
+      );
 
-    // eslint-disable-next-line no-await-in-loop
-    const response = await client.embeddings.create({
-      model: 'text-embedding-3-small',
-      input: batch,
-    });
+      const response = await client.embeddings.create({
+        model: 'text-embedding-3-small',
+        input: batch,
+      });
 
-    embeddings.push(...response.data.map((d) => d.embedding));
-  }
-  return embeddings;
+      return response.data.map(({ embedding }) => embedding);
+    })
+  );
+
+  return batchEmbeddings.flat();
 };
 
 /**
