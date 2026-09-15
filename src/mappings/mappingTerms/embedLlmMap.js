@@ -108,23 +108,27 @@ const termCandidatePairsFromTermCandidates = (termCandidates) =>
   );
 
 /**
- * Generate a zero-shot prompt for generating
- * {@link Types.ScoredTermCandidatePair} values from
- * {@link Types.TermCandidatePair} values.
- * @param {Array<Types.TermCandidatePair>} flattenedCandidates
- *  List of TermCandidatePair inputs.
- * @param {Types.DHSlotDescription} slotDescription - A DHSlotDescription that
- *  ideally provides additional context to the prompt.
- * @returns {string} A prompt to send to a LLM.
+ * Generates a zero-shot prompt for assigning confidence scores to
+ * {@link Types.TermCandidatePair TermCandidatePair} values.
+ *
+ * The generated prompt instructs the LLM to evaluate each term-candidate pair
+ * independently and return
+ * {@link Types.ScoredTermCandidatePair ScoredTermCandidatePair} values.
+ * @param {Types.TermCandidatePair[]} termCandidatePairs
+ * `TermCandidatePair` inputs to score.
+ * @param {string} fieldDescription
+ * Description providing context for interpreting the input terms.
+ * @returns {string}
+ * Prompt to send to an LLM.
  */
 const zeroShotCandidateConfidencePrompt = (
-  flattenedCandidates,
-  slotDescription
+  termCandidatePairs,
+  fieldDescription
 ) => `
 You are a vocabulary alignment assistant.
 
 The input describes the following type of data:
-"${slotDescription}"
+"${fieldDescription}"
 
 Use this description to understand the intended meaning and context of the
 input.
@@ -132,15 +136,15 @@ input.
 You will be given a flat list of objects, where each object represents a single,
 independent evaluation task:
 
-- "key" = the input string
-- "candidate" = a potential vocabulary mapping for that input
+- "term" = the input string
+- "candidate" = a potential vocabulary mapping for that term
 
 ---
 
 Your task:
 
 For each object, assign a confidence score representing how likely it is that
-the candidate is the intended normalized value of the input.
+the candidate is the intended normalized value of the term.
 
 ---
 
@@ -149,7 +153,7 @@ Important rules:
 - Evaluate each object independently.
   - Do NOT compare candidates to each other.
   - Do NOT rank or prioritize across objects.
-  - Treat every (key, candidate) pair as a standalone judgment.
+  - Treat every (term, candidate) pair as a standalone judgment.
 
 - Do NOT filter out any items.
   - Every input object must receive a score.
@@ -159,7 +163,7 @@ Important rules:
     NOT in comparison to other candidates.
 
 - Be consistent and deterministic in how you apply the scoring scale.
-  - The same (key, candidate) pair should always receive the same score.
+  - The same (term, candidate) pair should always receive the same score.
 
 ---
 
@@ -198,14 +202,14 @@ Output format:
 - Return valid JSON only.
 - Output must be an array of objects.
 - Each object must include:
-  - "key" (unchanged)
+  - "term" (unchanged)
   - "candidate" (unchanged)
-  - "confidence" (number between 0 and 1)
+  - "score" (number between 0 and 1)
 
 ---
 
 Input:
-${JSON.stringify(flattenedCandidates, null, 2)}
+${JSON.stringify(termCandidatePairs, null, 2)}
 
 ---
 
