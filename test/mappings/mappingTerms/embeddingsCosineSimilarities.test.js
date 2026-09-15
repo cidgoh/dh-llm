@@ -174,6 +174,16 @@ describe('requestEmbeddingsInBatches', () => {
     expect(result).toStrictEqual([]);
     expect(mockClient.embeddings.create).not.toHaveBeenCalled();
   });
+
+  test('throws if API returns an unexpected number of embeddings', async () => {
+    const terms = ['apple', 'banana'];
+    mockClient.embeddings.create.mockResolvedValue({
+      data: [{ embedding: [0.1, 0.2, 0.3] }],
+    });
+    await expect(
+      requestEmbeddingsInBatches(terms, mockClient, 10)
+    ).rejects.toThrow(ZodError);
+  });
 });
 
 describe('reconstructEmbeddings', () => {
@@ -761,19 +771,25 @@ describe('embeddingCosineSimilarities', () => {
       inputTerms: ['apple'],
       targetTerms: ['apple', 'applf', 'applg', 'banana'],
     };
+    const embeddings = {
+      apple: [1, 0, 0],
+      applf: [2, 0, 0],
+      applg: [3, 0, 0],
+      banana: [4, 0, 0],
+    };
     mockClient.embeddings.create.mockImplementation(({ input }) => ({
       data: input.map((term) => ({
-        embedding: [...term].map((c) => c.charCodeAt(0)),
+        embedding: embeddings[term] ?? [0, 0, 0],
       })),
     }));
     similarity.mockImplementation((a, b) => {
-      const bStr = String.fromCharCode(...b);
-      if (bStr.startsWith('appl')) {
-        // All within small range -> same bucket
-        return 0.95 + Math.random() * 0.002;
-      }
-      if (bStr === 'banana') return 0.7;
-      return 0.5;
+      const scores = {
+        1: 0.951,
+        2: 0.95,
+        3: 0.949,
+        4: 0.7,
+      };
+      return scores[b[0]];
     });
     const result = await embeddingCosineSimilarities(
       mappingRequest,
@@ -782,7 +798,7 @@ describe('embeddingCosineSimilarities', () => {
       0.02
     );
     expect(result).toStrictEqual({
-      apple: ['apple', 'applf', 'applg'].sort(),
+      apple: ['apple', 'applf', 'applg'],
     });
     expect(mockClient.embeddings.create).toHaveBeenCalled();
     expect(similarity).toHaveBeenCalled();

@@ -71,7 +71,6 @@ const validateEmbeddings = (embeddings, expectedLength) => {
  *  Configured OpenAI client.
  * @param {number} batchSize
  *  Positive integer specifying the maximum number of terms per request.
- *  // todo validate this in embedTerms
  * @returns {Promise<number[][]>}
  *  Matrix of embeddings corresponding positionally to `terms`.
  */
@@ -95,7 +94,7 @@ const requestEmbeddingsInBatches = async (terms, client, batchSize) => {
     })
   );
 
-  return batchEmbeddings.flat();
+  return validateEmbeddings(batchEmbeddings.flat(), terms.length);
 };
 
 /**
