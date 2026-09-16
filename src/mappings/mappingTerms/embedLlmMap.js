@@ -413,7 +413,7 @@ const zeroShotCandidateConfidenceWithLLM = async (
  *  Array of `candidateConfidences` keys corresponding to the `topN` results,
  *  bucketed by margin and sorted lexicographically within buckets.
  */
-// TODO similar to rankSimilarities; abstract if third occurrence
+// TODO remove
 const bucketSortCandidateConfidences = (candidateConfidences, margin, topN) => {
   const items = Object.entries(candidateConfidences).map(
     ([candidate, confidence]) => ({
