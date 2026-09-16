@@ -1,15 +1,48 @@
 import Types from '../types.js';
 
+// TODO rename file
+
 /**
- * Sums scores of repeated
- * {@link Types.ScoredTermCandidatePair ScoredTermCandidatePair} occurrences.
- * @param {Types.ScoredTermCandidatePair[][]} scoredTermCandidateOutputs
- * List of `ScoredTermCandidatePair` inputs.
- * @returns {Types.AggregatedTermCandidateScores}
- * `AggregatedTermCandidateScores` output with values equal to the summed scores
- * of each term-candidate pair.
+ * Converts {@link Types.TermCandidates TermCandidates} to
+ * {@link Types.TermCandidatePairs TermCandidatePairs}.
+ * @param {Types.TermCandidates} termCandidates
+ * `TermCandidates` input.
+ * @returns {Types.TermCandidatePairs}
+ * `TermCandidatePairs` output.
  */
-const sumTermCandidateScores = (scoredTermCandidateOutputs) =>
+const termCandidatePairsFromTermCandidates = (termCandidates) =>
+  Object.entries(termCandidates).flatMap(([term, candidates]) =>
+    candidates.map((candidate) => ({ term, candidate }))
+  );
+
+/**
+ * Converts {@link Types.TermCandidates TermCandidates} to
+ * {@link Types.ScoredTermCandidatePairs ScoredTermCandidatePairs} using
+ * normalized Borda-style scores based on candidate order.
+ * @param {Types.TermCandidates} termCandidates
+ * `TermCandidates` input.
+ * @returns {Types.ScoredTermCandidatePairs}
+ * `ScoredTermCandidatePairs` output.
+ */
+const normalizedBordaScoreTermCandidates = (termCandidates) =>
+  Object.entries(termCandidates).flatMap(([term, candidates]) =>
+    candidates.map((candidate, index) => ({
+      term,
+      candidate,
+      score: (candidates.length - index) / candidates.length,
+    }))
+  );
+
+/**
+ * Generates {@link Types.TermCandidateScores} by summing scores of repeated
+ * term-candidate occurrences across
+ * {@link Types.ScoredTermCandidateOutputs ScoredTermCandidateOutputs}.
+ * @param {Types.ScoredTermCandidateOutputs} scoredTermCandidateOutputs
+ * `ScoredTermCandidateOutputs` input.
+ * @returns {Types.TermCandidateScores}
+ * `TermCandidateScores` output.
+ */
+const sumTermCandidateOutputs = (scoredTermCandidateOutputs) =>
   scoredTermCandidateOutputs
     .flat()
     .reduce((aggregated, { term, candidate, score }) => {
@@ -33,13 +66,13 @@ const sumTermCandidateScores = (scoredTermCandidateOutputs) =>
     }, {});
 
 /**
- * Counts repeated occurrences of
- * {@link Types.ScoredTermCandidatePair ScoredTermCandidatePair} values.
- * @param {Types.ScoredTermCandidatePair[][]} scoredTermCandidateOutputs
- * List of `ScoredTermCandidatePair` inputs.
- * @returns {Types.AggregatedTermCandidateScores}
- * `AggregatedTermCandidateScores` output with values equal to the counted
- * occurrences of each term-candidate pair.
+ * Generates {@link Types.TermCandidateScores} by counting repeated
+ * term-candidate occurrences across
+ * {@link Types.ScoredTermCandidateOutputs ScoredTermCandidateOutputs}.
+ * @param {Types.ScoredTermCandidateOutputs} scoredTermCandidateOutputs
+ * `ScoredTermCandidateOutputs` input.
+ * @returns {Types.TermCandidateScores}
+ * `TermCandidateScores` output.
  */
 const countTermCandidateScores = (scoredTermCandidateOutputs) =>
   scoredTermCandidateOutputs
@@ -65,16 +98,16 @@ const countTermCandidateScores = (scoredTermCandidateOutputs) =>
     }, {});
 
 /**
- * Averages scores of repeated
- * {@link Types.ScoredTermCandidatePair ScoredTermCandidatePair} occurrences.
- * @param {Types.ScoredTermCandidatePair[][]} scoredTermCandidateOutputs
- * List of `ScoredTermCandidatePair` inputs.
- * @returns {Types.AggregatedTermCandidateScores}
- * `AggregatedTermCandidateScores` output with values equal to the average score
- * of each term-candidate pair.
+ * Generates {@link Types.TermCandidateScores} by averaging scores of repeated
+ * term-candidate occurrences across
+ * {@link Types.ScoredTermCandidateOutputs ScoredTermCandidateOutputs}.
+ * @param {Types.ScoredTermCandidateOutputs} scoredTermCandidateOutputs
+ * `ScoredTermCandidateOutputs` input.
+ * @returns {Types.TermCandidateScores}
+ * `TermCandidateScores` output.
  */
 const averageTermCandidateScores = (scoredTermCandidateOutputs) => {
-  const sums = sumTermCandidateScores(scoredTermCandidateOutputs);
+  const sums = sumTermCandidateOutputs(scoredTermCandidateOutputs);
   const counts = countTermCandidateScores(scoredTermCandidateOutputs);
 
   return Object.fromEntries(
@@ -90,8 +123,39 @@ const averageTermCandidateScores = (scoredTermCandidateOutputs) => {
   );
 };
 
+/**
+ * Converts {@link Types.TermCandidateScores TermCandidateScores} to
+ * {@link Types.TermCandidates TermCandidates} by ranking candidates for each
+ * term by score from highest to lowest and returning a maximum of `topN`
+ * candidates per term.
+ *
+ * Candidates with equal scores are ordered lexicographically.
+ * @param {Types.TermCandidateScores} termCandidateScores
+ * `TermCandidateScores` input.
+ * @param {number} topN
+ * Maximum number of candidates to return per term.
+ * @returns {Types.TermCandidates}
+ * `TermCandidates` output.
+ */
+const rankTermCandidateScores = (termCandidateScores, topN) =>
+  Object.fromEntries(
+    Object.entries(termCandidateScores).map(([term, candidateScores]) => [
+      term,
+      Object.entries(candidateScores)
+        .sort(
+          ([candidateA, scoreA], [candidateB, scoreB]) =>
+            scoreB - scoreA || candidateA.localeCompare(candidateB)
+        )
+        .slice(0, topN)
+        .map(([candidate]) => candidate),
+    ])
+  );
+
 export {
   averageTermCandidateScores,
   countTermCandidateScores,
-  sumTermCandidateScores,
+  normalizedBordaScoreTermCandidates,
+  rankTermCandidateScores,
+  sumTermCandidateOutputs,
+  termCandidatePairsFromTermCandidates,
 };

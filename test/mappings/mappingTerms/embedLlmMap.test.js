@@ -12,7 +12,6 @@ const {
   bucketSortCandidateConfidences,
   parseZeroShotCandidateConfidenceOutput,
   retrieveCandidatesWithEmbeddings,
-  termCandidatePairsFromTermCandidates,
   zeroShotCandidateConfidenceResponsesAPICall,
   zeroShotCandidateConfidenceOutputSchema,
   zeroShotCandidateConfidencePrompt,
@@ -318,47 +317,6 @@ describe('retrieveCandidatesWithEmbeddings', () => {
       0.5
     );
     expect(Object.keys(result)).toEqual(['']);
-  });
-});
-
-describe('termCandidatePairsFromTermCandidates', () => {
-  test('converts TermCandidates to TermCandidatePairs', () => {
-    const input = {
-      term1: ['a', 'b'],
-      term2: ['c'],
-    };
-    const output = termCandidatePairsFromTermCandidates(input);
-    expect(output).toStrictEqual([
-      { term: 'term1', candidate: 'a' },
-      { term: 'term1', candidate: 'b' },
-      { term: 'term2', candidate: 'c' },
-    ]);
-  });
-
-  test('handles empty input', () => {
-    expect(termCandidatePairsFromTermCandidates({})).toStrictEqual([]);
-  });
-
-  test('ignores terms with no candidates', () => {
-    const input = {
-      term1: [],
-      term2: ['a'],
-    };
-    expect(termCandidatePairsFromTermCandidates(input)).toStrictEqual([
-      { term: 'term2', candidate: 'a' },
-    ]);
-  });
-
-  test('preserves term and candidate order', () => {
-    const input = {
-      b: ['2', '3'],
-      a: ['1'],
-    };
-    expect(termCandidatePairsFromTermCandidates(input)).toStrictEqual([
-      { term: 'b', candidate: '2' },
-      { term: 'b', candidate: '3' },
-      { term: 'a', candidate: '1' },
-    ]);
   });
 });
 

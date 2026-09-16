@@ -3,10 +3,150 @@ import { arbScoredTermCandidatePairFixture } from '../fixtures/sharedFixtures.js
 import {
   averageTermCandidateScores,
   countTermCandidateScores,
-  sumTermCandidateScores,
+  normalizedBordaScoreTermCandidates,
+  rankTermCandidateScores,
+  sumTermCandidateOutputs,
+  termCandidatePairsFromTermCandidates,
 } from '../../src/utils/termCandidateScores.js';
+// TODO rename file
 
-describe('sumTermCandidateScores', () => {
+describe('termCandidatePairsFromTermCandidates', () => {
+  test('converts TermCandidates to TermCandidatePairs', () => {
+    const input = {
+      term1: ['a', 'b'],
+      term2: ['c'],
+    };
+    const output = termCandidatePairsFromTermCandidates(input);
+    expect(output).toStrictEqual([
+      { term: 'term1', candidate: 'a' },
+      { term: 'term1', candidate: 'b' },
+      { term: 'term2', candidate: 'c' },
+    ]);
+  });
+
+  test('handles empty input', () => {
+    expect(termCandidatePairsFromTermCandidates({})).toStrictEqual([]);
+  });
+
+  test('ignores terms with no candidates', () => {
+    const input = {
+      term1: [],
+      term2: ['a'],
+    };
+    expect(termCandidatePairsFromTermCandidates(input)).toStrictEqual([
+      { term: 'term2', candidate: 'a' },
+    ]);
+  });
+
+  test('preserves term and candidate order', () => {
+    const input = {
+      b: ['2', '3'],
+      a: ['1'],
+    };
+    expect(termCandidatePairsFromTermCandidates(input)).toStrictEqual([
+      { term: 'b', candidate: '2' },
+      { term: 'b', candidate: '3' },
+      { term: 'a', candidate: '1' },
+    ]);
+  });
+});
+
+describe('normalizedBordaScoreTermCandidates', () => {
+  test('single term single candidate', () => {
+    const termCandidates = {
+      canada: ['Canada'],
+    };
+    const result = normalizedBordaScoreTermCandidates(termCandidates);
+    expect(result).toStrictEqual([
+      {
+        term: 'canada',
+        candidate: 'Canada',
+        score: 1,
+      },
+    ]);
+  });
+
+  test('single term multiple candidates', () => {
+    const termCandidates = {
+      canada: ['Canada', 'CAN', 'Canadian'],
+    };
+    const result = normalizedBordaScoreTermCandidates(termCandidates);
+    expect(result).toStrictEqual([
+      {
+        term: 'canada',
+        candidate: 'Canada',
+        score: 1,
+      },
+      {
+        term: 'canada',
+        candidate: 'CAN',
+        score: 2 / 3,
+      },
+      {
+        term: 'canada',
+        candidate: 'Canadian',
+        score: 1 / 3,
+      },
+    ]);
+  });
+
+  test('multiple terms multiple candidates', () => {
+    const termCandidates = {
+      canada: ['Canada', 'CAN', 'Canadian'],
+      usa: ['United States', 'USA'],
+    };
+    const result = normalizedBordaScoreTermCandidates(termCandidates);
+    expect(result).toStrictEqual([
+      {
+        term: 'canada',
+        candidate: 'Canada',
+        score: 1,
+      },
+      {
+        term: 'canada',
+        candidate: 'CAN',
+        score: 2 / 3,
+      },
+      {
+        term: 'canada',
+        candidate: 'Canadian',
+        score: 1 / 3,
+      },
+      {
+        term: 'usa',
+        candidate: 'United States',
+        score: 1,
+      },
+      {
+        term: 'usa',
+        candidate: 'USA',
+        score: 1 / 2,
+      },
+    ]);
+  });
+
+  test('ignores terms with no candidates', () => {
+    const termCandidates = {
+      canada: [],
+      usa: ['United States'],
+    };
+    const result = normalizedBordaScoreTermCandidates(termCandidates);
+    expect(result).toStrictEqual([
+      {
+        term: 'usa',
+        candidate: 'United States',
+        score: 1,
+      },
+    ]);
+  });
+
+  test('empty term candidates', () => {
+    const result = normalizedBordaScoreTermCandidates({});
+    expect(result).toStrictEqual([]);
+  });
+});
+
+describe('sumTermCandidateOutputs', () => {
   test('pseudo-oracle', () => {
     const arbScoredTermCandidateOutputs = fc.array(
       fc.array(arbScoredTermCandidatePairFixture)
@@ -39,7 +179,7 @@ describe('sumTermCandidateScores', () => {
               expected[term][candidate] += score;
             }
           }
-          const result = sumTermCandidateScores(scoredTermCandidateOutputs);
+          const result = sumTermCandidateOutputs(scoredTermCandidateOutputs);
           expect(expected).toStrictEqual(result);
         }
       )
@@ -57,7 +197,7 @@ describe('sumTermCandidateScores', () => {
         { term: 'canada', candidate: 'CAN', score: 1 },
       ],
     ];
-    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
+    const result = sumTermCandidateOutputs(scoredTermCandidateOutputs);
     expect(result).toStrictEqual({
       canada: {
         Canada: 1.75,
@@ -73,7 +213,7 @@ describe('sumTermCandidateScores', () => {
         { term: 'canada', candidate: 'CAN', score: 0.5 },
       ],
     ];
-    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
+    const result = sumTermCandidateOutputs(scoredTermCandidateOutputs);
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
@@ -89,7 +229,7 @@ describe('sumTermCandidateScores', () => {
         { term: 'usa', candidate: 'North America', score: 0.5 },
       ],
     ];
-    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
+    const result = sumTermCandidateOutputs(scoredTermCandidateOutputs);
     expect(result).toStrictEqual({
       canada: {
         'North America': 1,
@@ -105,7 +245,7 @@ describe('sumTermCandidateScores', () => {
       [{ term: 'canada', candidate: 'Canada', score: 1 }],
       [{ term: 'usa', candidate: 'United States', score: 1 }],
     ];
-    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
+    const result = sumTermCandidateOutputs(scoredTermCandidateOutputs);
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
@@ -117,7 +257,7 @@ describe('sumTermCandidateScores', () => {
   });
 
   test('returns an empty object for empty outputs', () => {
-    const result = sumTermCandidateScores([]);
+    const result = sumTermCandidateOutputs([]);
     expect(result).toStrictEqual({});
   });
 
@@ -127,7 +267,7 @@ describe('sumTermCandidateScores', () => {
       [{ term: 'canada', candidate: 'Canada', score: 1 }],
       [],
     ];
-    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
+    const result = sumTermCandidateOutputs(scoredTermCandidateOutputs);
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
@@ -418,5 +558,102 @@ describe('averageTermCandidateScores', () => {
         Canada: 0.75,
       },
     });
+  });
+});
+
+describe('rankTermCandidateScores', () => {
+  test('ranks candidates by descending score', () => {
+    const aggregatedTermCandidateScores = {
+      canada: {
+        Canada: 2,
+        CAN: 1,
+        Canadian: 1.5,
+      },
+    };
+    const result = rankTermCandidateScores(aggregatedTermCandidateScores, 3);
+    expect(result).toStrictEqual({
+      canada: ['Canada', 'Canadian', 'CAN'],
+    });
+  });
+
+  test('ranks candidates independently for each term', () => {
+    const aggregatedTermCandidateScores = {
+      canada: {
+        Canada: 2,
+        CAN: 1,
+      },
+      usa: {
+        USA: 1,
+        'United States': 2,
+      },
+    };
+    const result = rankTermCandidateScores(aggregatedTermCandidateScores, 2);
+    expect(result).toStrictEqual({
+      canada: ['Canada', 'CAN'],
+      usa: ['United States', 'USA'],
+    });
+  });
+
+  test('returns only the topN candidates per term', () => {
+    const aggregatedTermCandidateScores = {
+      canada: {
+        Canada: 3,
+        CAN: 2,
+        Canadian: 1,
+      },
+    };
+    const result = rankTermCandidateScores(aggregatedTermCandidateScores, 2);
+    expect(result).toStrictEqual({
+      canada: ['Canada', 'CAN'],
+    });
+  });
+
+  test('breaks equal-score ties lexicographically before applying topN', () => {
+    const aggregatedTermCandidateScores = {
+      canada: {
+        Canada: 2,
+        Canadian: 1,
+        CAN: 1,
+      },
+    };
+    const result = rankTermCandidateScores(aggregatedTermCandidateScores, 2);
+    expect(result).toStrictEqual({
+      canada: ['Canada', 'CAN'],
+    });
+  });
+
+  test('returns all candidates when fewer than topN are available', () => {
+    const aggregatedTermCandidateScores = {
+      canada: {
+        Canada: 2,
+        CAN: 1,
+      },
+    };
+    const result = rankTermCandidateScores(aggregatedTermCandidateScores, 5);
+    expect(result).toStrictEqual({
+      canada: ['Canada', 'CAN'],
+    });
+  });
+
+  test('returns empty candidate lists when topN is 0', () => {
+    const aggregatedTermCandidateScores = {
+      canada: {
+        Canada: 2,
+        CAN: 1,
+      },
+      usa: {
+        'United States': 1,
+      },
+    };
+    const result = rankTermCandidateScores(aggregatedTermCandidateScores, 0);
+    expect(result).toStrictEqual({
+      canada: [],
+      usa: [],
+    });
+  });
+
+  test('returns an empty object for empty aggregated scores', () => {
+    const result = rankTermCandidateScores({}, 3);
+    expect(result).toStrictEqual({});
   });
 });

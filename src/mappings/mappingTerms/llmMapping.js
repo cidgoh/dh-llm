@@ -2,7 +2,11 @@ import pLimit from 'p-limit';
 import z from 'zod';
 import Types from '../../types.js';
 import batchItems from '../../utils/batchItems.js';
-import { sumTermCandidateScores } from '../../utils/termCandidateScores.js';
+import {
+  normalizedBordaScoreTermCandidates,
+  rankTermCandidateScores,
+  sumTermCandidateOutputs,
+} from '../../utils/termCandidateScores.js';
 
 /**
  * Generate a zero-shot LLM prompt to map a collection of input terms against a
@@ -114,11 +118,11 @@ const zeroShotCandidateMapResponsesAPICall = async (prompt, client, topN) => {
  * @param {number} topN
  * Maximum number of candidate terms allowed per input term.
  * @returns {Types.TermCandidates}
- * Parsed and validated candidate mappings.
+ * `TermCandidates` output.
  * @throws {SyntaxError}
  * If `outputText` is not valid JSON.
  * @throws {z.ZodError}
- * If the parsed output does not satisfy the expected candidate mapping shape.
+ * If the parsed output does not satisfy the expected `TermCandidates` shape.
  */
 const parseZeroShotCandidateMapOutput = (outputText, topN) =>
   z
@@ -126,66 +130,10 @@ const parseZeroShotCandidateMapOutput = (outputText, topN) =>
     .parse(JSON.parse(outputText));
 
 /**
- * Transform a {@link Types.TermCandidates TermCandidates} directly into a list
- * of {@link Types.ScoredTermCandidatePair ScoredTermCandidatePair} values by
- * assigning normalized Borda-style scores to each term-candidate pair.
- *
- * For each term, candidates are scored according to their position in
- * the candidate list, with the highest-ranked candidate receiving a score of
- * 1 and subsequent candidates receiving progressively lower scores relative
- * to the length of the candidate list.
- * @param {Types.TermCandidates} termCandidates
- *  `TermCandidates` input
- * @returns {Types.ScoredTermCandidatePair[]}
- *  List of `ScoredTermCandidatePair` outputs.
- */
-const normalizedBordaScoreTermCandidates = (termCandidates) =>
-  Object.entries(termCandidates).flatMap(([term, candidates]) =>
-    candidates.map((candidate, index) => ({
-      term,
-      candidate,
-      score: (candidates.length - index) / candidates.length,
-    }))
-  );
-
-/**
- * Transforms a
- * {@link Types.AggregatedTermCandidateScores AggregatedTermCandidateScores}
- * value into a {@link Types.TermCandidates TermCandidates} object by ranking
- * candidates for each term by numerical score, highest to lowest, and returning
- * only a maximum of `topN` candidates per term.
- * @param {Types.AggregatedTermCandidateScores} aggregatedTermCandidateScores
- * `aggregatedTermCandidateScores` input.
- * @param {number} topN
- * Maximum number of top results to return per term.
- * @returns {Types.TermCandidates}
- * `TermCandidates` output.
- */
-const rankAggregatedTermCandidateScores = (
-  aggregatedTermCandidateScores,
-  topN
-) =>
-  Object.fromEntries(
-    Object.entries(aggregatedTermCandidateScores).map(
-      ([term, candidateScores]) => [
-        term,
-        Object.entries(candidateScores)
-          .sort(
-            ([candidateA, scoreA], [candidateB, scoreB]) =>
-              scoreB - scoreA || candidateA.localeCompare(candidateB)
-          )
-          .slice(0, topN)
-          .map(([candidate]) => candidate),
-      ]
-    )
-  );
-
-/**
- * Generates repeated {@link Types.TermCandidates TermCandidates} samples for
+ * Generates {@link Types.TermCandidateOutputs TermCandidateOutputs} for
  * batches of input terms.
  *
- * Each batch contains a sequential subset of the input terms, typically
- * produced by {@link batchItems}. For each batch, a prompt is generated using
+ * For each batch, a prompt is generated using
  * {@link zeroShotCandidateMapPrompt}, then
  * {@link zeroShotCandidateMapResponsesAPICall} is invoked `samplesPerBatch`
  * times.
@@ -207,10 +155,10 @@ const rankAggregatedTermCandidateScores = (
  * Number of repeated LLM calls to make for each batch.
  * @param {number} concurrency
  * Maximum number of concurrent LLM calls.
- * @returns {Promise<Types.TermCandidates[]>}
- * Parsed `TermCandidates` outputs across all batches and samples.
+ * @returns {Promise<Types.TermCandidateOutputs>}
+ * `TermCandidateOutputs` across all batches and samples.
  */
-const generateTermCandidateSamplesByBatch = async (
+const generateTermCandidateOutputsByBatch = async (
   batches,
   targetTerms,
   fieldDescription,
@@ -233,7 +181,7 @@ const generateTermCandidateSamplesByBatch = async (
       limit(async () => {
         // eslint-disable-next-line no-console
         console.log(
-          `[generateTermCandidateSamplesByBatch] ` +
+          `[generateTermCandidateOutputsByBatch] ` +
             `Batch ${batchIndex + 1} of ${batches.length}, ` +
             `sample ${sampleIndex + 1} of ${samplesPerBatch} ` +
             `(size ${batch.length})`
@@ -297,7 +245,7 @@ const llmMap = async (
 
   const batches = batchItems(inputTerms, batchSize);
 
-  const termCandidateOutputs = await generateTermCandidateSamplesByBatch(
+  const termCandidateOutputs = await generateTermCandidateOutputsByBatch(
     batches,
     targetTerms,
     fieldDescription,
@@ -311,16 +259,14 @@ const llmMap = async (
     normalizedBordaScoreTermCandidates
   );
 
-  const summedTermCandidateScores = sumTermCandidateScores(scoredOutputs);
+  const summedTermCandidateScores = sumTermCandidateOutputs(scoredOutputs);
 
-  return rankAggregatedTermCandidateScores(summedTermCandidateScores, topN);
+  return rankTermCandidateScores(summedTermCandidateScores, topN);
 };
 
 export {
-  generateTermCandidateSamplesByBatch,
-  normalizedBordaScoreTermCandidates,
+  generateTermCandidateOutputsByBatch,
   parseZeroShotCandidateMapOutput,
-  rankAggregatedTermCandidateScores,
   zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
 };

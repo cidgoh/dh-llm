@@ -283,20 +283,51 @@
 
 // -----------------------------------------------------------------------------
 // Mapping candidate and scoring types
-// Used by helpers that are independent of the core mapping contract. Some types
-// currently overlap with core mapping types but remain separate to allow their
-// contracts to evolve independently.
+// Intermediate representations of candidate target terms and associated scores
+// used throughout mapping algorithms.
 // -----------------------------------------------------------------------------
 
 /**
- * Mapping of input terms to candidate target terms.
- *
- * Candidate terms are ordered from most to least preferred.
+ * Candidate target terms grouped by input term.
  * @typedef {{[term: string]: string[]}} TermCandidates
  * @example
  * {
- *   "canada": ["Canada", "CAN", "Canadian"],
- *   "usa": ["United States", "USA", "US"]
+ *   "canada": ["Canada", "CAN"],
+ *   "usa": ["United States"]
+ * }
+ */
+
+/**
+ * Candidate target terms from multiple mapping outputs.
+ * @typedef {TermCandidates[]} TermCandidateOutputs
+ * @example
+ * [
+ *   {
+ *     "canada": ["Canada", "CAN"],
+ *     "usa": ["United States"]
+ *   },
+ *   {
+ *     "canada": ["CAN", "Canada"],
+ *     "usa": ["United States"]
+ *   }
+ * ]
+ */
+
+/**
+ * Scores for candidate target terms grouped by input term.
+ *
+ * Each candidate is associated with a numeric score.
+ * @typedef {{[term: string]:
+ *            {[candidate: string]: number}}} TermCandidateScores
+ * @example
+ * {
+ *   "canada": {
+ *     "Canada": 0.95,
+ *     "CAN": 0.72
+ *   },
+ *   "usa": {
+ *     "United States": 0.93
+ *   }
  * }
  */
 
@@ -304,6 +335,13 @@
  * A single input term paired with one candidate target term, flattened from
  * {@link TermCandidates}.
  * @typedef {{term: string, candidate: string}} TermCandidatePair
+ * @example
+ * { term: "canada", candidate: "Canada" }
+ */
+
+/**
+ * A collection of {@link TermCandidatePair} values.
+ * @typedef {TermCandidatePair[]} TermCandidatePairs
  * @example
  * [
  *   { term: "canada", candidate: "Canada" },
@@ -318,48 +356,33 @@
  *            candidate: string,
  *            score: number}} ScoredTermCandidatePair
  * @example
+ * { term: "canada", candidate: "Canada", score: 0.98 }
+ */
+
+/**
+ * Scored term-candidate pairs from a single scoring output.
+ * @typedef {ScoredTermCandidatePair[]} ScoredTermCandidatePairs
+ * @example
  * [
  *   { term: "canada", candidate: "Canada", score: 0.98 },
- *   { term: "canada", candidate: "CAN", score: 0.72 },
- *   { term: "usa", candidate: "United States", score: 0.95 }
+ *   { term: "canada", candidate: "CAN", score: 0.72 }
  * ]
  */
 
 /**
- * Aggregated scores for {@link ScoredTermCandidatePair} values.
- *
- * Scores are grouped by input term and candidate, providing direct lookup of
- * an aggregated score for each term-candidate pair. The method of aggregation
- * is determined by the operation producing the value.
- * @typedef {{[term: string]:
- *            {[candidate: string]: number}}} AggregatedTermCandidateScores
+ * Scored term-candidate pairs from multiple scoring outputs.
+ * @typedef {ScoredTermCandidatePairs[]} ScoredTermCandidateOutputs
  * @example
- * // **Example aggregation by averaging:**
- *
- * // Scored term-candidate pairs from two runs:
- * // [
- * //   [
- * //     { term: "canada", candidate: "Canada", score: 0.9 },
- * //     { term: "canada", candidate: "CAN", score: 0.7 },
- * //     { term: "usa", candidate: "United States", score: 0.9 }
- * //   ],
- * //   [
- * //     { term: "canada", candidate: "Canada", score: 1.0 },
- * //     { term: "canada", candidate: "CAN", score: 0.74 },
- * //     { term: "usa", candidate: "United States", score: 0.96 }
- * //   ]
- * // ]
- *
- * // Aggregated scores through averaging:
- * {
- *   "canada": {
- *     "Canada": 0.95,
- *     "CAN": 0.72
- *   },
- *   "usa": {
- *     "United States": 0.93
- *   }
- * }
+ * [
+ *   [
+ *     { term: "canada", candidate: "Canada", score: 0.98 },
+ *     { term: "canada", candidate: "CAN", score: 0.72 }
+ *   ],
+ *   [
+ *     { term: "canada", candidate: "Canada", score: 0.96 },
+ *     { term: "canada", candidate: "CAN", score: 0.76 }
+ *   ]
+ * ]
  */
 
 // TODO decide if these variables should be closer to their jsdoc, in their
@@ -421,13 +444,25 @@ Types.PermissibleVals = null;
 /** @type {TermCandidates} */
 Types.TermCandidates = null;
 
+/** @type {TermCandidateOutputs} */
+Types.TermCandidateOutputs = null;
+
+/** @type {TermCandidateScores} */
+Types.TermCandidateScores = null;
+
 /** @type {TermCandidatePair} */
 Types.TermCandidatePair = null;
+
+/** @type {TermCandidatePairs} */
+Types.TermCandidatePairs = null;
 
 /** @type {ScoredTermCandidatePair} */
 Types.ScoredTermCandidatePair = null;
 
-/** @type {AggregatedTermCandidateScores} */
-Types.AggregatedTermCandidateScores = null;
+/** @type {ScoredTermCandidatePairs} */
+Types.ScoredTermCandidatePairs = null;
+
+/** @type {ScoredTermCandidateOutputs} */
+Types.ScoredTermCandidateOutputs = null;
 
 export default Types;

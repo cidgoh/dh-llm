@@ -1,10 +1,8 @@
 import { jest } from '@jest/globals';
 import { ZodError } from 'zod';
 import llmMap, {
-  generateTermCandidateSamplesByBatch,
-  normalizedBordaScoreTermCandidates,
+  generateTermCandidateOutputsByBatch,
   parseZeroShotCandidateMapOutput,
-  rankAggregatedTermCandidateScores,
   zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
 } from '../../../src/mappings/mappingTerms/llmMapping.js';
@@ -180,217 +178,7 @@ describe('parseZeroShotCandidateMapOutput', () => {
   });
 });
 
-describe('normalizedBordaScoreTermCandidates', () => {
-  test('single term single candidate', () => {
-    const termCandidates = {
-      canada: ['Canada'],
-    };
-    const result = normalizedBordaScoreTermCandidates(termCandidates);
-    expect(result).toStrictEqual([
-      {
-        term: 'canada',
-        candidate: 'Canada',
-        score: 1,
-      },
-    ]);
-  });
-
-  test('single term multiple candidates', () => {
-    const termCandidates = {
-      canada: ['Canada', 'CAN', 'Canadian'],
-    };
-    const result = normalizedBordaScoreTermCandidates(termCandidates);
-    expect(result).toStrictEqual([
-      {
-        term: 'canada',
-        candidate: 'Canada',
-        score: 1,
-      },
-      {
-        term: 'canada',
-        candidate: 'CAN',
-        score: 2 / 3,
-      },
-      {
-        term: 'canada',
-        candidate: 'Canadian',
-        score: 1 / 3,
-      },
-    ]);
-  });
-
-  test('multiple terms multiple candidates', () => {
-    const termCandidates = {
-      canada: ['Canada', 'CAN', 'Canadian'],
-      usa: ['United States', 'USA'],
-    };
-    const result = normalizedBordaScoreTermCandidates(termCandidates);
-    expect(result).toStrictEqual([
-      {
-        term: 'canada',
-        candidate: 'Canada',
-        score: 1,
-      },
-      {
-        term: 'canada',
-        candidate: 'CAN',
-        score: 2 / 3,
-      },
-      {
-        term: 'canada',
-        candidate: 'Canadian',
-        score: 1 / 3,
-      },
-      {
-        term: 'usa',
-        candidate: 'United States',
-        score: 1,
-      },
-      {
-        term: 'usa',
-        candidate: 'USA',
-        score: 1 / 2,
-      },
-    ]);
-  });
-
-  test('ignores terms with no candidates', () => {
-    const termCandidates = {
-      canada: [],
-      usa: ['United States'],
-    };
-    const result = normalizedBordaScoreTermCandidates(termCandidates);
-    expect(result).toStrictEqual([
-      {
-        term: 'usa',
-        candidate: 'United States',
-        score: 1,
-      },
-    ]);
-  });
-
-  test('empty term candidates', () => {
-    const result = normalizedBordaScoreTermCandidates({});
-    expect(result).toStrictEqual([]);
-  });
-});
-
-describe('rankAggregatedTermCandidateScores', () => {
-  test('ranks candidates by descending score', () => {
-    const aggregatedTermCandidateScores = {
-      canada: {
-        Canada: 2,
-        CAN: 1,
-        Canadian: 1.5,
-      },
-    };
-    const result = rankAggregatedTermCandidateScores(
-      aggregatedTermCandidateScores,
-      3
-    );
-    expect(result).toStrictEqual({
-      canada: ['Canada', 'Canadian', 'CAN'],
-    });
-  });
-
-  test('ranks candidates independently for each term', () => {
-    const aggregatedTermCandidateScores = {
-      canada: {
-        Canada: 2,
-        CAN: 1,
-      },
-      usa: {
-        USA: 1,
-        'United States': 2,
-      },
-    };
-    const result = rankAggregatedTermCandidateScores(
-      aggregatedTermCandidateScores,
-      2
-    );
-    expect(result).toStrictEqual({
-      canada: ['Canada', 'CAN'],
-      usa: ['United States', 'USA'],
-    });
-  });
-
-  test('returns only the topN candidates per term', () => {
-    const aggregatedTermCandidateScores = {
-      canada: {
-        Canada: 3,
-        CAN: 2,
-        Canadian: 1,
-      },
-    };
-    const result = rankAggregatedTermCandidateScores(
-      aggregatedTermCandidateScores,
-      2
-    );
-    expect(result).toStrictEqual({
-      canada: ['Canada', 'CAN'],
-    });
-  });
-
-  test('breaks equal-score ties lexicographically before applying topN', () => {
-    const aggregatedTermCandidateScores = {
-      canada: {
-        Canada: 2,
-        Canadian: 1,
-        CAN: 1,
-      },
-    };
-    const result = rankAggregatedTermCandidateScores(
-      aggregatedTermCandidateScores,
-      2
-    );
-    expect(result).toStrictEqual({
-      canada: ['Canada', 'CAN'],
-    });
-  });
-
-  test('returns all candidates when fewer than topN are available', () => {
-    const aggregatedTermCandidateScores = {
-      canada: {
-        Canada: 2,
-        CAN: 1,
-      },
-    };
-    const result = rankAggregatedTermCandidateScores(
-      aggregatedTermCandidateScores,
-      5
-    );
-    expect(result).toStrictEqual({
-      canada: ['Canada', 'CAN'],
-    });
-  });
-
-  test('returns empty candidate lists when topN is 0', () => {
-    const aggregatedTermCandidateScores = {
-      canada: {
-        Canada: 2,
-        CAN: 1,
-      },
-      usa: {
-        'United States': 1,
-      },
-    };
-    const result = rankAggregatedTermCandidateScores(
-      aggregatedTermCandidateScores,
-      0
-    );
-    expect(result).toStrictEqual({
-      canada: [],
-      usa: [],
-    });
-  });
-
-  test('returns an empty object for empty aggregated scores', () => {
-    const result = rankAggregatedTermCandidateScores({}, 3);
-    expect(result).toStrictEqual({});
-  });
-});
-
-describe('generateTermCandidateSamplesByBatch', () => {
+describe('generateTermCandidateOutputsByBatch', () => {
   const mockClient = {
     responses: {
       create: jest.fn(),
@@ -431,7 +219,7 @@ describe('generateTermCandidateSamplesByBatch', () => {
         'BS check': ['Glucose monitoring'],
       },
     ]);
-    const result = await generateTermCandidateSamplesByBatch(
+    const result = await generateTermCandidateOutputsByBatch(
       batches,
       targetTerms,
       fieldDescription,
@@ -460,7 +248,7 @@ describe('generateTermCandidateSamplesByBatch', () => {
   });
 
   test('returns empty array when there are no batches', async () => {
-    const result = await generateTermCandidateSamplesByBatch(
+    const result = await generateTermCandidateOutputsByBatch(
       [],
       targetTerms,
       fieldDescription,
@@ -476,7 +264,7 @@ describe('generateTermCandidateSamplesByBatch', () => {
   test('throws if LLM client errors', async () => {
     mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      generateTermCandidateSamplesByBatch(
+      generateTermCandidateOutputsByBatch(
         [['blood sugar check']],
         targetTerms,
         fieldDescription,
@@ -502,7 +290,7 @@ describe('generateTermCandidateSamplesByBatch', () => {
         output_text: JSON.stringify({}),
       };
     });
-    await generateTermCandidateSamplesByBatch(
+    await generateTermCandidateOutputsByBatch(
       [['a'], ['b'], ['c']],
       targetTerms,
       fieldDescription,
