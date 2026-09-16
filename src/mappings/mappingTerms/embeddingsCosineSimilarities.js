@@ -2,6 +2,7 @@ import { OpenAI } from 'openai';
 import similarity from 'compute-cosine-similarity';
 import { z } from 'zod';
 import Types from '../../types.js';
+import { rankTermCandidateScoresByMargin } from '../../utils/termCandidateScores.js';
 import batchItems from '../../utils/batchItems.js';
 import preprocessStr from '../../utils/preprocessStr.js';
 
@@ -208,91 +209,8 @@ const computeSimilarities = (
   );
 
 /**
- * Given a {@link computeSimilarities} return value ordered by descending score,
- * group adjacent similarities whose scores differ by no more than `margin`.
- * @param {{value: string, score: number}[]} similarities
- *  `computeSimilarities` output, sorted by descending score.
- * @param {number} margin
- *  // TODO validate in outer fn
- *  Non-negative number specifying the maximum allowed difference between
- *  adjacent similarities grouped together in the return value.
- * @returns {{value: string, score: number}[][]}
- *  Groups of adjacent similarities whose scores fall within `margin` of the
- *  preceding similarity in the ordered input.
- * @example
- *  const similarities = [
- *  { value: 'apple', score: 0.95 },
- *  { value: 'apples', score: 0.92 },
- *  { value: 'pear', score: 0.80 },
- *  { value: 'pears', score: 0.78 },
- *  ];
- *  groupSimilaritiesByMargin(similarities, 0.05);
- *  // => [
- *  //     [
- *  //       { value: 'apple', score: 0.95 },
- *  //       { value: 'apples', score: 0.92 },
- *  //     ],
- *  //     [
- *  //       { value: 'pear', score: 0.80 },
- *  //       { value: 'pears', score: 0.78 },
- *  //     ],
- *  //   ]
- */
-const groupSimilaritiesByMargin = (similarities, margin) =>
-  similarities.reduce((groups, thisSimilarity) => {
-    const currentGroup = groups.at(-1);
-    const previousSimilarity = currentGroup?.at(-1);
-
-    if (
-      !previousSimilarity ||
-      previousSimilarity.score - thisSimilarity.score > margin + Number.EPSILON
-    ) {
-      groups.push([thisSimilarity]);
-    } else {
-      currentGroup.push(thisSimilarity);
-    }
-
-    return groups;
-  }, []);
-
-/**
- * Ranks {@link computeSimilarities} output by descending score, treating
- * adjacent scores within `margin` as equivalent for ranking purposes.
- *
- * Similarities within the same group are ordered lexicographically by value to
- * ensure deterministic results. The ranked values are then limited to `topN`.
- * @param {{value: string, score: number}[]} similarities
- *  `computeSimilarities` output to rank.
- * @param {number} margin
- *  Non-negative maximum score difference between adjacent similarities to
- *  consider equivalent for ranking.
- * @param {number} topN
- *  Maximum number of ranked values to return.
- * @returns {string[]}
- *  Top ranked values, ordered by similarity group and lexicographically within
- *  each group.
- */
-function rankSimilarities(similarities, margin, topN) {
-  const sortedSimilarities = [...similarities].sort(
-    (a, b) => b.score - a.score
-  );
-
-  const groupedSimilarities = groupSimilaritiesByMargin(
-    sortedSimilarities,
-    margin
-  );
-
-  // Deterministic sort within each group and flatten
-  return groupedSimilarities
-    .map((group) => [...group].sort((a, b) => a.value.localeCompare(b.value)))
-    .flat()
-    .slice(0, topN)
-    .map(({ value }) => value);
-}
-
-/**
- * Transform a [MappingRequest]{@link Types.MappingRequest} into a
- * [MappingResult]{@link Types.MappingResult} using OpenAI embeddings and cosine
+ * Transforms a {@link Types.MappingRequest MappingRequest} into a
+ * {@link Types.MappingResult MappingResult} using OpenAI embeddings and cosine
  * similarity.
  *
  * For each input term in `mappingRequest`, the function:
@@ -300,29 +218,28 @@ function rankSimilarities(similarities, margin, topN) {
  *    {@link embedTerms}.
  * 2. Contextualizes input embeddings with `fieldDescription` using
  *    {@link contextualizeEmbeddings}.
- * 3. Computes cosine similarity against each `targetTerm` using
+ * 3. Computes cosine similarity scores for each target term using
  *    {@link computeSimilarities}.
  * 4. Excludes candidates with similarity scores below `minSimilarity`.
- * 5. Ranks the remaining candidates using {@link rankSimilarities}.
+ * 5. Ranks the remaining candidates using
+ *    {@link rankTermCandidateScoresByMargin}.
  * @param {Types.MappingRequest} mappingRequest
- *  `MappingRequest` input.
+ * `MappingRequest` input.
  * @param {OpenAI} client
- *  Configured OpenAI client.
- * @param {number} [topN] -
- *  Maximum number of mapping candidates returned for each input term by
- *  {@link rankSimilarities}.
+ * Configured OpenAI client.
+ * @param {number} [topN]
+ * Maximum number of candidate mappings returned for each input term.
  * @param {number} [groupMargin]
- *  Non-negative maximum score difference used by `rankSimilarities` when
- *  grouping adjacent similarities.
+ * Maximum score difference from the highest-scoring candidate in a group.
  * @param {number} [minSimilarity]
- *  Minimum similarity score required for a target term to remain a mapping
- *  candidate.
+ * Minimum similarity score required for a target term to remain a mapping
+ * candidate.
  * @param {number} [contextWeight]
- *  Weight applied to the `fieldDescription` embedding by
- *  `contextualizeEmbeddings`. The input-term embedding receives the
- *  complementary weight (1 - contextWeight).
+ * Weight applied to the `fieldDescription` embedding by
+ * {@link contextualizeEmbeddings}. The input-term embedding receives the
+ * complementary weight (1 - contextWeight).
  * @returns {Promise<Types.MappingResult>}
- *  `MappingResult` output.
+ * `MappingResult` output.
  */
 const embeddingCosineSimilarities = async (
   mappingRequest,
@@ -358,23 +275,31 @@ const embeddingCosineSimilarities = async (
     client
   );
 
-  return Object.fromEntries(
+  const termCandidateScores = Object.fromEntries(
     contextualizedInputTermEmbeddings.map(
       (contextualizedInputTermEmbedding, i) => {
-        const similarities = computeSimilarities(
+        const candidateScores = computeSimilarities(
           contextualizedInputTermEmbedding,
           targetTerms,
           normalizedTargetTermEmbeddings
         );
-        const filteredSimilarities = similarities.filter(
-          (s) => s.score >= minSimilarity
+
+        const filteredCandidateScores = Object.fromEntries(
+          Object.entries(candidateScores).filter(
+            ([, score]) => score >= minSimilarity
+          )
         );
-        return [
-          inputTerms[i],
-          rankSimilarities(filteredSimilarities, groupMargin, topN),
-        ];
+
+        return [inputTerms[i], filteredCandidateScores];
       }
     )
+  );
+
+  // `TermCandidates` is currently identical to `MappingResult`
+  return rankTermCandidateScoresByMargin(
+    termCandidateScores,
+    groupMargin,
+    topN
   );
 };
 
@@ -385,8 +310,6 @@ export {
   embedTerms,
   contextualizeEmbeddings,
   computeSimilarities,
-  groupSimilaritiesByMargin,
-  rankSimilarities,
   validateEmbeddings,
 };
 

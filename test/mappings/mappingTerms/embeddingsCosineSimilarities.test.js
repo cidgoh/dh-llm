@@ -13,8 +13,6 @@ const {
   getEmbeddableTerms,
   reconstructEmbeddings,
   requestEmbeddingsInBatches,
-  groupSimilaritiesByMargin,
-  rankSimilarities,
   validateEmbeddings,
   default: embeddingCosineSimilarities,
 } = await import(
@@ -476,170 +474,6 @@ describe('computeSimilarities', () => {
   });
 });
 
-describe('groupSimilaritiesByMargin', () => {
-  test('Pseudo-oracle', () => {
-    const arbSimilarities = fc
-      .array(
-        fc.record({
-          value: fc.string(),
-          score: fc.float({
-            min: -1,
-            max: 1,
-            noNaN: true,
-          }),
-        })
-      )
-      .map((similarities) => similarities.sort((a, b) => b.score - a.score));
-    const arbMargin = fc.float({
-      min: 0,
-      max: 2,
-      noNaN: true,
-    });
-    fc.assert(
-      fc.property(arbSimilarities, arbMargin, (similarities, margin) => {
-        const expected = [];
-        let bucket = [];
-        const effectiveMargin = margin + Number.EPSILON;
-        for (let i = 0; i < similarities.length; i += 1) {
-          const thisSimilarity = similarities[i];
-          if (bucket.length === 0) {
-            bucket.push(thisSimilarity);
-          } else {
-            const prevSimilarity = bucket[bucket.length - 1];
-            if (prevSimilarity.score - thisSimilarity.score > effectiveMargin) {
-              expected.push(bucket);
-              bucket = [thisSimilarity];
-            } else {
-              bucket.push(thisSimilarity);
-            }
-          }
-        }
-        if (bucket.length > 0) {
-          expected.push(bucket);
-        }
-        const result = groupSimilaritiesByMargin(similarities, margin);
-        expect(expected).toStrictEqual(result);
-      })
-    );
-  });
-
-  test('groups adjacent similarities within margin', () => {
-    const similarities = [
-      { value: 'apple', score: 0.95 },
-      { value: 'apples', score: 0.92 },
-      { value: 'pear', score: 0.8 },
-      { value: 'pears', score: 0.78 },
-    ];
-    expect(groupSimilaritiesByMargin(similarities, 0.05)).toStrictEqual([
-      [
-        { value: 'apple', score: 0.95 },
-        { value: 'apples', score: 0.92 },
-      ],
-      [
-        { value: 'pear', score: 0.8 },
-        { value: 'pears', score: 0.78 },
-      ],
-    ]);
-  });
-
-  test('includes similarities exactly at margin', () => {
-    const similarities = [
-      { value: 'apple', score: 0.9 },
-      { value: 'apples', score: 0.8 },
-    ];
-    expect(groupSimilaritiesByMargin(similarities, 0.1)).toStrictEqual([
-      similarities,
-    ]);
-  });
-
-  test('groups based on adjacent scores', () => {
-    const similarities = [
-      { value: 'a', score: 1.0 },
-      { value: 'b', score: 0.95 },
-      { value: 'c', score: 0.9 },
-    ];
-    expect(groupSimilaritiesByMargin(similarities, 0.05)).toStrictEqual([
-      similarities,
-    ]);
-  });
-});
-
-describe('rankSimilarities', () => {
-  test('groups within margin and sorts lexicographically', () => {
-    const similarities = [
-      { value: 'b', score: 0.95 },
-      { value: 'a', score: 0.96 },
-      { value: 'c', score: 0.94 },
-    ];
-    const margin = 0.02;
-    const topN = 10;
-    const result = rankSimilarities(similarities, margin, topN);
-    expect(result).toEqual(['a', 'b', 'c']);
-  });
-
-  test('splits items into separate groups when outside margin', () => {
-    const similarities = [
-      { value: 'b', score: 0.9 },
-      { value: 'a', score: 0.8 },
-      { value: 'c', score: 0.7 },
-    ];
-    const margin = 0.05;
-    const topN = 10;
-    const result = rankSimilarities(similarities, margin, topN);
-    expect(result).toEqual(['b', 'a', 'c']);
-  });
-
-  test('truncates results to topN after flattening groups', () => {
-    const similarities = [
-      { value: 'a', score: 0.95 },
-      { value: 'b', score: 0.94 },
-      { value: 'c', score: 0.93 },
-      { value: 'd', score: 0.92 },
-    ];
-    const margin = 0.05;
-    const topN = 2;
-    const result = rankSimilarities(similarities, margin, topN);
-    expect(result).toEqual(['a', 'b']);
-  });
-
-  test('handles empty input gracefully', () => {
-    const result = rankSimilarities([], 0.1, 5);
-    expect(result).toEqual([]);
-  });
-
-  test('works when all scores are equal', () => {
-    const similarities = [
-      { value: 'b', score: 0.5 },
-      { value: 'a', score: 0.5 },
-      { value: 'c', score: 0.5 },
-    ];
-    const margin = 0.1;
-    const topN = 10;
-    const result = rankSimilarities(similarities, margin, topN);
-    expect(result).toEqual(['a', 'b', 'c']);
-  });
-
-  test('returns fewer than topN if fewer items are available', () => {
-    const similarities = [
-      { value: 'a', score: 0.9 },
-      { value: 'b', score: 0.85 },
-    ];
-    const margin = 0.1;
-    const topN = 5;
-    const result = rankSimilarities(similarities, margin, topN);
-    expect(result).toEqual(['a', 'b']);
-  });
-
-  test('returns empty array when topN is 0', () => {
-    const similarities = [
-      { value: 'a', score: 0.9 },
-      { value: 'b', score: 0.8 },
-    ];
-    const result = rankSimilarities(similarities, 0.1, 0);
-    expect(result).toStrictEqual([]);
-  });
-});
-
 describe('embeddingCosineSimilarities', () => {
   const baseMappingRequest = {
     fieldName: 'someField',
@@ -710,7 +544,7 @@ describe('embeddingCosineSimilarities', () => {
       mockClient,
       99
     );
-    expect(result).toEqual({ apple: [] });
+    expect(result).toStrictEqual({ apple: [] });
   });
 
   test('propagates embedTerms errors', async () => {
@@ -758,7 +592,7 @@ describe('embeddingCosineSimilarities', () => {
     expect(result).toStrictEqual({ apple: [] });
   });
 
-  test('rankSimilarities groups values within margin', async () => {
+  test('groups candidates within margin', async () => {
     const mappingRequest = {
       ...baseMappingRequest,
       inputTerms: ['apple'],
@@ -793,8 +627,6 @@ describe('embeddingCosineSimilarities', () => {
     expect(result).toStrictEqual({
       apple: ['apple', 'applf', 'applg'],
     });
-    expect(mockClient.embeddings.create).toHaveBeenCalled();
-    expect(similarity).toHaveBeenCalled();
   });
 
   test('filters out values below the min similarity', async () => {
@@ -904,7 +736,7 @@ describe('embeddingCosineSimilarities', () => {
       0,
       0.1
     );
-    expect(lowContext['previous infection']).toEqual(['Prior infection']);
+    expect(lowContext['previous infection']).toStrictEqual(['Prior infection']);
     const highContext = await embeddingCosineSimilarities(
       mappingRequest,
       mockClient,
@@ -913,7 +745,9 @@ describe('embeddingCosineSimilarities', () => {
       0,
       0.9
     );
-    expect(highContext['previous infection']).not.toEqual(['Prior infection']);
+    expect(highContext['previous infection']).not.toStrictEqual([
+      'Prior infection',
+    ]);
   });
 
   test('contextWeight does not break empty term handling', async () => {
