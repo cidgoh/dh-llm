@@ -151,11 +151,97 @@ const rankTermCandidateScores = (termCandidateScores, topN) =>
     ])
   );
 
+/**
+ * Groups candidate scores by descending score, with each candidate in a group
+ * falling within `margin` of the highest-scoring candidate in that group.
+ *
+ * Used by {@link rankTermCandidateScoresByMargin} to group the candidate
+ * scores for each term before ranking.
+ * @param {{[candidate: string]: number}} candidateScores
+ * Candidate scores for a single input term.
+ * @param {number} margin
+ * Maximum score difference from the highest-scoring candidate in a group.
+ * @returns {[string, number][][]}
+ * Groups of candidate-score entries ordered by descending score.
+ * @example
+ * const candidateScores = {
+ *   apple: 0.95,
+ *   apples: 0.92,
+ *   pear: 0.80,
+ *   pears: 0.78,
+ * };
+ *
+ * groupCandidateScoresByMargin(candidateScores, 0.05);
+ * // => [
+ * //      [
+ * //        ['apple', 0.95],
+ * //        ['apples', 0.92],
+ * //      ],
+ * //      [
+ * //        ['pear', 0.80],
+ * //        ['pears', 0.78],
+ * //      ],
+ * //    ]
+ */
+const groupCandidateScoresByMargin = (candidateScores, margin) =>
+  Object.entries(candidateScores)
+    .sort(([, scoreA], [, scoreB]) => scoreB - scoreA)
+    .reduce((candidateGroups, candidateScore) => {
+      const currentGroup = candidateGroups.at(-1);
+      const groupLeader = currentGroup?.[0];
+
+      if (
+        !groupLeader ||
+        groupLeader[1] - candidateScore[1] > margin + Number.EPSILON
+      ) {
+        candidateGroups.push([candidateScore]);
+      } else {
+        currentGroup.push(candidateScore);
+      }
+
+      return candidateGroups;
+    }, []);
+
+/**
+ * Converts {@link Types.TermCandidateScores TermCandidateScores} to
+ * {@link Types.TermCandidates TermCandidates} by ranking candidates for each
+ * term by score from highest to lowest and grouping candidates whose scores
+ * are within `margin` of the highest score in their group.
+ *
+ * Candidates within the same group are ordered lexicographically. Ranked
+ * candidates are limited to a maximum of `topN` candidates per term.
+ * @param {Types.TermCandidateScores} termCandidateScores
+ * `TermCandidateScores` input.
+ * @param {number} margin
+ * Maximum score difference from the highest-scoring candidate in a group.
+ * @param {number} topN
+ * Maximum number of candidates to return per term.
+ * @returns {Types.TermCandidates}
+ * `TermCandidates` output.
+ */
+const rankTermCandidateScoresByMargin = (termCandidateScores, margin, topN) =>
+  Object.fromEntries(
+    Object.entries(termCandidateScores).map(([term, candidateScores]) => [
+      term,
+      groupCandidateScoresByMargin(candidateScores, margin)
+        .map((group) =>
+          [...group].sort(([candidateA], [candidateB]) =>
+            candidateA.localeCompare(candidateB)
+          )
+        )
+        .flat()
+        .slice(0, topN)
+        .map(([candidate]) => candidate),
+    ])
+  );
+
 export {
   averageTermCandidateScores,
   countTermCandidateScores,
+  groupCandidateScoresByMargin,
   normalizedBordaScoreTermCandidates,
   rankTermCandidateScores,
+  rankTermCandidateScoresByMargin,
   sumTermCandidateOutputs,
   termCandidatePairsFromTermCandidates,
 };

@@ -3,8 +3,10 @@ import { arbScoredTermCandidatePairFixture } from '../fixtures/sharedFixtures.js
 import {
   averageTermCandidateScores,
   countTermCandidateScores,
+  groupCandidateScoresByMargin,
   normalizedBordaScoreTermCandidates,
   rankTermCandidateScores,
+  rankTermCandidateScoresByMargin,
   sumTermCandidateOutputs,
   termCandidatePairsFromTermCandidates,
 } from '../../src/utils/termCandidateScores.js';
@@ -655,5 +657,218 @@ describe('rankTermCandidateScores', () => {
   test('returns an empty object for empty aggregated scores', () => {
     const result = rankTermCandidateScores({}, 3);
     expect(result).toStrictEqual({});
+  });
+});
+
+describe('groupCandidateScoresByMargin', () => {
+  test('Pseudo-oracle', () => {
+    const arbCandidateScores = fc.dictionary(
+      fc.string(),
+      fc.float({
+        min: -1,
+        max: 1,
+        noNaN: true,
+      })
+    );
+    const arbMargin = fc.float({
+      min: 0,
+      max: 2,
+      noNaN: true,
+    });
+    fc.assert(
+      fc.property(arbCandidateScores, arbMargin, (candidateScores, margin) => {
+        const sortedCandidateScores = Object.entries(candidateScores).sort(
+          ([, scoreA], [, scoreB]) => scoreB - scoreA
+        );
+        const expected = [];
+        let group = [];
+        const effectiveMargin = margin + Number.EPSILON;
+        for (let i = 0; i < sortedCandidateScores.length; i += 1) {
+          const candidateScore = sortedCandidateScores[i];
+          if (group.length === 0) {
+            group.push(candidateScore);
+          } else {
+            const groupLeader = group[0];
+            if (groupLeader[1] - candidateScore[1] > effectiveMargin) {
+              expected.push(group);
+              group = [candidateScore];
+            } else {
+              group.push(candidateScore);
+            }
+          }
+        }
+        if (group.length > 0) {
+          expected.push(group);
+        }
+        const result = groupCandidateScoresByMargin(candidateScores, margin);
+        expect(expected).toStrictEqual(result);
+      })
+    );
+  });
+
+  test('groups candidate scores within margin', () => {
+    const candidateScores = {
+      apple: 0.95,
+      apples: 0.92,
+      pear: 0.8,
+      pears: 0.78,
+    };
+    expect(groupCandidateScoresByMargin(candidateScores, 0.05)).toStrictEqual([
+      [
+        ['apple', 0.95],
+        ['apples', 0.92],
+      ],
+      [
+        ['pear', 0.8],
+        ['pears', 0.78],
+      ],
+    ]);
+  });
+
+  test('includes candidate scores exactly at margin', () => {
+    const candidateScores = {
+      apple: 0.9,
+      apples: 0.8,
+    };
+
+    expect(groupCandidateScoresByMargin(candidateScores, 0.1)).toStrictEqual([
+      [
+        ['apple', 0.9],
+        ['apples', 0.8],
+      ],
+    ]);
+  });
+
+  test('groups based on highest score in group', () => {
+    const candidateScores = {
+      a: 1.0,
+      b: 0.95,
+      c: 0.9,
+    };
+    expect(groupCandidateScoresByMargin(candidateScores, 0.05)).toStrictEqual([
+      [
+        ['a', 1.0],
+        ['b', 0.95],
+      ],
+      [['c', 0.9]],
+    ]);
+  });
+
+  test('handles empty candidate scores', () => {
+    expect(groupCandidateScoresByMargin({}, 0.1)).toStrictEqual([]);
+  });
+});
+
+describe('rankTermCandidateScoresByMargin', () => {
+  test('groups within margin and sorts lexicographically', () => {
+    const termCandidateScores = {
+      apple: {
+        b: 0.95,
+        a: 0.96,
+        c: 0.94,
+      },
+    };
+    expect(
+      rankTermCandidateScoresByMargin(termCandidateScores, 0.02, 10)
+    ).toStrictEqual({
+      apple: ['a', 'b', 'c'],
+    });
+  });
+
+  test('keeps candidates outside margin in score order', () => {
+    const termCandidateScores = {
+      apple: {
+        b: 0.9,
+        a: 0.8,
+        c: 0.7,
+      },
+    };
+    expect(
+      rankTermCandidateScoresByMargin(termCandidateScores, 0.05, 10)
+    ).toStrictEqual({
+      apple: ['b', 'a', 'c'],
+    });
+  });
+
+  test('ranks candidate scores independently for each term', () => {
+    const termCandidateScores = {
+      apple: {
+        b: 0.95,
+        a: 0.96,
+      },
+      pear: {
+        d: 0.8,
+        c: 0.81,
+      },
+    };
+    expect(
+      rankTermCandidateScoresByMargin(termCandidateScores, 0.02, 10)
+    ).toStrictEqual({
+      apple: ['a', 'b'],
+      pear: ['c', 'd'],
+    });
+  });
+
+  test('truncates candidates to topN after flattening groups', () => {
+    const termCandidateScores = {
+      apple: {
+        a: 0.95,
+        b: 0.94,
+        c: 0.93,
+        d: 0.92,
+      },
+    };
+    expect(
+      rankTermCandidateScoresByMargin(termCandidateScores, 0.05, 2)
+    ).toStrictEqual({
+      apple: ['a', 'b'],
+    });
+  });
+
+  test('works when all scores are equal', () => {
+    const termCandidateScores = {
+      apple: {
+        b: 0.5,
+        a: 0.5,
+        c: 0.5,
+      },
+    };
+    expect(
+      rankTermCandidateScoresByMargin(termCandidateScores, 0.1, 10)
+    ).toStrictEqual({
+      apple: ['a', 'b', 'c'],
+    });
+  });
+
+  test('returns fewer than topN if fewer candidates are available', () => {
+    const termCandidateScores = {
+      apple: {
+        a: 0.9,
+        b: 0.85,
+      },
+    };
+    expect(
+      rankTermCandidateScoresByMargin(termCandidateScores, 0.1, 5)
+    ).toStrictEqual({
+      apple: ['a', 'b'],
+    });
+  });
+
+  test('returns empty candidate arrays when topN is 0', () => {
+    const termCandidateScores = {
+      apple: {
+        a: 0.9,
+        b: 0.8,
+      },
+    };
+    expect(
+      rankTermCandidateScoresByMargin(termCandidateScores, 0.1, 0)
+    ).toStrictEqual({
+      apple: [],
+    });
+  });
+
+  test('handles empty input', () => {
+    expect(rankTermCandidateScoresByMargin({}, 0.1, 5)).toStrictEqual({});
   });
 });
