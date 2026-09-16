@@ -187,24 +187,25 @@ const contextualizeEmbeddings = (
  * Computes cosine similarity scores between a term embedding and multiple
  * target term embeddings.
  * @param {number[]} termEmbedding
- *  Embedding of a single term.
+ * Embedding of a single input term.
  * @param {string[]} targetTerms
- *  A list of target terms corresponding positionally to `targetTermEmbeddings`.
+ * Target terms corresponding positionally to `targetTermEmbeddings`.
  * @param {number[][]} targetTermEmbeddings
- *  A list of target term embeddings to compare against `termEmbedding`.
- * @returns {{value: string, score: number}[]}
- *  Target terms and their cosine similarity scores relative to `termEmbedding`.
+ * Target term embeddings to compare against `termEmbedding`.
+ * @returns {{[candidate: string]: number}}
+ * Candidate target terms and their cosine similarity scores.
  */
-// TODO used elsewhere in another file; pull out of file if used a third time
 const computeSimilarities = (
   termEmbedding,
   targetTerms,
   targetTermEmbeddings
 ) =>
-  targetTermEmbeddings.map((targetTermEmbedding, i) => ({
-    value: targetTerms[i],
-    score: similarity(termEmbedding, targetTermEmbedding),
-  }));
+  Object.fromEntries(
+    targetTermEmbeddings.map((targetTermEmbedding, i) => [
+      targetTerms[i],
+      similarity(termEmbedding, targetTermEmbedding),
+    ])
+  );
 
 /**
  * Given a {@link computeSimilarities} return value ordered by descending score,

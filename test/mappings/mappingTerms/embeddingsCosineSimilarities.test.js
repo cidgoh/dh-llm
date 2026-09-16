@@ -420,8 +420,8 @@ describe('contextualizeEmbeddings', () => {
 
 describe('computeSimilarities', () => {
   const termEmbedding = [1, 2, 3];
-  const slotPermissibleVals = ['apple', 'banana', 'cherry'];
-  const slotPermissibleValsEmbeddings = [
+  const targetTerms = ['apple', 'banana', 'cherry'];
+  const targetTermEmbeddings = [
     [0.1, 0.2, 0.3],
     [0.4, 0.5, 0.6],
     [0.7, 0.8, 0.9],
@@ -431,54 +431,47 @@ describe('computeSimilarities', () => {
     jest.clearAllMocks();
   });
 
-  test('returns expected values', () => {
+  test('returns expected candidate scores', () => {
     similarity
       .mockReturnValueOnce(0.1)
       .mockReturnValueOnce(0.5)
       .mockReturnValueOnce(0.3);
     const result = computeSimilarities(
       termEmbedding,
-      slotPermissibleVals,
-      slotPermissibleValsEmbeddings,
-      false
+      targetTerms,
+      targetTermEmbeddings
     );
-    expect(result).toEqual([
-      { value: 'apple', score: 0.1 },
-      { value: 'banana', score: 0.5 },
-      { value: 'cherry', score: 0.3 },
-    ]);
+    expect(result).toStrictEqual({
+      apple: 0.1,
+      banana: 0.5,
+      cherry: 0.3,
+    });
     expect(similarity).toHaveBeenCalledTimes(3);
   });
 
-  test('handles empty inputs gracefully', () => {
-    similarity.mockReturnValue(0.42);
-    const result = computeSimilarities([], [], [], true);
-    expect(result).toEqual([]);
+  test('handles empty target terms', () => {
+    const result = computeSimilarities(termEmbedding, [], []);
+    expect(result).toStrictEqual({});
     expect(similarity).not.toHaveBeenCalled();
   });
 
   test('passes correct arguments to similarity', () => {
     similarity.mockReturnValue(0.99);
-    computeSimilarities(
-      termEmbedding,
-      slotPermissibleVals,
-      slotPermissibleValsEmbeddings,
-      false
-    );
+    computeSimilarities(termEmbedding, targetTerms, targetTermEmbeddings);
     expect(similarity).toHaveBeenNthCalledWith(
       1,
       termEmbedding,
-      slotPermissibleValsEmbeddings[0]
+      targetTermEmbeddings[0]
     );
     expect(similarity).toHaveBeenNthCalledWith(
       2,
       termEmbedding,
-      slotPermissibleValsEmbeddings[1]
+      targetTermEmbeddings[1]
     );
     expect(similarity).toHaveBeenNthCalledWith(
       3,
       termEmbedding,
-      slotPermissibleValsEmbeddings[2]
+      targetTermEmbeddings[2]
     );
   });
 });
