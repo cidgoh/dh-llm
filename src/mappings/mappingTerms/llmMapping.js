@@ -207,9 +207,9 @@ const generateTermCandidateOutputsByBatch = async (
  * generation and rank aggregation.
  *
  * Input terms are processed in batches. For each batch, the LLM generates
- * candidate target terms across multiple samples. Candidate rankings from
- * these samples are converted to normalized Borda-style scores, aggregated,
- * and ranked to produce the final candidates for each input term.
+ * candidate target terms across multiple outputs. Candidate rankings from
+ * these outputs are converted to normalized Borda-style scores, summed across
+ * outputs, and ranked to produce the final candidates for each input term.
  *
  * A maximum of `topN` candidate target terms is returned for each input term.
  * @param {Types.MappingRequest} mappingRequest

@@ -565,21 +565,21 @@ describe('averageTermCandidateScores', () => {
 
 describe('rankTermCandidateScores', () => {
   test('ranks candidates by descending score', () => {
-    const aggregatedTermCandidateScores = {
+    const termCandidateScores = {
       canada: {
         Canada: 2,
         CAN: 1,
         Canadian: 1.5,
       },
     };
-    const result = rankTermCandidateScores(aggregatedTermCandidateScores, 3);
+    const result = rankTermCandidateScores(termCandidateScores, 3);
     expect(result).toStrictEqual({
       canada: ['Canada', 'Canadian', 'CAN'],
     });
   });
 
   test('ranks candidates independently for each term', () => {
-    const aggregatedTermCandidateScores = {
+    const termCandidateScores = {
       canada: {
         Canada: 2,
         CAN: 1,
@@ -589,7 +589,7 @@ describe('rankTermCandidateScores', () => {
         'United States': 2,
       },
     };
-    const result = rankTermCandidateScores(aggregatedTermCandidateScores, 2);
+    const result = rankTermCandidateScores(termCandidateScores, 2);
     expect(result).toStrictEqual({
       canada: ['Canada', 'CAN'],
       usa: ['United States', 'USA'],
@@ -597,48 +597,48 @@ describe('rankTermCandidateScores', () => {
   });
 
   test('returns only the topN candidates per term', () => {
-    const aggregatedTermCandidateScores = {
+    const termCandidateScores = {
       canada: {
         Canada: 3,
         CAN: 2,
         Canadian: 1,
       },
     };
-    const result = rankTermCandidateScores(aggregatedTermCandidateScores, 2);
+    const result = rankTermCandidateScores(termCandidateScores, 2);
     expect(result).toStrictEqual({
       canada: ['Canada', 'CAN'],
     });
   });
 
   test('breaks equal-score ties lexicographically before applying topN', () => {
-    const aggregatedTermCandidateScores = {
+    const termCandidateScores = {
       canada: {
         Canada: 2,
         Canadian: 1,
         CAN: 1,
       },
     };
-    const result = rankTermCandidateScores(aggregatedTermCandidateScores, 2);
+    const result = rankTermCandidateScores(termCandidateScores, 2);
     expect(result).toStrictEqual({
       canada: ['Canada', 'CAN'],
     });
   });
 
   test('returns all candidates when fewer than topN are available', () => {
-    const aggregatedTermCandidateScores = {
+    const termCandidateScores = {
       canada: {
         Canada: 2,
         CAN: 1,
       },
     };
-    const result = rankTermCandidateScores(aggregatedTermCandidateScores, 5);
+    const result = rankTermCandidateScores(termCandidateScores, 5);
     expect(result).toStrictEqual({
       canada: ['Canada', 'CAN'],
     });
   });
 
   test('returns empty candidate lists when topN is 0', () => {
-    const aggregatedTermCandidateScores = {
+    const termCandidateScores = {
       canada: {
         Canada: 2,
         CAN: 1,
@@ -647,14 +647,14 @@ describe('rankTermCandidateScores', () => {
         'United States': 1,
       },
     };
-    const result = rankTermCandidateScores(aggregatedTermCandidateScores, 0);
+    const result = rankTermCandidateScores(termCandidateScores, 0);
     expect(result).toStrictEqual({
       canada: [],
       usa: [],
     });
   });
 
-  test('returns an empty object for empty aggregated scores', () => {
+  test('handles empty input', () => {
     const result = rankTermCandidateScores({}, 3);
     expect(result).toStrictEqual({});
   });

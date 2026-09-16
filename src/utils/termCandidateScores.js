@@ -45,8 +45,8 @@ const normalizedBordaScoreTermCandidates = (termCandidates) =>
 const sumTermCandidateOutputs = (scoredTermCandidateOutputs) =>
   scoredTermCandidateOutputs
     .flat()
-    .reduce((aggregated, { term, candidate, score }) => {
-      const result = aggregated;
+    .reduce((termCandidateScores, { term, candidate, score }) => {
+      const result = termCandidateScores;
       if (!Object.hasOwn(result, term))
         Object.defineProperty(result, term, {
           value: {},
@@ -77,8 +77,8 @@ const sumTermCandidateOutputs = (scoredTermCandidateOutputs) =>
 const countTermCandidateScores = (scoredTermCandidateOutputs) =>
   scoredTermCandidateOutputs
     .flat()
-    .reduce((aggregated, { term, candidate }) => {
-      const result = aggregated;
+    .reduce((termCandidateScores, { term, candidate }) => {
+      const result = termCandidateScores;
       if (!Object.hasOwn(result, term))
         Object.defineProperty(result, term, {
           value: {},
