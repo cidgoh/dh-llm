@@ -144,3 +144,13 @@ export const arbDHSchemaSchemaFixture = fc.record({
 /* -------------------------------------------------------------------------- */
 
 export const arbTermCandidatesFixture = arbMappingResultFixture;
+
+export const arbScoredTermCandidatePairFixture = fc.record({
+  term: fc.string(),
+  candidate: fc.string(),
+  score: fc.double({
+    min: 0,
+    max: 1,
+    noNaN: true,
+  }),
+});

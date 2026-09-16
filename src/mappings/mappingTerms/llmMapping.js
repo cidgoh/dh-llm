@@ -2,6 +2,7 @@ import pLimit from 'p-limit';
 import z from 'zod';
 import Types from '../../types.js';
 import batchItems from '../../utils/batchItems.js';
+import { sumTermCandidateScores } from '../../utils/termCandidateScores.js';
 
 /**
  * Generate a zero-shot LLM prompt to map a collection of input terms against a
@@ -146,39 +147,6 @@ const normalizedBordaScoreTermCandidates = (termCandidates) =>
       score: (candidates.length - index) / candidates.length,
     }))
   );
-
-/**
- * Aggregates {@link Types.ScoredTermCandidatePair ScoredTermCandidatePair}
- * values into an
- * {@link Types.AggregatedTermCandidateScores AggregatedTermCandidateScores}
- * output by summing repeated term-candidate scores.
- * @param {Types.ScoredTermCandidatePair[][]} scoredTermCandidateOutputs
- * List of `ScoredTermCandidatePair` inputs.
- * @returns {Types.AggregatedTermCandidateScores}
- * `AggregatedTermCandidateScores` output.
- */
-const sumTermCandidateScores = (scoredTermCandidateOutputs) =>
-  scoredTermCandidateOutputs
-    .flat()
-    .reduce((aggregated, { term, candidate, score }) => {
-      const result = aggregated;
-      if (!Object.hasOwn(result, term))
-        Object.defineProperty(result, term, {
-          value: {},
-          writable: true,
-          enumerable: true,
-          configurable: true,
-        });
-      if (!Object.hasOwn(result[term], candidate))
-        Object.defineProperty(result[term], candidate, {
-          value: 0,
-          writable: true,
-          enumerable: true,
-          configurable: true,
-        });
-      result[term][candidate] += score;
-      return result;
-    }, {});
 
 /**
  * Transforms a
@@ -349,7 +317,6 @@ const llmMap = async (
 };
 
 export {
-  sumTermCandidateScores,
   generateTermCandidateSamplesByBatch,
   normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,

@@ -1,8 +1,6 @@
 import { jest } from '@jest/globals';
 import { ZodError } from 'zod';
-import fc from 'fast-check';
 import llmMap, {
-  sumTermCandidateScores,
   generateTermCandidateSamplesByBatch,
   normalizedBordaScoreTermCandidates,
   parseZeroShotCandidateMapOutput,
@@ -10,7 +8,6 @@ import llmMap, {
   zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
 } from '../../../src/mappings/mappingTerms/llmMapping.js';
-import { arbTermCandidatesFixture } from '../../fixtures/sharedFixtures.js';
 
 describe('zeroShotCandidateMapPrompt', () => {
   test('default prompt construction', () => {
@@ -275,136 +272,6 @@ describe('normalizedBordaScoreTermCandidates', () => {
   test('empty term candidates', () => {
     const result = normalizedBordaScoreTermCandidates({});
     expect(result).toStrictEqual([]);
-  });
-});
-
-describe('sumTermCandidateScores', () => {
-  test('pseudo-oracle', () => {
-    const arbScoredTermCandidateOutputs = fc
-      .array(arbTermCandidatesFixture)
-      .map((outputs) => outputs.map(normalizedBordaScoreTermCandidates));
-    fc.assert(
-      fc.property(
-        arbScoredTermCandidateOutputs,
-        (scoredTermCandidateOutputs) => {
-          const expected = {};
-          for (let i = 0; i < scoredTermCandidateOutputs.length; i += 1) {
-            for (let j = 0; j < scoredTermCandidateOutputs[i].length; j += 1) {
-              const { term, candidate, score } =
-                scoredTermCandidateOutputs[i][j];
-              if (!Object.hasOwn(expected, term)) {
-                Object.defineProperty(expected, term, {
-                  value: {},
-                  writable: true,
-                  enumerable: true,
-                  configurable: true,
-                });
-              }
-              if (!Object.hasOwn(expected[term], candidate)) {
-                Object.defineProperty(expected[term], candidate, {
-                  value: 0,
-                  writable: true,
-                  enumerable: true,
-                  configurable: true,
-                });
-              }
-              expected[term][candidate] += score;
-            }
-          }
-          const result = sumTermCandidateScores(scoredTermCandidateOutputs);
-          expect(expected).toStrictEqual(result);
-        }
-      )
-    );
-  });
-
-  test('sums scores for identical term-candidate pairs across outputs', () => {
-    const scoredTermCandidateOutputs = [
-      [
-        { term: 'canada', candidate: 'Canada', score: 1 },
-        { term: 'canada', candidate: 'CAN', score: 0.5 },
-      ],
-      [
-        { term: 'canada', candidate: 'Canada', score: 0.75 },
-        { term: 'canada', candidate: 'CAN', score: 1 },
-      ],
-    ];
-    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
-    expect(result).toStrictEqual({
-      canada: {
-        Canada: 1.75,
-        CAN: 1.5,
-      },
-    });
-  });
-
-  test('keeps scores separate for different candidates', () => {
-    const scoredTermCandidateOutputs = [
-      [
-        { term: 'canada', candidate: 'Canada', score: 1 },
-        { term: 'canada', candidate: 'CAN', score: 0.5 },
-      ],
-    ];
-    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
-    expect(result).toStrictEqual({
-      canada: {
-        Canada: 1,
-        CAN: 0.5,
-      },
-    });
-  });
-
-  test('keeps scores separate for different terms', () => {
-    const scoredTermCandidateOutputs = [
-      [
-        { term: 'canada', candidate: 'North America', score: 1 },
-        { term: 'usa', candidate: 'North America', score: 0.5 },
-      ],
-    ];
-    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
-    expect(result).toStrictEqual({
-      canada: {
-        'North America': 1,
-      },
-      usa: {
-        'North America': 0.5,
-      },
-    });
-  });
-
-  test('handles terms appearing in only some outputs', () => {
-    const scoredTermCandidateOutputs = [
-      [{ term: 'canada', candidate: 'Canada', score: 1 }],
-      [{ term: 'usa', candidate: 'United States', score: 1 }],
-    ];
-    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
-    expect(result).toStrictEqual({
-      canada: {
-        Canada: 1,
-      },
-      usa: {
-        'United States': 1,
-      },
-    });
-  });
-
-  test('returns an empty object for empty outputs', () => {
-    const result = sumTermCandidateScores([]);
-    expect(result).toStrictEqual({});
-  });
-
-  test('ignores empty individual outputs', () => {
-    const scoredTermCandidateOutputs = [
-      [],
-      [{ term: 'canada', candidate: 'Canada', score: 1 }],
-      [],
-    ];
-    const result = sumTermCandidateScores(scoredTermCandidateOutputs);
-    expect(result).toStrictEqual({
-      canada: {
-        Canada: 1,
-      },
-    });
   });
 });
 

@@ -310,6 +310,7 @@ const parseZeroShotCandidateConfidenceOutput = (outputText) =>
  * @returns {Types.AggregatedTermCandidateScores}
  *  AggregatedTermCandidateScores output.
  */
+// TODO remove
 const averageZeroShotConfidenceOutputs = (zeroShotConfidenceOutputs) => {
   // 1. collect all values
   const map = {};
