@@ -414,6 +414,7 @@ const averageZeroShotConfidenceOutputs = (zeroShotConfidenceOutputs) => {
  * @returns {Promise<Types.AggregatedTermCandidateScores>}
  *  AggregatedTermCandidateScores output.
  */
+// TODO remove
 const zeroShotCandidateConfidenceWithLLM = async (
   flattenedCandidates,
   slotName,
