@@ -10,6 +10,7 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 const {
   averageZeroShotConfidenceOutputs,
   bucketSortCandidateConfidences,
+  generateScoredTermCandidatePairCollectionByBatch,
   parseZeroShotCandidateConfidenceOutput,
   retrieveCandidatesWithEmbeddings,
   zeroShotCandidateConfidenceResponsesAPICall,
@@ -490,6 +491,199 @@ describe('parseZeroShotCandidateConfidenceOutput', () => {
       );
     }
   );
+});
+
+describe('generateScoredTermCandidatePairCollectionByBatch', () => {
+  const mockClient = {
+    responses: {
+      create: jest.fn(),
+    },
+  };
+  const fieldDescription =
+    'Medical tests used to evaluate a patient’s health status.';
+
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
+  // eslint-disable-next-line
+  const mockLLMResponses = (responses) => {
+    responses.forEach((response) => {
+      mockClient.responses.create.mockResolvedValueOnce({
+        output_text: JSON.stringify({ results: response }),
+      });
+    });
+  };
+
+  test('generates repeated samples for each batch', async () => {
+    const batches = [
+      [
+        {
+          term: 'blood sugar check',
+          candidate: 'Glucose monitoring',
+        },
+        {
+          term: 'cholesterol test',
+          candidate: 'Lipid profile',
+        },
+      ],
+      [
+        {
+          term: 'BS check',
+          candidate: 'Blood test',
+        },
+      ],
+    ];
+    mockLLMResponses([
+      [
+        {
+          term: 'blood sugar check',
+          candidate: 'Glucose monitoring',
+          score: 0.95,
+        },
+        {
+          term: 'cholesterol test',
+          candidate: 'Lipid profile',
+          score: 0.9,
+        },
+      ],
+      [
+        {
+          term: 'blood sugar check',
+          candidate: 'Glucose monitoring',
+          score: 0.85,
+        },
+        {
+          term: 'cholesterol test',
+          candidate: 'Lipid profile',
+          score: 0.8,
+        },
+      ],
+      [
+        {
+          term: 'BS check',
+          candidate: 'Blood test',
+          score: 0.75,
+        },
+      ],
+      [
+        {
+          term: 'BS check',
+          candidate: 'Blood test',
+          score: 0.7,
+        },
+      ],
+    ]);
+    const result = await generateScoredTermCandidatePairCollectionByBatch(
+      batches,
+      fieldDescription,
+      mockClient,
+      2,
+      15
+    );
+    expect(result).toStrictEqual([
+      [
+        {
+          term: 'blood sugar check',
+          candidate: 'Glucose monitoring',
+          score: 0.95,
+        },
+        {
+          term: 'cholesterol test',
+          candidate: 'Lipid profile',
+          score: 0.9,
+        },
+      ],
+      [
+        {
+          term: 'blood sugar check',
+          candidate: 'Glucose monitoring',
+          score: 0.85,
+        },
+        {
+          term: 'cholesterol test',
+          candidate: 'Lipid profile',
+          score: 0.8,
+        },
+      ],
+      [
+        {
+          term: 'BS check',
+          candidate: 'Blood test',
+          score: 0.75,
+        },
+      ],
+      [
+        {
+          term: 'BS check',
+          candidate: 'Blood test',
+          score: 0.7,
+        },
+      ],
+    ]);
+    expect(mockClient.responses.create).toHaveBeenCalledTimes(4);
+  });
+
+  test('returns empty array when there are no batches', async () => {
+    const result = await generateScoredTermCandidatePairCollectionByBatch(
+      [],
+      fieldDescription,
+      mockClient,
+      2,
+      15
+    );
+    expect(result).toStrictEqual([]);
+    expect(mockClient.responses.create).not.toHaveBeenCalled();
+  });
+
+  test('throws if LLM client errors', async () => {
+    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+    await expect(
+      generateScoredTermCandidatePairCollectionByBatch(
+        [
+          [
+            {
+              term: 'blood sugar check',
+              candidate: 'Glucose monitoring',
+            },
+          ],
+        ],
+        fieldDescription,
+        mockClient,
+        1,
+        15
+      )
+    ).rejects.toThrow('LLM down');
+  });
+
+  test('does not exceed configured concurrency', async () => {
+    let activeCalls = 0;
+    let maxActiveCalls = 0;
+    mockClient.responses.create.mockImplementation(async () => {
+      activeCalls += 1;
+      maxActiveCalls = Math.max(maxActiveCalls, activeCalls);
+      await new Promise((resolve) => {
+        setTimeout(resolve, 10);
+      });
+      activeCalls -= 1;
+      return {
+        output_text: JSON.stringify({ results: [] }),
+      };
+    });
+    await generateScoredTermCandidatePairCollectionByBatch(
+      [
+        [{ term: 'a', candidate: 'A' }],
+        [{ term: 'b', candidate: 'B' }],
+        [{ term: 'c', candidate: 'C' }],
+      ],
+      fieldDescription,
+      mockClient,
+      3,
+      2
+    );
+    expect(mockClient.responses.create).toHaveBeenCalledTimes(9);
+    expect(maxActiveCalls).toBe(2);
+  });
 });
 
 describe('averageZeroShotConfidenceOutputs', () => {

@@ -10,6 +10,8 @@ import mapBatch from './mapBatch.js';
 import preprocessStr from '../../utils/preprocessStr.js';
 import { termCandidatePairsFromTermCandidates } from '../../utils/termCandidateScores.js';
 
+const { ScoredTermCandidatePairCollection } = Types;
+
 // TODO remove
 const zeroShotCandidateConfidenceOutputSchema = z.object({
   results: z.array(
@@ -291,6 +293,70 @@ const parseZeroShotCandidateConfidenceOutput = (outputText) =>
     .parse(JSON.parse(outputText)).results;
 
 /**
+ * Generates
+ * {@link ScoredTermCandidatePairCollection ScoredTermCandidatePairCollection}
+ * from batches of {@link Types.TermCandidatePairs TermCandidatePairs}.
+ *
+ * For each batch, a prompt is generated using
+ * {@link zeroShotCandidateConfidencePrompt}, then
+ * {@link zeroShotCandidateConfidenceResponsesAPICall} is invoked
+ * `samplesPerBatch` times.
+ *
+ * Calls across batches and samples are limited to `concurrency`
+ * concurrent requests, and each response is parsed using
+ * {@link parseZeroShotCandidateConfidenceOutput}.
+ * @param {Types.TermCandidatePairCollection} batches
+ * `TermCandidatePairCollection` input, containing term-candidate pairs divided
+ * into sequential batches.
+ * @param {string} fieldDescription
+ * Description providing context for interpreting the terms and candidates in
+ * `batches`.
+ * @param {object} client
+ * LLM client with a Responses API interface.
+ * @param {number} samplesPerBatch
+ * Number of repeated LLM calls to make for each batch.
+ * @param {number} concurrency
+ * Maximum number of concurrent LLM calls.
+ * @returns {Promise<ScoredTermCandidatePairCollection>}
+ * `ScoredTermCandidatePairCollection` across all batches and samples.
+ */
+const generateScoredTermCandidatePairCollectionByBatch = async (
+  batches,
+  fieldDescription,
+  client,
+  samplesPerBatch,
+  concurrency
+) => {
+  const limit = pLimit(concurrency);
+
+  const llmCalls = batches.flatMap((batch, batchIndex) => {
+    const prompt = zeroShotCandidateConfidencePrompt(batch, fieldDescription);
+
+    return Array.from({ length: samplesPerBatch }, (_, sampleIndex) =>
+      limit(async () => {
+        // eslint-disable-next-line no-console
+        console.log(
+          `[generateScoredTermCandidatePairCollectionByBatch] ` +
+            `Batch ${batchIndex + 1} of ${batches.length}, ` +
+            `sample ${sampleIndex + 1} of ${samplesPerBatch} ` +
+            `(size ${batch.length})`
+        );
+
+        const outputText = await zeroShotCandidateConfidenceResponsesAPICall(
+          prompt,
+          client,
+          batch
+        );
+
+        return parseZeroShotCandidateConfidenceOutput(outputText);
+      })
+    );
+  });
+
+  return Promise.all(llmCalls);
+};
+
+/**
  * Convert a list of {@link Types.ScoredTermCandidatePair} arrays into an
  * {@link Types.AggregatedTermCandidateScores}.
  * @param {Types.ScoredTermCandidatePair[][]} zeroShotConfidenceOutputs
@@ -548,6 +614,7 @@ const embedLlmMap = async (
 export {
   averageZeroShotConfidenceOutputs,
   bucketSortCandidateConfidences,
+  generateScoredTermCandidatePairCollectionByBatch,
   parseZeroShotCandidateConfidenceOutput,
   retrieveCandidatesWithEmbeddings,
   zeroShotCandidateConfidenceResponsesAPICall,
