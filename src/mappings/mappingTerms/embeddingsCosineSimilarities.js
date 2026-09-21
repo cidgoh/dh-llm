@@ -227,14 +227,16 @@ const computeSimilarities = (
  * `MappingRequest` input.
  * @param {OpenAI} client
  * Configured OpenAI client.
- * @param {number} [topN]
+ * @param {object} [options]
+ * Mapping options.
+ * @param {number} [options.topN]
  * Maximum number of candidate mappings returned for each input term.
- * @param {number} [groupMargin]
+ * @param {number} [options.groupMargin]
  * Maximum score difference from the highest-scoring candidate in a group.
- * @param {number} [minSimilarity]
+ * @param {number} [options.minSimilarity]
  * Minimum similarity score required for a target term to remain a mapping
  * candidate.
- * @param {number} [contextWeight]
+ * @param {number} [options.contextWeight]
  * Weight applied to the `fieldDescription` embedding by
  * {@link contextualizeEmbeddings}. The input-term embedding receives the
  * complementary weight (1 - contextWeight).
@@ -244,10 +246,7 @@ const computeSimilarities = (
 const embeddingCosineSimilarities = async (
   mappingRequest,
   client,
-  topN = 3,
-  groupMargin = 0.1,
-  minSimilarity = 0.5,
-  contextWeight = 0.2
+  { topN = 3, groupMargin = 0.1, minSimilarity = 0.5, contextWeight = 0.2 } = {}
 ) => {
   const { fieldName, fieldDescription, inputTerms, targetTerms } =
     mappingRequest;

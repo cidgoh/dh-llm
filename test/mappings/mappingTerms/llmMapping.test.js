@@ -345,7 +345,12 @@ describe('llmMap', () => {
         'BS check': ['Glucose monitoring'],
       },
     ]);
-    const result = await llmMap(mappingRequest, mockClient, 3, 50, 2, 15);
+    const result = await llmMap(mappingRequest, mockClient, {
+      topN: 3,
+      batchSize: 50,
+      samplesPerBatch: 2,
+      concurrency: 15,
+    });
     expect(result).toStrictEqual({
       'blood sugar check': ['Blood test', 'Glucose monitoring'],
       'cholesterol test': ['Lipid profile'],
@@ -379,7 +384,12 @@ describe('llmMap', () => {
         'BS check': ['Glucose monitoring'],
       },
     ]);
-    const result = await llmMap(mappingRequest, mockClient, 1, 50, 2, 15);
+    const result = await llmMap(mappingRequest, mockClient, {
+      topN: 1,
+      batchSize: 50,
+      samplesPerBatch: 2,
+      concurrency: 15,
+    });
     Object.values(result).forEach((candidates) => {
       expect(candidates).toHaveLength(1);
     });
@@ -388,7 +398,12 @@ describe('llmMap', () => {
   test('throws if LLM client errors', async () => {
     mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      llmMap(mappingRequest, mockClient, 3, 50, 1, 15)
+      llmMap(mappingRequest, mockClient, {
+        topN: 3,
+        batchSize: 50,
+        samplesPerBatch: 1,
+        concurrency: 15,
+      })
     ).rejects.toThrow('LLM down');
   });
 });

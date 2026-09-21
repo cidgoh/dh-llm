@@ -265,10 +265,12 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
       instance.mappingRequest,
       client,
-      5,
-      0.1,
-      0.5,
-      0.2
+      {
+        topN: 5,
+        groupMargin: 0.1,
+        minSimilarity: 0.5,
+        contextWeight: 0.2,
+      }
     );
     expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
       instance.mappingTerms,
@@ -282,14 +284,21 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     mappingTermsResultsFromMappingResult.mockReturnValue(
       'mockMappingTermsResults'
     );
-    const result = await instance.embeddingCosineSimilarities(10, 0.2, 1, 0.4);
+    const result = await instance.embeddingCosineSimilarities({
+      topN: 10,
+      groupMargin: 0.2,
+      minSimilarity: 1,
+      contextWeight: 0.4,
+    });
     expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
       instance.mappingRequest,
       client,
-      10,
-      0.2,
-      1,
-      0.4
+      {
+        topN: 10,
+        groupMargin: 0.2,
+        minSimilarity: 1,
+        contextWeight: 0.4,
+      }
     );
     expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
       instance.mappingTerms,
@@ -304,14 +313,12 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       'mockMappingTermsResults'
     );
     const result = await instance.llmMap();
-    expect(llmMap).toHaveBeenCalledWith(
-      instance.mappingRequest,
-      client,
-      5,
-      50,
-      3,
-      15
-    );
+    expect(llmMap).toHaveBeenCalledWith(instance.mappingRequest, client, {
+      topN: 5,
+      batchSize: 50,
+      samplesPerBatch: 3,
+      concurrency: 15,
+    });
     expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
       instance.mappingTerms,
       'mockMappingResult'
@@ -324,15 +331,18 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     mappingTermsResultsFromMappingResult.mockReturnValue(
       'mockMappingTermsResults'
     );
-    const result = await instance.llmMap(10, 25, 6, 3);
-    expect(llmMap).toHaveBeenCalledWith(
-      instance.mappingRequest,
-      client,
-      10,
-      25,
-      6,
-      3
-    );
+    const result = await instance.llmMap({
+      topN: 10,
+      batchSize: 25,
+      samplesPerBatch: 6,
+      concurrency: 3,
+    });
+    expect(llmMap).toHaveBeenCalledWith(instance.mappingRequest, client, {
+      topN: 10,
+      batchSize: 25,
+      samplesPerBatch: 6,
+      concurrency: 3,
+    });
     expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
       instance.mappingTerms,
       'mockMappingResult'

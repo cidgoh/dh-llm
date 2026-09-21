@@ -216,13 +216,15 @@ const generateTermCandidateOutputsByBatch = async (
  * `MappingRequest` input.
  * @param {object} client
  * LLM client with a Responses API interface.
- * @param {number} [topN]
+ * @param {object} [options]
+ * Mapping options.
+ * @param {number} [options.topN]
  * Maximum number of candidate mappings to return per input term.
- * @param {number} [batchSize]
+ * @param {number} [options.batchSize]
  * Maximum number of input terms included in each LLM request.
- * @param {number} [samplesPerBatch]
+ * @param {number} [options.samplesPerBatch]
  * Number of repeated LLM calls to make for each batch.
- * @param {number} [concurrency]
+ * @param {number} [options.concurrency]
  * Maximum number of concurrent LLM calls.
  * @returns {Promise<Types.MappingResult>}
  * `MappingResult` output.
@@ -230,10 +232,7 @@ const generateTermCandidateOutputsByBatch = async (
 const llmMap = async (
   mappingRequest,
   client,
-  topN = 3,
-  batchSize = 50,
-  samplesPerBatch = 3,
-  concurrency = 15
+  { topN = 3, batchSize = 50, samplesPerBatch = 3, concurrency = 15 } = {}
 ) => {
   const { fieldName, fieldDescription, inputTerms, targetTerms } =
     mappingRequest;

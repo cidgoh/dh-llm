@@ -509,10 +509,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       mappingRequest,
       mockClient,
-      2,
-      0,
-      0,
-      0
+      { topN: 2, groupMargin: 0, minSimilarity: 0, contextWeight: 0 }
     );
     expect(result).toStrictEqual({
       apple: ['apple', 'banana'],
@@ -574,7 +571,12 @@ describe('embeddingCosineSimilarities', () => {
       return originalSimilarity(a, b);
     });
     await expect(
-      embeddingCosineSimilarities(mappingRequest, mockClient, 1, 0.1, 0.1, 0)
+      embeddingCosineSimilarities(mappingRequest, mockClient, {
+        topN: 1,
+        groupMargin: 0.1,
+        minSimilarity: 0.1,
+        contextWeight: 0,
+      })
     ).rejects.toThrow('banana failed');
   });
 
@@ -587,7 +589,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       mappingRequest,
       mockClient,
-      0
+      { topN: 0 }
     );
     expect(result).toStrictEqual({ apple: [] });
   });
@@ -621,8 +623,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       mappingRequest,
       mockClient,
-      3,
-      0.02
+      { topN: 3, groupMargin: 0.02 }
     );
     expect(result).toStrictEqual({
       apple: ['apple', 'applf', 'applg'],
@@ -642,9 +643,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       mappingRequest,
       mockClient,
-      3,
-      0.01,
-      0.8
+      { topN: 3, groupMargin: 0.01, minSimilarity: 0.8 }
     );
     expect(result).toStrictEqual({
       apple: ['apple'],
@@ -661,9 +660,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       mappingRequest,
       mockClient,
-      3,
-      0.01,
-      0.8
+      { topN: 3, groupMargin: 0.01, minSimilarity: 0.8 }
     );
     expect(result).toStrictEqual({
       pear: [],
@@ -700,10 +697,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       mappingRequest,
       mockClient,
-      3,
-      0.01,
-      0.8,
-      0
+      { topN: 3, groupMargin: 0.01, minSimilarity: 0.8, contextWeight: 0 }
     );
     expect(result.apple).toStrictEqual(['apple', 'grape']);
     expect(result.grape).toStrictEqual(['grape', 'apple']);
@@ -731,19 +725,13 @@ describe('embeddingCosineSimilarities', () => {
     const lowContext = await embeddingCosineSimilarities(
       mappingRequest,
       mockClient,
-      1,
-      0,
-      0,
-      0.1
+      { topN: 1, groupMargin: 0, minSimilarity: 0, contextWeight: 0.1 }
     );
     expect(lowContext['previous infection']).toStrictEqual(['Prior infection']);
     const highContext = await embeddingCosineSimilarities(
       mappingRequest,
       mockClient,
-      1,
-      0,
-      0,
-      0.9
+      { topN: 1, groupMargin: 0, minSimilarity: 0, contextWeight: 0.9 }
     );
     expect(highContext['previous infection']).not.toStrictEqual([
       'Prior infection',
@@ -762,10 +750,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       mappingRequest,
       mockClient,
-      2,
-      0,
-      0,
-      0.5
+      { topN: 2, groupMargin: 0, minSimilarity: 0, contextWeight: 0.5 }
     );
     expect(result).toStrictEqual({
       '': ['apple', 'banana'],
@@ -792,10 +777,7 @@ describe('embeddingCosineSimilarities', () => {
     const result = await embeddingCosineSimilarities(
       mappingRequest,
       mockClient,
-      2,
-      0,
-      0,
-      0.3
+      { topN: 2, groupMargin: 0, minSimilarity: 0, contextWeight: 0.3 }
     );
     expect(result.apple[0]).toBe('apple');
     expect(result.banana[0]).toBe('banana');

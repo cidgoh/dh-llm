@@ -117,34 +117,22 @@ export default class MappingTermsResolver {
    * Call inherited
    * [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}, and
    * produce a [MappingTermsResults]{@link Types.MappingTermsResults} object.
-   * @param {number} [topN]
-   *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
-   *  `topN` parameter.
-   * @param {number} [groupMargin]
-   *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
-   *  `groupMargin` parameter.
-   * @param {number} minSimilarity
-   *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
-   *  `minSimilarity` parameter.
-   * @param {number} contextWeight
-   *  See [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}
-   *  `contextWeight` parameter.
+   * @param {options} [options]
+   * See [embeddingCosineSimilaritiesFn]{@link embeddingCosineSimilaritiesFn}
+   * `options` parameter.
    * @returns {Promise<Types.MappingTermsResults>}
-   *  `MappingTermsResults` output.
+   * `MappingTermsResults` output.
    */
-  embeddingCosineSimilarities = async (
+  embeddingCosineSimilarities = async ({
     topN = 5,
     groupMargin = 0.1,
     minSimilarity = 0.5,
-    contextWeight = 0.2
-  ) => {
+    contextWeight = 0.2,
+  } = {}) => {
     const mappingResult = await embeddingCosineSimilaritiesFn(
       this.mappingRequest,
       this.client,
-      topN,
-      groupMargin,
-      minSimilarity,
-      contextWeight
+      { topN, groupMargin, minSimilarity, contextWeight }
     );
     return mappingTermsResultsFromMappingResult(
       this.mappingTerms,
@@ -155,31 +143,23 @@ export default class MappingTermsResolver {
   /**
    * Call inherited [llmMap]{@link llmMapFn}, and produce a
    * [MappingTermsResults]{@link Types.MappingTermsResults} object.
-   * @param {number} [topN]
-   *  See [llmMap]{@link llmMapFn} `topN` parameter.
-   * @param {number} batchSize
-   *  See [llmMap]{@link llmMapFn} `batchSize` parameter.
-   * @param {number} samplesPerBatch
-   *  See [llmMap]{@link llmMapFn} `samplesPerBatch` parameter.
-   * @param {number} concurrency
-   *  See [llmMap]{@link llmMapFn} `concurrency` parameter.
+   * @param {options} [options]
+   * See [llmMap]{@link llmMapFn} `options` parameter.
    * @returns {Promise<Types.MappingTermsResults>}
-   *  `MappingTermsResults` output.
+   * `MappingTermsResults` output.
    */
-  llmMap = async (
+  llmMap = async ({
     topN = 5,
     batchSize = 50,
     samplesPerBatch = 3,
-    concurrency = 15
-  ) => {
-    const mappingResult = await llmMapFn(
-      this.mappingRequest,
-      this.client,
+    concurrency = 15,
+  } = {}) => {
+    const mappingResult = await llmMapFn(this.mappingRequest, this.client, {
       topN,
       batchSize,
       samplesPerBatch,
-      concurrency
-    );
+      concurrency,
+    });
     return mappingTermsResultsFromMappingResult(
       this.mappingTerms,
       mappingResult
