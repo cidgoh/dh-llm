@@ -1,13 +1,13 @@
 import fc from 'fast-check';
 import { arbScoredTermCandidatePairFixture } from '../fixtures/sharedFixtures.js';
 import {
-  averageTermCandidateScores,
-  countTermCandidateScores,
+  averageTermCandidatePairCollection,
+  countTermCandidatePairCollection,
   groupCandidateScoresByMargin,
   normalizedBordaScoreTermCandidates,
   rankTermCandidateScores,
   rankTermCandidateScoresByMargin,
-  sumTermCandidateOutputs,
+  sumTermCandidatePairCollection,
   termCandidatePairsFromTermCandidates,
 } from '../../src/utils/termCandidateScores.js';
 // TODO rename file
@@ -148,20 +148,22 @@ describe('normalizedBordaScoreTermCandidates', () => {
   });
 });
 
-describe('sumTermCandidateOutputs', () => {
+describe('sumTermCandidatePairCollection', () => {
   test('pseudo-oracle', () => {
-    const arbScoredTermCandidateOutputs = fc.array(
+    const arbScoredTermCandidatePairCollection = fc.array(
       fc.array(arbScoredTermCandidatePairFixture)
     );
     fc.assert(
       fc.property(
-        arbScoredTermCandidateOutputs,
-        (scoredTermCandidateOutputs) => {
+        arbScoredTermCandidatePairCollection,
+        (scoredTermCandidatePairCollection) => {
           const expected = {};
-          for (let i = 0; i < scoredTermCandidateOutputs.length; i += 1) {
-            for (let j = 0; j < scoredTermCandidateOutputs[i].length; j += 1) {
+          const iLen = scoredTermCandidatePairCollection.length;
+          for (let i = 0; i < iLen; i += 1) {
+            const jLen = scoredTermCandidatePairCollection[i].length;
+            for (let j = 0; j < jLen; j += 1) {
               const { term, candidate, score } =
-                scoredTermCandidateOutputs[i][j];
+                scoredTermCandidatePairCollection[i][j];
               if (!Object.hasOwn(expected, term)) {
                 Object.defineProperty(expected, term, {
                   value: {},
@@ -181,15 +183,17 @@ describe('sumTermCandidateOutputs', () => {
               expected[term][candidate] += score;
             }
           }
-          const result = sumTermCandidateOutputs(scoredTermCandidateOutputs);
+          const result = sumTermCandidatePairCollection(
+            scoredTermCandidatePairCollection
+          );
           expect(expected).toStrictEqual(result);
         }
       )
     );
   });
 
-  test('sums scores for identical term-candidate pairs across outputs', () => {
-    const scoredTermCandidateOutputs = [
+  test('sums identical term-candidate pairs across collection', () => {
+    const scoredTermCandidatePairCollection = [
       [
         { term: 'canada', candidate: 'Canada', score: 1 },
         { term: 'canada', candidate: 'CAN', score: 0.5 },
@@ -199,7 +203,9 @@ describe('sumTermCandidateOutputs', () => {
         { term: 'canada', candidate: 'CAN', score: 1 },
       ],
     ];
-    const result = sumTermCandidateOutputs(scoredTermCandidateOutputs);
+    const result = sumTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         Canada: 1.75,
@@ -209,13 +215,15 @@ describe('sumTermCandidateOutputs', () => {
   });
 
   test('keeps scores separate for different candidates', () => {
-    const scoredTermCandidateOutputs = [
+    const scoredTermCandidatePairCollection = [
       [
         { term: 'canada', candidate: 'Canada', score: 1 },
         { term: 'canada', candidate: 'CAN', score: 0.5 },
       ],
     ];
-    const result = sumTermCandidateOutputs(scoredTermCandidateOutputs);
+    const result = sumTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
@@ -225,13 +233,15 @@ describe('sumTermCandidateOutputs', () => {
   });
 
   test('keeps scores separate for different terms', () => {
-    const scoredTermCandidateOutputs = [
+    const scoredTermCandidatePairCollection = [
       [
         { term: 'canada', candidate: 'North America', score: 1 },
         { term: 'usa', candidate: 'North America', score: 0.5 },
       ],
     ];
-    const result = sumTermCandidateOutputs(scoredTermCandidateOutputs);
+    const result = sumTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         'North America': 1,
@@ -242,12 +252,14 @@ describe('sumTermCandidateOutputs', () => {
     });
   });
 
-  test('handles terms appearing in only some outputs', () => {
-    const scoredTermCandidateOutputs = [
+  test('handles terms appearing in only some inner arrays', () => {
+    const scoredTermCandidatePairCollection = [
       [{ term: 'canada', candidate: 'Canada', score: 1 }],
       [{ term: 'usa', candidate: 'United States', score: 1 }],
     ];
-    const result = sumTermCandidateOutputs(scoredTermCandidateOutputs);
+    const result = sumTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
@@ -258,18 +270,20 @@ describe('sumTermCandidateOutputs', () => {
     });
   });
 
-  test('returns an empty object for empty outputs', () => {
-    const result = sumTermCandidateOutputs([]);
+  test('returns an empty object for empty collection', () => {
+    const result = sumTermCandidatePairCollection([]);
     expect(result).toStrictEqual({});
   });
 
-  test('ignores empty individual outputs', () => {
-    const scoredTermCandidateOutputs = [
+  test('ignores empty individual inner arrays', () => {
+    const scoredTermCandidatePairCollection = [
       [],
       [{ term: 'canada', candidate: 'Canada', score: 1 }],
       [],
     ];
-    const result = sumTermCandidateOutputs(scoredTermCandidateOutputs);
+    const result = sumTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
@@ -278,19 +292,22 @@ describe('sumTermCandidateOutputs', () => {
   });
 });
 
-describe('countTermCandidateScores', () => {
+describe('countTermCandidatePairCollection', () => {
   test('pseudo-oracle', () => {
-    const arbScoredTermCandidateOutputs = fc.array(
+    const arbScoredTermCandidatePairCollection = fc.array(
       fc.array(arbScoredTermCandidatePairFixture)
     );
     fc.assert(
       fc.property(
-        arbScoredTermCandidateOutputs,
-        (scoredTermCandidateOutputs) => {
+        arbScoredTermCandidatePairCollection,
+        (scoredTermCandidatePairCollection) => {
           const expected = {};
-          for (let i = 0; i < scoredTermCandidateOutputs.length; i += 1) {
-            for (let j = 0; j < scoredTermCandidateOutputs[i].length; j += 1) {
-              const { term, candidate } = scoredTermCandidateOutputs[i][j];
+          const iLen = scoredTermCandidatePairCollection.length;
+          for (let i = 0; i < iLen; i += 1) {
+            const jLen = scoredTermCandidatePairCollection[i].length;
+            for (let j = 0; j < jLen; j += 1) {
+              const { term, candidate } =
+                scoredTermCandidatePairCollection[i][j];
               if (!Object.hasOwn(expected, term)) {
                 Object.defineProperty(expected, term, {
                   value: {},
@@ -310,15 +327,17 @@ describe('countTermCandidateScores', () => {
               expected[term][candidate] += 1;
             }
           }
-          const result = countTermCandidateScores(scoredTermCandidateOutputs);
+          const result = countTermCandidatePairCollection(
+            scoredTermCandidatePairCollection
+          );
           expect(expected).toStrictEqual(result);
         }
       )
     );
   });
 
-  test('counts identical term-candidate pairs across outputs', () => {
-    const scoredTermCandidateOutputs = [
+  test('counts identical term-candidate pairs across collection', () => {
+    const scoredTermCandidatePairCollection = [
       [
         { term: 'canada', candidate: 'Canada', score: 1 },
         { term: 'canada', candidate: 'CAN', score: 0.5 },
@@ -328,7 +347,9 @@ describe('countTermCandidateScores', () => {
         { term: 'canada', candidate: 'CAN', score: 1 },
       ],
     ];
-    const result = countTermCandidateScores(scoredTermCandidateOutputs);
+    const result = countTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         Canada: 2,
@@ -338,13 +359,15 @@ describe('countTermCandidateScores', () => {
   });
 
   test('keeps counts separate for different candidates', () => {
-    const scoredTermCandidateOutputs = [
+    const scoredTermCandidatePairCollection = [
       [
         { term: 'canada', candidate: 'Canada', score: 1 },
         { term: 'canada', candidate: 'CAN', score: 0.5 },
       ],
     ];
-    const result = countTermCandidateScores(scoredTermCandidateOutputs);
+    const result = countTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
@@ -354,13 +377,15 @@ describe('countTermCandidateScores', () => {
   });
 
   test('keeps counts separate for different terms', () => {
-    const scoredTermCandidateOutputs = [
+    const scoredTermCandidatePairCollection = [
       [
         { term: 'canada', candidate: 'North America', score: 1 },
         { term: 'usa', candidate: 'North America', score: 0.5 },
       ],
     ];
-    const result = countTermCandidateScores(scoredTermCandidateOutputs);
+    const result = countTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         'North America': 1,
@@ -371,12 +396,14 @@ describe('countTermCandidateScores', () => {
     });
   });
 
-  test('handles terms appearing in only some outputs', () => {
-    const scoredTermCandidateOutputs = [
+  test('handles terms appearing in only some inner arrays', () => {
+    const scoredTermCandidatePairCollection = [
       [{ term: 'canada', candidate: 'Canada', score: 1 }],
       [{ term: 'usa', candidate: 'United States', score: 1 }],
     ];
-    const result = countTermCandidateScores(scoredTermCandidateOutputs);
+    const result = countTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
@@ -387,18 +414,20 @@ describe('countTermCandidateScores', () => {
     });
   });
 
-  test('returns an empty object for empty outputs', () => {
-    const result = countTermCandidateScores([]);
+  test('returns an empty object for empty collection', () => {
+    const result = countTermCandidatePairCollection([]);
     expect(result).toStrictEqual({});
   });
 
-  test('ignores empty individual outputs', () => {
-    const scoredTermCandidateOutputs = [
+  test('ignores empty individual inner arrays', () => {
+    const scoredTermCandidatePairCollection = [
       [],
       [{ term: 'canada', candidate: 'Canada', score: 1 }],
       [],
     ];
-    const result = countTermCandidateScores(scoredTermCandidateOutputs);
+    const result = countTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
@@ -407,20 +436,22 @@ describe('countTermCandidateScores', () => {
   });
 });
 
-describe('averageTermCandidateScores', () => {
+describe('averageTermCandidatePairCollection', () => {
   test('pseudo-oracle', () => {
-    const arbScoredTermCandidateOutputs = fc.array(
+    const arbScoredTermCandidatePairCollection = fc.array(
       fc.array(arbScoredTermCandidatePairFixture)
     );
     fc.assert(
       fc.property(
-        arbScoredTermCandidateOutputs,
-        (scoredTermCandidateOutputs) => {
+        arbScoredTermCandidatePairCollection,
+        (scoredTermCandidatePairCollection) => {
           const collected = {};
-          for (let i = 0; i < scoredTermCandidateOutputs.length; i += 1) {
-            for (let j = 0; j < scoredTermCandidateOutputs[i].length; j += 1) {
+          const iLen = scoredTermCandidatePairCollection.length;
+          for (let i = 0; i < iLen; i += 1) {
+            const jLen = scoredTermCandidatePairCollection[i].length;
+            for (let j = 0; j < jLen; j += 1) {
               const { term, candidate, score } =
-                scoredTermCandidateOutputs[i][j];
+                scoredTermCandidatePairCollection[i][j];
               if (!Object.hasOwn(collected, term)) {
                 Object.defineProperty(collected, term, {
                   value: {},
@@ -466,15 +497,17 @@ describe('averageTermCandidateScores', () => {
               });
             }
           }
-          const result = averageTermCandidateScores(scoredTermCandidateOutputs);
+          const result = averageTermCandidatePairCollection(
+            scoredTermCandidatePairCollection
+          );
           expect(expected).toStrictEqual(result);
         }
       )
     );
   });
 
-  test('averages for identical term-candidate pairs across outputs', () => {
-    const scoredTermCandidateOutputs = [
+  test('averages for identical term-candidate pairs across collection', () => {
+    const scoredTermCandidatePairCollection = [
       [
         { term: 'canada', candidate: 'Canada', score: 1 },
         { term: 'canada', candidate: 'CAN', score: 0.5 },
@@ -484,7 +517,9 @@ describe('averageTermCandidateScores', () => {
         { term: 'canada', candidate: 'CAN', score: 1 },
       ],
     ];
-    const result = averageTermCandidateScores(scoredTermCandidateOutputs);
+    const result = averageTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         Canada: 0.875,
@@ -494,13 +529,15 @@ describe('averageTermCandidateScores', () => {
   });
 
   test('keeps averages separate for different candidates', () => {
-    const scoredTermCandidateOutputs = [
+    const scoredTermCandidatePairCollection = [
       [
         { term: 'canada', candidate: 'Canada', score: 1 },
         { term: 'canada', candidate: 'CAN', score: 0.5 },
       ],
     ];
-    const result = averageTermCandidateScores(scoredTermCandidateOutputs);
+    const result = averageTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         Canada: 1,
@@ -516,7 +553,9 @@ describe('averageTermCandidateScores', () => {
         { term: 'usa', candidate: 'North America', score: 0.5 },
       ],
     ];
-    const result = averageTermCandidateScores(scoredTermCandidateOutputs);
+    const result = averageTermCandidatePairCollection(
+      scoredTermCandidateOutputs
+    );
     expect(result).toStrictEqual({
       canada: {
         'North America': 1,
@@ -527,12 +566,14 @@ describe('averageTermCandidateScores', () => {
     });
   });
 
-  test('handles terms appearing in only some outputs', () => {
-    const scoredTermCandidateOutputs = [
+  test('handles terms appearing in only some inner arrays', () => {
+    const scoredTermCandidatePairCollection = [
       [{ term: 'canada', candidate: 'Canada', score: 0.75 }],
       [{ term: 'usa', candidate: 'United States', score: 1 }],
     ];
-    const result = averageTermCandidateScores(scoredTermCandidateOutputs);
+    const result = averageTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         Canada: 0.75,
@@ -543,18 +584,20 @@ describe('averageTermCandidateScores', () => {
     });
   });
 
-  test('returns an empty object for empty outputs', () => {
-    const result = averageTermCandidateScores([]);
+  test('returns an empty object for empty collection', () => {
+    const result = averageTermCandidatePairCollection([]);
     expect(result).toStrictEqual({});
   });
 
-  test('ignores empty individual outputs', () => {
-    const scoredTermCandidateOutputs = [
+  test('ignores empty individual inner arrays', () => {
+    const scoredTermCandidatePairCollection = [
       [],
       [{ term: 'canada', candidate: 'Canada', score: 0.75 }],
       [],
     ];
-    const result = averageTermCandidateScores(scoredTermCandidateOutputs);
+    const result = averageTermCandidatePairCollection(
+      scoredTermCandidatePairCollection
+    );
     expect(result).toStrictEqual({
       canada: {
         Canada: 0.75,

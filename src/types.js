@@ -351,6 +351,22 @@
  */
 
 /**
+ * A collection of {@link TermCandidatePairs} collections.
+ * @typedef {TermCandidatePairs[]} TermCandidatePairCollection
+ * @example
+ * [
+ *   [
+ *     { term: "canada", candidate: "Canada" },
+ *     { term: "canada", candidate: "CAN" }
+ *   ],
+ *   [
+ *     { term: "canada", candidate: "Canada" },
+ *     { term: "canada", candidate: "CAN" }
+ *   ]
+ * ]
+ */
+
+/**
  * A {@link TermCandidatePair} with an associated score.
  * @typedef {{term: string,
  *            candidate: string,
@@ -360,7 +376,7 @@
  */
 
 /**
- * Scored term-candidate pairs from a single scoring output.
+ * A collection of {@link ScoredTermCandidatePair} values.
  * @typedef {ScoredTermCandidatePair[]} ScoredTermCandidatePairs
  * @example
  * [
@@ -370,8 +386,8 @@
  */
 
 /**
- * Scored term-candidate pairs from multiple scoring outputs.
- * @typedef {ScoredTermCandidatePairs[]} ScoredTermCandidateOutputs
+ * A collection of {@link ScoredTermCandidatePairs} collections.
+ * @typedef {ScoredTermCandidatePairs[]} ScoredTermCandidatePairCollection
  * @example
  * [
  *   [
@@ -456,13 +472,16 @@ Types.TermCandidatePair = null;
 /** @type {TermCandidatePairs} */
 Types.TermCandidatePairs = null;
 
+/** @type {TermCandidatePairCollection} */
+Types.TermCandidatePairCollection = null;
+
 /** @type {ScoredTermCandidatePair} */
 Types.ScoredTermCandidatePair = null;
 
 /** @type {ScoredTermCandidatePairs} */
 Types.ScoredTermCandidatePairs = null;
 
-/** @type {ScoredTermCandidateOutputs} */
-Types.ScoredTermCandidateOutputs = null;
+/** @type {ScoredTermCandidatePairCollection} */
+Types.ScoredTermCandidatePairCollection = null;
 
 export default Types;

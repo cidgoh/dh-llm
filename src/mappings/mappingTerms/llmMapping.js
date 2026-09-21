@@ -5,7 +5,7 @@ import batchItems from '../../utils/batchItems.js';
 import {
   normalizedBordaScoreTermCandidates,
   rankTermCandidateScores,
-  sumTermCandidateOutputs,
+  sumTermCandidatePairCollection,
 } from '../../utils/termCandidateScores.js';
 
 /**
@@ -255,11 +255,13 @@ const llmMap = async (
     concurrency
   );
 
-  const scoredOutputs = termCandidateOutputs.map(
+  const scoredTermCandidatePairCollection = termCandidateOutputs.map(
     normalizedBordaScoreTermCandidates
   );
 
-  const summedTermCandidateScores = sumTermCandidateOutputs(scoredOutputs);
+  const summedTermCandidateScores = sumTermCandidatePairCollection(
+    scoredTermCandidatePairCollection
+  );
 
   return rankTermCandidateScores(summedTermCandidateScores, topN);
 };
