@@ -232,7 +232,8 @@ const computeSimilarities = (
  * @param {number} [options.topN]
  * Maximum number of candidate mappings returned for each input term.
  * @param {number} [options.groupMargin]
- * Maximum score difference from the highest-scoring candidate in a group.
+ * Margin used by {@link rankTermCandidateScoresByMargin} to group candidates
+ * with similar cosine similarity scores before ranking.
  * @param {number} [options.minSimilarity]
  * Minimum similarity score required for a target term to remain a mapping
  * candidate.
