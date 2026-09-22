@@ -538,7 +538,7 @@ const bucketSortCandidateConfidences = (candidateConfidences, margin, topN) => {
  * A maximum of `topN` candidate target terms is returned for each input term.
  * @param {Types.MappingRequest} mappingRequest
  * `MappingRequest` input.
- * @param {object} client
+ * @param {OpenAI} client
  * Configured OpenAI client.
  * @param {object} [options]
  * Mapping options.
