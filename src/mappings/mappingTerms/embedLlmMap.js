@@ -2,13 +2,18 @@ import pLimit from 'p-limit';
 import z from 'zod';
 import { OpenAI } from 'openai';
 import Types from '../../types.js';
-import {
+import embeddingCosineSimilarities, {
   computeSimilarities,
+  contextualizeEmbeddings,
   embedTerms,
 } from './embeddingsCosineSimilarities.js';
-import mapBatch from './mapBatch.js';
 import preprocessStr from '../../utils/preprocessStr.js';
-import { termCandidatePairsFromTermCandidates } from '../../utils/termCandidateScores.js';
+import {
+  averageTermCandidatePairCollection,
+  rankTermCandidateScoresByMargin,
+  termCandidatePairsFromTermCandidates,
+} from '../../utils/termCandidateScores.js';
+import batchItems from '../../utils/batchItems.js';
 
 const { ScoredTermCandidatePairCollection } = Types;
 
@@ -514,102 +519,110 @@ const bucketSortCandidateConfidences = (candidateConfidences, margin, topN) => {
     .slice(0, topN)
     .map(({ candidate }) => candidate);
 };
-
 /**
- * Maps a {@link Types.MappingTerms} object against `slotPermissibleVals`
- * using an OpenAI-assisted workflow combining embeddings and LLM scoring.
+ * Transforms a {@link Types.MappingRequest MappingRequest} into a
+ * {@link Types.MappingResult MappingResult} using embedding-based candidate
+ * retrieval and LLM confidence scoring.
  *
- * For each input term, the function:
- * 1. Computes embeddings for the term, optionally incorporating
- *    `slotDescription` as contextual signal (weighted by `contextWeight`).
- * 2. Retrieves up to `topK` candidate matches from `slotPermissibleVals`
- *    using cosine similarity, filtered by `minSimilarity`.
- * 3. Uses the LLM (`client`) to assign confidence scores to each
- *    term–candidate pair.
- * 4. Repeats scoring multiple times and averages the results.
- * 5. Re-ranks candidates by confidence and returns the top `topN`,
- *    grouping near-equal scores using `bucketMargin`. Near-equal matches are
- *    ultimately sorted lexigraphically.
+ * For each input term, embedding cosine similarity is used to retrieve up to
+ * `topK` candidate target terms. Input embeddings are contextualized using
+ * `fieldDescription` and `contextWeight`, and candidates with similarity
+ * scores below `minSimilarity` are excluded.
  *
- * All results are processed through [`mapBatch`]{@link mapBatch}.
- * @param {Types.MappingTerms} mappingTerms - MappingTerms input.
- * @param {string[]} slotPermissibleVals - A list of valid target strings to map
- *  against. Derived from {@link Types.PermissibleVals}.
- * @param {Types.DHSlotDescription} slotDescription - A DHSlotDescription
- *  string. Typically, this is the description for `mappingTerms.slot`.
- * @param {OpenAI} client - Configured OpenAI client.
- * @param {number} [topN] - Maximum number of top similar values to return
- *  for each term in the MappingTermsResults output.
- * @param {number} [topK] - Max candidates retrieved before LLM filtering.
- * @param {number} [minSimilarity] - Minimum embedding similarity threshold.
- * @param {number} [contextWeight]
- *  Weight of slot description in embedding context. The contribution of the
- *  term is implicitly (1 - contextWeight).
- * @param {number} [bucketMargin]
- *  Threshold for grouping similar-confidence results.
- * @returns {Promise<Types.MappingTermsResults>} MappingTermsResults output.
- * @throws {z.ZodError}
- *  Throws if output does not conform to `MappingTermsResultsSchema`.
- * @throws {Error} May throw if the LLM call fails or returns invalid JSON.
+ * Retrieved term-candidate pairs are processed in batches. For each batch,
+ * the LLM assigns confidence scores across multiple samples. Scores for
+ * repeated term-candidate pairs are averaged, then ranked using
+ * `confidenceGroupMargin` to produce the final candidates for each input
+ * term.
+ *
+ * A maximum of `topN` candidate target terms is returned for each input term.
+ * @param {Types.MappingRequest} mappingRequest
+ * `MappingRequest` input.
+ * @param {object} client
+ * Configured OpenAI client.
+ * @param {object} [options]
+ * Mapping options.
+ * @param {number} [options.topN]
+ * Maximum number of candidate mappings to return per input term after final
+ * ranking.
+ * @param {number} [options.topK]
+ * Maximum number of candidate mappings passed from embedding retrieval to LLM
+ * confidence scoring per input term.
+ * @param {number} [options.minSimilarity]
+ * Minimum similarity score required for a target term to remain a mapping
+ * candidate during embedding retrieval.
+ * @param {number} [options.contextWeight]
+ * Weight applied to the `fieldDescription` embedding by
+ * {@link contextualizeEmbeddings}. The input-term embedding receives the
+ * complementary weight (1 - contextWeight).
+ * @param {number} [options.confidenceGroupMargin]
+ * Margin used by {@link rankTermCandidateScoresByMargin} to group candidates
+ * with similar averaged LLM confidence scores before final ranking.
+ * @param {number} [options.batchSize]
+ * Maximum number of term-candidate pairs included in each LLM request.
+ * @param {number} [options.samplesPerBatch]
+ * Number of repeated LLM calls to make for each batch.
+ * @param {number} [options.concurrency]
+ * Maximum number of concurrent LLM calls.
+ * @returns {Promise<Types.MappingResult>}
+ * `MappingResult` output.
  */
 const embedLlmMap = async (
-  mappingTerms,
-  slotPermissibleVals,
-  slotDescription,
+  mappingRequest,
   client,
-  topN = 5,
-  topK = 20,
-  minSimilarity = 0.3,
-  contextWeight = 0.2,
-  bucketMargin = 0.1
+  {
+    topN = 5,
+    topK = 20,
+    minSimilarity = 0.5,
+    contextWeight = 0.2,
+    confidenceGroupMargin = 0.1,
+    batchSize = 50,
+    samplesPerBatch = 3,
+    concurrency = 15,
+  } = {}
 ) => {
-  // TODO just call embeddingsCosineSimilarities
-  const candidates = await retrieveCandidatesWithEmbeddings(
-    mappingTerms,
-    slotPermissibleVals,
-    slotDescription,
+  const { fieldName, fieldDescription, inputTerms } = mappingRequest;
+
+  // eslint-disable-next-line no-console
+  console.log(`[embedLlmMap] Mapping terms from ${fieldName}`);
+
+  if (inputTerms.length === 0) return {};
+
+  const embeddingTermCandidates = await embeddingCosineSimilarities(
+    mappingRequest,
     client,
-    topK,
-    minSimilarity,
-    contextWeight
+    { topN: topK, groupMargin: 0, minSimilarity, contextWeight }
   );
 
-  const slotName = mappingTerms.slot;
-  let candidateConfidences = {};
-  try {
-    candidateConfidences = await zeroShotCandidateConfidenceWithLLM(
-      termCandidatePairsFromTermCandidates(candidates),
-      slotName,
-      slotDescription,
-      client
-    );
-  } catch (err) {
-    // eslint-disable-next-line no-console
-    console.warn(
-      `[embedLlmMap] LLM confidence step failed for slot "${slotName}".
-      Falling back to embeddings for every term.`,
-      err
-    );
-  }
+  const embeddingTermCandidatePairs = termCandidatePairsFromTermCandidates(
+    embeddingTermCandidates
+  );
 
-  return mapBatch((term) => {
-    const hasConfidences = Object.prototype.hasOwnProperty.call(
-      candidateConfidences,
-      term
+  const batches = batchItems(embeddingTermCandidatePairs, batchSize);
+
+  const scoredTermCandidatePairCollection =
+    await generateScoredTermCandidatePairCollectionByBatch(
+      batches,
+      fieldDescription,
+      client,
+      samplesPerBatch,
+      concurrency
     );
 
-    const confidences = hasConfidences ? candidateConfidences[term] : null;
+  const averagedTermCandidateScores = averageTermCandidatePairCollection(
+    scoredTermCandidatePairCollection
+  );
 
-    if (!confidences || Object.keys(confidences).length === 0) {
-      // eslint-disable-next-line no-console
-      console.warn(
-        `[embedLlmMap] Falling back to embeddings for term "${term}"`
-      );
-      return candidates[term].slice(0, topN);
-    }
-
-    return bucketSortCandidateConfidences(confidences, bucketMargin, topN);
-  }, mappingTerms);
+  // `TermCandidates` is currently identical to `MappingResult`
+  return {
+    // `termCandidatePairsFromTermCandidates` filters out terms w/ no candidates
+    ...Object.fromEntries(inputTerms.map((term) => [term, []])),
+    ...rankTermCandidateScoresByMargin(
+      averagedTermCandidateScores,
+      confidenceGroupMargin,
+      topN
+    ),
+  };
 };
 
 export {

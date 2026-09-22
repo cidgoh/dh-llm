@@ -1,7 +1,6 @@
 import { ZodError } from 'zod';
 import { jest } from '@jest/globals';
 import { simpleMappingTerms } from '../../fixtures/sharedFixtures.js';
-import MappingTermsResultsSchema from '../../../src/schemas/mappingTermsResultsSchema.zod.js';
 
 jest.unstable_mockModule('compute-cosine-similarity', () => ({
   default: jest.fn(),
@@ -1062,145 +1061,245 @@ describe('bucketSortCandidateConfidences', () => {
 });
 
 describe('embedLlmMap', () => {
-  let someMappingTerms;
+  const mappingRequest = {
+    fieldName: 'Medical Test Names',
+    fieldDescription:
+      'Medical tests used to evaluate a patient’s health status.',
+    inputTerms: ['blood sugar check', 'cholesterol test', 'BS check'],
+    targetTerms: ['Glucose monitoring', 'Lipid profile', 'Blood test'],
+  };
+
   let mockClient;
 
   beforeEach(() => {
-    someMappingTerms = {
-      ...simpleMappingTerms,
-      slot: 'some slot name',
-      terms: { canonical: [], synonyms: [] },
-    };
     jest.clearAllMocks();
     mockClient = {
       embeddings: {
-        // eslint-disable-next-line
-        create: ({ input }) => ({
-          data: input.map(() => ({
-            embedding: [0],
-          })),
-        }),
+        create: jest.fn(),
       },
-      responses: { create: jest.fn() },
+      responses: {
+        create: jest.fn(),
+      },
     };
-    similarity.mockImplementation(() => 1);
+    similarity.mockImplementation((a, b) => originalSimilarity(a, b));
   });
 
   // eslint-disable-next-line
-  const mockLLMResponse = (results) => ({
-    output_text: JSON.stringify({ results }),
-  });
+  const mockEmbeddings = (similarities) => {
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map((term) => ({
+        embedding: [similarities[term] ?? 0],
+      })),
+    }));
+  };
 
-  test('returns correct results for valid LLM response', async () => {
-    someMappingTerms.terms.canonical = ['apple', 'banana'];
-    someMappingTerms.terms.synonyms = ['melon'];
-    const slotPermissibleVals = ['a', 'g', 'b'];
-    mockClient.responses.create.mockResolvedValue(
-      mockLLMResponse([
-        { key: 'apple', candidate: 'a', confidence: 0.9 },
-        { key: 'apple', candidate: 'g', confidence: 0.8 },
-        { key: 'apple', candidate: 'b', confidence: 0.7 },
-        { key: 'banana', candidate: 'b', confidence: 0.95 },
-        { key: 'banana', candidate: 'a', confidence: 0.8 },
-        { key: 'banana', candidate: 'g', confidence: 0.6 },
-        { key: 'melon', candidate: 'a', confidence: 0.9 },
-        { key: 'melon', candidate: 'g', confidence: 0.85 },
-        { key: 'melon', candidate: 'b', confidence: 0.7 },
-      ])
-    );
-    const result = await embedLlmMap(
-      someMappingTerms,
-      slotPermissibleVals,
-      'A description!',
-      mockClient
-    );
-    expect(mockClient.responses.create).toHaveBeenCalled();
-    expect(() => MappingTermsResultsSchema.parse(result)).not.toThrow();
-    const { results: canonicalResults } = result.find(
-      (r) => r.category === 'canonical'
-    );
-    expect(canonicalResults).toEqual([
-      { input: 'apple', output: ['a', 'g', 'b'], transformed: true },
-      { input: 'banana', output: ['b', 'a', 'g'], transformed: true },
-    ]);
-    const { results: synonymsResults } = result.find(
-      (r) => r.category === 'synonyms'
-    );
-    expect(synonymsResults).toEqual([
-      { input: 'melon', output: ['a', 'g', 'b'], transformed: true },
-    ]);
-  });
-
-  test('respects topN after bucket sorting', async () => {
-    someMappingTerms.terms.canonical = ['apple'];
-    const slotPermissibleVals = ['a', 'b', 'g'];
-    mockClient.responses.create.mockResolvedValue(
-      mockLLMResponse([
-        { key: 'apple', candidate: 'a', confidence: 0.9 },
-        { key: 'apple', candidate: 'g', confidence: 0.85 },
-        { key: 'apple', candidate: 'b', confidence: 0.8 },
-      ])
-    );
-    const result = await embedLlmMap(
-      someMappingTerms,
-      slotPermissibleVals,
-      'A description!',
-      mockClient,
-      2
-    );
-    const { results } = result.find((r) => r.category === 'canonical');
-    expect(results[0].output).toEqual(['a', 'b']);
-  });
-
-  test('returns embeddings if LLM returns malformed structure', async () => {
-    someMappingTerms.terms.canonical = ['apple'];
-    const slotPermissibleVals = ['a', 'g', 'b'];
-    mockClient.responses.create.mockResolvedValue({
-      output_text: JSON.stringify({ results: 'invalid' }),
+  // eslint-disable-next-line
+  const mockLLMResponses = (responses) => {
+    responses.forEach((response) => {
+      mockClient.responses.create.mockResolvedValueOnce({
+        output_text: JSON.stringify({ results: response }),
+      });
     });
-    const result = await embedLlmMap(
-      someMappingTerms,
-      slotPermissibleVals,
-      'A description!',
-      mockClient
-    );
-    const { results } = result.find((r) => r.category === 'canonical');
-    expect(results[0].output).toEqual(['a', 'g', 'b']);
-  });
+  };
 
-  test('falls back when LLM returns empty confidences for a term', async () => {
-    someMappingTerms.terms.canonical = ['apple'];
-    const slotPermissibleVals = ['a', 'g', 'b'];
-    mockClient.responses.create.mockResolvedValue(mockLLMResponse([]));
-    const result = await embedLlmMap(
-      someMappingTerms,
-      slotPermissibleVals,
-      'A description!',
-      mockClient
-    );
-    const { results } = result.find((r) => r.category === 'canonical');
-    expect(results[0].output).toEqual(['a', 'g', 'b']);
-  });
-
-  test('falls back to original term if no candidates exist', async () => {
-    someMappingTerms.terms.canonical = ['apple'];
-    const slotPermissibleVals = ['a', 'g', 'b'];
-    mockClient.responses.create.mockResolvedValue(mockLLMResponse([]));
-    const result = await embedLlmMap(
-      someMappingTerms,
-      slotPermissibleVals,
-      'A description!',
-      mockClient,
-      5,
-      5,
-      // Filters out all candidates
-      1.1
-    );
-    const { results } = result.find((r) => r.category === 'canonical');
-    expect(results[0]).toEqual({
-      input: 'apple',
-      output: ['apple'],
-      transformed: false,
+  test('returns candidates ranked by averaged LLM confidence', async () => {
+    mockEmbeddings({
+      'blood sugar check': 1,
+      'cholesterol test': 2,
+      'BS check': 3,
+      'glucose monitoring': 4,
+      'lipid profile': 5,
+      'blood test': 6,
+      [mappingRequest.fieldDescription]: 0,
     });
+    similarity.mockReturnValue(0.9);
+    mockLLMResponses([
+      [
+        {
+          term: 'blood sugar check',
+          candidate: 'Glucose monitoring',
+          score: 0.9,
+        },
+        {
+          term: 'blood sugar check',
+          candidate: 'Blood test',
+          score: 0.7,
+        },
+        {
+          term: 'cholesterol test',
+          candidate: 'Lipid profile',
+          score: 0.95,
+        },
+        {
+          term: 'BS check',
+          candidate: 'Blood test',
+          score: 0.8,
+        },
+      ],
+      [
+        {
+          term: 'blood sugar check',
+          candidate: 'Glucose monitoring',
+          score: 0.8,
+        },
+        {
+          term: 'blood sugar check',
+          candidate: 'Blood test',
+          score: 0.9,
+        },
+        {
+          term: 'cholesterol test',
+          candidate: 'Lipid profile',
+          score: 0.9,
+        },
+        {
+          term: 'BS check',
+          candidate: 'Blood test',
+          score: 0.85,
+        },
+      ],
+    ]);
+    const result = await embedLlmMap(mappingRequest, mockClient, {
+      topN: 2,
+      topK: 2,
+      minSimilarity: 0,
+      contextWeight: 0,
+      confidenceGroupMargin: 0,
+      batchSize: 50,
+      samplesPerBatch: 2,
+      concurrency: 15,
+    });
+    expect(result).toStrictEqual({
+      'blood sugar check': ['Glucose monitoring', 'Blood test'],
+      'cholesterol test': ['Lipid profile'],
+      'BS check': ['Blood test'],
+    });
+    expect(mockClient.responses.create).toHaveBeenCalledTimes(2);
+  });
+
+  test('preserves input terms with no embedding candidates', async () => {
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map(() => ({ embedding: [1] })),
+    }));
+    similarity.mockImplementation((a, b) => {
+      if (a[0] === 1 && b[0] === 1) return 0.5;
+      return 0;
+    });
+    const result = await embedLlmMap(mappingRequest, mockClient, {
+      minSimilarity: 0.8,
+      contextWeight: 0,
+    });
+    expect(result).toStrictEqual({
+      'blood sugar check': [],
+      'cholesterol test': [],
+      'BS check': [],
+    });
+    expect(mockClient.responses.create).not.toHaveBeenCalled();
+  });
+
+  test('returns empty result for empty input terms', async () => {
+    const result = await embedLlmMap(
+      {
+        ...mappingRequest,
+        inputTerms: [],
+      },
+      mockClient
+    );
+    expect(result).toStrictEqual({});
+    expect(mockClient.embeddings.create).not.toHaveBeenCalled();
+    expect(mockClient.responses.create).not.toHaveBeenCalled();
+  });
+
+  test('respects topN when ranking confidence scores', async () => {
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map(() => ({ embedding: [1] })),
+    }));
+    similarity.mockReturnValue(0.9);
+    mockLLMResponses([
+      [
+        {
+          term: 'blood sugar check',
+          candidate: 'Glucose monitoring',
+          score: 0.9,
+        },
+        {
+          term: 'blood sugar check',
+          candidate: 'Lipid profile',
+          score: 0.8,
+        },
+        {
+          term: 'blood sugar check',
+          candidate: 'Blood test',
+          score: 0.7,
+        },
+        {
+          term: 'cholesterol test',
+          candidate: 'Glucose monitoring',
+          score: 0.9,
+        },
+        {
+          term: 'cholesterol test',
+          candidate: 'Lipid profile',
+          score: 0.8,
+        },
+        {
+          term: 'cholesterol test',
+          candidate: 'Blood test',
+          score: 0.7,
+        },
+        {
+          term: 'BS check',
+          candidate: 'Glucose monitoring',
+          score: 0.9,
+        },
+        {
+          term: 'BS check',
+          candidate: 'Lipid profile',
+          score: 0.8,
+        },
+        {
+          term: 'BS check',
+          candidate: 'Blood test',
+          score: 0.7,
+        },
+      ],
+    ]);
+
+    const result = await embedLlmMap(mappingRequest, mockClient, {
+      topN: 1,
+      topK: 3,
+      minSimilarity: 0,
+      contextWeight: 0,
+      confidenceGroupMargin: 0,
+      batchSize: 50,
+      samplesPerBatch: 1,
+      concurrency: 15,
+    });
+    Object.values(result).forEach((candidates) => {
+      expect(candidates).toHaveLength(1);
+    });
+  });
+
+  test('throws if embedding client errors', async () => {
+    mockClient.embeddings.create.mockRejectedValue(
+      new Error('embedding failed')
+    );
+    await expect(embedLlmMap(mappingRequest, mockClient)).rejects.toThrow(
+      'embedding failed'
+    );
+  });
+
+  test('throws if LLM client errors', async () => {
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map(() => ({ embedding: [1] })),
+    }));
+    similarity.mockReturnValue(0.9);
+    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+    await expect(
+      embedLlmMap(mappingRequest, mockClient, {
+        minSimilarity: 0,
+        contextWeight: 0,
+      })
+    ).rejects.toThrow('LLM down');
   });
 });
