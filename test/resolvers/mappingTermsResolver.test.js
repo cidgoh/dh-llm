@@ -201,16 +201,12 @@ describe('MappingTermsResolverConstructor', () => {
 
 describe('MappingTermsResolver wrappers called correctly', () => {
   let instance;
-  let slotDescription;
-  let slotPermissibleVals;
   let client;
 
   beforeEach(() => {
     jest.clearAllMocks();
     jest.spyOn(OpenAI.prototype, 'constructor').mockReturnValue({});
     instance = new MappingTermsResolver(simpleMappingTerms, simpleDHSchema);
-    slotDescription = instance.slotDescription;
-    slotPermissibleVals = instance.slotPermissibleVals;
     client = instance.client;
   });
 
@@ -350,35 +346,58 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     expect(result).toBe('mockMappingTermsResults');
   });
 
-  test('embedLlmMap', () => {
-    const result = instance.embedLlmMap(10, 40, 1, 0.4, 0.2);
-    expect(embedLlmMap).toHaveBeenCalledWith(
-      simpleMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      client,
-      10,
-      40,
-      1,
-      0.4,
-      0.2
+  test('embedLlmMap', async () => {
+    embedLlmMap.mockReturnValue('mockMappingResult');
+    mappingTermsResultsFromMappingResult.mockReturnValue(
+      'mockMappingTermsResults'
     );
-    expect(result).toBe('mockResult');
+    const result = await instance.embedLlmMap();
+    expect(embedLlmMap).toHaveBeenCalledWith(instance.mappingRequest, client, {
+      topN: 5,
+      topK: 5,
+      minSimilarity: 0.5,
+      contextWeight: 0.2,
+      confidenceGroupMargin: 0.3,
+      batchSize: 50,
+      samplesPerBatch: 3,
+      concurrency: 15,
+    });
+    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingTerms,
+      'mockMappingResult'
+    );
+    expect(result).toBe('mockMappingTermsResults');
   });
 
-  test('embedLlmMap - user specified variables', () => {
-    const result = instance.embedLlmMap();
-    expect(embedLlmMap).toHaveBeenCalledWith(
-      simpleMappingTerms,
-      slotPermissibleVals,
-      slotDescription,
-      client,
-      5,
-      5,
-      0.5,
-      0.2,
-      0.3
+  test('embedLlmMap - user specified variables', async () => {
+    embedLlmMap.mockReturnValue('mockMappingResult');
+    mappingTermsResultsFromMappingResult.mockReturnValue(
+      'mockMappingTermsResults'
     );
-    expect(result).toBe('mockResult');
+    const result = await instance.embedLlmMap({
+      topN: 10,
+      topK: 20,
+      minSimilarity: 0.1,
+      contextWeight: 0.1,
+      confidenceGroupMargin: 0.5,
+      batchSize: 25,
+      samplesPerBatch: 2,
+      concurrency: 20,
+    });
+    expect(embedLlmMap).toHaveBeenCalledWith(instance.mappingRequest, client, {
+      topN: 10,
+      topK: 20,
+      minSimilarity: 0.1,
+      contextWeight: 0.1,
+      confidenceGroupMargin: 0.5,
+      batchSize: 25,
+      samplesPerBatch: 2,
+      concurrency: 20,
+    });
+    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingTerms,
+      'mockMappingResult'
+    );
+    expect(result).toBe('mockMappingTermsResults');
   });
 });

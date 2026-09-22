@@ -167,36 +167,40 @@ export default class MappingTermsResolver {
   };
 
   /**
-   * Call inherited [embedLlmMap]{@link embedLlmMapFn}. Closure provides
-   * additional variables.
-   * @param {number} [topN]
-   *  See [embedLlmMap]{@link embedLlmMapFn} `topN` parameter.
-   * @param {number} [topK]
-   *  See [embedLlmMap]{@link embedLlmMapFn} `topK` parameter.
-   * @param {number} [minSimilarity]
-   *  See [embedLlmMap]{@link embedLlmMapFn} `minSimilarity` parameter.
-   * @param {number} [contextWeight]
-   *  See [embedLlmMap]{@link embedLlmMapFn} `contextWeight` parameter.
-   * @param {number} [bucketMargin]
-   *  See [embedLlmMap]{@link embedLlmMapFn} `bucketMargin` parameter.
-   * @returns {Promise<Types.MappingTermsResults>} Embedding+llm mapped results.
+   * Call inherited [embedLlmMap]{@link embedLlmMapFn}, and produce a
+   * [MappingTermsResults]{@link Types.MappingTermsResults} object.
+   * @param {options} [options]
+   * See [embedLlmMap]{@link embedLlmMapFn} `options` parameter.
+   * @returns {Promise<Types.MappingTermsResults>}
+   * `MappingTermsResults` output.
    */
-  embedLlmMap = (
+  embedLlmMap = async ({
     topN = 5,
     topK = 5,
     minSimilarity = 0.5,
     contextWeight = 0.2,
-    bucketMargin = 0.3
-  ) =>
-    embedLlmMapFn(
-      this.mappingTerms,
-      this.slotPermissibleVals,
-      this.slotDescription,
+    confidenceGroupMargin = 0.3,
+    batchSize = 50,
+    samplesPerBatch = 3,
+    concurrency = 15,
+  } = {}) => {
+    const mappingResult = await embedLlmMapFn(
+      this.mappingRequest,
       this.client,
-      topN,
-      topK,
-      minSimilarity,
-      contextWeight,
-      bucketMargin
+      {
+        topN,
+        topK,
+        minSimilarity,
+        contextWeight,
+        confidenceGroupMargin,
+        batchSize,
+        samplesPerBatch,
+        concurrency,
+      }
     );
+    return mappingTermsResultsFromMappingResult(
+      this.mappingTerms,
+      mappingResult
+    );
+  };
 }
