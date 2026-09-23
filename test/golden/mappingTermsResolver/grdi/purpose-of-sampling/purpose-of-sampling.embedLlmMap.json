@@ -6,10 +6,15 @@
         "input": "Cluster/Outbreak investigation [GENEPIO:0100001]",
         "output": [
           "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Surveillance [GENEPIO:0100004]",
           "Diagnostic testing [GENEPIO:0100002]",
-          "Field experiment [GENEPIO:0100550]",
           "Research [GENEPIO:0100003]",
-          "Surveillance [GENEPIO:0100004]"
+          "Survey study [GENEPIO:0100582]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Field experiment [GENEPIO:0100550]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Missing [GENEPIO:0001618]"
         ],
         "transformed": false
       },
@@ -17,10 +22,15 @@
         "input": "Diagnostic testing [GENEPIO:0100002]",
         "output": [
           "Diagnostic testing [GENEPIO:0100002]",
-          "Clinical trial [GENEPIO:0100549]",
           "Environmental testing [GENEPIO:0100548]",
+          "Surveillance [GENEPIO:0100004]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Research [GENEPIO:0100003]",
           "Field experiment [GENEPIO:0100550]",
-          "Research [GENEPIO:0100003]"
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": false
       },
@@ -28,10 +38,15 @@
         "input": "Environmental testing [GENEPIO:0100548]",
         "output": [
           "Environmental testing [GENEPIO:0100548]",
-          "Clinical trial [GENEPIO:0100549]",
           "Diagnostic testing [GENEPIO:0100002]",
+          "Surveillance [GENEPIO:0100004]",
           "Field experiment [GENEPIO:0100550]",
-          "Research [GENEPIO:0100003]"
+          "Research [GENEPIO:0100003]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Survey study [GENEPIO:0100582]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": false
       },
@@ -39,9 +54,14 @@
         "input": "Research [GENEPIO:0100003]",
         "output": [
           "Research [GENEPIO:0100003]",
+          "Clinical trial [GENEPIO:0100549]",
           "Field experiment [GENEPIO:0100550]",
           "Survey study [GENEPIO:0100582]",
           "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Surveillance [GENEPIO:0100004]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
           "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": false
@@ -53,7 +73,12 @@
           "Research [GENEPIO:0100003]",
           "Diagnostic testing [GENEPIO:0100002]",
           "Environmental testing [GENEPIO:0100548]",
-          "Field experiment [GENEPIO:0100550]"
+          "Field experiment [GENEPIO:0100550]",
+          "Surveillance [GENEPIO:0100004]",
+          "Survey study [GENEPIO:0100582]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": false
       },
@@ -61,10 +86,15 @@
         "input": "Field experiment [GENEPIO:0100550]",
         "output": [
           "Field experiment [GENEPIO:0100550]",
-          "Environmental testing [GENEPIO:0100548]",
+          "Clinical trial [GENEPIO:0100549]",
           "Research [GENEPIO:0100003]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Surveillance [GENEPIO:0100004]",
           "Survey study [GENEPIO:0100582]",
-          "Not Collected [GENEPIO:0001620]"
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": false
       },
@@ -72,10 +102,15 @@
         "input": "Survey study [GENEPIO:0100582]",
         "output": [
           "Survey study [GENEPIO:0100582]",
-          "Field experiment [GENEPIO:0100550]",
           "Research [GENEPIO:0100003]",
+          "Clinical trial [GENEPIO:0100549]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
           "Surveillance [GENEPIO:0100004]",
-          "Clinical trial [GENEPIO:0100549]"
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": false
       },
@@ -83,10 +118,15 @@
         "input": "Surveillance [GENEPIO:0100004]",
         "output": [
           "Surveillance [GENEPIO:0100004]",
-          "Diagnostic testing [GENEPIO:0100002]",
-          "Field experiment [GENEPIO:0100550]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
           "Research [GENEPIO:0100003]",
-          "Survey study [GENEPIO:0100582]"
+          "Survey study [GENEPIO:0100582]",
+          "Diagnostic testing [GENEPIO:0100002]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Field experiment [GENEPIO:0100550]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": false
       }
@@ -303,10 +343,15 @@
         "input": "clinical trial [genepio:0100549]",
         "output": [
           "Clinical trial [GENEPIO:0100549]",
+          "Field experiment [GENEPIO:0100550]",
           "Research [GENEPIO:0100003]",
           "Diagnostic testing [GENEPIO:0100002]",
           "Environmental testing [GENEPIO:0100548]",
-          "Field experiment [GENEPIO:0100550]"
+          "Surveillance [GENEPIO:0100004]",
+          "Survey study [GENEPIO:0100582]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       },
@@ -328,10 +373,15 @@
         "input": "surveillance [GENEPIO:0100004]",
         "output": [
           "Surveillance [GENEPIO:0100004]",
-          "Field experiment [GENEPIO:0100550]",
-          "Survey study [GENEPIO:0100582]",
           "Diagnostic testing [GENEPIO:0100002]",
-          "Research [GENEPIO:0100003]"
+          "Field experiment [GENEPIO:0100550]",
+          "Research [GENEPIO:0100003]",
+          "Survey study [GENEPIO:0100582]",
+          "Cluster/Outbreak investigation [GENEPIO:0100001]",
+          "Environmental testing [GENEPIO:0100548]",
+          "Not Applicable [GENEPIO:0001619]",
+          "Not Collected [GENEPIO:0001620]",
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": true
       }

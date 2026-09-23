@@ -7,9 +7,9 @@
         "output": [
           "Blood Collection Tube",
           "Blood Collection Tube [OBI:0002859]",
-          "Collection Container",
-          "Collection Cup",
-          "Serum Collection Tube"
+          "Serum Collection Tube",
+          "Urine Collection Tube",
+          "Serum Collection Tube [OBI:0002860]"
         ],
         "transformed": false
       },
@@ -74,10 +74,10 @@
         "input": "Sputum Collection Tube",
         "output": [
           "Sputum Collection Tube",
-          "Blood Collection Tube",
-          "Blood Collection Tube [OBI:0002859]",
-          "Collection Container",
-          "Dry swab"
+          "Serum Collection Tube",
+          "Sputum Collection Tube [OBI:0002861]",
+          "Urine Collection Tube",
+          "Blood Collection Tube"
         ],
         "transformed": false
       },
@@ -86,9 +86,9 @@
         "output": [
           "Suction Catheter",
           "Suction Catheter [OBI:0002831]",
-          "Collection Cup",
-          "Dry swab",
-          "Serum Collection Tube"
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Sputum Collection Tube [OBI:0002861]"
         ],
         "transformed": false
       },
@@ -117,10 +117,10 @@
         "input": "Urine Collection Tube",
         "output": [
           "Urine Collection Tube",
-          "Blood Collection Tube",
-          "Blood Collection Tube [OBI:0002859]",
-          "Collection Container",
-          "Collection Cup"
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube [OBI:0002862]",
+          "Blood Collection Tube"
         ],
         "transformed": false
       },
@@ -151,9 +151,9 @@
         "output": [
           "Blood Collection Tube",
           "Blood Collection Tube [OBI:0002859]",
-          "Collection Container",
           "Serum Collection Tube",
-          "Serum Collection Tube [OBI:0002860]"
+          "Serum Collection Tube [OBI:0002860]",
+          "Urine Collection Tube"
         ],
         "transformed": true
       },
@@ -184,10 +184,10 @@
         "input": "Urine Collection Tub",
         "output": [
           "Urine Collection Tube",
-          "Blood Collection Tube",
-          "Blood Collection Tube [OBI:0002859]",
-          "Collection Container",
-          "Collection Container [OBI:0002088]"
+          "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Urine Collection Tube [OBI:0002862]",
+          "Blood Collection Tube"
         ],
         "transformed": true
       }
@@ -200,10 +200,10 @@
         "input": "collected whole blood",
         "output": [
           "Blood Collection Tube",
+          "Serum Collection Tube",
           "Blood Collection Tube [OBI:0002859]",
           "Collection Cup",
-          "Not Collected",
-          "Serum Collection Tube"
+          "Not Collected"
         ],
         "transformed": true
       },
@@ -223,8 +223,8 @@
         "output": [
           "Swab",
           "Dry swab",
-          "Dry swab [GENEPIO:0100493]",
-          "Swab [GENEPIO:0100027]"
+          "Swab [GENEPIO:0100027]",
+          "Dry swab [GENEPIO:0100493]"
         ],
         "transformed": true
       },
@@ -274,9 +274,9 @@
         "output": [
           "Serum Collection Tube",
           "Blood Collection Tube",
-          "Blood Collection Tube [OBI:0002859]",
           "Serum Collection Tube [OBI:0002860]",
-          "Sputum Collection Tube"
+          "Sputum Collection Tube",
+          "Sputum Collection Tube [OBI:0002861]"
         ],
         "transformed": true
       },
@@ -294,10 +294,10 @@
         "input": "BD Vacutainer Urine Collection",
         "output": [
           "Blood Collection Tube",
-          "Blood Collection Tube [OBI:0002859]",
-          "Dry swab",
           "Serum Collection Tube",
-          "Serum Collection Tube [OBI:0002860]"
+          "Serum Collection Tube [OBI:0002860]",
+          "Urine Collection Tube",
+          "Urine Collection Tube [OBI:0002862]"
         ],
         "transformed": true
       },
@@ -322,10 +322,10 @@
         "input": "dry sterile tube",
         "output": [
           "Blood Collection Tube",
-          "Blood Collection Tube [OBI:0002859]",
           "Dry swab",
-          "Dry swab [GENEPIO:0100493]",
-          "Serum Collection Tube"
+          "Serum Collection Tube",
+          "Serum Collection Tube [OBI:0002860]",
+          "Sputum Collection Tube"
         ],
         "transformed": true
       },

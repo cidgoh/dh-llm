@@ -175,11 +175,11 @@ export default class MappingTermsResolver {
    * `MappingTermsResults` output.
    */
   embedLlmMap = async ({
-    topN = 5,
-    topK = 5,
+    topN = 10,
+    topK = 10,
     minSimilarity = 0.5,
     contextWeight = 0.2,
-    confidenceGroupMargin = 0.3,
+    confidenceGroupMargin = 0.1,
     batchSize = 50,
     samplesPerBatch = 3,
     concurrency = 15,

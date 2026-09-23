@@ -9,7 +9,7 @@
           "Australia",
           "India",
           "Japan",
-          "Norway"
+          "Mexico"
         ],
         "transformed": false
       },
@@ -18,9 +18,9 @@
         "output": [
           "India",
           "Bassas da India",
-          "Indonesia",
-          "Japan",
-          "Pakistan"
+          "Canada",
+          "China",
+          "Indonesia"
         ],
         "transformed": false
       },
@@ -29,9 +29,9 @@
         "output": [
           "Germany",
           "Austria",
+          "Czech Republic",
           "Denmark",
-          "France",
-          "Japan"
+          "France"
         ],
         "transformed": false
       },
@@ -50,10 +50,10 @@
         "input": "South Africa",
         "output": [
           "South Africa",
-          "Namibia",
-          "South Korea",
-          "Swaziland",
-          "Zimbabwe"
+          "Angola",
+          "Botswana",
+          "Malawi",
+          "Mozambique"
         ],
         "transformed": false
       },
@@ -105,9 +105,9 @@
         "output": [
           "South Africa",
           "Angola",
-          "Namibia",
-          "South Korea",
-          "South Sudan"
+          "Botswana",
+          "Lesotho",
+          "Mozambique"
         ],
         "transformed": true
       },
@@ -227,7 +227,7 @@
           "Australia",
           "India",
           "Japan",
-          "Norway"
+          "Mexico"
         ],
         "transformed": true
       },
@@ -236,9 +236,9 @@
         "output": [
           "India",
           "Bassas da India",
-          "Indonesia",
-          "Japan",
-          "Pakistan"
+          "Canada",
+          "China",
+          "Indonesia"
         ],
         "transformed": true
       },
@@ -247,9 +247,9 @@
         "output": [
           "Germany",
           "Austria",
+          "Czech Republic",
           "Denmark",
-          "France",
-          "Japan"
+          "France"
         ],
         "transformed": true
       },
@@ -268,10 +268,10 @@
         "input": "south  africa",
         "output": [
           "South Africa",
-          "Namibia",
-          "South Korea",
-          "Swaziland",
-          "Zimbabwe"
+          "Angola",
+          "Botswana",
+          "Malawi",
+          "Mozambique"
         ],
         "transformed": true
       },
