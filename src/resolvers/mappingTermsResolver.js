@@ -5,10 +5,10 @@ import Types from '../types.js';
 import createOpenAIClient from '../lib/openaiClient.js';
 import embeddingCosineSimilaritiesFn from '../mappings/embeddingsCosineSimilarities.js';
 import embedLlmMapFn from '../mappings/embedLlmMap.js';
-import fuzzyMapFn from '../mappings/fuzzyMapping.js';
-import llmMapFn from '../mappings/llmMapping.js';
+import fuzzyMapFn from '../mappings/fuzzyMap.js';
+import llmMapFn from '../mappings/llmMap.js';
 import mappingTermsResultsFromMappingResult from '../adapters/mappingTermsResultsFromMappingResult.js';
-import normalizedExactMapFn from '../mappings/normalizedExactMapping.js';
+import normalizedExactMapFn from '../mappings/normalizedExactMap.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
 

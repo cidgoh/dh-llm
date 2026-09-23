@@ -16,13 +16,10 @@ jest.unstable_mockModule(
     default: jest.fn(),
   })
 );
-jest.unstable_mockModule(
-  '../../src/mappings/normalizedExactMapping.js',
-  () => ({
-    default: jest.fn(),
-  })
-);
-jest.unstable_mockModule('../../src/mappings/fuzzyMapping.js', () => ({
+jest.unstable_mockModule('../../src/mappings/normalizedExactMap.js', () => ({
+  default: jest.fn(),
+}));
+jest.unstable_mockModule('../../src/mappings/fuzzyMap.js', () => ({
   default: jest.fn(),
 }));
 jest.unstable_mockModule(
@@ -31,10 +28,10 @@ jest.unstable_mockModule(
     default: jest.fn(),
   })
 );
-jest.unstable_mockModule('../../src/mappings/llmMapping', () => ({
+jest.unstable_mockModule('../../src/mappings/llmMap.js', () => ({
   default: jest.fn(),
 }));
-jest.unstable_mockModule('../../src/mappings/embedLlmMap', () => ({
+jest.unstable_mockModule('../../src/mappings/embedLlmMap.js', () => ({
   default: jest.fn(() => 'mockResult'),
 }));
 
@@ -42,15 +39,13 @@ const { default: mappingTermsResultsFromMappingResult } = await import(
   '../../src/adapters/mappingTermsResultsFromMappingResult.js'
 );
 const { default: normalizedExactMapFn } = await import(
-  '../../src/mappings/normalizedExactMapping.js'
+  '../../src/mappings/normalizedExactMap.js'
 );
-const { default: fuzzyMapFn } = await import(
-  '../../src/mappings/fuzzyMapping.js'
-);
+const { default: fuzzyMapFn } = await import('../../src/mappings/fuzzyMap.js');
 const { default: embeddingCosineSimilarities } = await import(
   '../../src/mappings/embeddingsCosineSimilarities.js'
 );
-const { default: llmMap } = await import('../../src/mappings/llmMapping.js');
+const { default: llmMap } = await import('../../src/mappings/llmMap.js');
 const { default: embedLlmMap } = await import(
   '../../src/mappings/embedLlmMap.js'
 );

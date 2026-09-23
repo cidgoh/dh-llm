@@ -1,6 +1,6 @@
 import fc from 'fast-check';
 import { arbMappingRequestFixture } from '../fixtures/sharedFixtures.js';
-import normalizedExactMap from '../../src/mappings/normalizedExactMapping.js';
+import normalizedExactMap from '../../src/mappings/normalizedExactMap.js';
 import preprocessStr from '../../src/utils/preprocessStr.js';
 
 describe('normalizedExactMap', () => {

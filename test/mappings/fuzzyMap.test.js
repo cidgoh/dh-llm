@@ -1,4 +1,4 @@
-import fuzzyMap from '../../src/mappings/fuzzyMapping.js';
+import fuzzyMap from '../../src/mappings/fuzzyMap.js';
 
 describe('fuzzyMap', () => {
   const baseMappingRequest = {

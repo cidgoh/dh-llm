@@ -5,7 +5,7 @@ import llmMap, {
   parseZeroShotCandidateMapOutput,
   zeroShotCandidateMapResponsesAPICall,
   zeroShotCandidateMapPrompt,
-} from '../../src/mappings/llmMapping.js';
+} from '../../src/mappings/llmMap.js';
 
 describe('zeroShotCandidateMapPrompt', () => {
   test('default prompt construction', () => {
