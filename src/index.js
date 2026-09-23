@@ -1,5 +1,9 @@
-import MappingTermsResolver from './resolvers/mappingTermsResolver.js';
+import MappingEvaluationResolver from './resolvers/mappingEvaluationResolver.js';
 import parseDHSchemaYaml from './parsers/dhSchemaYamlParser.js';
-import parseMappingTermsYaml from './parsers/mappingTermsYamlParser.js';
+import parseMappingEvaluationYaml from './parsers/mappingEvaluationYamlParser.js';
 
-export { MappingTermsResolver, parseDHSchemaYaml, parseMappingTermsYaml };
+export {
+  MappingEvaluationResolver,
+  parseDHSchemaYaml,
+  parseMappingEvaluationYaml,
+};

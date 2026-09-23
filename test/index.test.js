@@ -1,11 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 import {
-  MappingTermsResolver,
+  MappingEvaluationResolver,
   parseDHSchemaYaml,
-  parseMappingTermsYaml,
+  parseMappingEvaluationYaml,
 } from '../src/index.js';
-import parseMappingTermsResultsJSON from './helpers/mappingTermsResultsParser.js';
+import parseMappingEvaluationResultJSON from './helpers/mappingEvaluationResultParser.js';
 import toMatchRBOSnapshot from './helpers/rboSnapshot.js';
 
 expect.extend({
@@ -13,8 +13,8 @@ expect.extend({
 });
 
 const DH_SCHEMA_DIR = path.join('test', 'fixtures', 'dh-schemas');
-const GOLDEN_DIR = path.join('test', 'golden', 'mappingTermsResolver');
-const MAPPING_TERMS_DIR = path.join('test', 'fixtures', 'mapping-terms');
+const GOLDEN_DIR = path.join('test', 'golden', 'mappingEvaluationResolver');
+const MAPPING_TERMS_DIR = path.join('test', 'fixtures', 'mapping-evaluation');
 
 // eslint-disable-next-line jsdoc/require-jsdoc
 const buildTestTbl = () => {
@@ -34,97 +34,108 @@ const buildTestTbl = () => {
     const dhSchemaPath = path.join(DH_SCHEMA_DIR, dhSchemaFileName);
     const dhSchema = parseDHSchemaYaml(dhSchemaPath);
 
-    const correspondingMappingTermsDir = path.join(
+    const correspondingMappingEvaluationDir = path.join(
       MAPPING_TERMS_DIR,
       dhSchemaName
     );
-    if (!fs.existsSync(correspondingMappingTermsDir)) return;
+    if (!fs.existsSync(correspondingMappingEvaluationDir)) return;
 
-    const correspondingMappingTermsFiles = fs
-      .readdirSync(correspondingMappingTermsDir)
+    const correspondingMappingEvaluationFiles = fs
+      .readdirSync(correspondingMappingEvaluationDir)
       .filter((f) => f.endsWith('.yaml') || f.endsWith('.yml'));
 
-    const mappingTermsMap = {};
-    correspondingMappingTermsFiles.forEach((file) => {
+    const mappingEvaluationMap = {};
+    correspondingMappingEvaluationFiles.forEach((file) => {
       const slotName = path.basename(file, path.extname(file));
-      const mappingTermsPath = path.join(correspondingMappingTermsDir, file);
-      mappingTermsMap[slotName] = parseMappingTermsYaml(mappingTermsPath);
+      const mappingEvaluationPath = path.join(
+        correspondingMappingEvaluationDir,
+        file
+      );
+      mappingEvaluationMap[slotName] = parseMappingEvaluationYaml(
+        mappingEvaluationPath
+      );
     });
 
     testTbl.push({
       dhSchemaName,
       dhSchema,
-      mappingTermsMap,
+      mappingEvaluationMap,
     });
   });
 
   return testTbl;
 };
 
-buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
+buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingEvaluationMap }) => {
   describe(dhSchemaName, () => {
-    Object.entries(mappingTermsMap).forEach(([slot, mappingTerms]) => {
-      describe(slot, () => {
-        MappingTermsResolver.mappingFns.forEach((mappingFnName) => {
-          let timeout = 5000;
-          const longMappingFns = ['embedMap', 'llmMap', 'embedLlmMap'];
-          if (longMappingFns.includes(mappingFnName)) {
-            timeout = 300000;
-          }
-          test.concurrent(
-            mappingFnName,
-            async () => {
-              const instance = new MappingTermsResolver(mappingTerms, dhSchema);
-              const output = await instance[mappingFnName]();
+    Object.entries(mappingEvaluationMap).forEach(
+      ([slot, mappingEvaluation]) => {
+        describe(slot, () => {
+          MappingEvaluationResolver.mappingFns.forEach((mappingFnName) => {
+            let timeout = 5000;
+            const longMappingFns = ['embedMap', 'llmMap', 'embedLlmMap'];
+            if (longMappingFns.includes(mappingFnName)) {
+              timeout = 300000;
+            }
+            test.concurrent(
+              mappingFnName,
+              async () => {
+                const instance = new MappingEvaluationResolver(
+                  mappingEvaluation,
+                  dhSchema
+                );
+                const output = await instance[mappingFnName]();
 
-              const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName, slot);
-              const goldenFilePath = path.join(
-                goldenDirPath,
-                `${slot}.${mappingFnName}.json`
-              );
-
-              let previousGolden = null;
-              if (fs.existsSync(goldenFilePath)) {
-                previousGolden = parseMappingTermsResultsJSON(goldenFilePath);
-              }
-
-              let assertionError = null;
-              const rboMappingFns = ['embedMap', 'embedLlmMap'];
-
-              try {
-                // Placeholder until we figure out what to do with LLMs
-                if (mappingFnName === 'llmMap') {
-                  expect(true).toBe(true);
-                } else if (rboMappingFns.includes(mappingFnName)) {
-                  if (!previousGolden) {
-                    expect(true).toBe(true);
-                  } else {
-                    expect(output).toMatchRBOSnapshot(previousGolden);
-                  }
-                } else {
-                  expect(output).toMatchSnapshot();
-                }
-              } catch (err) {
-                assertionError = err;
-              }
-
-              if (assertionError) {
-                if (!fs.existsSync(goldenDirPath)) {
-                  fs.mkdirSync(goldenDirPath, { recursive: true });
-                }
-
-                fs.writeFileSync(
-                  goldenFilePath,
-                  JSON.stringify(output, null, 2)
+                const goldenDirPath = path.join(GOLDEN_DIR, dhSchemaName, slot);
+                const goldenFilePath = path.join(
+                  goldenDirPath,
+                  `${slot}.${mappingFnName}.json`
                 );
 
-                throw assertionError;
-              }
-            },
-            timeout
-          );
+                let previousGolden = null;
+                if (fs.existsSync(goldenFilePath)) {
+                  previousGolden =
+                    parseMappingEvaluationResultJSON(goldenFilePath);
+                }
+
+                let assertionError = null;
+                const rboMappingFns = ['embedMap', 'embedLlmMap'];
+
+                try {
+                  // Placeholder until we figure out what to do with LLMs
+                  if (mappingFnName === 'llmMap') {
+                    expect(true).toBe(true);
+                  } else if (rboMappingFns.includes(mappingFnName)) {
+                    if (!previousGolden) {
+                      expect(true).toBe(true);
+                    } else {
+                      expect(output).toMatchRBOSnapshot(previousGolden);
+                    }
+                  } else {
+                    expect(output).toMatchSnapshot();
+                  }
+                } catch (err) {
+                  assertionError = err;
+                }
+
+                if (assertionError) {
+                  if (!fs.existsSync(goldenDirPath)) {
+                    fs.mkdirSync(goldenDirPath, { recursive: true });
+                  }
+
+                  fs.writeFileSync(
+                    goldenFilePath,
+                    JSON.stringify(output, null, 2)
+                  );
+
+                  throw assertionError;
+                }
+              },
+              timeout
+            );
+          });
         });
-      });
-    });
+      }
+    );
   });
 });

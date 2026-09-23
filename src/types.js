@@ -1,7 +1,7 @@
 // TODO remove unused types
 // TODO finalize organization
 // TODO re-check downstream references
-// TODO rename MappingTerms* to MappingEvaluation*
+// TODO rename MappingEvaluation* to MappingEvaluation*
 
 // -----------------------------------------------------------------------------
 // Core mapping types
@@ -11,7 +11,7 @@
  * @typedef {object} MappingRequest
  * @description
  * Core request object sent to mapping algorithms. Application-specific input
- * data formats, including DataHarmonizer and {@link MappingTerms} inputs,
+ * data formats, including DataHarmonizer and {@link MappingEvaluation} inputs,
  * should be adapted into this format before being passed to a mapping
  * algorithm.
  * @property {string} fieldName
@@ -149,11 +149,11 @@
  */
 
 // -----------------------------------------------------------------------------
-// MappingTerms evaluation types
+// Mapping evaluation types
 // -----------------------------------------------------------------------------
 
 /**
- * @typedef {object} MappingTerms
+ * @typedef {object} MappingEvaluation
  * @description
  *  Represents a structured set of example input terms for a given
  *  {@link DHSchema} slot.
@@ -183,7 +183,7 @@
  */
 
 /**
- * @typedef {object} MappingTermsResult
+ * @typedef {object} MappingEvaluationTermResult
  * @description
  *  A single mapping result for a given input term within a category.
  * @property {string} input - The raw input term.
@@ -194,16 +194,17 @@
  */
 
 /**
- * @typedef {object} MappingTermsCategoryResult
+ * @typedef {object} MappingEvaluationCategoryResult
  * @description
  *  A category block containing mapping results for a group of inputs.
- * @property {string} category - Name of the category.
- * @property {MappingTermsResult[]} results - Array of mapping results for that
- *  category.
+ * @property {string} category
+ *  Name of the category.
+ * @property {MappingEvaluationTermResult[]} results
+ *  Array of mapping results for that category.
  */
 
 /**
- * @typedef {MappingTermsCategoryResult[]} MappingTermsResults
+ * @typedef {MappingEvaluationCategoryResult[]} MappingEvaluationResult
  * @description
  *  A collection of mapping results grouped by category.
  *  Each category contains the mapping outputs for its inputs.
@@ -219,9 +220,9 @@
  */
 
 /**
- * @typedef {object} MappingTermsResultsComparableOutput
+ * @typedef {object} MappingEvaluationResultComparableOutput
  * @description
- *  A flattened record extracted from {@link MappingTermsResults} for RBO
+ *  A flattened record extracted from {@link MappingEvaluationResult} for RBO
  *  comparison.
  * @property {string} category - The category name this result belongs to.
  * @property {string} input - The original input string for the mapping.
@@ -439,14 +440,14 @@ Types.MappingRequest = null;
 /** @type {MappingResult} */
 Types.MappingResult = null;
 
-/** @type {MappingTerms} */
-Types.MappingTerms = null;
+/** @type {MappingEvaluation} */
+Types.MappingEvaluation = null;
 
-/** @type {MappingTermsResults} */
-Types.MappingTermsResults = null;
+/** @type {MappingEvaluationResult} */
+Types.MappingEvaluationResult = null;
 
-/** @type {MappingTermsResultsComparableOutput} */
-Types.MappingTermsResultsComparableOutput = null;
+/** @type {MappingEvaluationResultComparableOutput} */
+Types.MappingEvaluationResultComparableOutput = null;
 
 /** @type {RBOScoreRecord} */
 Types.RBOScoreRecord = null;

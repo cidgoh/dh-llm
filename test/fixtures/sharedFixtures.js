@@ -4,7 +4,7 @@
  */
 
 import fc from 'fast-check';
-import parseMappingTermsYaml from '../../src/parsers/mappingTermsYamlParser.js';
+import parseMappingEvaluationYaml from '../../src/parsers/mappingEvaluationYamlParser.js';
 
 /* -------------------------------------------------------------------------- */
 /*                               Core Mapping                                 */
@@ -29,13 +29,13 @@ export const arbMappingResultFixture = fc.dictionary(
 );
 
 /* -------------------------------------------------------------------------- */
-/*                               Mapping Terms                                */
+/*                          Mapping Evaluation                                */
 /* -------------------------------------------------------------------------- */
 
 /**
- * Arbitrary generator for MappingTerms objects.
+ * Arbitrary generator for MappingEvaluation objects.
  */
-export const arbMappingTermsFixture = fc.record({
+export const arbMappingEvaluationFixture = fc.record({
   slot: fc.string(),
   terms: fc.record({
     canonical: fc.array(fc.string()),
@@ -47,16 +47,16 @@ export const arbMappingTermsFixture = fc.record({
 });
 
 /**
- * Static fixture: parsed mapping-terms YAML (real dataset).
+ * Static fixture: parsed mapping-evaluation YAML (real dataset).
  */
-export const actualMappingTermsFixture = parseMappingTermsYaml(
-  'test/fixtures/mapping-terms/canada-covid19/organism.yaml'
+export const actualMappingEvaluationFixture = parseMappingEvaluationYaml(
+  'test/fixtures/mapping-evaluation/canada-covid19/organism.yaml'
 );
 
 /**
- * Simplified mapping-terms fixture with a predefined slot and terms.
+ * Simplified mapping-evaluation fixture with a predefined slot and terms.
  */
-export const simpleMappingTerms = {
+export const simpleMappingEvaluation = {
   slot: 'someSlot',
   terms: {
     canonical: ['apple', 'banana'],
@@ -68,13 +68,13 @@ export const simpleMappingTerms = {
 };
 
 /* -------------------------------------------------------------------------- */
-/*                           Mapping Terms Results                            */
+/*                      Mapping Evaluation Results                            */
 /* -------------------------------------------------------------------------- */
 
 /**
- * Arbitrary generator for a single MappingTermsResults object.
+ * Arbitrary generator for a single MappingEvaluationResult object.
  */
-export const arbMappingTermsResultsFixture = fc.array(
+export const arbMappingEvaluationResultFixture = fc.array(
   fc.record({
     category: fc.string(),
     results: fc.array(

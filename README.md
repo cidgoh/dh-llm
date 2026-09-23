@@ -21,20 +21,20 @@ currently used in end-to-end testing is found in [src/index.js](src/index.js).
 `parseDHSchemaYaml` parses DataHarmonizer schemas. Examples of DataHarmonizer
 schemas are found in [test/fixtures/dh-schemas/](test/fixtures/dh-schemas).
 
-`parseMappingTermsYaml` parses `MappingTerms` files, which are files containing
-test terms to map against DataHarmonizer schemas. Examples of `MappingTerms`
-files are found in [test/fixtures/mapping-terms/](test/fixtures/mapping-terms).
+`parseMappingEvaluationYaml` parses `MappingEvaluation` files, which are files containing
+test terms to map against DataHarmonizer schemas. Examples of `MappingEvaluation`
+files are found in [test/fixtures/mappingEvaluationResults/](test/fixtures/mapping-evaluation).
 
-`MappingTermsResolver` is a class instantiated from:
+`MappingEvaluationResolver` is a class instantiated from:
 
 - a parsed DataHarmonizer schema object
-- a parsed `MappingTerms` object
+- a parsed `MappingEvaluation` object
 - an OpenAI key
 
-`MappingTermsResolver` will map terms from the `MappingTerms` object against the
+`MappingEvaluationResolver` will map terms from the `MappingEvaluation` object against the
 DataHarmonizer schema object, using a variety of mapping techniques, and then
-output a `MappingTermsResults` object. Examples of `MappingTermsResults` outputs
-are found in [test/golden/mappingTermsResolver/](test/golden/mappingTermsResolver).
+output a `MappingEvaluationResult` object. Examples of `MappingEvaluationResult` outputs
+are found in [test/golden/mappingEvaluationResolver/](test/golden/mappingEvaluationResolver).
 
 ## Contributing
 

@@ -2,16 +2,16 @@ import RBO from 'rbo';
 import Types from '../../src/types.js';
 
 /**
- * Extracts {@link Types.MappingTermsResultsComparableOutput} values from
- * {@link Types.MappingTermsResults}.
- * @param {Types.MappingTermsResults} mappingTermsResults - Validated
- *  MappingTermsResults object.
- * @returns {Types.MappingTermsResultsComparableOutput[]}
- *  Array of MappingTermsResultsComparableOutput values, preserving the original
- *  order of categories and results.
+ * Extracts {@link Types.MappingEvaluationResultComparableOutput} values from
+ * {@link Types.MappingEvaluationResult}.
+ * @param {Types.MappingEvaluationResult} mappingEvaluationResult - Validated
+ * MappingEvaluationResult object.
+ * @returns {Types.MappingEvaluationResultComparableOutput[]}
+ * Array of MappingEvaluationResultComparableOutput values, preserving the
+ * original order of categories and results.
  */
-const extractComparableOutputs = (mappingTermsResults) =>
-  mappingTermsResults.flatMap((categoryBlock) =>
+const extractComparableOutputs = (mappingEvaluationResult) =>
+  mappingEvaluationResult.flatMap((categoryBlock) =>
     categoryBlock.results.map((result) => ({
       category: categoryBlock.category,
       input: result.input,
@@ -20,15 +20,15 @@ const extractComparableOutputs = (mappingTermsResults) =>
   );
 
 /**
- * Validates that the received and expected {@link Types.MappingTermsResults}
- * objects have the same structure and ordering, so they can be compared
- * element-by-element.
- * @param {Types.MappingTermsResults} received
- *  Actual results from the matcher.
- * @param {Types.MappingTermsResults} expected
- *  Expected results from the matcher.
+ * Validates that the received and expected
+ * {@link Types.MappingEvaluationResult} objects have the same structure and
+ * ordering, so they can be compared element-by-element.
+ * @param {Types.MappingEvaluationResult} received
+ * Actual results from the matcher.
+ * @param {Types.MappingEvaluationResult} expected
+ * Expected results from the matcher.
  * @throws {Error}
- *  If the structures differ (category order, inputs, lengths, etc.)
+ * If the structures differ (category order, inputs, lengths, etc.)
  */
 const validateStructureAndOrder = (received, expected) => {
   if (received.length !== expected.length) {
@@ -65,15 +65,15 @@ const validateStructureAndOrder = (received, expected) => {
 
 /**
  * Computes RBO scores for pairs of
- * {@link Types.MappingTermsResultsComparableOutput}, used by the matcher to
+ * {@link Types.MappingEvaluationResultComparableOutput}, used by the matcher to
  * determine if the received output matches the expected output. Assumes
  * comparable output structures have already been validated.
- * @param {Types.MappingTermsResultsComparableOutput[]} received
- *  MappingTermsResultsComparableOutput values from the received
- *  MappingTermsResults.
- * @param {Types.MappingTermsResultsComparableOutput[]} expected
- *  MappingTermsResultsComparableOutput values from the expected
- *  MappingTermsResults.
+ * @param {Types.MappingEvaluationResultComparableOutput[]} received
+ *  MappingEvaluationResultComparableOutput values from the received
+ *  MappingEvaluationResult.
+ * @param {Types.MappingEvaluationResultComparableOutput[]} expected
+ *  MappingEvaluationResultComparableOutput values from the expected
+ *  MappingEvaluationResult.
  * @param {number} [p]
  *  RBO weighting parameter.
  * @returns {Types.RBOScoreRecord[]}
@@ -118,16 +118,16 @@ const formatRBODiffs = (rboScoreRecords) => {
 };
 
 /**
- * Compares two {@link Types.MappingTermsResults} using RBO and returns a Jest
- * matcher result. This is intended for "snapshot-like" comparisons where
+ * Compares two {@link Types.MappingEvaluationResult} using RBO and returns a
+ * Jest matcher result. This is intended for "snapshot-like" comparisons where
  * ranking order may vary, so a strict equality snapshot would be too brittle.
  *
  * Validation is performed first. If the received and expected structures
  * differ, the function returns `pass: false` and includes the validation error
  * message.
- * @param {Types.MappingTermsResults} received
+ * @param {Types.MappingEvaluationResult} received
  *  The actual results to validate.
- * @param {Types.MappingTermsResults} expected
+ * @param {Types.MappingEvaluationResult} expected
  *  The expected snapshot results.
  * @param {number} [threshold]
  *  Minimum RBO score required for each comparison to pass (0–1).

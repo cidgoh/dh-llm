@@ -1,13 +1,13 @@
 import { OpenAI } from 'openai';
 import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
-import MappingTermsSchema from '../schemas/mappingTermsSchema.zod.js';
+import MappingEvaluationSchema from '../schemas/mappingEvaluationSchema.zod.js';
 import Types from '../types.js';
 import createOpenAIClient from '../lib/openaiClient.js';
 import embedMapFn from '../mappings/embedMap.js';
 import embedLlmMapFn from '../mappings/embedLlmMap.js';
 import fuzzyMapFn from '../mappings/fuzzyMap.js';
 import llmMapFn from '../mappings/llmMap.js';
-import mappingTermsResultsFromMappingResult from '../adapters/mappingTermsResultsFromMappingResult.js';
+import mappingEvaluationResultFromMappingResult from '../adapters/mappingEvaluationResultFromMappingResult.js';
 import normalizedExactMapFn from '../mappings/normalizedExactMap.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
@@ -15,10 +15,10 @@ import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
 // TODO remove unnecessary state variables
 
 /**
- * Resolves {@link Types.MappingTerms} against {@link Types.DHSchema} target
- * vocabularies.
+ * Resolves {@link Types.MappingEvaluation} against {@link Types.DHSchema}
+ * target vocabularies.
  */
-export default class MappingTermsResolver {
+export default class MappingEvaluationResolver {
   /**
    * Names of mapping functions available for this resolver.
    * @type {string[]}
@@ -32,53 +32,59 @@ export default class MappingTermsResolver {
   ];
 
   /**
-   * Initializes a MappingTerms resolver.
-   * @param {Types.MappingTerms} mappingTerms - MappingTerms to resolve.
+   * Initializes a MappingEvaluation resolver.
+   * @param {Types.MappingEvaluation} mappingEvaluation
+   * MappingEvaluation to resolve.
    * @param {Types.DHSchema} dhSchema
-   *   DH schema used for resolving slots and values.
+   * DH schema used for resolving slots and values.
    * @param {string} [apiKey] - Optional OpenAI key, falls back to
-   *  `process.env.OPENAI_API_KEY`.
+   * `process.env.OPENAI_API_KEY`.
    */
-  constructor(mappingTerms, dhSchema, apiKey = process.env.OPENAI_API_KEY) {
-    const parsedMappingTerms = MappingTermsSchema.parse(mappingTerms);
+  constructor(
+    mappingEvaluation,
+    dhSchema,
+    apiKey = process.env.OPENAI_API_KEY
+  ) {
+    const parsedMappingEvaluation =
+      MappingEvaluationSchema.parse(mappingEvaluation);
     const slotDescriptions = parseSlotDescriptions(dhSchema);
     const permissibleVals = parsePermissibleVals(dhSchema);
 
     /**
-     * @type {Types.MappingTerms}
+     * @type {Types.MappingEvaluation}
      * @public
      */
-    this.mappingTerms = parsedMappingTerms;
+    this.mappingEvaluation = parsedMappingEvaluation;
 
     /**
-     * Description for the slot referenced by {@link this.mappingTerms}.
+     * Description for the slot referenced by {@link this.mappingEvaluation}.
      * @type {Types.DHSlotDescription}
      */
-    this.slotDescription = slotDescriptions[parsedMappingTerms.slot];
+    this.slotDescription = slotDescriptions[parsedMappingEvaluation.slot];
 
     /**
      * Permissible values for the resolved slot.
      * Derived from {@link Types.PermissibleVals}.
      * @type {string[]}
      */
-    this.slotPermissibleVals = permissibleVals[parsedMappingTerms.slot];
+    this.slotPermissibleVals = permissibleVals[parsedMappingEvaluation.slot];
 
     if (!this.slotPermissibleVals) {
       throw new Error(
-        `Slot "${this.mappingTerms.slot}" does not have an any_of pointing ` +
-          'to enums in schema'
+        `Slot "${this.mappingEvaluation.slot}" does not have an any_of ` +
+          'pointing to enums in schema'
       );
     }
 
     /**
      * [MappingRequest]{@link Types.MappingRequest} object corresponding to
-     * `this.mappingTerms`.
+     * `this.mappingEvaluation`.
      * @type {Types.MappingRequest}
      */
     this.mappingRequest = MappingRequestSchema.parse({
-      fieldName: parsedMappingTerms.slot,
+      fieldName: parsedMappingEvaluation.slot,
       fieldDescription: this.slotDescription,
-      inputTerms: Object.values(parsedMappingTerms.terms).flat(),
+      inputTerms: Object.values(parsedMappingEvaluation.terms).flat(),
       targetTerms: this.slotPermissibleVals,
     });
 
@@ -92,36 +98,38 @@ export default class MappingTermsResolver {
 
   /**
    * Call inherited [normalizedExactMap]{@link normalizedExactMapFn}, and
-   * produce a [MappingTermsResults]{@link Types.MappingTermsResults} object.
-   * @returns {Types.MappingTermsResults} `MappingTermsResults` output.
+   * produce a [MappingEvaluationResult]{@link Types.MappingEvaluationResult}
+   * object.
+   * @returns {Types.MappingEvaluationResult} `MappingEvaluationResult` output.
    */
   normalizedExactMap = () =>
-    mappingTermsResultsFromMappingResult(
-      this.mappingTerms,
+    mappingEvaluationResultFromMappingResult(
+      this.mappingEvaluation,
       normalizedExactMapFn(this.mappingRequest)
     );
 
   /**
    * Call inherited [fuzzyMap]{@link fuzzyMapFn}, and produce a
-   * [MappingTermsResults]{@link Types.MappingTermsResults} object.
+   * [MappingEvaluationResult]{@link Types.MappingEvaluationResult} object.
    * @param {number} [topN] See {@link fuzzyMapFn} `topN` parameter.
-   * @returns {Types.MappingTermsResults} `MappingTermsResults` output`.
+   * @returns {Types.MappingEvaluationResult} `MappingEvaluationResult` output`.
    */
   fuzzyMap = (topN = 5) =>
-    mappingTermsResultsFromMappingResult(
-      this.mappingTerms,
+    mappingEvaluationResultFromMappingResult(
+      this.mappingEvaluation,
       fuzzyMapFn(this.mappingRequest, topN)
     );
 
   /**
    * Call inherited
    * [embedMap]{@link embedMapFn}, and
-   * produce a [MappingTermsResults]{@link Types.MappingTermsResults} object.
+   * produce a [MappingEvaluationResult]{@link Types.MappingEvaluationResult}
+   * object.
    * @param {options} [options]
    * See [embedMapFn]{@link embedMapFn}
    * `options` parameter.
-   * @returns {Promise<Types.MappingTermsResults>}
-   * `MappingTermsResults` output.
+   * @returns {Promise<Types.MappingEvaluationResult>}
+   * `MappingEvaluationResult` output.
    */
   embedMap = async ({
     topN = 5,
@@ -135,19 +143,19 @@ export default class MappingTermsResolver {
       minSimilarity,
       contextWeight,
     });
-    return mappingTermsResultsFromMappingResult(
-      this.mappingTerms,
+    return mappingEvaluationResultFromMappingResult(
+      this.mappingEvaluation,
       mappingResult
     );
   };
 
   /**
    * Call inherited [llmMap]{@link llmMapFn}, and produce a
-   * [MappingTermsResults]{@link Types.MappingTermsResults} object.
+   * [MappingEvaluationResult]{@link Types.MappingEvaluationResult} object.
    * @param {options} [options]
    * See [llmMap]{@link llmMapFn} `options` parameter.
-   * @returns {Promise<Types.MappingTermsResults>}
-   * `MappingTermsResults` output.
+   * @returns {Promise<Types.MappingEvaluationResult>}
+   * `MappingEvaluationResult` output.
    */
   llmMap = async ({
     topN = 5,
@@ -161,19 +169,19 @@ export default class MappingTermsResolver {
       samplesPerBatch,
       concurrency,
     });
-    return mappingTermsResultsFromMappingResult(
-      this.mappingTerms,
+    return mappingEvaluationResultFromMappingResult(
+      this.mappingEvaluation,
       mappingResult
     );
   };
 
   /**
    * Call inherited [embedLlmMap]{@link embedLlmMapFn}, and produce a
-   * [MappingTermsResults]{@link Types.MappingTermsResults} object.
+   * [MappingEvaluationResult]{@link Types.MappingEvaluationResult} object.
    * @param {options} [options]
    * See [embedLlmMap]{@link embedLlmMapFn} `options` parameter.
-   * @returns {Promise<Types.MappingTermsResults>}
-   * `MappingTermsResults` output.
+   * @returns {Promise<Types.MappingEvaluationResult>}
+   * `MappingEvaluationResult` output.
    */
   embedLlmMap = async ({
     topN = 10,
@@ -199,8 +207,8 @@ export default class MappingTermsResolver {
         concurrency,
       }
     );
-    return mappingTermsResultsFromMappingResult(
-      this.mappingTerms,
+    return mappingEvaluationResultFromMappingResult(
+      this.mappingEvaluation,
       mappingResult
     );
   };

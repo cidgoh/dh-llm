@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const MappingTermsSchema = z.strictObject({
+const MappingEvaluationSchema = z.strictObject({
   slot: z.string(),
   terms: z.strictObject({
     canonical: z.array(z.string()),
@@ -11,4 +11,4 @@ const MappingTermsSchema = z.strictObject({
   }),
 });
 
-export default MappingTermsSchema;
+export default MappingEvaluationSchema;

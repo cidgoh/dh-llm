@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const MappingTermsResultsSchema = z.array(
+const MappingEvaluationResultSchema = z.array(
   z.object({
     category: z.string(),
     results: z.array(
@@ -14,4 +14,4 @@ const MappingTermsResultsSchema = z.array(
   })
 );
 
-export default MappingTermsResultsSchema;
+export default MappingEvaluationResultSchema;

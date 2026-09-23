@@ -3,15 +3,15 @@ import fc from 'fast-check';
 import { OpenAI } from 'openai';
 import {
   arbDHSchemaSchemaFixture,
-  actualMappingTermsFixture,
-  arbMappingTermsFixture,
-  simpleMappingTerms,
+  actualMappingEvaluationFixture,
+  arbMappingEvaluationFixture,
+  simpleMappingEvaluation,
 } from '../fixtures/sharedFixtures.js';
-import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod.js';
+import MappingEvaluationSchema from '../../src/schemas/mappingEvaluationSchema.zod.js';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser.js';
 
 jest.unstable_mockModule(
-  '../../src/adapters/mappingTermsResultsFromMappingResult',
+  '../../src/adapters/mappingEvaluationResultFromMappingResult.js',
   () => ({
     default: jest.fn(),
   })
@@ -32,8 +32,8 @@ jest.unstable_mockModule('../../src/mappings/embedLlmMap.js', () => ({
   default: jest.fn(() => 'mockResult'),
 }));
 
-const { default: mappingTermsResultsFromMappingResult } = await import(
-  '../../src/adapters/mappingTermsResultsFromMappingResult.js'
+const { default: mappingEvaluationResultFromMappingResult } = await import(
+  '../../src/adapters/mappingEvaluationResultFromMappingResult.js'
 );
 const { default: normalizedExactMapFn } = await import(
   '../../src/mappings/normalizedExactMap.js'
@@ -44,8 +44,8 @@ const { default: llmMap } = await import('../../src/mappings/llmMap.js');
 const { default: embedLlmMap } = await import(
   '../../src/mappings/embedLlmMap.js'
 );
-const { default: MappingTermsResolver } = await import(
-  '../../src/resolvers/mappingTermsResolver.js'
+const { default: MappingEvaluationResolver } = await import(
+  '../../src/resolvers/mappingEvaluationResolver.js'
 );
 
 const actualDHSchemaFixture = parseDHSchemaYaml(
@@ -65,7 +65,7 @@ const simpleDHSchema = {
   },
 };
 
-// We need to generate arbitrary slot-linked MappingTerms and DHSchema fixtures
+// We need to generate arbitrary slot-linked MappingEvaluation+DHSchema fixtures
 const arbLinkedFixtures = fc.string().chain((slotName) => {
   const dhSchemaWithSlot = arbDHSchemaSchemaFixture.map((dhSchema) => ({
     ...dhSchema,
@@ -84,27 +84,29 @@ const arbLinkedFixtures = fc.string().chain((slotName) => {
     },
   }));
 
-  const mappingTermsWithSlot = arbMappingTermsFixture.map((mappingTerms) => ({
-    ...mappingTerms,
-    slot: slotName,
-  }));
+  const mappingEvaluationWithSlot = arbMappingEvaluationFixture.map(
+    (mappingEvaluation) => ({
+      ...mappingEvaluation,
+      slot: slotName,
+    })
+  );
 
-  return fc.tuple(mappingTermsWithSlot, dhSchemaWithSlot);
+  return fc.tuple(mappingEvaluationWithSlot, dhSchemaWithSlot);
 });
 
-describe('MappingTermsResolverConstructor', () => {
+describe('MappingEvaluationResolver constructor', () => {
   // Ensure shape has not distorted after processing in constructor
-  test('Arbitrary fixture instance mappingTerms has valid shape', () => {
+  test('Arbitrary fixture instance mappingEvaluation has valid shape', () => {
     fc.assert(
       fc.property(
         arbLinkedFixtures,
-        ([mappingTermsFixture, dhSchemaFixture]) => {
-          const instance = new MappingTermsResolver(
-            mappingTermsFixture,
+        ([mappingEvaluationFixture, dhSchemaFixture]) => {
+          const instance = new MappingEvaluationResolver(
+            mappingEvaluationFixture,
             dhSchemaFixture
           );
           expect(() => {
-            MappingTermsSchema.parse(instance.mappingTerms);
+            MappingEvaluationSchema.parse(instance.mappingEvaluation);
           }).not.toThrow();
         }
       ),
@@ -113,35 +115,35 @@ describe('MappingTermsResolverConstructor', () => {
   });
 
   // Ensure shape has not distorted after processing in constructor
-  test('Actual fixture instance mappingTerms has valid shape', () => {
-    const instance = new MappingTermsResolver(
-      actualMappingTermsFixture,
+  test('Actual fixture instance mappingEvaluation has valid shape', () => {
+    const instance = new MappingEvaluationResolver(
+      actualMappingEvaluationFixture,
       actualDHSchemaFixture
     );
     expect(() => {
-      MappingTermsSchema.parse(instance.mappingTerms);
+      MappingEvaluationSchema.parse(instance.mappingEvaluation);
     }).not.toThrow();
   });
 
   test('Constructor sets slotDescription correctly', () => {
-    const instance = new MappingTermsResolver(
-      simpleMappingTerms,
+    const instance = new MappingEvaluationResolver(
+      simpleMappingEvaluation,
       simpleDHSchema
     );
     expect(instance.slotDescription).toEqual('Some description');
   });
 
   test('Constructor sets slotPermissibleVals correctly', () => {
-    const instance = new MappingTermsResolver(
-      simpleMappingTerms,
+    const instance = new MappingEvaluationResolver(
+      simpleMappingEvaluation,
       simpleDHSchema
     );
     expect(instance.slotPermissibleVals).toEqual(['foo', 'bar']);
   });
 
   test('Constructor sets mappingRequest values correctly', () => {
-    const instance = new MappingTermsResolver(
-      simpleMappingTerms,
+    const instance = new MappingEvaluationResolver(
+      simpleMappingEvaluation,
       simpleDHSchema
     );
     expect(instance.mappingRequest).toEqual({
@@ -152,21 +154,24 @@ describe('MappingTermsResolverConstructor', () => {
     });
   });
 
-  test('Constructor throws if mappingTerms slot not in permissibleVals', () => {
+  test('Throws if mappingEvaluation slot not in permissibleVals', () => {
     fc.assert(
       fc.property(
         arbLinkedFixtures,
-        ([mappingTermsFixture, dhSchemaFixture]) => {
-          const someMappingTermsFixture = {
-            ...mappingTermsFixture,
-            slot: `${mappingTermsFixture.slot}_missing`,
+        ([mappingEvaluationFixture, dhSchemaFixture]) => {
+          const someMappingEvaluationFixture = {
+            ...mappingEvaluationFixture,
+            slot: `${mappingEvaluationFixture.slot}_missing`,
           };
           expect(
             () =>
-              new MappingTermsResolver(someMappingTermsFixture, dhSchemaFixture)
+              new MappingEvaluationResolver(
+                someMappingEvaluationFixture,
+                dhSchemaFixture
+              )
           ).toThrow(
-            `Slot "${someMappingTermsFixture.slot}" does not have an any_of ` +
-              'pointing to enums in schema'
+            `Slot "${someMappingEvaluationFixture.slot}" does not ` +
+              'have an any_of pointing to enums in schema'
           );
         }
       ),
@@ -175,8 +180,8 @@ describe('MappingTermsResolverConstructor', () => {
   });
 
   test('Constructor sets client correctly', () => {
-    const instance = new MappingTermsResolver(
-      simpleMappingTerms,
+    const instance = new MappingEvaluationResolver(
+      simpleMappingEvaluation,
       simpleDHSchema
     );
     expect(instance.client).toBeInstanceOf(OpenAI);
@@ -184,63 +189,66 @@ describe('MappingTermsResolverConstructor', () => {
   });
 });
 
-describe('MappingTermsResolver wrappers called correctly', () => {
+describe('MappingEvaluationResolver wrappers called correctly', () => {
   let instance;
   let client;
 
   beforeEach(() => {
     jest.clearAllMocks();
     jest.spyOn(OpenAI.prototype, 'constructor').mockReturnValue({});
-    instance = new MappingTermsResolver(simpleMappingTerms, simpleDHSchema);
+    instance = new MappingEvaluationResolver(
+      simpleMappingEvaluation,
+      simpleDHSchema
+    );
     client = instance.client;
   });
 
   test('normalizedExactMap', () => {
     normalizedExactMapFn.mockReturnValue('mockMappingResult');
-    mappingTermsResultsFromMappingResult.mockReturnValue(
-      'mockMappingTermsResults'
+    mappingEvaluationResultFromMappingResult.mockReturnValue(
+      'mockMappingEvaluationResult'
     );
     const result = instance.normalizedExactMap();
     expect(normalizedExactMapFn).toHaveBeenCalledWith(instance.mappingRequest);
-    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
-      instance.mappingTerms,
+    expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingEvaluation,
       'mockMappingResult'
     );
-    expect(result).toBe('mockMappingTermsResults');
+    expect(result).toBe('mockMappingEvaluationResult');
   });
 
   test('fuzzyMap', () => {
     fuzzyMapFn.mockReturnValue('mockMappingResult');
-    mappingTermsResultsFromMappingResult.mockReturnValue(
-      'mockMappingTermsResults'
+    mappingEvaluationResultFromMappingResult.mockReturnValue(
+      'mockMappingEvaluationResult'
     );
     const result = instance.fuzzyMap();
     expect(fuzzyMapFn).toHaveBeenCalledWith(instance.mappingRequest, 5);
-    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
-      instance.mappingTerms,
+    expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingEvaluation,
       'mockMappingResult'
     );
-    expect(result).toBe('mockMappingTermsResults');
+    expect(result).toBe('mockMappingEvaluationResult');
   });
 
   test('fuzzyMap - user specified variables', () => {
     fuzzyMapFn.mockReturnValue('mockMappingResult');
-    mappingTermsResultsFromMappingResult.mockReturnValue(
-      'mockMappingTermsResults'
+    mappingEvaluationResultFromMappingResult.mockReturnValue(
+      'mockMappingEvaluationResult'
     );
     const result = instance.fuzzyMap(3);
     expect(fuzzyMapFn).toHaveBeenCalledWith(instance.mappingRequest, 3);
-    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
-      instance.mappingTerms,
+    expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingEvaluation,
       'mockMappingResult'
     );
-    expect(result).toBe('mockMappingTermsResults');
+    expect(result).toBe('mockMappingEvaluationResult');
   });
 
   test('embedMap', async () => {
     embedMap.mockReturnValue('mockMappingResult');
-    mappingTermsResultsFromMappingResult.mockReturnValue(
-      'mockMappingTermsResults'
+    mappingEvaluationResultFromMappingResult.mockReturnValue(
+      'mockMappingEvaluationResult'
     );
     const result = await instance.embedMap();
     expect(embedMap).toHaveBeenCalledWith(instance.mappingRequest, client, {
@@ -249,17 +257,17 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       minSimilarity: 0.5,
       contextWeight: 0.2,
     });
-    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
-      instance.mappingTerms,
+    expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingEvaluation,
       'mockMappingResult'
     );
-    expect(result).toBe('mockMappingTermsResults');
+    expect(result).toBe('mockMappingEvaluationResult');
   });
 
   test('embedMap - user specified variables', async () => {
     embedMap.mockReturnValue('mockMappingResult');
-    mappingTermsResultsFromMappingResult.mockReturnValue(
-      'mockMappingTermsResults'
+    mappingEvaluationResultFromMappingResult.mockReturnValue(
+      'mockMappingEvaluationResult'
     );
     const result = await instance.embedMap({
       topN: 10,
@@ -273,17 +281,17 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       minSimilarity: 1,
       contextWeight: 0.4,
     });
-    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
-      instance.mappingTerms,
+    expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingEvaluation,
       'mockMappingResult'
     );
-    expect(result).toBe('mockMappingTermsResults');
+    expect(result).toBe('mockMappingEvaluationResult');
   });
 
   test('llmMap', async () => {
     llmMap.mockReturnValue('mockMappingResult');
-    mappingTermsResultsFromMappingResult.mockReturnValue(
-      'mockMappingTermsResults'
+    mappingEvaluationResultFromMappingResult.mockReturnValue(
+      'mockMappingEvaluationResult'
     );
     const result = await instance.llmMap();
     expect(llmMap).toHaveBeenCalledWith(instance.mappingRequest, client, {
@@ -292,17 +300,17 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       samplesPerBatch: 3,
       concurrency: 15,
     });
-    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
-      instance.mappingTerms,
+    expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingEvaluation,
       'mockMappingResult'
     );
-    expect(result).toBe('mockMappingTermsResults');
+    expect(result).toBe('mockMappingEvaluationResult');
   });
 
   test('llmMap - user specified variables', async () => {
     llmMap.mockReturnValue('mockMappingResult');
-    mappingTermsResultsFromMappingResult.mockReturnValue(
-      'mockMappingTermsResults'
+    mappingEvaluationResultFromMappingResult.mockReturnValue(
+      'mockMappingEvaluationResult'
     );
     const result = await instance.llmMap({
       topN: 10,
@@ -316,17 +324,17 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       samplesPerBatch: 6,
       concurrency: 3,
     });
-    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
-      instance.mappingTerms,
+    expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingEvaluation,
       'mockMappingResult'
     );
-    expect(result).toBe('mockMappingTermsResults');
+    expect(result).toBe('mockMappingEvaluationResult');
   });
 
   test('embedLlmMap', async () => {
     embedLlmMap.mockReturnValue('mockMappingResult');
-    mappingTermsResultsFromMappingResult.mockReturnValue(
-      'mockMappingTermsResults'
+    mappingEvaluationResultFromMappingResult.mockReturnValue(
+      'mockMappingEvaluationResult'
     );
     const result = await instance.embedLlmMap();
     expect(embedLlmMap).toHaveBeenCalledWith(instance.mappingRequest, client, {
@@ -339,17 +347,17 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       samplesPerBatch: 3,
       concurrency: 15,
     });
-    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
-      instance.mappingTerms,
+    expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingEvaluation,
       'mockMappingResult'
     );
-    expect(result).toBe('mockMappingTermsResults');
+    expect(result).toBe('mockMappingEvaluationResult');
   });
 
   test('embedLlmMap - user specified variables', async () => {
     embedLlmMap.mockReturnValue('mockMappingResult');
-    mappingTermsResultsFromMappingResult.mockReturnValue(
-      'mockMappingTermsResults'
+    mappingEvaluationResultFromMappingResult.mockReturnValue(
+      'mockMappingEvaluationResult'
     );
     const result = await instance.embedLlmMap({
       topN: 10,
@@ -371,10 +379,10 @@ describe('MappingTermsResolver wrappers called correctly', () => {
       samplesPerBatch: 2,
       concurrency: 20,
     });
-    expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
-      instance.mappingTerms,
+    expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
+      instance.mappingEvaluation,
       'mockMappingResult'
     );
-    expect(result).toBe('mockMappingTermsResults');
+    expect(result).toBe('mockMappingEvaluationResult');
   });
 });

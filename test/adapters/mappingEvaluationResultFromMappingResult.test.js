@@ -1,26 +1,28 @@
 import fc from 'fast-check';
-import { arbMappingTermsFixture } from '../fixtures/sharedFixtures.js';
-import mappingTermsResultsFromMappingResult from '../../src/adapters/mappingTermsResultsFromMappingResult.js';
+import { arbMappingEvaluationFixture } from '../fixtures/sharedFixtures.js';
+import mappingEvaluationResultFromMappingResult from '../../src/adapters/mappingEvaluationResultFromMappingResult.js';
 
-describe('mappingTermsResultsFromMappingResult', () => {
-  test('Converts MappingResult while preserving MappingTerms structure', () => {
+describe('mappingEvaluationResultFromMappingResult', () => {
+  test('Converts MappingResult + preserve MappingEvaluation structure', () => {
     fc.assert(
-      fc.property(arbMappingTermsFixture, (mappingTerms) => {
-        const inputTerms = Object.values(mappingTerms.terms).flat();
+      fc.property(arbMappingEvaluationFixture, (mappingEvaluation) => {
+        const inputTerms = Object.values(mappingEvaluation.terms).flat();
         const mappingResult = Object.fromEntries(
           inputTerms.map((term) => [term, [`${term}_mapped`]])
         );
-        const result = mappingTermsResultsFromMappingResult(
-          mappingTerms,
+        const result = mappingEvaluationResultFromMappingResult(
+          mappingEvaluation,
           mappingResult
         );
         expect(result.map(({ category }) => category)).toEqual(
-          Object.keys(mappingTerms.terms).sort()
+          Object.keys(mappingEvaluation.terms).sort()
         );
         result.forEach(({ category, results }) => {
-          expect(results).toHaveLength(mappingTerms.terms[category].length);
+          expect(results).toHaveLength(
+            mappingEvaluation.terms[category].length
+          );
           results.forEach((mapping, i) => {
-            const input = mappingTerms.terms[category][i];
+            const input = mappingEvaluation.terms[category][i];
             expect(mapping).toEqual({
               input,
               output: [`${input}_mapped`],
@@ -33,7 +35,7 @@ describe('mappingTermsResultsFromMappingResult', () => {
   });
 
   test('Defaults output to input when no mapping is found', () => {
-    const mappingTerms = {
+    const mappingEvaluation = {
       slot: 'someSlot',
       terms: {
         canonical: ['foo', 'bar', 'baz'],
@@ -48,8 +50,8 @@ describe('mappingTermsResultsFromMappingResult', () => {
       bar: [],
       // baz deliberately missing
     };
-    const result = mappingTermsResultsFromMappingResult(
-      mappingTerms,
+    const result = mappingEvaluationResultFromMappingResult(
+      mappingEvaluation,
       mappingResult
     );
     const { results } = result.find(({ category }) => category === 'canonical');
@@ -73,7 +75,7 @@ describe('mappingTermsResultsFromMappingResult', () => {
   });
 
   test('Sets transformed flag based on first mapping result', () => {
-    const mappingTerms = {
+    const mappingEvaluation = {
       slot: 'someSlot',
       terms: {
         canonical: ['red', 'blue'],
@@ -87,8 +89,8 @@ describe('mappingTermsResultsFromMappingResult', () => {
       red: ['rouge'],
       blue: ['blue'],
     };
-    const result = mappingTermsResultsFromMappingResult(
-      mappingTerms,
+    const result = mappingEvaluationResultFromMappingResult(
+      mappingEvaluation,
       mappingResult
     );
     const { results } = result.find(({ category }) => category === 'canonical');
@@ -107,7 +109,7 @@ describe('mappingTermsResultsFromMappingResult', () => {
   });
 
   test('Preserves mapping candidate order', () => {
-    const mappingTerms = {
+    const mappingEvaluation = {
       slot: 'someSlot',
       terms: {
         canonical: ['apple'],
@@ -120,8 +122,8 @@ describe('mappingTermsResultsFromMappingResult', () => {
     const mappingResult = {
       apple: ['Apple', 'Apple fruit', 'Malus domestica'],
     };
-    const result = mappingTermsResultsFromMappingResult(
-      mappingTerms,
+    const result = mappingEvaluationResultFromMappingResult(
+      mappingEvaluation,
       mappingResult
     );
     const { results } = result.find(({ category }) => category === 'canonical');
