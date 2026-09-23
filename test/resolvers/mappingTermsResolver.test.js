@@ -17,27 +17,24 @@ jest.unstable_mockModule(
   })
 );
 jest.unstable_mockModule(
-  '../../src/mappings/singleInputTerm/normalizedExactMapping.js',
+  '../../src/mappings/normalizedExactMapping.js',
   () => ({
     default: jest.fn(),
   })
 );
-jest.unstable_mockModule(
-  '../../src/mappings/singleInputTerm/fuzzyMapping.js',
-  () => ({
-    default: jest.fn(),
-  })
-);
-jest.unstable_mockModule(
-  '../../src/mappings/mappingTerms/embeddingsCosineSimilarities',
-  () => ({
-    default: jest.fn(),
-  })
-);
-jest.unstable_mockModule('../../src/mappings/mappingTerms/llmMapping', () => ({
+jest.unstable_mockModule('../../src/mappings/fuzzyMapping.js', () => ({
   default: jest.fn(),
 }));
-jest.unstable_mockModule('../../src/mappings/mappingTerms/embedLlmMap', () => ({
+jest.unstable_mockModule(
+  '../../src/mappings/embeddingsCosineSimilarities',
+  () => ({
+    default: jest.fn(),
+  })
+);
+jest.unstable_mockModule('../../src/mappings/llmMapping', () => ({
+  default: jest.fn(),
+}));
+jest.unstable_mockModule('../../src/mappings/embedLlmMap', () => ({
   default: jest.fn(() => 'mockResult'),
 }));
 
@@ -45,19 +42,17 @@ const { default: mappingTermsResultsFromMappingResult } = await import(
   '../../src/mappings/mappingTermsResultsFromMappingResult.js'
 );
 const { default: normalizedExactMapFn } = await import(
-  '../../src/mappings/singleInputTerm/normalizedExactMapping.js'
+  '../../src/mappings/normalizedExactMapping.js'
 );
 const { default: fuzzyMapFn } = await import(
-  '../../src/mappings/singleInputTerm/fuzzyMapping.js'
+  '../../src/mappings/fuzzyMapping.js'
 );
 const { default: embeddingCosineSimilarities } = await import(
-  '../../src/mappings/mappingTerms/embeddingsCosineSimilarities.js'
+  '../../src/mappings/embeddingsCosineSimilarities.js'
 );
-const { default: llmMap } = await import(
-  '../../src/mappings/mappingTerms/llmMapping.js'
-);
+const { default: llmMap } = await import('../../src/mappings/llmMapping.js');
 const { default: embedLlmMap } = await import(
-  '../../src/mappings/mappingTerms/embedLlmMap.js'
+  '../../src/mappings/embedLlmMap.js'
 );
 const { default: MappingTermsResolver } = await import(
   '../../src/resolvers/mappingTermsResolver.js'

@@ -1,10 +1,10 @@
 import { OpenAI } from 'openai';
 import similarity from 'compute-cosine-similarity';
 import { z } from 'zod';
-import Types from '../../types.js';
-import { rankTermCandidateScoresByMargin } from '../../utils/termCandidates.js';
-import batchItems from '../../utils/batchItems.js';
-import preprocessStr from '../../utils/preprocessStr.js';
+import Types from '../types.js';
+import { rankTermCandidateScoresByMargin } from '../utils/termCandidates.js';
+import batchItems from '../utils/batchItems.js';
+import preprocessStr from '../utils/preprocessStr.js';
 
 /**
  * Identify terms suitable for embedding and return their values and original

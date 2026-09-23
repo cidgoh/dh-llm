@@ -1,7 +1,7 @@
 import fc from 'fast-check';
-import { arbMappingRequestFixture } from '../../fixtures/sharedFixtures.js';
-import normalizedExactMap from '../../../src/mappings/singleInputTerm/normalizedExactMapping.js';
-import preprocessStr from '../../../src/utils/preprocessStr.js';
+import { arbMappingRequestFixture } from '../fixtures/sharedFixtures.js';
+import normalizedExactMap from '../../src/mappings/normalizedExactMapping.js';
+import preprocessStr from '../../src/utils/preprocessStr.js';
 
 describe('normalizedExactMap', () => {
   const baseMappingRequest = {

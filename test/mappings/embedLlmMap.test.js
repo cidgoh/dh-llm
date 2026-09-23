@@ -11,7 +11,7 @@ const {
   zeroShotCandidateConfidenceResponsesAPICall,
   zeroShotCandidateConfidencePrompt,
   default: embedLlmMap,
-} = await import('../../../src/mappings/mappingTerms/embedLlmMap.js');
+} = await import('../../src/mappings/embedLlmMap.js');
 
 const { default: similarity } = await import('compute-cosine-similarity');
 

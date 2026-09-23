@@ -1,5 +1,5 @@
-import Types from '../../types.js';
-import preprocessStr from '../../utils/preprocessStr.js';
+import Types from '../types.js';
+import preprocessStr from '../utils/preprocessStr.js';
 
 /**
  * Transform a [MappingRequest]{@link Types.MappingRequest} into a

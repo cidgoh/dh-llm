@@ -3,12 +3,12 @@ import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import MappingTermsSchema from '../schemas/mappingTermsSchema.zod.js';
 import Types from '../types.js';
 import createOpenAIClient from '../lib/openaiClient.js';
-import embeddingCosineSimilaritiesFn from '../mappings/mappingTerms/embeddingsCosineSimilarities.js';
-import embedLlmMapFn from '../mappings/mappingTerms/embedLlmMap.js';
-import fuzzyMapFn from '../mappings/singleInputTerm/fuzzyMapping.js';
-import llmMapFn from '../mappings/mappingTerms/llmMapping.js';
+import embeddingCosineSimilaritiesFn from '../mappings/embeddingsCosineSimilarities.js';
+import embedLlmMapFn from '../mappings/embedLlmMap.js';
+import fuzzyMapFn from '../mappings/fuzzyMapping.js';
+import llmMapFn from '../mappings/llmMapping.js';
 import mappingTermsResultsFromMappingResult from '../mappings/mappingTermsResultsFromMappingResult.js';
-import normalizedExactMapFn from '../mappings/singleInputTerm/normalizedExactMapping.js';
+import normalizedExactMapFn from '../mappings/normalizedExactMapping.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
 

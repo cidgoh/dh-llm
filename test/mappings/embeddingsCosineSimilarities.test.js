@@ -15,9 +15,7 @@ const {
   requestEmbeddingsInBatches,
   validateEmbeddings,
   default: embeddingCosineSimilarities,
-} = await import(
-  '../../../src/mappings/mappingTerms/embeddingsCosineSimilarities.js'
-);
+} = await import('../../src/mappings/embeddingsCosineSimilarities.js');
 
 const { default: similarity } = await import('compute-cosine-similarity');
 

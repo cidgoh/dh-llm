@@ -1,12 +1,12 @@
 import pLimit from 'p-limit';
 import z from 'zod';
-import Types from '../../types.js';
-import batchItems from '../../utils/batchItems.js';
+import Types from '../types.js';
+import batchItems from '../utils/batchItems.js';
 import {
   normalizedBordaScoreTermCandidates,
   rankTermCandidateScores,
   sumTermCandidatePairCollection,
-} from '../../utils/termCandidates.js';
+} from '../utils/termCandidates.js';
 
 /**
  * Generate a zero-shot LLM prompt to map a collection of input terms against a

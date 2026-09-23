@@ -1,7 +1,7 @@
 import pLimit from 'p-limit';
 import z from 'zod';
 import { OpenAI } from 'openai';
-import Types from '../../types.js';
+import Types from '../types.js';
 import embeddingCosineSimilarities, {
   contextualizeEmbeddings,
 } from './embeddingsCosineSimilarities.js';
@@ -9,8 +9,8 @@ import {
   averageTermCandidatePairCollection,
   rankTermCandidateScoresByMargin,
   termCandidatePairsFromTermCandidates,
-} from '../../utils/termCandidates.js';
-import batchItems from '../../utils/batchItems.js';
+} from '../utils/termCandidates.js';
+import batchItems from '../utils/batchItems.js';
 
 const { ScoredTermCandidatePairCollection } = Types;
 
