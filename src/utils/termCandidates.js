@@ -2,8 +2,6 @@ import Types from '../types.js';
 
 const { ScoredTermCandidatePairCollection } = Types;
 
-// TODO rename file
-
 /**
  * Converts {@link Types.TermCandidates TermCandidates} to
  * {@link Types.TermCandidatePairs TermCandidatePairs}.

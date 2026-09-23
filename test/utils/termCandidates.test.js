@@ -9,7 +9,7 @@ import {
   rankTermCandidateScoresByMargin,
   sumTermCandidatePairCollection,
   termCandidatePairsFromTermCandidates,
-} from '../../src/utils/termCandidateScores.js';
+} from '../../src/utils/termCandidates.js';
 // TODO rename file
 
 describe('termCandidatePairsFromTermCandidates', () => {

@@ -9,7 +9,7 @@ import {
   averageTermCandidatePairCollection,
   rankTermCandidateScoresByMargin,
   termCandidatePairsFromTermCandidates,
-} from '../../utils/termCandidateScores.js';
+} from '../../utils/termCandidates.js';
 import batchItems from '../../utils/batchItems.js';
 
 const { ScoredTermCandidatePairCollection } = Types;

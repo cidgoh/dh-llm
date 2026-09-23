@@ -6,7 +6,7 @@ import {
   normalizedBordaScoreTermCandidates,
   rankTermCandidateScores,
   sumTermCandidatePairCollection,
-} from '../../utils/termCandidateScores.js';
+} from '../../utils/termCandidates.js';
 
 /**
  * Generate a zero-shot LLM prompt to map a collection of input terms against a

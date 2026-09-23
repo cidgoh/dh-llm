@@ -2,7 +2,7 @@ import { OpenAI } from 'openai';
 import similarity from 'compute-cosine-similarity';
 import { z } from 'zod';
 import Types from '../../types.js';
-import { rankTermCandidateScoresByMargin } from '../../utils/termCandidateScores.js';
+import { rankTermCandidateScoresByMargin } from '../../utils/termCandidates.js';
 import batchItems from '../../utils/batchItems.js';
 import preprocessStr from '../../utils/preprocessStr.js';
 
