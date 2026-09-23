@@ -3,7 +3,7 @@ import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import MappingTermsSchema from '../schemas/mappingTermsSchema.zod.js';
 import Types from '../types.js';
 import createOpenAIClient from '../lib/openaiClient.js';
-import embeddingCosineSimilaritiesFn from '../mappings/embeddingsCosineSimilarities.js';
+import embedMapFn from '../mappings/embedMap.js';
 import embedLlmMapFn from '../mappings/embedLlmMap.js';
 import fuzzyMapFn from '../mappings/fuzzyMap.js';
 import llmMapFn from '../mappings/llmMap.js';
@@ -26,7 +26,7 @@ export default class MappingTermsResolver {
   static mappingFns = [
     'normalizedExactMap',
     'fuzzyMap',
-    'embeddingCosineSimilarities',
+    'embedMap',
     'llmMap',
     'embedLlmMap',
   ];
@@ -115,25 +115,26 @@ export default class MappingTermsResolver {
 
   /**
    * Call inherited
-   * [embeddingCosineSimilarities]{@link embeddingCosineSimilaritiesFn}, and
+   * [embedMap]{@link embedMapFn}, and
    * produce a [MappingTermsResults]{@link Types.MappingTermsResults} object.
    * @param {options} [options]
-   * See [embeddingCosineSimilaritiesFn]{@link embeddingCosineSimilaritiesFn}
+   * See [embedMapFn]{@link embedMapFn}
    * `options` parameter.
    * @returns {Promise<Types.MappingTermsResults>}
    * `MappingTermsResults` output.
    */
-  embeddingCosineSimilarities = async ({
+  embedMap = async ({
     topN = 5,
     groupMargin = 0.1,
     minSimilarity = 0.5,
     contextWeight = 0.2,
   } = {}) => {
-    const mappingResult = await embeddingCosineSimilaritiesFn(
-      this.mappingRequest,
-      this.client,
-      { topN, groupMargin, minSimilarity, contextWeight }
-    );
+    const mappingResult = await embedMapFn(this.mappingRequest, this.client, {
+      topN,
+      groupMargin,
+      minSimilarity,
+      contextWeight,
+    });
     return mappingTermsResultsFromMappingResult(
       this.mappingTerms,
       mappingResult

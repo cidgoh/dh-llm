@@ -22,12 +22,9 @@ jest.unstable_mockModule('../../src/mappings/normalizedExactMap.js', () => ({
 jest.unstable_mockModule('../../src/mappings/fuzzyMap.js', () => ({
   default: jest.fn(),
 }));
-jest.unstable_mockModule(
-  '../../src/mappings/embeddingsCosineSimilarities',
-  () => ({
-    default: jest.fn(),
-  })
-);
+jest.unstable_mockModule('../../src/mappings/embedMap.js', () => ({
+  default: jest.fn(),
+}));
 jest.unstable_mockModule('../../src/mappings/llmMap.js', () => ({
   default: jest.fn(),
 }));
@@ -42,9 +39,7 @@ const { default: normalizedExactMapFn } = await import(
   '../../src/mappings/normalizedExactMap.js'
 );
 const { default: fuzzyMapFn } = await import('../../src/mappings/fuzzyMap.js');
-const { default: embeddingCosineSimilarities } = await import(
-  '../../src/mappings/embeddingsCosineSimilarities.js'
-);
+const { default: embedMap } = await import('../../src/mappings/embedMap.js');
 const { default: llmMap } = await import('../../src/mappings/llmMap.js');
 const { default: embedLlmMap } = await import(
   '../../src/mappings/embedLlmMap.js'
@@ -242,22 +237,18 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     expect(result).toBe('mockMappingTermsResults');
   });
 
-  test('embeddingCosineSimilarities', async () => {
-    embeddingCosineSimilarities.mockReturnValue('mockMappingResult');
+  test('embedMap', async () => {
+    embedMap.mockReturnValue('mockMappingResult');
     mappingTermsResultsFromMappingResult.mockReturnValue(
       'mockMappingTermsResults'
     );
-    const result = await instance.embeddingCosineSimilarities();
-    expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
-      instance.mappingRequest,
-      client,
-      {
-        topN: 5,
-        groupMargin: 0.1,
-        minSimilarity: 0.5,
-        contextWeight: 0.2,
-      }
-    );
+    const result = await instance.embedMap();
+    expect(embedMap).toHaveBeenCalledWith(instance.mappingRequest, client, {
+      topN: 5,
+      groupMargin: 0.1,
+      minSimilarity: 0.5,
+      contextWeight: 0.2,
+    });
     expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
       instance.mappingTerms,
       'mockMappingResult'
@@ -265,27 +256,23 @@ describe('MappingTermsResolver wrappers called correctly', () => {
     expect(result).toBe('mockMappingTermsResults');
   });
 
-  test('embeddingCosineSimilarities - user specified variables', async () => {
-    embeddingCosineSimilarities.mockReturnValue('mockMappingResult');
+  test('embedMap - user specified variables', async () => {
+    embedMap.mockReturnValue('mockMappingResult');
     mappingTermsResultsFromMappingResult.mockReturnValue(
       'mockMappingTermsResults'
     );
-    const result = await instance.embeddingCosineSimilarities({
+    const result = await instance.embedMap({
       topN: 10,
       groupMargin: 0.2,
       minSimilarity: 1,
       contextWeight: 0.4,
     });
-    expect(embeddingCosineSimilarities).toHaveBeenCalledWith(
-      instance.mappingRequest,
-      client,
-      {
-        topN: 10,
-        groupMargin: 0.2,
-        minSimilarity: 1,
-        contextWeight: 0.4,
-      }
-    );
+    expect(embedMap).toHaveBeenCalledWith(instance.mappingRequest, client, {
+      topN: 10,
+      groupMargin: 0.2,
+      minSimilarity: 1,
+      contextWeight: 0.4,
+    });
     expect(mappingTermsResultsFromMappingResult).toHaveBeenCalledWith(
       instance.mappingTerms,
       'mockMappingResult'

@@ -67,11 +67,7 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
       describe(slot, () => {
         MappingTermsResolver.mappingFns.forEach((mappingFnName) => {
           let timeout = 5000;
-          const longMappingFns = [
-            'embeddingCosineSimilarities',
-            'llmMap',
-            'embedLlmMap',
-          ];
+          const longMappingFns = ['embedMap', 'llmMap', 'embedLlmMap'];
           if (longMappingFns.includes(mappingFnName)) {
             timeout = 300000;
           }
@@ -93,10 +89,7 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingTermsMap }) => {
               }
 
               let assertionError = null;
-              const rboMappingFns = [
-                'embeddingCosineSimilarities',
-                'embedLlmMap',
-              ];
+              const rboMappingFns = ['embedMap', 'embedLlmMap'];
 
               try {
                 // Placeholder until we figure out what to do with LLMs

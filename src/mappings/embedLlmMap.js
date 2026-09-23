@@ -2,9 +2,7 @@ import pLimit from 'p-limit';
 import z from 'zod';
 import { OpenAI } from 'openai';
 import Types from '../types.js';
-import embeddingCosineSimilarities, {
-  contextualizeEmbeddings,
-} from './embeddingsCosineSimilarities.js';
+import embedMap, { contextualizeEmbeddings } from './embedMap.js';
 import {
   averageTermCandidatePairCollection,
   rankTermCandidateScoresByMargin,
@@ -341,11 +339,12 @@ const embedLlmMap = async (
 
   if (inputTerms.length === 0) return {};
 
-  const embeddingTermCandidates = await embeddingCosineSimilarities(
-    mappingRequest,
-    client,
-    { topN: topK, groupMargin: 0, minSimilarity, contextWeight }
-  );
+  const embeddingTermCandidates = await embedMap(mappingRequest, client, {
+    topN: topK,
+    groupMargin: 0,
+    minSimilarity,
+    contextWeight,
+  });
 
   const embeddingTermCandidatePairs = termCandidatePairsFromTermCandidates(
     embeddingTermCandidates

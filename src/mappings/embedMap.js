@@ -243,7 +243,7 @@ const computeSimilarities = (
  * @returns {Promise<Types.MappingResult>}
  * `MappingResult` output.
  */
-const embeddingCosineSimilarities = async (
+const embedMap = async (
   mappingRequest,
   client,
   { topN = 3, groupMargin = 0.1, minSimilarity = 0.5, contextWeight = 0.2 } = {}
@@ -253,9 +253,7 @@ const embeddingCosineSimilarities = async (
 
   const normalizedInputTerms = inputTerms.map(preprocessStr);
   // eslint-disable-next-line no-console
-  console.log(
-    `[embeddingCosineSimilarities] Embedding terms from ${fieldName}`
-  );
+  console.log(`[embedMap] Embedding terms from ${fieldName}`);
   const normalizedInputTermEmbeddings = await embedTerms(
     normalizedInputTerms,
     client
@@ -312,4 +310,4 @@ export {
   validateEmbeddings,
 };
 
-export default embeddingCosineSimilarities;
+export default embedMap;
