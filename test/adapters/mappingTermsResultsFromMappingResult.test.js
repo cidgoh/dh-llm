@@ -1,6 +1,6 @@
 import fc from 'fast-check';
 import { arbMappingTermsFixture } from '../fixtures/sharedFixtures.js';
-import mappingTermsResultsFromMappingResult from '../../src/mappings/mappingTermsResultsFromMappingResult.js';
+import mappingTermsResultsFromMappingResult from '../../src/adapters/mappingTermsResultsFromMappingResult.js';
 
 describe('mappingTermsResultsFromMappingResult', () => {
   test('Converts MappingResult while preserving MappingTerms structure', () => {

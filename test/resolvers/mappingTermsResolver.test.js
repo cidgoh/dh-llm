@@ -11,7 +11,7 @@ import MappingTermsSchema from '../../src/schemas/mappingTermsSchema.zod.js';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser.js';
 
 jest.unstable_mockModule(
-  '../../src/mappings/mappingTermsResultsFromMappingResult',
+  '../../src/adapters/mappingTermsResultsFromMappingResult',
   () => ({
     default: jest.fn(),
   })
@@ -39,7 +39,7 @@ jest.unstable_mockModule('../../src/mappings/embedLlmMap', () => ({
 }));
 
 const { default: mappingTermsResultsFromMappingResult } = await import(
-  '../../src/mappings/mappingTermsResultsFromMappingResult.js'
+  '../../src/adapters/mappingTermsResultsFromMappingResult.js'
 );
 const { default: normalizedExactMapFn } = await import(
   '../../src/mappings/normalizedExactMapping.js'

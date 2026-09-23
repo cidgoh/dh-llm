@@ -7,7 +7,7 @@ import embeddingCosineSimilaritiesFn from '../mappings/embeddingsCosineSimilarit
 import embedLlmMapFn from '../mappings/embedLlmMap.js';
 import fuzzyMapFn from '../mappings/fuzzyMapping.js';
 import llmMapFn from '../mappings/llmMapping.js';
-import mappingTermsResultsFromMappingResult from '../mappings/mappingTermsResultsFromMappingResult.js';
+import mappingTermsResultsFromMappingResult from '../adapters/mappingTermsResultsFromMappingResult.js';
 import normalizedExactMapFn from '../mappings/normalizedExactMapping.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
