@@ -146,7 +146,6 @@ const reconstructEmbeddings = (embeddableTerms, termEmbeddings, numTerms) => {
  * @returns {Promise<number[][]>}
  *  Embeddings corresponding positionally to the input terms.
  */
-// TODO used elsewhere in another file; pull out of file if used a third time
 const embedTerms = async (terms, client, batchSize = 100) => {
   const embeddableTerms = getEmbeddableTerms(terms);
   const termEmbeddings = await requestEmbeddingsInBatches(

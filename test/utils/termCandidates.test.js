@@ -10,7 +10,6 @@ import {
   sumTermCandidatePairCollection,
   termCandidatePairsFromTermCandidates,
 } from '../../src/utils/termCandidates.js';
-// TODO rename file
 
 describe('termCandidatePairsFromTermCandidates', () => {
   test('converts TermCandidates to TermCandidatePairs', () => {
