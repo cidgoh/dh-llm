@@ -232,7 +232,7 @@ const generateTermCandidateOutputsByBatch = async (
 const llmMap = async (
   mappingRequest,
   client,
-  { topN = 3, batchSize = 50, samplesPerBatch = 3, concurrency = 15 } = {}
+  { topN = 5, batchSize = 50, samplesPerBatch = 3, concurrency = 15 } = {}
 ) => {
   const { fieldName, fieldDescription, inputTerms, targetTerms } =
     mappingRequest;
