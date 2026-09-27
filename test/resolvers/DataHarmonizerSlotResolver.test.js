@@ -41,7 +41,7 @@ describe('DataHarmonizerSlotResolver constructor', () => {
     const instance = new DataHarmonizerSlotResolver(
       simpleDHSchema,
       'someSlot',
-      simpleInputVals
+      ['apple', 'banana', 'apple']
     );
     expect(instance.mappingRequest).toStrictEqual({
       fieldName: 'someSlot',
@@ -49,6 +49,18 @@ describe('DataHarmonizerSlotResolver constructor', () => {
       inputTerms: ['apple', 'banana'],
       targetTerms: ['foo', 'bar'],
     });
+  });
+
+  test('Constructor excludes non-string input values', () => {
+    const instance = new DataHarmonizerSlotResolver(
+      simpleDHSchema,
+      'someSlot',
+      ['apple', null, 123, 'banana']
+    );
+    expect(instance.mappingRequest.inputTerms).toStrictEqual([
+      'apple',
+      'banana',
+    ]);
   });
 
   test('Throws if slotName not in permissible values', () => {
@@ -78,11 +90,7 @@ describe('DataHarmonizerSlotResolver constructor', () => {
 
   test('Throws if inputVals is invalid', () => {
     expect(
-      () =>
-        new DataHarmonizerSlotResolver(simpleDHSchema, 'someSlot', [
-          'apple',
-          123,
-        ])
+      () => new DataHarmonizerSlotResolver(simpleDHSchema, 'someSlot', 123)
     ).toThrow();
   });
 

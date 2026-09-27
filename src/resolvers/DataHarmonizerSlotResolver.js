@@ -21,9 +21,10 @@ export default class DataHarmonizerSlotResolver {
    * {@link Types.DHSchema DHSchema} input.
    * @param {string} slotName
    * Name of {@link Types.DHSlot DHSlot} from `dhSchema`.
-   * @param {string[]} inputVals
+   * @param {unknown[]} inputVals
    * Input values to resolve against the permissible values defined for the
-   * {@link Types.DHSlot DHSlot} referenced by `slotName`.
+   * {@link Types.DHSlot DHSlot} referenced by `slotName`. Non-string values are
+   * ignored.
    * @param {string} [apiKey]
    * Optional OpenAI API key. Falls back to `process.env.OPENAI_API_KEY`.
    */
@@ -48,6 +49,14 @@ export default class DataHarmonizerSlotResolver {
       );
     }
 
+    const parsedInputVals = z.array(z.unknown()).parse(inputVals);
+    // Deduplicate and filter out strings
+    const processedInputVals = [
+      ...new Set(
+        parsedInputVals.filter((inputVal) => typeof inputVal === 'string')
+      ),
+    ];
+
     /**
      * [MappingRequest]{@link Types.MappingRequest} object corresponding to
      * class parameters.
@@ -56,7 +65,7 @@ export default class DataHarmonizerSlotResolver {
     this.mappingRequest = MappingRequestSchema.parse({
       fieldName: parsedSlotName,
       fieldDescription: slotDescription,
-      inputTerms: inputVals,
+      inputTerms: processedInputVals,
       targetTerms: slotPermissibleVals,
     });
 
