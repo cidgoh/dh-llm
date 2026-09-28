@@ -2,7 +2,6 @@ import { OpenAI } from 'openai';
 import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import MappingEvaluationSchema from '../schemas/mappingEvaluationSchema.zod.js';
 import Types from '../types.js';
-import createOpenAIClient from '../lib/openaiClient.js';
 import embedMapFn from '../mappings/embedMap.js';
 import embedLlmMapFn from '../mappings/embedLlmMap.js';
 import fuzzyMapFn from '../mappings/fuzzyMap.js';
@@ -12,6 +11,7 @@ import normalizedExactMapFn from '../mappings/normalizedExactMap.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
 import DHSchemaSchema from '../schemas/dhSchemaSchema.zod.js';
+import OpenAIClientSchema from '../schemas/openAIClientSchema.zod.js';
 
 /**
  * Resolves {@link Types.MappingEvaluation} against {@link Types.DHSchema}
@@ -36,17 +36,13 @@ export default class MappingEvaluationResolver {
    * MappingEvaluation to resolve.
    * @param {Types.DHSchema} dhSchema
    * DH schema used for resolving slots and values.
-   * @param {string} [apiKey] - Optional OpenAI key, falls back to
-   * `process.env.OPENAI_API_KEY`.
+   * @param {OpenAI} client - Configured OpenAI client.
    */
-  constructor(
-    mappingEvaluation,
-    dhSchema,
-    apiKey = process.env.OPENAI_API_KEY
-  ) {
+  constructor(mappingEvaluation, dhSchema, client) {
     const parsedMappingEvaluation =
       MappingEvaluationSchema.parse(mappingEvaluation);
     const parsedDhSchema = DHSchemaSchema.parse(dhSchema);
+    const parsedClient = OpenAIClientSchema.parse(client);
 
     const slotDescriptions = parseSlotDescriptions(parsedDhSchema);
     const permissibleVals = parsePermissibleVals(parsedDhSchema);
@@ -85,7 +81,7 @@ export default class MappingEvaluationResolver {
      * @type {OpenAI}
      * @public
      */
-    this.client = createOpenAIClient(apiKey);
+    this.client = parsedClient;
   }
 
   /**

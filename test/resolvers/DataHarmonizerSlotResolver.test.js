@@ -1,5 +1,4 @@
 import { jest } from '@jest/globals';
-import { OpenAI } from 'openai';
 
 jest.unstable_mockModule('../../src/mappings/llmMap.js', () => ({
   default: jest.fn(),
@@ -36,12 +35,22 @@ const mockMappingResult = {
   banana: ['bar'],
 };
 
+const mockClient = {
+  responses: {
+    create: jest.fn(),
+  },
+  embeddings: {
+    create: jest.fn(),
+  },
+};
+
 describe('DataHarmonizerSlotResolver constructor', () => {
   test('Constructor sets mappingRequest values correctly', () => {
     const instance = new DataHarmonizerSlotResolver(
       simpleDHSchema,
       'someSlot',
-      ['apple', 'banana', 'apple']
+      ['apple', 'banana', 'apple'],
+      mockClient
     );
     expect(instance.mappingRequest).toStrictEqual({
       fieldName: 'someSlot',
@@ -55,7 +64,8 @@ describe('DataHarmonizerSlotResolver constructor', () => {
     const instance = new DataHarmonizerSlotResolver(
       simpleDHSchema,
       'someSlot',
-      ['apple', null, 123, 'banana']
+      ['apple', null, 123, 'banana'],
+      mockClient
     );
     expect(instance.mappingRequest.inputTerms).toStrictEqual([
       'apple',
@@ -69,7 +79,8 @@ describe('DataHarmonizerSlotResolver constructor', () => {
         new DataHarmonizerSlotResolver(
           simpleDHSchema,
           'missingSlot',
-          simpleInputVals
+          simpleInputVals,
+          mockClient
         )
     ).toThrow(
       'Slot "missingSlot" does not have an any_of pointing to enums in schema'
@@ -78,31 +89,50 @@ describe('DataHarmonizerSlotResolver constructor', () => {
 
   test('Throws if dhSchema is invalid', () => {
     expect(
-      () => new DataHarmonizerSlotResolver({}, 'someSlot', simpleInputVals)
+      () =>
+        new DataHarmonizerSlotResolver(
+          {},
+          'someSlot',
+          simpleInputVals,
+          mockClient
+        )
     ).toThrow();
   });
 
   test('Throws if slotName is not a string', () => {
     expect(
-      () => new DataHarmonizerSlotResolver(simpleDHSchema, 123, simpleInputVals)
+      () =>
+        new DataHarmonizerSlotResolver(
+          simpleDHSchema,
+          123,
+          simpleInputVals,
+          mockClient
+        )
     ).toThrow();
   });
 
   test('Throws if inputVals is invalid', () => {
     expect(
-      () => new DataHarmonizerSlotResolver(simpleDHSchema, 'someSlot', 123)
+      () =>
+        new DataHarmonizerSlotResolver(
+          simpleDHSchema,
+          'someSlot',
+          123,
+          mockClient
+        )
     ).toThrow();
   });
 
-  test('Constructor sets client correctly', () => {
-    const instance = new DataHarmonizerSlotResolver(
-      simpleDHSchema,
-      'someSlot',
-      simpleInputVals
-    );
-    expect(instance.client).toBeInstanceOf(OpenAI);
-    expect(typeof instance.client.embeddings.create).toBe('function');
-    expect(typeof instance.client.responses.create).toBe('function');
+  test('Throws if client is invalid', () => {
+    expect(
+      () =>
+        new DataHarmonizerSlotResolver(
+          simpleDHSchema,
+          'someSlot',
+          simpleInputVals,
+          {}
+        )
+    ).toThrow();
   });
 });
 
@@ -112,11 +142,11 @@ describe('DataHarmonizerSlotResolver wrappers called correctly', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.spyOn(OpenAI.prototype, 'constructor').mockReturnValue({});
     instance = new DataHarmonizerSlotResolver(
       simpleDHSchema,
       'someSlot',
-      simpleInputVals
+      simpleInputVals,
+      mockClient
     );
     client = instance.client;
   });
