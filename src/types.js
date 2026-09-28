@@ -1,7 +1,4 @@
-// TODO remove unused types
-// TODO finalize organization
-// TODO re-check downstream references
-// TODO rename MappingEvaluation* to MappingEvaluation*
+const Types = {};
 
 // -----------------------------------------------------------------------------
 // Core mapping types
@@ -31,6 +28,9 @@
  * }
  */
 
+/** @type {MappingRequest} * */
+Types.MappingRequest = null;
+
 /**
  * @typedef {{[term: string]: string[]}} MappingResult
  * @description
@@ -49,6 +49,9 @@
  *   "usa": ["United States", "USA", "US"]
  * }
  */
+
+/** @type {MappingResult} * */
+Types.MappingResult = null;
 
 // -----------------------------------------------------------------------------
 // DataHarmonizer types
@@ -85,6 +88,9 @@
  * }
  */
 
+/** @type {DHSchema} * */
+Types.DHSchema = null;
+
 /**
  * @typedef {{[key:string]: DHClass}} DHClasses
  * @description
@@ -118,11 +124,17 @@
  *  Optional slot {@link DHAnyOf} value.
  */
 
+/** @type {DHSlot} */
+Types.DHSlot = null;
+
 /**
  * @typedef {string} DHSlotDescription
  * @description
  *  Human-readable description of a {@link DHSlot}.
  */
+
+/** @type {DHSlotDescription} */
+Types.DHSlotDescription = null;
 
 /**
  * @typedef {{range: string}[]} DHAnyOf
@@ -133,11 +145,17 @@
  *  the same schema.
  */
 
+/** @type {DHAnyOf} */
+Types.DHAnyOf = null;
+
 /**
  * @typedef {{[key: string]: DHEnum}} DHEnums
  * @description
  *  Mapping of enumeration names to {@link DHEnum} values.
  */
+
+/** @type {DHEnums} */
+Types.DHEnums = null;
 
 /**
  * @typedef {{permissible_values: {[key: string]: any}}} DHEnum
@@ -147,6 +165,41 @@
  * @property {{[key: string]: any}} permissible_values
  *  The keys of this object represent the values of this enumeration.
  */
+
+/**
+ * Creates a mapping from slot names to {@link DHSlotDescription} values.
+ * Derived from {@link DHSchema} `slots`.
+ * @typedef {{[key: string]: string}} DHSlotDescriptions
+ * @example
+ * // Extracted from the DHSchema example:
+ * {
+ *   'prior_sarscov2_infection':
+ *    'Whether there was prior SARS-CoV-2 infection.',
+ *   'collection_date':
+ *    'Date when the specimen was collected.'
+ * }
+ */
+
+/** @type {DHSlotDescriptions} */
+Types.DHSlotDescriptions = null;
+
+/**
+ * Creates a mapping from {@link DHSchema} `slots` to the permissible values
+ * defined in their associated `enums`. Only includes `slots` whose `range`
+ * refers to an existing enum with at least one permissible value.
+ * @typedef {{[key: string]: string[] }} PermissibleVals
+ * @example
+ * // Extracted from the DHSchema example:
+ * {
+ *   'prior_sarscov2_antiviral_treatment': [
+ *    'Prior infection [GENEPIO:0100234]',
+ *    'No prior infection [GENEPIO:0100236]'
+ *   ]
+ * }
+ */
+
+/** @type {PermissibleVals} */
+Types.PermissibleVals = null;
 
 // -----------------------------------------------------------------------------
 // Mapping evaluation types
@@ -163,7 +216,6 @@
  *  into a single DataHarmonizer column (slot), including valid terms,
  *  variations, and invalid inputs.
  * @property {string} slot - Identifies a column in a {@link DHSchema}.
- * @property {number} path - Path to the {@link DHSchema} YAML file.
  * @property {object} terms - Collection of potential values a user could input
  *  into the column identified by `slot`.
  * @property {string[]} terms.canonical - Terms that are direct matches to a
@@ -181,6 +233,9 @@
  * @property {string[]} terms.invalidUnrelatedJunk - Values that are
  *  clearly invalid, unrelated, or irrelevant.
  */
+
+/** @type {MappingEvaluation} */
+Types.MappingEvaluation = null;
 
 /**
  * @typedef {object} MappingEvaluationTermResult
@@ -219,6 +274,9 @@
  * ]
  */
 
+/** @type {MappingEvaluationResult} */
+Types.MappingEvaluationResult = null;
+
 /**
  * @typedef {object} MappingEvaluationResultComparableOutput
  * @description
@@ -229,6 +287,9 @@
  * @property {string[]} output - The ranked output list to compare with RBO.
  * @example { category: "canonical", input: "Canada", output: ["Canada"]}
  */
+
+/** @type {MappingEvaluationResultComparableOutput} */
+Types.MappingEvaluationResultComparableOutput = null;
 
 /**
  * @typedef {object} RBOScoreRecord
@@ -253,34 +314,8 @@
  *  }
  */
 
-/**
- * Creates a mapping from slot names to {@link DHSlotDescription} values.
- * Derived from {@link DHSchema} `slots`.
- * @typedef {{[key: string]: string}} DHSlotDescriptions
- * @example
- * // Extracted from the DHSchema example:
- * {
- *   'prior_sarscov2_infection':
- *    'Whether there was prior SARS-CoV-2 infection.',
- *   'collection_date':
- *    'Date when the specimen was collected.'
- * }
- */
-
-/**
- * Creates a mapping from {@link DHSchema} `slots` to the permissible values
- * defined in their associated `enums`. Only includes `slots` whose `range`
- * refers to an existing enum with at least one permissible value.
- * @typedef {{[key: string]: string[] }} PermissibleVals
- * @example
- * // Extracted from the DHSchema example:
- * {
- *   'prior_sarscov2_antiviral_treatment': [
- *    'Prior infection [GENEPIO:0100234]',
- *    'No prior infection [GENEPIO:0100236]'
- *   ]
- * }
- */
+/** @type {RBOScoreRecord} */
+Types.RBOScoreRecord = null;
 
 // -----------------------------------------------------------------------------
 // Mapping candidate and scoring types
@@ -298,6 +333,9 @@
  * }
  */
 
+/** @type {TermCandidates} */
+Types.TermCandidates = null;
+
 /**
  * Candidate target terms from multiple mapping outputs.
  * @typedef {TermCandidates[]} TermCandidateOutputs
@@ -313,6 +351,9 @@
  *   }
  * ]
  */
+
+/** @type {TermCandidateOutputs} */
+Types.TermCandidateOutputs = null;
 
 /**
  * Scores for candidate target terms grouped by input term.
@@ -332,6 +373,9 @@
  * }
  */
 
+/** @type {TermCandidateScores} */
+Types.TermCandidateScores = null;
+
 /**
  * A single input term paired with one candidate target term, flattened from
  * {@link TermCandidates}.
@@ -339,6 +383,9 @@
  * @example
  * { term: "canada", candidate: "Canada" }
  */
+
+/** @type {TermCandidatePair} */
+Types.TermCandidatePair = null;
 
 /**
  * A collection of {@link TermCandidatePair} values.
@@ -350,6 +397,9 @@
  *   { term: "usa", candidate: "United States" }
  * ]
  */
+
+/** @type {TermCandidatePairs} */
+Types.TermCandidatePairs = null;
 
 /**
  * A collection of {@link TermCandidatePairs} collections.
@@ -367,6 +417,9 @@
  * ]
  */
 
+/** @type {TermCandidatePairCollection} */
+Types.TermCandidatePairCollection = null;
+
 /**
  * A {@link TermCandidatePair} with an associated score.
  * @typedef {{term: string,
@@ -375,6 +428,9 @@
  * @example
  * { term: "canada", candidate: "Canada", score: 0.98 }
  */
+
+/** @type {ScoredTermCandidatePair} */
+Types.ScoredTermCandidatePair = null;
 
 /**
  * A collection of {@link ScoredTermCandidatePair} values.
@@ -385,6 +441,9 @@
  *   { term: "canada", candidate: "CAN", score: 0.72 }
  * ]
  */
+
+/** @type {ScoredTermCandidatePairs} */
+Types.ScoredTermCandidatePairs = null;
 
 /**
  * A collection of {@link ScoredTermCandidatePairs} collections.
@@ -401,88 +460,5 @@
  *   ]
  * ]
  */
-
-// TODO decide if these variables should be closer to their jsdoc, in their
-//  respective sections
-
-const Types = {};
-
-/** @type {DHSchema} */
-Types.DHSchema = null;
-
-/** @type {DHClasses} */
-Types.DHClasses = null;
-
-/** @type {DHClass} */
-Types.DHClass = null;
-
-/** @type {DHSlots} */
-Types.DHSlots = null;
-
-/** @type {DHSlot} */
-Types.DHSlot = null;
-
-/** @type {DHSlotDescription} */
-Types.DHSlotDescription = null;
-
-/** @type {DHAnyOf} */
-Types.DHAnyOf = null;
-
-/** @type {DHEnums} */
-Types.DHEnums = null;
-
-/** @type {DHEnum} */
-Types.DHEnum = null;
-
-/** @type {MappingRequest} */
-Types.MappingRequest = null;
-
-/** @type {MappingResult} */
-Types.MappingResult = null;
-
-/** @type {MappingEvaluation} */
-Types.MappingEvaluation = null;
-
-/** @type {MappingEvaluationResult} */
-Types.MappingEvaluationResult = null;
-
-/** @type {MappingEvaluationResultComparableOutput} */
-Types.MappingEvaluationResultComparableOutput = null;
-
-/** @type {RBOScoreRecord} */
-Types.RBOScoreRecord = null;
-
-/** @type {DHSlotDescriptions} */
-Types.DHSlotDescriptions = null;
-
-/** @type {PermissibleVals} */
-Types.PermissibleVals = null;
-
-/** @type {TermCandidates} */
-Types.TermCandidates = null;
-
-/** @type {TermCandidateOutputs} */
-Types.TermCandidateOutputs = null;
-
-/** @type {TermCandidateScores} */
-Types.TermCandidateScores = null;
-
-/** @type {TermCandidatePair} */
-Types.TermCandidatePair = null;
-
-/** @type {TermCandidatePairs} */
-Types.TermCandidatePairs = null;
-
-/** @type {TermCandidatePairCollection} */
-Types.TermCandidatePairCollection = null;
-
-/** @type {ScoredTermCandidatePair} */
-Types.ScoredTermCandidatePair = null;
-
-/** @type {ScoredTermCandidatePairs} */
-Types.ScoredTermCandidatePairs = null;
-
-/** @type {ScoredTermCandidatePairCollection} */
-Types.ScoredTermCandidatePairCollection = null;
 
 export default Types;
