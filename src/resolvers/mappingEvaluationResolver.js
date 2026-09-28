@@ -42,7 +42,6 @@ export default class MappingEvaluationResolver {
     const parsedMappingEvaluation =
       MappingEvaluationSchema.parse(mappingEvaluation);
     const parsedDhSchema = DHSchemaSchema.parse(dhSchema);
-    const parsedClient = OpenAIClientSchema.parse(client);
 
     const slotDescriptions = parseSlotDescriptions(parsedDhSchema);
     const permissibleVals = parsePermissibleVals(parsedDhSchema);
@@ -76,12 +75,13 @@ export default class MappingEvaluationResolver {
       targetTerms: slotPermissibleVals,
     });
 
+    OpenAIClientSchema.parse(client);
     /**
      * Configured OpenAI client.
      * @type {OpenAI}
      * @public
      */
-    this.client = parsedClient;
+    this.client = client;
   }
 
   /**

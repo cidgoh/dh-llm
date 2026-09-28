@@ -30,7 +30,6 @@ export default class DataHarmonizerSlotResolver {
   constructor(dhSchema, slotName, inputVals, client) {
     const parsedDhSchema = DHSchemaSchema.parse(dhSchema);
     const parsedSlotName = z.string().parse(slotName);
-    const parsedClient = OpenAIClientSchema.parse(client);
 
     const slotDescription =
       parseSlotDescriptions(parsedDhSchema)[parsedSlotName];
@@ -64,12 +63,13 @@ export default class DataHarmonizerSlotResolver {
       targetTerms: slotPermissibleVals,
     });
 
+    OpenAIClientSchema.parse(client);
     /**
      * Configured OpenAI client.
      * @type {OpenAI}
      * @public
      */
-    this.client = parsedClient;
+    this.client = client;
   }
 
   /**
