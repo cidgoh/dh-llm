@@ -52,6 +52,7 @@ jobs:
           mkdir /tmp/dh-llm-browser-smoke
           cd /tmp/dh-llm-browser-smoke
           npm init -y
+          npm pkg set type=module
           npm install "$GITHUB_WORKSPACE/$TARBALL"
           npm install --save-dev webpack webpack-cli
 
