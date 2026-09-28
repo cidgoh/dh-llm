@@ -50,7 +50,7 @@ export default class DataHarmonizerSlotResolver {
     }
 
     const parsedInputVals = z.array(z.unknown()).parse(inputVals);
-    // Deduplicate and filter out strings
+    // Deduplicate and filter out non-strings
     const processedInputVals = [
       ...new Set(
         parsedInputVals.filter((inputVal) => typeof inputVal === 'string')
@@ -75,9 +75,6 @@ export default class DataHarmonizerSlotResolver {
      * @public
      */
     this.client = createOpenAIClient(apiKey);
-    // TODO process inputVals:
-    //  * deduplicate
-    //  * only want strings
   }
 
   /**
