@@ -12,8 +12,6 @@ import normalizedExactMapFn from '../mappings/normalizedExactMap.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
 
-// TODO remove unnecessary state variables
-
 /**
  * Resolves {@link Types.MappingEvaluation} against {@link Types.DHSchema}
  * target vocabularies.
@@ -56,20 +54,11 @@ export default class MappingEvaluationResolver {
      */
     this.mappingEvaluation = parsedMappingEvaluation;
 
-    /**
-     * Description for the slot referenced by {@link this.mappingEvaluation}.
-     * @type {Types.DHSlotDescription}
-     */
-    this.slotDescription = slotDescriptions[parsedMappingEvaluation.slot];
+    const slotDescription = slotDescriptions[parsedMappingEvaluation.slot];
 
-    /**
-     * Permissible values for the resolved slot.
-     * Derived from {@link Types.PermissibleVals}.
-     * @type {string[]}
-     */
-    this.slotPermissibleVals = permissibleVals[parsedMappingEvaluation.slot];
+    const slotPermissibleVals = permissibleVals[parsedMappingEvaluation.slot];
 
-    if (!this.slotPermissibleVals) {
+    if (!slotPermissibleVals) {
       throw new Error(
         `Slot "${this.mappingEvaluation.slot}" does not have an any_of ` +
           'pointing to enums in schema'
@@ -83,9 +72,9 @@ export default class MappingEvaluationResolver {
      */
     this.mappingRequest = MappingRequestSchema.parse({
       fieldName: parsedMappingEvaluation.slot,
-      fieldDescription: this.slotDescription,
+      fieldDescription: slotDescription,
       inputTerms: Object.values(parsedMappingEvaluation.terms).flat(),
-      targetTerms: this.slotPermissibleVals,
+      targetTerms: slotPermissibleVals,
     });
 
     /**

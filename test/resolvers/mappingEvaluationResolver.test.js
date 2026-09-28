@@ -125,22 +125,6 @@ describe('MappingEvaluationResolver constructor', () => {
     }).not.toThrow();
   });
 
-  test('Constructor sets slotDescription correctly', () => {
-    const instance = new MappingEvaluationResolver(
-      simpleMappingEvaluation,
-      simpleDHSchema
-    );
-    expect(instance.slotDescription).toEqual('Some description');
-  });
-
-  test('Constructor sets slotPermissibleVals correctly', () => {
-    const instance = new MappingEvaluationResolver(
-      simpleMappingEvaluation,
-      simpleDHSchema
-    );
-    expect(instance.slotPermissibleVals).toEqual(['foo', 'bar']);
-  });
-
   test('Constructor sets mappingRequest values correctly', () => {
     const instance = new MappingEvaluationResolver(
       simpleMappingEvaluation,
