@@ -11,6 +11,7 @@ import mappingEvaluationResultFromMappingResult from '../adapters/mappingEvaluat
 import normalizedExactMapFn from '../mappings/normalizedExactMap.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
+import DHSchemaSchema from '../schemas/dhSchemaSchema.zod.js';
 
 /**
  * Resolves {@link Types.MappingEvaluation} against {@link Types.DHSchema}
@@ -45,8 +46,10 @@ export default class MappingEvaluationResolver {
   ) {
     const parsedMappingEvaluation =
       MappingEvaluationSchema.parse(mappingEvaluation);
-    const slotDescriptions = parseSlotDescriptions(dhSchema);
-    const permissibleVals = parsePermissibleVals(dhSchema);
+    const parsedDhSchema = DHSchemaSchema.parse(dhSchema);
+
+    const slotDescriptions = parseSlotDescriptions(parsedDhSchema);
+    const permissibleVals = parsePermissibleVals(parsedDhSchema);
 
     /**
      * @type {Types.MappingEvaluation}

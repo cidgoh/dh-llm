@@ -125,6 +125,16 @@ describe('MappingEvaluationResolver constructor', () => {
     }).not.toThrow();
   });
 
+  test('Throws if mappingEvaluation is invalid', () => {
+    expect(() => new MappingEvaluationResolver({}, simpleDHSchema)).toThrow();
+  });
+
+  test('Throws if dhSchema is invalid', () => {
+    expect(
+      () => new MappingEvaluationResolver(simpleMappingEvaluation, {})
+    ).toThrow();
+  });
+
   test('Constructor sets mappingRequest values correctly', () => {
     const instance = new MappingEvaluationResolver(
       simpleMappingEvaluation,
