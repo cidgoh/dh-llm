@@ -1,11 +1,9 @@
 import fs from 'fs';
 import path from 'path';
-import {
-  MappingEvaluationResolver,
-  parseDHSchemaYaml,
-  parseMappingEvaluationYaml,
-} from '../src/index.js';
+import { MappingEvaluationResolver } from '../src/index.js';
+import parseDHSchemaYaml from '../src/parsers/dhSchemaYamlParser.js';
 import parseMappingEvaluationResultJSON from './helpers/mappingEvaluationResultParser.js';
+import parseMappingEvaluationYaml from '../src/parsers/mappingEvaluationYamlParser.js';
 import toMatchRBOSnapshot from './helpers/rboSnapshot.js';
 
 expect.extend({

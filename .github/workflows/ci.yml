@@ -43,8 +43,6 @@ jobs:
             import('dh-llm').then(m => {
               if (typeof m.DataHarmonizerSlotResolver !== 'function') process.exit(1);
               if (typeof m.MappingEvaluationResolver !== 'function') process.exit(1);
-              if (typeof m.parseDHSchemaYaml !== 'function') process.exit(1);
-              if (typeof m.parseMappingEvaluationYaml !== 'function') process.exit(1);
             })
           "
 
@@ -60,7 +58,5 @@ jobs:
             import('dh-llm').then(m => {
               if (typeof m.DataHarmonizerSlotResolver !== 'function') process.exit(1);
               if (typeof m.MappingEvaluationResolver !== 'function') process.exit(1);
-              if (typeof m.parseDHSchemaYaml !== 'function') process.exit(1);
-              if (typeof m.parseMappingEvaluationYaml !== 'function') process.exit(1);
             })
           "
