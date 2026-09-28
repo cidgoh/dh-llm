@@ -1,0 +1,277 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Addition of substances to food/water [GENEPIO:0100536]",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Change in storage conditions [GENEPIO:0100540]",
+          "Cleaning/disinfection [GENEPIO:0100541]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Addition of substances to food/water [GENEPIO:0100536]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Certified animal husbandry practices [GENEPIO:0100538]",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Change in storage conditions [GENEPIO:0100540]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Cleaning/disinfection [GENEPIO:0100541]",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Change in storage conditions [GENEPIO:0100540]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Microbial pre-treatment [GENEPIO:0100546]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Vaccination [NCIT:C15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Wastewater microbial treatment [GENEPIO:0100883]",
+        "output": [
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Additon of substances to food/water",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Antimicrbial pre-treatment",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "certfied organic farming",
+        "output": [
+          "Certified organic farming practices [GENEPIO:0100539]",
+          "Conventional farming practices [GENEPIO:0100895]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Cleanin/disenfection",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Vacinaton",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "microbial pretretment",
+        "output": [
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Wastewater microbial treatment [GENEPIO:0100883]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Activity before sample was taken",
+        "output": [
+          "Activity before sample was taken"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Intentional food modification",
+        "output": [
+          "Intentional food modification"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Lab-induced bacterial exposure",
+        "output": [
+          "Lab-induced bacterial exposure"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Animal was vaccinated",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Changes before sampling",
+        "output": [
+          "Changes before sampling"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Farm intervention step",
+        "output": [
+          "Farm intervention step"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "animal care protocol",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "water chlorination",
+        "output": [
+          "water chlorination"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "food additive trial",
+        "output": [
+          "food additive trial"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "farm antibiotic treatment",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "immunization",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "wastewater filtering step",
+        "output": [
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater primary sedimentation [GENEPIO:0100884]",
+          "Wastewater secondary sedimentation [GENEPIO:0100885]",
+          "Wastewater treatment process [ENVO:06105300]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "addition of substances to food/water",
+        "output": [
+          "Addition of substances to food/water [GENEPIO:0100536]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": " Antimicrobial pre-treatment [GENEPIO:0100537]",
+        "output": [
+          "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
+          "Addition of substances to food/water [GENEPIO:0100536]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "certified animal husbandry practices",
+        "output": [
+          "Certified animal husbandry practices [GENEPIO:0100538]",
+          "Certified humane animal husbandry practices [GENEPIO:0100894]",
+          "Certified organic farming practices [GENEPIO:0100539]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Cleaning / disinfection",
+        "output": [
+          "Cleaning/disinfection [GENEPIO:0100541]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "vaccination [ncit:c15346]",
+        "output": [
+          "Vaccination [NCIT:C15346]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "wastewater microbial treatment",
+        "output": [
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Wastewater treatment process [ENVO:06105300]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater grit removal [GENEPIO:0100882]"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

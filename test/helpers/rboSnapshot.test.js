@@ -1,7 +1,7 @@
 import { jest } from '@jest/globals';
 import fc from 'fast-check';
-import { arbMappingTermsResultsFixture } from '../fixtures/sharedFixtures.js';
-import parseMappingTermsResultsJSON from './mappingTermsResultsParser.js';
+import { arbMappingEvaluationResultFixture } from '../fixtures/sharedFixtures.js';
+import parseMappingEvaluationResultJSON from './mappingEvaluationResultParser.js';
 
 jest.unstable_mockModule('rbo', () => ({
   default: jest.fn(),
@@ -496,13 +496,16 @@ describe('toMatchRBOSnapshot (property-based)', () => {
 
   test('passes when received and expected are identical', () => {
     fc.assert(
-      fc.property(arbMappingTermsResultsFixture, (mappingTermsResults) => {
-        const result = toMatchRBOSnapshot(
-          mappingTermsResults,
-          mappingTermsResults
-        );
-        return result.pass === true;
-      }),
+      fc.property(
+        arbMappingEvaluationResultFixture,
+        (mappingEvaluationResult) => {
+          const result = toMatchRBOSnapshot(
+            mappingEvaluationResult,
+            mappingEvaluationResult
+          );
+          return result.pass === true;
+        }
+      ),
       { numRuns: 10 }
     );
   });
@@ -510,8 +513,8 @@ describe('toMatchRBOSnapshot (property-based)', () => {
   test('fails when received and expected structures differ', () => {
     fc.assert(
       fc.property(
-        arbMappingTermsResultsFixture,
-        arbMappingTermsResultsFixture,
+        arbMappingEvaluationResultFixture,
+        arbMappingEvaluationResultFixture,
         (received, expected) => {
           // Skip identical cases
           fc.pre(JSON.stringify(received) !== JSON.stringify(expected));
@@ -530,16 +533,16 @@ describe('toMatchRBOSnapshot (property-based)', () => {
 describe('toMatchRBOSnapshot (golden fixtures)', () => {
   /**
    * Static fixtures for testing toMatchRBOSnapshot.
-   * These simulate realistic MappingTermsResults for the matcher.
+   * These simulate realistic MappingEvaluationResult for the matcher.
    *
    * - `rboGoldenFixture` is used as both received and expected → should pass.
    * - `rboAlteredFixture` is a slightly modified version → comparing it to
    *   the golden fixture should fail and produce diffs.
    */
-  const rboGoldenFixture = parseMappingTermsResultsJSON(
+  const rboGoldenFixture = parseMappingEvaluationResultJSON(
     'test/helpers/rboSnapshot.golden.fixture.json'
   );
-  const rboAlteredFixture = parseMappingTermsResultsJSON(
+  const rboAlteredFixture = parseMappingEvaluationResultJSON(
     'test/helpers/rboSnapshot.altered.fixture.json'
   );
 

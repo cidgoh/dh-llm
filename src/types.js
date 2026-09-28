@@ -1,3 +1,62 @@
+const Types = {};
+
+// -----------------------------------------------------------------------------
+// Core mapping types
+// -----------------------------------------------------------------------------
+
+/**
+ * @typedef {object} MappingRequest
+ * @description
+ * Core request object sent to mapping algorithms. Application-specific input
+ * data formats, including DataHarmonizer and {@link MappingEvaluation} inputs,
+ * should be adapted into this format before being passed to a mapping
+ * algorithm.
+ * @property {string} fieldName
+ * Name identifying the type of data being mapped.
+ * @property {string} fieldDescription
+ * Human-readable description of the data represented by the field.
+ * @property {string[]} inputTerms
+ * Terms to map.
+ * @property {string[]} targetTerms
+ * Terms that input terms may be mapped to.
+ * @example
+ * {
+ *  fieldName: 'country',
+ *  fieldDescription: 'Country where the sample was collected.',
+ *  inputTerms: ['Canada', 'USA', 'United States of America'],
+ *  targetTerms: ['Canada', 'United States']
+ * }
+ */
+
+/** @type {MappingRequest} * */
+Types.MappingRequest = null;
+
+/**
+ * @typedef {{[term: string]: string[]}} MappingResult
+ * @description
+ * Core result object produced by mapping algorithms, when provided a
+ * {@link MappingRequest}. The keys of this object correspond to the
+ * {@link MappingRequest} `inputTerms`, and the values are lists of mapping
+ * candidates from the {@link MappingRequest} `targetTerms`. Better-ranked
+ * candidates should appear earlier in each list. An empty array indicates that
+ * no mapping was found.
+ *
+ * If applications require a specific output format, that application-specific
+ * format should be adapted from {@link MappingResult}.
+ * @example
+ * {
+ *   "canada": ["Canada", "CAN", "Canadian"],
+ *   "usa": ["United States", "USA", "US"]
+ * }
+ */
+
+/** @type {MappingResult} * */
+Types.MappingResult = null;
+
+// -----------------------------------------------------------------------------
+// DataHarmonizer types
+// -----------------------------------------------------------------------------
+
 /**
  * @typedef {object} DHSchema
  * @description
@@ -28,6 +87,9 @@
  *   }
  * }
  */
+
+/** @type {DHSchema} * */
+Types.DHSchema = null;
 
 /**
  * @typedef {{[key:string]: DHClass}} DHClasses
@@ -62,11 +124,17 @@
  *  Optional slot {@link DHAnyOf} value.
  */
 
+/** @type {DHSlot} */
+Types.DHSlot = null;
+
 /**
  * @typedef {string} DHSlotDescription
  * @description
  *  Human-readable description of a {@link DHSlot}.
  */
+
+/** @type {DHSlotDescription} */
+Types.DHSlotDescription = null;
 
 /**
  * @typedef {{range: string}[]} DHAnyOf
@@ -77,11 +145,17 @@
  *  the same schema.
  */
 
+/** @type {DHAnyOf} */
+Types.DHAnyOf = null;
+
 /**
  * @typedef {{[key: string]: DHEnum}} DHEnums
  * @description
  *  Mapping of enumeration names to {@link DHEnum} values.
  */
+
+/** @type {DHEnums} */
+Types.DHEnums = null;
 
 /**
  * @typedef {{permissible_values: {[key: string]: any}}} DHEnum
@@ -93,7 +167,46 @@
  */
 
 /**
- * @typedef {object} MappingTerms
+ * Creates a mapping from slot names to {@link DHSlotDescription} values.
+ * Derived from {@link DHSchema} `slots`.
+ * @typedef {{[key: string]: string}} DHSlotDescriptions
+ * @example
+ * // Extracted from the DHSchema example:
+ * {
+ *   'prior_sarscov2_infection':
+ *    'Whether there was prior SARS-CoV-2 infection.',
+ *   'collection_date':
+ *    'Date when the specimen was collected.'
+ * }
+ */
+
+/** @type {DHSlotDescriptions} */
+Types.DHSlotDescriptions = null;
+
+/**
+ * Creates a mapping from {@link DHSchema} `slots` to the permissible values
+ * defined in their associated `enums`. Only includes `slots` whose `range`
+ * refers to an existing enum with at least one permissible value.
+ * @typedef {{[key: string]: string[] }} PermissibleVals
+ * @example
+ * // Extracted from the DHSchema example:
+ * {
+ *   'prior_sarscov2_antiviral_treatment': [
+ *    'Prior infection [GENEPIO:0100234]',
+ *    'No prior infection [GENEPIO:0100236]'
+ *   ]
+ * }
+ */
+
+/** @type {PermissibleVals} */
+Types.PermissibleVals = null;
+
+// -----------------------------------------------------------------------------
+// Mapping evaluation types
+// -----------------------------------------------------------------------------
+
+/**
+ * @typedef {object} MappingEvaluation
  * @description
  *  Represents a structured set of example input terms for a given
  *  {@link DHSchema} slot.
@@ -103,7 +216,6 @@
  *  into a single DataHarmonizer column (slot), including valid terms,
  *  variations, and invalid inputs.
  * @property {string} slot - Identifies a column in a {@link DHSchema}.
- * @property {number} path - Path to the {@link DHSchema} YAML file.
  * @property {object} terms - Collection of potential values a user could input
  *  into the column identified by `slot`.
  * @property {string[]} terms.canonical - Terms that are direct matches to a
@@ -122,8 +234,11 @@
  *  clearly invalid, unrelated, or irrelevant.
  */
 
+/** @type {MappingEvaluation} */
+Types.MappingEvaluation = null;
+
 /**
- * @typedef {object} MappingTermsResult
+ * @typedef {object} MappingEvaluationTermResult
  * @description
  *  A single mapping result for a given input term within a category.
  * @property {string} input - The raw input term.
@@ -134,16 +249,17 @@
  */
 
 /**
- * @typedef {object} MappingTermsCategoryResult
+ * @typedef {object} MappingEvaluationCategoryResult
  * @description
  *  A category block containing mapping results for a group of inputs.
- * @property {string} category - Name of the category.
- * @property {MappingTermsResult[]} results - Array of mapping results for that
- *  category.
+ * @property {string} category
+ *  Name of the category.
+ * @property {MappingEvaluationTermResult[]} results
+ *  Array of mapping results for that category.
  */
 
 /**
- * @typedef {MappingTermsCategoryResult[]} MappingTermsResults
+ * @typedef {MappingEvaluationCategoryResult[]} MappingEvaluationResult
  * @description
  *  A collection of mapping results grouped by category.
  *  Each category contains the mapping outputs for its inputs.
@@ -158,16 +274,22 @@
  * ]
  */
 
+/** @type {MappingEvaluationResult} */
+Types.MappingEvaluationResult = null;
+
 /**
- * @typedef {object} MappingTermsResultsComparableOutput
+ * @typedef {object} MappingEvaluationResultComparableOutput
  * @description
- *  A flattened record extracted from {@link MappingTermsResults} for RBO
+ *  A flattened record extracted from {@link MappingEvaluationResult} for RBO
  *  comparison.
  * @property {string} category - The category name this result belongs to.
  * @property {string} input - The original input string for the mapping.
  * @property {string[]} output - The ranked output list to compare with RBO.
  * @example { category: "canonical", input: "Canada", output: ["Canada"]}
  */
+
+/** @type {MappingEvaluationResultComparableOutput} */
+Types.MappingEvaluationResultComparableOutput = null;
 
 /**
  * @typedef {object} RBOScoreRecord
@@ -192,89 +314,54 @@
  *  }
  */
 
-/**
- * Creates a mapping from slot names to {@link DHSlotDescription} values.
- * Derived from {@link DHSchema} `slots`.
- * @typedef {{[key: string]: string}} DHSlotDescriptions
- * @example
- * // Extracted from the DHSchema example:
- * {
- *   'prior_sarscov2_infection':
- *    'Whether there was prior SARS-CoV-2 infection.',
- *   'collection_date':
- *    'Date when the specimen was collected.'
- * }
- */
+/** @type {RBOScoreRecord} */
+Types.RBOScoreRecord = null;
+
+// -----------------------------------------------------------------------------
+// Mapping candidate and scoring types
+// Intermediate representations of candidate target terms and associated scores
+// used throughout mapping algorithms.
+// -----------------------------------------------------------------------------
 
 /**
- * Creates a mapping from {@link DHSchema} `slots` to the permissible values
- * defined in their associated `enums`. Only includes `slots` whose `range`
- * refers to an existing enum with at least one permissible value.
- * @typedef {{[key: string]: string[] }} PermissibleVals
- * @example
- * // Extracted from the DHSchema example:
- * {
- *   'prior_sarscov2_antiviral_treatment': [
- *    'Prior infection [GENEPIO:0100234]',
- *    'No prior infection [GENEPIO:0100236]'
- *   ]
- * }
- */
-
-/**
- * Mapping of input terms to a list of focused candidate mappings.
+ * Candidate target terms grouped by input term.
  * @typedef {{[term: string]: string[]}} TermCandidates
  * @example
  * {
- *   "canada": ["Canada", "CAN", "Canadian"],
- *   "usa": ["United States", "USA", "US"]
+ *   "canada": ["Canada", "CAN"],
+ *   "usa": ["United States"]
  * }
  */
 
+/** @type {TermCandidates} */
+Types.TermCandidates = null;
+
 /**
- * A flattened term–candidate pair from {@link TermCandidates}.
- * @typedef {{term: string, candidate: string}} TermCandidatePair
+ * Candidate target terms from multiple mapping outputs.
+ * @typedef {TermCandidates[]} TermCandidateOutputs
  * @example
  * [
- *   { term: "canada", candidate: "Canada" },
- *   { term: "canada", candidate: "CAN" },
- *   { term: "usa", candidate: "United States" }
+ *   {
+ *     "canada": ["Canada", "CAN"],
+ *     "usa": ["United States"]
+ *   },
+ *   {
+ *     "canada": ["CAN", "Canada"],
+ *     "usa": ["United States"]
+ *   }
  * ]
  */
 
-/**
- * A {@link TermCandidatePair} with an associated confidence score.
- * @typedef {{term: string,
- *            candidate: string,
- *            confidence: number}} ScoredTermCandidatePair
- * @example
- * [
- *   { term: "canada", candidate: "Canada", confidence: 0.98 },
- *   { term: "canada", candidate: "CAN", confidence: 0.72 },
- *   { term: "usa", candidate: "United States", confidence: 0.95 }
- * ]
- */
+/** @type {TermCandidateOutputs} */
+Types.TermCandidateOutputs = null;
 
 /**
- * Aggregated confidence scores for a list of {@link ScoredTermCandidatePair}
- * arrays generated across multiple runs for the same term-candidate pairings
- * (e.g., repeated LLM scoring).
+ * Scores for candidate target terms grouped by input term.
  *
- * In this structure, we group by term and candidate, and averaging the
- * confidence values.
- *
- * Unlike {@link ScoredTermCandidatePair}[], which is a flat list, this is an
- * object that provides a direct lookup of a term-candidate averaged score.
+ * Each candidate is associated with a numeric score.
  * @typedef {{[term: string]:
- *            {[candidate: string]: number}}} AveragedTermCandidateScores
+ *            {[candidate: string]: number}}} TermCandidateScores
  * @example
- * // From multiple scoring runs:
- * // [
- * //   [{ term: "canada", candidate: "Canada", confidence: 0.9 }],
- * //   [{ term: "canada", candidate: "Canada", confidence: 1.0 }]
- * // ]
- *
- * // Result:
  * {
  *   "canada": {
  *     "Canada": 0.95,
@@ -286,63 +373,92 @@
  * }
  */
 
-const Types = {};
+/** @type {TermCandidateScores} */
+Types.TermCandidateScores = null;
 
-/** @type {DHSchema} */
-Types.DHSchema = null;
-
-/** @type {DHClasses} */
-Types.DHClasses = null;
-
-/** @type {DHClass} */
-Types.DHClass = null;
-
-/** @type {DHSlots} */
-Types.DHSlots = null;
-
-/** @type {DHSlot} */
-Types.DHSlot = null;
-
-/** @type {DHSlotDescription} */
-Types.DHSlotDescription = null;
-
-/** @type {DHAnyOf} */
-Types.DHAnyOf = null;
-
-/** @type {DHEnums} */
-Types.DHEnums = null;
-
-/** @type {DHEnum} */
-Types.DHEnum = null;
-
-/** @type {MappingTerms} */
-Types.MappingTerms = null;
-
-/** @type {MappingTermsResults} */
-Types.MappingTermsResults = null;
-
-/** @type {MappingTermsResultsComparableOutput} */
-Types.MappingTermsResultsComparableOutput = null;
-
-/** @type {RBOScoreRecord} */
-Types.RBOScoreRecord = null;
-
-/** @type {DHSlotDescriptions} */
-Types.DHSlotDescriptions = null;
-
-/** @type {PermissibleVals} */
-Types.PermissibleVals = null;
-
-/** @type {TermCandidates} */
-Types.TermCandidates = null;
+/**
+ * A single input term paired with one candidate target term, flattened from
+ * {@link TermCandidates}.
+ * @typedef {{term: string, candidate: string}} TermCandidatePair
+ * @example
+ * { term: "canada", candidate: "Canada" }
+ */
 
 /** @type {TermCandidatePair} */
 Types.TermCandidatePair = null;
 
+/**
+ * A collection of {@link TermCandidatePair} values.
+ * @typedef {TermCandidatePair[]} TermCandidatePairs
+ * @example
+ * [
+ *   { term: "canada", candidate: "Canada" },
+ *   { term: "canada", candidate: "CAN" },
+ *   { term: "usa", candidate: "United States" }
+ * ]
+ */
+
+/** @type {TermCandidatePairs} */
+Types.TermCandidatePairs = null;
+
+/**
+ * A collection of {@link TermCandidatePairs} collections.
+ * @typedef {TermCandidatePairs[]} TermCandidatePairCollection
+ * @example
+ * [
+ *   [
+ *     { term: "canada", candidate: "Canada" },
+ *     { term: "canada", candidate: "CAN" }
+ *   ],
+ *   [
+ *     { term: "canada", candidate: "Canada" },
+ *     { term: "canada", candidate: "CAN" }
+ *   ]
+ * ]
+ */
+
+/** @type {TermCandidatePairCollection} */
+Types.TermCandidatePairCollection = null;
+
+/**
+ * A {@link TermCandidatePair} with an associated score.
+ * @typedef {{term: string,
+ *            candidate: string,
+ *            score: number}} ScoredTermCandidatePair
+ * @example
+ * { term: "canada", candidate: "Canada", score: 0.98 }
+ */
+
 /** @type {ScoredTermCandidatePair} */
 Types.ScoredTermCandidatePair = null;
 
-/** @type {AveragedTermCandidateScores} */
-Types.AveragedTermCandidateScores = null;
+/**
+ * A collection of {@link ScoredTermCandidatePair} values.
+ * @typedef {ScoredTermCandidatePair[]} ScoredTermCandidatePairs
+ * @example
+ * [
+ *   { term: "canada", candidate: "Canada", score: 0.98 },
+ *   { term: "canada", candidate: "CAN", score: 0.72 }
+ * ]
+ */
+
+/** @type {ScoredTermCandidatePairs} */
+Types.ScoredTermCandidatePairs = null;
+
+/**
+ * A collection of {@link ScoredTermCandidatePairs} collections.
+ * @typedef {ScoredTermCandidatePairs[]} ScoredTermCandidatePairCollection
+ * @example
+ * [
+ *   [
+ *     { term: "canada", candidate: "Canada", score: 0.98 },
+ *     { term: "canada", candidate: "CAN", score: 0.72 }
+ *   ],
+ *   [
+ *     { term: "canada", candidate: "Canada", score: 0.96 },
+ *     { term: "canada", candidate: "CAN", score: 0.76 }
+ *   ]
+ * ]
+ */
 
 export default Types;

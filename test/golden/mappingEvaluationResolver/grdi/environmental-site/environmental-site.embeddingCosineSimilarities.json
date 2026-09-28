@@ -1,0 +1,273 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Hospital [ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Abattoir [ENVO:01000925]",
+          "Building [ENVO:00000073]",
+          "Farm [ENVO:00000078]",
+          "Laboratory facility [ENVO:01001406]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Laboratory facility [ENVO:01001406]",
+        "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Benthic zone [ENVO:03501440]",
+          "Building floor [ENVO:01000486]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Abattoir [ENVO:01000925]",
+        "output": [
+          "Abattoir [ENVO:01000925]",
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]",
+          "Aquarium [ENVO:00002196]",
+          "Barn [ENVO:03501257]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Retail environment [ENVO:01001448]",
+        "output": [
+          "Retail environment [ENVO:01001448]",
+          "Freshwater environment [ENVO:01000306]",
+          "Laboratory facility [ENVO:01001406]",
+          "Marine environment [ENVO:01000320]",
+          "Pet store [ENVO:03501395]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Broiler barn [ENVO:03501386]",
+        "output": [
+          "Broiler barn [ENVO:03501386]",
+          "Barn [ENVO:03501257]",
+          "Breeder barn [ENVO:03501383]",
+          "Sheep barn [ENVO:03501385]",
+          "Air intake [ENVO:03501380]"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Zoo [ENVO:00010625]",
+        "output": [
+          "Zoo [ENVO:00010625]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Hospitel",
+        "output": [
+          "Hospitel"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Laboratary facilty",
+        "output": [
+          "Laboratory facility [ENVO:01001406]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Abatoir",
+        "output": [
+          "Abattoir [ENVO:01000925]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Broler barn",
+        "output": [
+          "Broler barn"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Z0o",
+        "output": [
+          "Z0o"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Retale enviroment",
+        "output": [
+          "Retail environment [ENVO:01001448]"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Place where animals are killed",
+        "output": [
+          "Place where animals are killed"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Building used for scientific experiments",
+        "output": [
+          "Building used for scientific experiments"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Healthcare facility",
+        "output": [
+          "Healthcare facility"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Store selling meat",
+        "output": [
+          "Butcher shop [ENVO:03501396]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Place with live animals for public viewing",
+        "output": [
+          "Place with live animals for public viewing"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Scientific testing location",
+        "output": [
+          "Scientific testing location"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "slaughterhouse",
+        "output": [
+          "slaughterhouse"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "wet market",
+        "output": [
+          "wet market"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "livestock barn",
+        "output": [
+          "Beef cattle feedlot [ENVO:03501444]",
+          "Breeder barn [ENVO:03501383]",
+          "Sheep barn [ENVO:03501385]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "research lab",
+        "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Research farm [ENVO:03501417]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "city hospital",
+        "output": [
+          "Hospital [ENVO:00002173]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "grocery store",
+        "output": [
+          "grocery store"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "hospital [envo:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Abattoir [ENVO:01000925]",
+          "Building [ENVO:00000073]",
+          "Farm [ENVO:00000078]",
+          "Laboratory facility [ENVO:01001406]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Hospital[ENVO:00002173]",
+        "output": [
+          "Hospital [ENVO:00002173]",
+          "Abattoir [ENVO:01000925]",
+          "Building [ENVO:00000073]",
+          "Farm [ENVO:00000078]",
+          "Laboratory facility [ENVO:01001406]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": " laboratory facility [ENVO:01001406]",
+        "output": [
+          "Laboratory facility [ENVO:01001406]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Benthic zone [ENVO:03501440]",
+          "Building floor [ENVO:01000486]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "abattoir",
+        "output": [
+          "Abattoir [ENVO:01000925]"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Zoo[ ENVO:00010625]",
+        "output": [
+          "Zoo [ENVO:00010625]",
+          "Abattoir [ENVO:01000925]",
+          "Agricultural Field [ENVO:00000114]",
+          "Animal cage [ENVO:01000922]",
+          "Animal pen [ENVO:03501387]"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

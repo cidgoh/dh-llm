@@ -1,0 +1,290 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Canada",
+        "output": [
+          "Canada",
+          "Australia",
+          "India",
+          "Japan",
+          "Mexico"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "India",
+        "output": [
+          "India",
+          "Bassas da India",
+          "Canada",
+          "China",
+          "Indonesia"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Germany",
+        "output": [
+          "Germany",
+          "Austria",
+          "Czech Republic",
+          "Denmark",
+          "France"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Brazil",
+        "output": [
+          "Brazil",
+          "Colombia",
+          "Portugal",
+          "Russia",
+          "Uruguay"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "South Africa",
+        "output": [
+          "South Africa",
+          "Angola",
+          "Botswana",
+          "Malawi",
+          "Mozambique"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "China",
+        "output": [
+          "China",
+          "India",
+          "Japan",
+          "Taiwan"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Cnada",
+        "output": [
+          "Cnada"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Inda",
+        "output": [
+          "Inda"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Germony",
+        "output": [
+          "Germony"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Brazill",
+        "output": [
+          "Brazil"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Sout Africa",
+        "output": [
+          "South Africa",
+          "Angola",
+          "Botswana",
+          "Lesotho",
+          "Mozambique"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Chnia",
+        "output": [
+          "Chnia"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Maple country",
+        "output": [
+          "Canada"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Land of Gandhi",
+        "output": [
+          "Land of Gandhi"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "The Reich",
+        "output": [
+          "Germany"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Amazon nation",
+        "output": [
+          "Amazon nation"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Mandela's homeland",
+        "output": [
+          "South Africa",
+          "Angola",
+          "Malawi",
+          "Namibia"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Great Wall place",
+        "output": [
+          "Great Wall place"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "CA",
+        "output": [
+          "CA"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "IN",
+        "output": [
+          "IN"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "GER",
+        "output": [
+          "GER"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "BR",
+        "output": [
+          "BR"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "RSA",
+        "output": [
+          "RSA"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "CN",
+        "output": [
+          "CN"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "canada",
+        "output": [
+          "Canada",
+          "Australia",
+          "India",
+          "Japan",
+          "Mexico"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "INDIA",
+        "output": [
+          "India",
+          "Bassas da India",
+          "Canada",
+          "China",
+          "Indonesia"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "germany",
+        "output": [
+          "Germany",
+          "Austria",
+          "Czech Republic",
+          "Denmark",
+          "France"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Brazil",
+        "output": [
+          "Brazil",
+          "Colombia",
+          "Portugal",
+          "Russia",
+          "Uruguay"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "south  africa",
+        "output": [
+          "South Africa",
+          "Angola",
+          "Botswana",
+          "Malawi",
+          "Mozambique"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "china",
+        "output": [
+          "China",
+          "India",
+          "Japan",
+          "Taiwan"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

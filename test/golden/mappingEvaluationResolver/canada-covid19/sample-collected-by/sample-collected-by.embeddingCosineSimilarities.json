@@ -1,0 +1,316 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Alberta Precision Labs (APL)",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "Eastern Ontario Regional Laboratory Association",
+          "LifeLabs"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "BCCDC Public Health Laboratory",
+        "output": [
+          "BCCDC Public Health Laboratory",
+          "Laboratoire de santé publique du Québec (LSPQ)",
+          "Manitoba Cadham Provincial Laboratory",
+          "National Microbiology Laboratory (NML)",
+          "Shared Hospital Laboratory"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Dynacare",
+        "output": [
+          "Dynacare",
+          "Dynacare (Brampton)",
+          "Dynacare (Manitoba)"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Public Health Ontario (PHO)",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "BCCDC Public Health Laboratory",
+          "Eastern Ontario Regional Laboratory Association",
+          "Kingston Health Sciences Centre",
+          "Laboratoire de santé publique du Québec (LSPQ)"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "National Microbiology Laboratory (NML)",
+        "output": [
+          "National Microbiology Laboratory (NML)",
+          "BCCDC Public Health Laboratory",
+          "Shared Hospital Laboratory"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Sunnybrook Health Sciences Centre",
+        "output": [
+          "Sunnybrook Health Sciences Centre",
+          "Hamilton Health Sciences",
+          "Kingston Health Sciences Centre",
+          "Queen's University / Kingston Health Sciences Centre",
+          "St. John's Rehab at Sunnybrook Hospital"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Albrta Precision Labs",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab South (APLS)",
+          "BCCDC Public Health Laboratory",
+          "LifeLabs",
+          "LifeLabs (Ontario)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Dynacrae",
+        "output": [
+          "Dynacare",
+          "Dynacare (Brampton)",
+          "Dynacare (Manitoba)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Pubic Health Ontario",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "BCCDC Public Health Laboratory",
+          "Eastern Ontario Regional Laboratory Association",
+          "Kingston Health Sciences Centre",
+          "Lake of the Woods District Hospital - Ontario"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "National Micobiology Lab",
+        "output": [
+          "National Microbiology Laboratory (NML)",
+          "BCCDC Public Health Laboratory",
+          "Manitoba Cadham Provincial Laboratory",
+          "LifeLabs"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Sunybroke Health Centre",
+        "output": [
+          "Sunnybrook Health Sciences Centre",
+          "Hamilton Health Sciences",
+          "Kingston Health Sciences Centre",
+          "Queen's University / Kingston Health Sciences Centre",
+          "Shared Hospital Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Ontario Publich Health",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "BCCDC Public Health Laboratory",
+          "Eastern Ontario Regional Laboratory Association",
+          "Kingston Health Sciences Centre",
+          "Lake of the Woods District Hospital - Ontario"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Canadian public health lab",
+        "output": [
+          "BCCDC Public Health Laboratory",
+          "Manitoba Cadham Provincial Laboratory",
+          "Alberta Precision Labs (APL)",
+          "Eastern Ontario Regional Laboratory Association",
+          "Laboratoire de santé publique du Québec (LSPQ)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Hospital in Toronto",
+        "output": [
+          "Kingston Health Sciences Centre",
+          "Lake of the Woods District Hospital - Ontario",
+          "LifeLabs (Ontario)",
+          "St. John's Rehab at Sunnybrook Hospital",
+          "Sunnybrook Health Sciences Centre"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "COVID testing lab in BC",
+        "output": [
+          "BCCDC Public Health Laboratory",
+          "LifeLabs (Ontario)",
+          "Manitoba Cadham Provincial Laboratory",
+          "Alberta Precision Labs (APL)",
+          "LifeLabs"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Health agency in Ontario",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Eastern Ontario Regional Laboratory Association",
+          "Lake of the Woods District Hospital - Ontario",
+          "LifeLabs (Ontario)",
+          "Nova Scotia Health Authority"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Microbiology research facility",
+        "output": [
+          "BCCDC Public Health Laboratory",
+          "National Microbiology Laboratory (NML)"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "APL",
+        "output": [
+          "APL"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "PHO",
+        "output": [
+          "PHO"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NML",
+        "output": [
+          "National Microbiology Laboratory (NML)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Sunnybrook",
+        "output": [
+          "Sunnybrook Health Sciences Centre",
+          "St. John's Rehab at Sunnybrook Hospital"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Dynacare Labs",
+        "output": [
+          "Dynacare",
+          "Dynacare (Brampton)",
+          "Dynacare (Manitoba)",
+          "LifeLabs",
+          "Alberta Precision Labs (APL)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Public Health Ont.",
+        "output": [
+          "Public Health Ontario (PHO)"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "alberta precision labs (apl)",
+        "output": [
+          "Alberta Precision Labs (APL)",
+          "Alberta ProvLab North (APLN)",
+          "Alberta ProvLab South (APLS)",
+          "Eastern Ontario Regional Laboratory Association",
+          "LifeLabs"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "BCCDC public health laboratory",
+        "output": [
+          "BCCDC Public Health Laboratory",
+          "Laboratoire de santé publique du Québec (LSPQ)",
+          "Manitoba Cadham Provincial Laboratory",
+          "National Microbiology Laboratory (NML)",
+          "Shared Hospital Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Dynacare (brampton)",
+        "output": [
+          "Dynacare (Brampton)",
+          "Dynacare",
+          "Dynacare (Manitoba)",
+          "LifeLabs (Ontario)",
+          "Sunnybrook Health Sciences Centre"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "  Public Health Ontario",
+        "output": [
+          "Public Health Ontario (PHO)",
+          "Eastern Ontario Regional Laboratory Association",
+          "Kingston Health Sciences Centre",
+          "Lake of the Woods District Hospital - Ontario",
+          "LifeLabs (Ontario)"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "national microbiology laboratory",
+        "output": [
+          "National Microbiology Laboratory (NML)",
+          "BCCDC Public Health Laboratory",
+          "Manitoba Cadham Provincial Laboratory",
+          "Shared Hospital Laboratory"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "sunnybrook health sciences center",
+        "output": [
+          "Sunnybrook Health Sciences Centre",
+          "Kingston Health Sciences Centre",
+          "St. John's Rehab at Sunnybrook Hospital",
+          "Hamilton Health Sciences",
+          "Queen's University / Kingston Health Sciences Centre"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]

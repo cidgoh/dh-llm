@@ -1,0 +1,436 @@
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "Alberta",
+        "output": [
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "Ontario",
+          "Quebec"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "British Columbia",
+        "output": [
+          "British Columbia",
+          "Alberta",
+          "Manitoba",
+          "Ontario",
+          "Quebec"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Manitoba",
+        "output": [
+          "Manitoba",
+          "Ontario",
+          "Saskatchewan",
+          "Alberta",
+          "British Columbia"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "New Brunswick",
+        "output": [
+          "New Brunswick",
+          "Newfoundland and Labrador",
+          "Nova Scotia",
+          "British Columbia",
+          "Manitoba"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Newfoundland and Labrador",
+        "output": [
+          "Newfoundland and Labrador",
+          "New Brunswick",
+          "Northwest Territories",
+          "Nova Scotia",
+          "Nunavut"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Northwest Territories",
+        "output": [
+          "Northwest Territories",
+          "British Columbia",
+          "Manitoba",
+          "Newfoundland and Labrador",
+          "Nunavut"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Nova Scotia",
+        "output": [
+          "Nova Scotia",
+          "New Brunswick",
+          "Newfoundland and Labrador",
+          "Saskatchewan",
+          "British Columbia"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Nunavut",
+        "output": [
+          "Nunavut",
+          "Manitoba",
+          "Newfoundland and Labrador",
+          "Northwest Territories",
+          "Quebec"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Ontario",
+        "output": [
+          "Ontario",
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "Nova Scotia"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Prince Edward Island",
+        "output": [
+          "Prince Edward Island",
+          "New Brunswick",
+          "Newfoundland and Labrador",
+          "Nova Scotia",
+          "Quebec"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Quebec",
+        "output": [
+          "Quebec",
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "New Brunswick"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Saskatchewan",
+        "output": [
+          "Saskatchewan",
+          "Alberta",
+          "Manitoba",
+          "British Columbia",
+          "Nova Scotia"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Yukon",
+        "output": [
+          "Yukon",
+          "Northwest Territories",
+          "Nunavut"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "humanErrorsTyposPhonetics",
+    "results": [
+      {
+        "input": "Alberrta",
+        "output": [
+          "Alberta"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "PEII",
+        "output": [
+          "PEII"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "centeral Canada",
+        "output": [
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "New Brunswick",
+          "Ontario"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Noonavoot",
+        "output": [
+          "Noonavoot"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "Newfundland n Labrador",
+        "output": [
+          "Newfoundland and Labrador",
+          "New Brunswick",
+          "Northwest Territories",
+          "Nova Scotia",
+          "Nunavut"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Saskachewan",
+        "output": [
+          "Saskatchewan",
+          "Manitoba",
+          "Alberta",
+          "Northwest Territories",
+          "Quebec"
+        ],
+        "transformed": true
+      }
+    ]
+  },
+  {
+    "category": "semanticallyRelated",
+    "results": [
+      {
+        "input": "Prairies",
+        "output": [
+          "Manitoba",
+          "Saskatchewan"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Pacific Northwest",
+        "output": [
+          "British Columbia",
+          "Northwest Territories"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Central Canada",
+        "output": [
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "Northwest Territories",
+          "Ontario"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Atlantic",
+        "output": [
+          "Atlantic"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "The Territories",
+        "output": [
+          "Northwest Territories"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Rockies",
+        "output": [
+          "Rockies"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "synonymsAbbreviations",
+    "results": [
+      {
+        "input": "AB",
+        "output": [
+          "AB"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "BC",
+        "output": [
+          "British Columbia"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "MB",
+        "output": [
+          "MB"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NB",
+        "output": [
+          "NB"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NL",
+        "output": [
+          "NL"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NWT",
+        "output": [
+          "NWT"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NS",
+        "output": [
+          "NS"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "NU",
+        "output": [
+          "NU"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "ON",
+        "output": [
+          "ON"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "PEI",
+        "output": [
+          "PEI"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "QC",
+        "output": [
+          "QC"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "SK",
+        "output": [
+          "SK"
+        ],
+        "transformed": false
+      },
+      {
+        "input": "YT",
+        "output": [
+          "YT"
+        ],
+        "transformed": false
+      }
+    ]
+  },
+  {
+    "category": "variantSpellingsCaseSpacing",
+    "results": [
+      {
+        "input": "alberta",
+        "output": [
+          "Alberta",
+          "British Columbia",
+          "Manitoba",
+          "Ontario",
+          "Quebec"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "British columbia",
+        "output": [
+          "British Columbia",
+          "Alberta",
+          "Manitoba",
+          "Ontario",
+          "Quebec"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Newfoundland & Labrador",
+        "output": [
+          "Newfoundland and Labrador",
+          "New Brunswick",
+          "Nova Scotia",
+          "Manitoba",
+          "Northwest Territories"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "new brunswick",
+        "output": [
+          "New Brunswick",
+          "Newfoundland and Labrador",
+          "Nova Scotia",
+          "British Columbia",
+          "Manitoba"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "nova Scotia",
+        "output": [
+          "Nova Scotia",
+          "New Brunswick",
+          "Newfoundland and Labrador",
+          "Saskatchewan",
+          "British Columbia"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "Québec",
+        "output": [
+          "Quebec",
+          "Manitoba",
+          "Nunavut",
+          "Ontario",
+          "Saskatchewan"
+        ],
+        "transformed": true
+      },
+      {
+        "input": "yukon",
+        "output": [
+          "Yukon",
+          "Northwest Territories",
+          "Nunavut"
+        ],
+        "transformed": true
+      }
+    ]
+  }
+]
