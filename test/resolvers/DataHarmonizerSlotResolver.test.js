@@ -73,6 +73,33 @@ describe('DataHarmonizerSlotResolver constructor', () => {
     ]);
   });
 
+  test('Constructor excludes empty strings', () => {
+    const instance = new DataHarmonizerSlotResolver(
+      simpleDHSchema,
+      'someSlot',
+      ['apple', '', 'banana', ''],
+      mockClient
+    );
+    expect(instance.mappingRequest.inputTerms).toStrictEqual([
+      'apple',
+      'banana',
+    ]);
+  });
+
+  test('Constructor excludes input values already in target terms', () => {
+    const instance = new DataHarmonizerSlotResolver(
+      simpleDHSchema,
+      'someSlot',
+      ['apple', 'foo', 'banana', 'bar', 'FOO'],
+      mockClient
+    );
+    expect(instance.mappingRequest.inputTerms).toStrictEqual([
+      'apple',
+      'banana',
+      'FOO',
+    ]);
+  });
+
   test('Throws if slotName not in permissible values', () => {
     expect(
       () =>

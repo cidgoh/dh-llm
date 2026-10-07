@@ -44,10 +44,19 @@ export default class DataHarmonizerSlotResolver {
     }
 
     const parsedInputVals = z.array(z.unknown()).parse(inputVals);
-    // Deduplicate and filter out non-strings
+    const slotPermissibleValsSet = new Set(slotPermissibleVals);
     const processedInputVals = [
+      // Deduplicate
       ...new Set(
-        parsedInputVals.filter((inputVal) => typeof inputVal === 'string')
+        parsedInputVals.filter(
+          (inputVal) =>
+            // Filter out non-strings
+            typeof inputVal === 'string' &&
+            // Filter out empty strings
+            inputVal !== '' &&
+            // Filter out input vals that exact match slot permissible vals
+            !slotPermissibleValsSet.has(inputVal)
+        )
       ),
     ];
 
