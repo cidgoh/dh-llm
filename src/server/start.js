@@ -1,7 +1,7 @@
 // TODO tests
 import createApp from './app.js';
 
-const app = createApp();
+const app = await createApp();
 
 await app.listen({
   port: 3000,
