@@ -1,6 +1,7 @@
 import { ZodError } from 'zod';
 import fc from 'fast-check';
 import { expect, jest } from '@jest/globals';
+import { stringArb } from '../fixtures/sharedFixtures.js';
 
 jest.unstable_mockModule('compute-cosine-similarity', () => ({
   default: jest.fn(),
@@ -26,7 +27,7 @@ const { default: originalSimilarity } = await import(
 
 describe('getEmbeddableTerms', () => {
   test('Pseudo-oracle', () => {
-    const arbTerms = fc.array(fc.string());
+    const arbTerms = fc.array(stringArb);
     fc.assert(
       fc.property(arbTerms, (terms) => {
         const expected = [];
@@ -205,7 +206,7 @@ describe('reconstructEmbeddings', () => {
               ...indices.map((index) =>
                 fc.record({
                   index: fc.constant(index),
-                  term: fc.string(),
+                  term: stringArb,
                 })
               )
             ),

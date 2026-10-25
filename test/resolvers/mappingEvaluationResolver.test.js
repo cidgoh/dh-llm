@@ -6,6 +6,7 @@ import {
   actualMappingEvaluationFixture,
   arbMappingEvaluationFixture,
   simpleMappingEvaluation,
+  stringArb,
 } from '../fixtures/sharedFixtures.js';
 import MappingEvaluationSchema from '../../src/schemas/mappingEvaluationSchema.zod.js';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser.js';
@@ -66,7 +67,7 @@ const simpleDHSchema = {
 };
 
 // We need to generate arbitrary slot-linked MappingEvaluation+DHSchema fixtures
-const arbLinkedFixtures = fc.string().chain((slotName) => {
+const arbLinkedFixtures = stringArb.chain((slotName) => {
   const dhSchemaWithSlot = arbDHSchemaSchemaFixture.map((dhSchema) => ({
     ...dhSchema,
     slots: {

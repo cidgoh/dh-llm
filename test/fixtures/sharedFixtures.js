@@ -6,6 +6,9 @@
 import fc from 'fast-check';
 import parseMappingEvaluationYaml from '../../src/parsers/mappingEvaluationYamlParser.js';
 
+// fast-check strips '__proto__'
+export const stringArb = fc.string().filter((value) => value !== '__proto__');
+
 /* -------------------------------------------------------------------------- */
 /*                               Core Mapping                                 */
 /* -------------------------------------------------------------------------- */
@@ -14,18 +17,18 @@ import parseMappingEvaluationYaml from '../../src/parsers/mappingEvaluationYamlP
  * Arbitrary generator for `MappingRequest` objects.
  */
 export const arbMappingRequestFixture = fc.record({
-  fieldName: fc.string(),
-  fieldDescription: fc.string(),
-  inputTerms: fc.array(fc.string()),
-  targetTerms: fc.array(fc.string()),
+  fieldName: stringArb,
+  fieldDescription: stringArb,
+  inputTerms: fc.array(stringArb),
+  targetTerms: fc.array(stringArb),
 });
 
 /**
  * Arbitrary generator for `MappingResult` objects.
  */
 export const arbMappingResultFixture = fc.dictionary(
-  fc.string(),
-  fc.array(fc.string())
+  stringArb,
+  fc.array(stringArb)
 );
 
 /* -------------------------------------------------------------------------- */
@@ -36,13 +39,13 @@ export const arbMappingResultFixture = fc.dictionary(
  * Arbitrary generator for MappingEvaluation objects.
  */
 export const arbMappingEvaluationFixture = fc.record({
-  slot: fc.string(),
+  slot: stringArb,
   terms: fc.record({
-    canonical: fc.array(fc.string()),
-    variantSpellingsCaseSpacing: fc.array(fc.string()),
-    synonymsAbbreviations: fc.array(fc.string()),
-    humanErrorsTyposPhonetics: fc.array(fc.string()),
-    semanticallyRelated: fc.array(fc.string()),
+    canonical: fc.array(stringArb),
+    variantSpellingsCaseSpacing: fc.array(stringArb),
+    synonymsAbbreviations: fc.array(stringArb),
+    humanErrorsTyposPhonetics: fc.array(stringArb),
+    semanticallyRelated: fc.array(stringArb),
   }),
 });
 
@@ -76,13 +79,13 @@ export const simpleMappingEvaluation = {
  */
 export const arbMappingEvaluationResultFixture = fc.array(
   fc.record({
-    category: fc.string(),
+    category: stringArb,
     results: fc.array(
       fc.record({
-        input: fc.string(),
-        output: fc.array(fc.string(), { minLength: 1 }),
+        input: stringArb,
+        output: fc.array(stringArb, { minLength: 1 }),
         transformed: fc.boolean(),
-        error: fc.option(fc.string()),
+        error: fc.option(stringArb),
       })
     ),
   })
@@ -97,16 +100,16 @@ export const arbMappingEvaluationResultFixture = fc.array(
  */
 export const arbDHSchemaSchemaFixture = fc.record({
   classes: fc.dictionary(
-    fc.string(),
+    stringArb,
     fc.record(
       {
         slot_usage: fc.dictionary(
-          fc.string(),
+          stringArb,
           fc.record(
             {
               any_of: fc.array(
                 fc.record({
-                  range: fc.string(),
+                  range: stringArb,
                 })
               ),
             },
@@ -118,13 +121,13 @@ export const arbDHSchemaSchemaFixture = fc.record({
     )
   ),
   slots: fc.dictionary(
-    fc.string(),
+    stringArb,
     fc.record(
       {
-        description: fc.string(),
+        description: stringArb,
         any_of: fc.array(
           fc.record({
-            range: fc.string(),
+            range: stringArb,
           })
         ),
       },
@@ -132,9 +135,9 @@ export const arbDHSchemaSchemaFixture = fc.record({
     )
   ),
   enums: fc.dictionary(
-    fc.string(),
+    stringArb,
     fc.record({
-      permissible_values: fc.dictionary(fc.string(), fc.anything()),
+      permissible_values: fc.dictionary(stringArb, fc.anything()),
     })
   ),
 });
@@ -146,8 +149,8 @@ export const arbDHSchemaSchemaFixture = fc.record({
 export const arbTermCandidatesFixture = arbMappingResultFixture;
 
 export const arbScoredTermCandidatePairFixture = fc.record({
-  term: fc.string(),
-  candidate: fc.string(),
+  term: stringArb,
+  candidate: stringArb,
   score: fc.double({
     min: 0,
     max: 1,
