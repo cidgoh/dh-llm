@@ -7,7 +7,7 @@ import fc from 'fast-check';
 import parseMappingEvaluationYaml from '../../src/parsers/mappingEvaluationYamlParser.js';
 
 // fast-check strips '__proto__'
-export const stringArb = fc.string().filter((value) => value !== '__proto__');
+export const arbString = fc.string().filter((value) => value !== '__proto__');
 
 /* -------------------------------------------------------------------------- */
 /*                               Core Mapping                                 */
@@ -17,18 +17,18 @@ export const stringArb = fc.string().filter((value) => value !== '__proto__');
  * Arbitrary generator for `MappingRequest` objects.
  */
 export const arbMappingRequestFixture = fc.record({
-  fieldName: stringArb,
-  fieldDescription: stringArb,
-  inputTerms: fc.array(stringArb),
-  targetTerms: fc.array(stringArb),
+  fieldName: arbString,
+  fieldDescription: arbString,
+  inputTerms: fc.array(arbString),
+  targetTerms: fc.array(arbString),
 });
 
 /**
  * Arbitrary generator for `MappingResult` objects.
  */
 export const arbMappingResultFixture = fc.dictionary(
-  stringArb,
-  fc.array(stringArb)
+  arbString,
+  fc.array(arbString)
 );
 
 /* -------------------------------------------------------------------------- */
@@ -39,13 +39,13 @@ export const arbMappingResultFixture = fc.dictionary(
  * Arbitrary generator for MappingEvaluation objects.
  */
 export const arbMappingEvaluationFixture = fc.record({
-  slot: stringArb,
+  slot: arbString,
   terms: fc.record({
-    canonical: fc.array(stringArb),
-    variantSpellingsCaseSpacing: fc.array(stringArb),
-    synonymsAbbreviations: fc.array(stringArb),
-    humanErrorsTyposPhonetics: fc.array(stringArb),
-    semanticallyRelated: fc.array(stringArb),
+    canonical: fc.array(arbString),
+    variantSpellingsCaseSpacing: fc.array(arbString),
+    synonymsAbbreviations: fc.array(arbString),
+    humanErrorsTyposPhonetics: fc.array(arbString),
+    semanticallyRelated: fc.array(arbString),
   }),
 });
 
@@ -79,13 +79,13 @@ export const simpleMappingEvaluation = {
  */
 export const arbMappingEvaluationResultFixture = fc.array(
   fc.record({
-    category: stringArb,
+    category: arbString,
     results: fc.array(
       fc.record({
-        input: stringArb,
-        output: fc.array(stringArb, { minLength: 1 }),
+        input: arbString,
+        output: fc.array(arbString, { minLength: 1 }),
         transformed: fc.boolean(),
-        error: fc.option(stringArb),
+        error: fc.option(arbString),
       })
     ),
   })
@@ -100,16 +100,16 @@ export const arbMappingEvaluationResultFixture = fc.array(
  */
 export const arbDHSchemaSchemaFixture = fc.record({
   classes: fc.dictionary(
-    stringArb,
+    arbString,
     fc.record(
       {
         slot_usage: fc.dictionary(
-          stringArb,
+          arbString,
           fc.record(
             {
               any_of: fc.array(
                 fc.record({
-                  range: stringArb,
+                  range: arbString,
                 })
               ),
             },
@@ -121,13 +121,13 @@ export const arbDHSchemaSchemaFixture = fc.record({
     )
   ),
   slots: fc.dictionary(
-    stringArb,
+    arbString,
     fc.record(
       {
-        description: stringArb,
+        description: arbString,
         any_of: fc.array(
           fc.record({
-            range: stringArb,
+            range: arbString,
           })
         ),
       },
@@ -135,9 +135,9 @@ export const arbDHSchemaSchemaFixture = fc.record({
     )
   ),
   enums: fc.dictionary(
-    stringArb,
+    arbString,
     fc.record({
-      permissible_values: fc.dictionary(stringArb, fc.anything()),
+      permissible_values: fc.dictionary(arbString, fc.anything()),
     })
   ),
 });
@@ -149,8 +149,8 @@ export const arbDHSchemaSchemaFixture = fc.record({
 export const arbTermCandidatesFixture = arbMappingResultFixture;
 
 export const arbScoredTermCandidatePairFixture = fc.record({
-  term: stringArb,
-  candidate: stringArb,
+  term: arbString,
+  candidate: arbString,
   score: fc.double({
     min: 0,
     max: 1,

@@ -1,7 +1,7 @@
 import fc from 'fast-check';
 import {
   arbScoredTermCandidatePairFixture,
-  stringArb,
+  arbString,
 } from '../fixtures/sharedFixtures.js';
 import {
   averageTermCandidatePairCollection,
@@ -708,7 +708,7 @@ describe('rankTermCandidateScores', () => {
 describe('groupCandidateScoresByMargin', () => {
   test('Pseudo-oracle', () => {
     const arbCandidateScores = fc.dictionary(
-      stringArb,
+      arbString,
       fc.float({
         min: -1,
         max: 1,
