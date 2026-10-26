@@ -1,6 +1,5 @@
 import { jest } from '@jest/globals';
 import fc from 'fast-check';
-import { OpenAI } from 'openai';
 import {
   arbDHSchemaSchemaFixture,
   actualMappingEvaluationFixture,
@@ -95,6 +94,15 @@ const arbLinkedFixtures = arbString.chain((slotName) => {
   return fc.tuple(mappingEvaluationWithSlot, dhSchemaWithSlot);
 });
 
+const mockClient = {
+  responses: {
+    create: jest.fn(),
+  },
+  embeddings: {
+    create: jest.fn(),
+  },
+};
+
 describe('MappingEvaluationResolver constructor', () => {
   // Ensure shape has not distorted after processing in constructor
   test('Arbitrary fixture instance mappingEvaluation has valid shape', () => {
@@ -104,7 +112,8 @@ describe('MappingEvaluationResolver constructor', () => {
         ([mappingEvaluationFixture, dhSchemaFixture]) => {
           const instance = new MappingEvaluationResolver(
             mappingEvaluationFixture,
-            dhSchemaFixture
+            dhSchemaFixture,
+            mockClient
           );
           expect(() => {
             MappingEvaluationSchema.parse(instance.mappingEvaluation);
@@ -119,7 +128,8 @@ describe('MappingEvaluationResolver constructor', () => {
   test('Actual fixture instance mappingEvaluation has valid shape', () => {
     const instance = new MappingEvaluationResolver(
       actualMappingEvaluationFixture,
-      actualDHSchemaFixture
+      actualDHSchemaFixture,
+      mockClient
     );
     expect(() => {
       MappingEvaluationSchema.parse(instance.mappingEvaluation);
@@ -127,19 +137,34 @@ describe('MappingEvaluationResolver constructor', () => {
   });
 
   test('Throws if mappingEvaluation is invalid', () => {
-    expect(() => new MappingEvaluationResolver({}, simpleDHSchema)).toThrow();
+    expect(
+      () => new MappingEvaluationResolver({}, simpleDHSchema, mockClient)
+    ).toThrow();
   });
 
   test('Throws if dhSchema is invalid', () => {
     expect(
-      () => new MappingEvaluationResolver(simpleMappingEvaluation, {})
+      () =>
+        new MappingEvaluationResolver(simpleMappingEvaluation, {}, mockClient)
+    ).toThrow();
+  });
+
+  test('Throws if client is invalid', () => {
+    expect(
+      () =>
+        new MappingEvaluationResolver(
+          simpleMappingEvaluation,
+          simpleDHSchema,
+          {}
+        )
     ).toThrow();
   });
 
   test('Constructor sets mappingRequest values correctly', () => {
     const instance = new MappingEvaluationResolver(
       simpleMappingEvaluation,
-      simpleDHSchema
+      simpleDHSchema,
+      mockClient
     );
     expect(instance.mappingRequest).toEqual({
       fieldName: 'someSlot',
@@ -162,7 +187,8 @@ describe('MappingEvaluationResolver constructor', () => {
             () =>
               new MappingEvaluationResolver(
                 someMappingEvaluationFixture,
-                dhSchemaFixture
+                dhSchemaFixture,
+                mockClient
               )
           ).toThrow(
             `Slot "${someMappingEvaluationFixture.slot}" does not ` +
@@ -173,15 +199,6 @@ describe('MappingEvaluationResolver constructor', () => {
       { verbose: 1 }
     );
   });
-
-  test('Constructor sets client correctly', () => {
-    const instance = new MappingEvaluationResolver(
-      simpleMappingEvaluation,
-      simpleDHSchema
-    );
-    expect(instance.client).toBeInstanceOf(OpenAI);
-    expect(typeof instance.client.embeddings.create).toBe('function');
-  });
 });
 
 describe('MappingEvaluationResolver wrappers called correctly', () => {
@@ -190,10 +207,10 @@ describe('MappingEvaluationResolver wrappers called correctly', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    jest.spyOn(OpenAI.prototype, 'constructor').mockReturnValue({});
     instance = new MappingEvaluationResolver(
       simpleMappingEvaluation,
-      simpleDHSchema
+      simpleDHSchema,
+      mockClient
     );
     client = instance.client;
   });

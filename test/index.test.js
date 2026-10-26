@@ -1,17 +1,17 @@
 import fs from 'fs';
 import path from 'path';
-import {
-  MappingEvaluationResolver,
-  parseDHSchemaYaml,
-  parseMappingEvaluationYaml,
-} from '../src/index.js';
+import { MappingEvaluationResolver } from '../src/index.js';
+import createOpenAIClient from '../src/lib/openaiClient.js';
+import parseDHSchemaYaml from '../src/parsers/dhSchemaYamlParser.js';
 import parseMappingEvaluationResultJSON from './helpers/mappingEvaluationResultParser.js';
+import parseMappingEvaluationYaml from '../src/parsers/mappingEvaluationYamlParser.js';
 import toMatchRBOSnapshot from './helpers/rboSnapshot.js';
 
 expect.extend({
   toMatchRBOSnapshot,
 });
 
+const CLIENT = createOpenAIClient();
 const DH_SCHEMA_DIR = path.join('test', 'fixtures', 'dh-schemas');
 const GOLDEN_DIR = path.join('test', 'golden', 'mappingEvaluationResolver');
 const MAPPING_TERMS_DIR = path.join('test', 'fixtures', 'mapping-evaluation');
@@ -82,7 +82,8 @@ buildTestTbl().forEach(({ dhSchemaName, dhSchema, mappingEvaluationMap }) => {
               async () => {
                 const instance = new MappingEvaluationResolver(
                   mappingEvaluation,
-                  dhSchema
+                  dhSchema,
+                  CLIENT
                 );
                 const output = await instance[mappingFnName]();
 

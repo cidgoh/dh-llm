@@ -43,10 +43,30 @@ jobs:
             import('dh-llm').then(m => {
               if (typeof m.DataHarmonizerSlotResolver !== 'function') process.exit(1);
               if (typeof m.MappingEvaluationResolver !== 'function') process.exit(1);
-              if (typeof m.parseDHSchemaYaml !== 'function') process.exit(1);
-              if (typeof m.parseMappingEvaluationYaml !== 'function') process.exit(1);
             })
           "
+
+      - name: Smoke test browser bundle
+        run: |
+          TARBALL=$(npm pack --silent)
+          mkdir /tmp/dh-llm-browser-smoke
+          cd /tmp/dh-llm-browser-smoke
+          npm init -y
+          npm pkg set type=module
+          npm install "$GITHUB_WORKSPACE/$TARBALL"
+          npm install --save-dev webpack webpack-cli
+
+          cat > index.js <<'EOF'
+          import {
+            DataHarmonizerSlotResolver,
+            MappingEvaluationResolver,
+          } from 'dh-llm';
+
+          console.log(DataHarmonizerSlotResolver);
+          console.log(MappingEvaluationResolver);
+          EOF
+
+          npx webpack ./index.js --mode=production --target=web
 
       - name: Smoke test Github installation
         # TODO remove github token after repo is public
@@ -60,7 +80,5 @@ jobs:
             import('dh-llm').then(m => {
               if (typeof m.DataHarmonizerSlotResolver !== 'function') process.exit(1);
               if (typeof m.MappingEvaluationResolver !== 'function') process.exit(1);
-              if (typeof m.parseDHSchemaYaml !== 'function') process.exit(1);
-              if (typeof m.parseMappingEvaluationYaml !== 'function') process.exit(1);
             })
           "

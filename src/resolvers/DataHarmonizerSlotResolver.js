@@ -2,13 +2,13 @@ import { OpenAI } from 'openai';
 import z from 'zod';
 import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import Types from '../types.js';
-import createOpenAIClient from '../lib/openaiClient.js';
 import embedLlmMapFn from '../mappings/embedLlmMap.js';
 import llmMapFn from '../mappings/llmMap.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
 import DHSchemaSchema from '../schemas/dhSchemaSchema.zod.js';
 import MappingResultSchema from '../schemas/mappingResultSchema.zod.js';
+import OpenAIClientSchema from '../schemas/openAIClientSchema.zod.js';
 
 /**
  * Resolves input values for a {@link Types.DHSlot DHSlot} against the
@@ -25,15 +25,9 @@ export default class DataHarmonizerSlotResolver {
    * Input values to resolve against the permissible values defined for the
    * {@link Types.DHSlot DHSlot} referenced by `slotName`. Non-string values are
    * ignored.
-   * @param {string} [apiKey]
-   * Optional OpenAI API key. Falls back to `process.env.OPENAI_API_KEY`.
+   * @param {OpenAI} client - Configured OpenAI client.
    */
-  constructor(
-    dhSchema,
-    slotName,
-    inputVals,
-    apiKey = process.env.OPENAI_API_KEY
-  ) {
+  constructor(dhSchema, slotName, inputVals, client) {
     const parsedDhSchema = DHSchemaSchema.parse(dhSchema);
     const parsedSlotName = z.string().parse(slotName);
 
@@ -50,10 +44,19 @@ export default class DataHarmonizerSlotResolver {
     }
 
     const parsedInputVals = z.array(z.unknown()).parse(inputVals);
-    // Deduplicate and filter out non-strings
+    const slotPermissibleValsSet = new Set(slotPermissibleVals);
     const processedInputVals = [
+      // Deduplicate
       ...new Set(
-        parsedInputVals.filter((inputVal) => typeof inputVal === 'string')
+        parsedInputVals.filter(
+          (inputVal) =>
+            // Filter out non-strings
+            typeof inputVal === 'string' &&
+            // Filter out empty strings
+            inputVal !== '' &&
+            // Filter out input vals that exact match slot permissible vals
+            !slotPermissibleValsSet.has(inputVal)
+        )
       ),
     ];
 
@@ -69,12 +72,13 @@ export default class DataHarmonizerSlotResolver {
       targetTerms: slotPermissibleVals,
     });
 
+    OpenAIClientSchema.parse(client);
     /**
      * Configured OpenAI client.
      * @type {OpenAI}
      * @public
      */
-    this.client = createOpenAIClient(apiKey);
+    this.client = client;
   }
 
   /**
