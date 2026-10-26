@@ -36,6 +36,21 @@ DataHarmonizer schema object, using a variety of mapping techniques, and then
 output a `MappingEvaluationResult` object. Examples of `MappingEvaluationResult` outputs
 are found in [test/golden/mappingEvaluationResolver/](test/golden/mappingEvaluationResolver).
 
+## Limitations and Responsible Use
+
+LLM-generated mappings may be:
+
+- inaccurate
+- misleading
+- inappropriate
+
+In particular, LLMs may suggest mappings that overlook important historical,
+political, cultural, or scientific distinctions.
+
+**Mapping suggestions should be reviewed by users before being accepted or applied.**
+
+Applications integrating `dh-llm` should communicate this limitation to end users.
+
 ## Contributing
 
 This repository is currently private. Contributions are limited to project
