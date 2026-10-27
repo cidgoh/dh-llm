@@ -22,6 +22,7 @@ const DATA_HARMONIZER_SLOT_DIR = path.join(
  *             dhSlotFixture: {string: {slotName: string,
  *                                      inputVals: string[]}}}]}
  * Array of test parameters.
+ * TODO similar to buildMappingEvaluationTestTbl; abstract if third occurrence
  */
 const buildDataHarmonizerSlotTestTbl = () =>
   fs
