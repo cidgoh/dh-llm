@@ -5,8 +5,8 @@ import {
   parseDHSchemaYaml,
   parseMappingEvaluationYaml,
 } from '../src/index.js';
-import parseMappingEvaluationResultJSON from './helpers/mappingEvaluationResultParser.js';
-import toMatchRBOSnapshot from './helpers/rboSnapshot.js';
+import parseMappingEvaluationResultJSON from './helpers/parsers/mappingEvaluationResultParser.js';
+import toMatchRBOSnapshot from './helpers/snapshot_helpers/rboSnapshot.js';
 
 expect.extend({
   toMatchRBOSnapshot,

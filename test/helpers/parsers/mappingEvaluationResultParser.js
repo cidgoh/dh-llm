@@ -1,6 +1,6 @@
 import fs from 'fs';
-import MappingEvaluationResultSchema from '../../src/schemas/mappingEvaluationResultSchema.zod.js';
-import Types from '../../src/types.js';
+import MappingEvaluationResultSchema from '../../../src/schemas/mappingEvaluationResultSchema.zod.js';
+import Types from '../../../src/types.js';
 
 /**
  * Parses a JSON file into a {@link Types.MappingEvaluationResult} object.

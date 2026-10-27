@@ -3,7 +3,7 @@ import path from 'path';
 import fc from 'fast-check';
 import { jest } from '@jest/globals';
 import yaml from 'js-yaml';
-import { arbString } from '../fixtures/sharedFixtures.js';
+import { arbString } from '../../fixtures/sharedFixtures.js';
 import parseDataHarmonizerSlotFixtureYaml from './dataHarmonizerSlotFixtureParser.js';
 
 afterEach(() => {

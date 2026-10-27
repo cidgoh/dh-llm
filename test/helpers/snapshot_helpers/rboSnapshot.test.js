@@ -1,7 +1,7 @@
 import { jest } from '@jest/globals';
 import fc from 'fast-check';
-import { arbMappingEvaluationResultFixture } from '../fixtures/sharedFixtures.js';
-import parseMappingEvaluationResultJSON from './mappingEvaluationResultParser.js';
+import { arbMappingEvaluationResultFixture } from '../../fixtures/sharedFixtures.js';
+import parseMappingEvaluationResultJSON from '../parsers/mappingEvaluationResultParser.js';
 
 jest.unstable_mockModule('rbo', () => ({
   default: jest.fn(),
@@ -540,10 +540,10 @@ describe('toMatchRBOSnapshot (golden fixtures)', () => {
    *   the golden fixture should fail and produce diffs.
    */
   const rboGoldenFixture = parseMappingEvaluationResultJSON(
-    'test/helpers/rboSnapshot.golden.fixture.json'
+    'test/helpers/snapshot_helpers/rboSnapshot.golden.fixture.json'
   );
   const rboAlteredFixture = parseMappingEvaluationResultJSON(
-    'test/helpers/rboSnapshot.altered.fixture.json'
+    'test/helpers/snapshot_helpers/rboSnapshot.altered.fixture.json'
   );
 
   beforeEach(() => {

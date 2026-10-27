@@ -1,7 +1,7 @@
 import fs from 'fs';
 import yaml from 'js-yaml';
 import z from 'zod';
-import { DataHarmonizerSlotResolver } from '../../src/index.js';
+import { DataHarmonizerSlotResolver } from '../../../src/index.js';
 
 /**
  * Parses a YAML file containing {@link DataHarmonizerSlotResolver} parameters.

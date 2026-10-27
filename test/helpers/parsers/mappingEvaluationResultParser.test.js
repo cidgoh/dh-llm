@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import fc from 'fast-check';
 import { jest } from '@jest/globals';
-import { arbMappingEvaluationResultFixture } from '../fixtures/sharedFixtures.js';
+import { arbMappingEvaluationResultFixture } from '../../fixtures/sharedFixtures.js';
 import parseMappingEvaluationResultJSON from './mappingEvaluationResultParser.js';
 
 afterEach(() => {

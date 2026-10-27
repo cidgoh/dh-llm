@@ -1,5 +1,5 @@
 import RBO from 'rbo';
-import Types from '../../src/types.js';
+import Types from '../../../src/types.js';
 
 /**
  * Extracts {@link Types.MappingEvaluationResultComparableOutput} values from
