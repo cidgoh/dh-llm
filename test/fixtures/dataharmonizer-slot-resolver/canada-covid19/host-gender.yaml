@@ -1,0 +1,7 @@
+slotName: host_gender
+inputVals:
+  - M
+  - F
+  - man
+  - woman
+  - unknown
