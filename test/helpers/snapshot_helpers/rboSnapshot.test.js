@@ -1,6 +1,6 @@
-import { jest } from '@jest/globals';
+import { describe, jest } from '@jest/globals';
 import fc from 'fast-check';
-import { arbMappingEvaluationResultFixture } from '../../fixtures/sharedFixtures.js';
+import { arbString } from '../../fixtures/sharedFixtures.js';
 import parseMappingEvaluationResultJSON from '../parsers/mappingEvaluationResultParser.js';
 
 jest.unstable_mockModule('rbo', () => ({
@@ -9,9 +9,8 @@ jest.unstable_mockModule('rbo', () => ({
 
 const {
   computeRBOScores,
-  extractComparableOutputs,
   formatRBODiffs,
-  validateStructureAndOrder,
+  validateInputs,
   default: toMatchRBOSnapshot,
 } = await import('./rboSnapshot.js');
 
@@ -20,194 +19,61 @@ const { default: RBO } = await import('rbo');
 jest.unstable_unmockModule('rbo');
 const { default: OriginalRBO } = await import('rbo');
 
-describe('extractComparableOutputs', () => {
-  test('returns empty array for empty input', () => {
-    const result = extractComparableOutputs([]);
-    expect(result).toEqual([]);
+const arbComparableOutputs = fc.uniqueArray(arbString).chain((inputs) =>
+  fc
+    .array(fc.uniqueArray(arbString, { minLength: 1 }), {
+      minLength: inputs.length,
+      maxLength: inputs.length,
+    })
+    .map((outputs) =>
+      inputs.map((input, index) => ({
+        input,
+        output: outputs[index],
+      }))
+    )
+);
+
+describe('validateInputs', () => {
+  test('accepts identical inputs', () => {
+    const received = [{ input: 'a', output: ['x'] }];
+    const expected = [{ input: 'a', output: ['y'] }];
+    expect(() => validateInputs(received, expected)).not.toThrow();
   });
 
-  test('extracts category/input/output in order', () => {
-    const input = [
-      {
-        category: 'cat1',
-        results: [
-          { input: 'a', output: ['x', 'y'], transformed: false },
-          { input: 'b', output: ['z'], transformed: true },
-        ],
-      },
-      {
-        category: 'cat2',
-        results: [{ input: 'c', output: ['q'], transformed: false }],
-      },
-    ];
-    const result = extractComparableOutputs(input);
-    expect(result).toEqual([
-      { category: 'cat1', input: 'a', output: ['x', 'y'] },
-      { category: 'cat1', input: 'b', output: ['z'] },
-      { category: 'cat2', input: 'c', output: ['q'] },
-    ]);
-  });
-
-  test('ignores transformed and error fields', () => {
-    const input = [
-      {
-        category: 'cat1',
-        results: [
-          { input: 'a', output: ['x'], transformed: true, error: 'err' },
-        ],
-      },
-    ];
-    const result = extractComparableOutputs(input);
-    expect(result).toEqual([{ category: 'cat1', input: 'a', output: ['x'] }]);
-  });
-
-  test('preserves original order', () => {
-    const input = [
-      {
-        category: 'catA',
-        results: [
-          { input: 'first', output: ['1'] },
-          { input: 'second', output: ['2'] },
-        ],
-      },
-      {
-        category: 'catB',
-        results: [{ input: 'third', output: ['3'] }],
-      },
-    ];
-    const result = extractComparableOutputs(input);
-    expect(result[0].category).toBe('catA');
-    expect(result[1].category).toBe('catA');
-    expect(result[2].category).toBe('catB');
-    expect(result[0].input).toBe('first');
-    expect(result[1].input).toBe('second');
-    expect(result[2].input).toBe('third');
-  });
-
-  test('works with single category and single result', () => {
-    const input = [
-      {
-        category: 'cat1',
-        results: [{ input: 'x', output: ['a'] }],
-      },
-    ];
-    const result = extractComparableOutputs(input);
-    expect(result).toEqual([{ category: 'cat1', input: 'x', output: ['a'] }]);
-  });
-});
-
-describe('validateStructureAndOrder', () => {
-  test('does not throw for identical structure/order', () => {
+  test('accepts different input order', () => {
     const received = [
-      {
-        category: 'cat1',
-        results: [{ input: 'a', output: ['x'] }],
-      },
+      { input: 'a', output: ['x'] },
+      { input: 'b', output: ['y'] },
     ];
     const expected = [
-      {
-        category: 'cat1',
-        results: [{ input: 'a', output: ['x'] }],
-      },
+      { input: 'b', output: ['y'] },
+      { input: 'a', output: ['x'] },
     ];
-    expect(() => validateStructureAndOrder(received, expected)).not.toThrow();
+    expect(() => validateInputs(received, expected)).not.toThrow();
   });
 
-  test('throws if category order differs', () => {
-    const received = [
-      { category: 'cat1', results: [{ input: 'a', output: ['x'] }] },
-      { category: 'cat2', results: [{ input: 'b', output: ['y'] }] },
-    ];
-    const expected = [
-      { category: 'cat2', results: [{ input: 'b', output: ['y'] }] },
-      { category: 'cat1', results: [{ input: 'a', output: ['x'] }] },
-    ];
-    expect(() => validateStructureAndOrder(received, expected)).toThrow();
+  test('throws when input counts differ', () => {
+    const received = [{ input: 'a', output: ['x'] }];
+    const expected = [];
+    expect(() => validateInputs(received, expected)).toThrow(
+      'Input count mismatch'
+    );
   });
 
-  test('throws if category names differ', () => {
-    const received = [
-      { category: 'cat1', results: [{ input: 'a', output: ['x'] }] },
-    ];
-    const expected = [
-      { category: 'catX', results: [{ input: 'a', output: ['x'] }] },
-    ];
-
-    expect(() => validateStructureAndOrder(received, expected)).toThrow();
+  test('throws when input terms differ', () => {
+    const received = [{ input: 'a', output: ['x'] }];
+    const expected = [{ input: 'b', output: ['x'] }];
+    expect(() => validateInputs(received, expected)).toThrow('Input mismatch');
   });
 
-  test('throws if number of categories differ', () => {
-    const received = [
-      { category: 'cat1', results: [{ input: 'a', output: ['x'] }] },
-      { category: 'cat2', results: [{ input: 'b', output: ['y'] }] },
-    ];
-    const expected = [
-      { category: 'cat1', results: [{ input: 'a', output: ['x'] }] },
-    ];
-    expect(() => validateStructureAndOrder(received, expected)).toThrow();
+  test('ignores differences in output terms and rankings', () => {
+    const received = [{ input: 'a', output: ['x', 'y'] }];
+    const expected = [{ input: 'a', output: ['z', 'x'] }];
+    expect(() => validateInputs(received, expected)).not.toThrow();
   });
 
-  test('throws if result length differs within a category', () => {
-    const received = [
-      {
-        category: 'cat1',
-        results: [
-          { input: 'a', output: ['x'] },
-          { input: 'b', output: ['y'] },
-        ],
-      },
-    ];
-    const expected = [
-      {
-        category: 'cat1',
-        results: [{ input: 'a', output: ['x'] }],
-      },
-    ];
-    expect(() => validateStructureAndOrder(received, expected)).toThrow();
-  });
-
-  test('throws if input order differs within a category', () => {
-    const received = [
-      {
-        category: 'cat1',
-        results: [
-          { input: 'a', output: ['x'] },
-          { input: 'b', output: ['y'] },
-        ],
-      },
-    ];
-    const expected = [
-      {
-        category: 'cat1',
-        results: [
-          { input: 'b', output: ['y'] },
-          { input: 'a', output: ['x'] },
-        ],
-      },
-    ];
-    expect(() => validateStructureAndOrder(received, expected)).toThrow();
-  });
-
-  test('does not care about output contents', () => {
-    const received = [
-      {
-        category: 'cat1',
-        results: [{ input: 'a', output: ['x'] }],
-      },
-    ];
-    const expected = [
-      {
-        category: 'cat1',
-        results: [{ input: 'a', output: ['y'] }],
-      },
-    ];
-    expect(() => validateStructureAndOrder(received, expected)).not.toThrow();
-  });
-
-  test('works with empty results arrays', () => {
-    const received = [{ category: 'cat1', results: [] }];
-    const expected = [{ category: 'cat1', results: [] }];
-    expect(() => validateStructureAndOrder(received, expected)).not.toThrow();
+  test('accepts empty results', () => {
+    expect(() => validateInputs([], [])).not.toThrow();
   });
 });
 
@@ -216,18 +82,12 @@ describe('computeRBOScores', () => {
     jest.clearAllMocks();
   });
 
-  test('returns empty array when inputs are empty', () => {
-    const mockCalculate = jest.fn();
-    RBO.mockImplementation(() => ({
-      calculate: mockCalculate,
-    }));
-    const result = computeRBOScores([], []);
-    expect(result).toEqual([]);
+  test('returns empty array for empty inputs', () => {
+    expect(computeRBOScores([], [])).toEqual([]);
     expect(RBO).not.toHaveBeenCalled();
-    expect(mockCalculate).not.toHaveBeenCalled();
   });
 
-  test('computes RBO score for each comparable output pair in order', () => {
+  test('computes RBO scores for corresponding inputs', () => {
     const mockCalculate = jest
       .fn()
       .mockReturnValueOnce(0.8)
@@ -236,191 +96,120 @@ describe('computeRBOScores', () => {
       calculate: mockCalculate,
     }));
     const received = [
-      { category: 'cat1', input: 'a', output: ['x', 'y'] },
-      { category: 'cat1', input: 'b', output: ['z'] },
+      { input: 'a', output: ['x', 'y'] },
+      { input: 'b', output: ['z'] },
     ];
     const expected = [
-      { category: 'cat1', input: 'a', output: ['x', 'y'] },
-      { category: 'cat1', input: 'b', output: ['z'] },
+      { input: 'b', output: ['q'] },
+      { input: 'a', output: ['y', 'x'] },
     ];
-    const result = computeRBOScores(received, expected);
-    expect(result).toEqual([
+    expect(computeRBOScores(received, expected)).toEqual([
       {
-        category: 'cat1',
         input: 'a',
         score: 0.8,
         received: ['x', 'y'],
-        expected: ['x', 'y'],
+        expected: ['y', 'x'],
       },
       {
-        category: 'cat1',
         input: 'b',
         score: 0.6,
         received: ['z'],
-        expected: ['z'],
+        expected: ['q'],
       },
     ]);
     expect(RBO).toHaveBeenCalledTimes(2);
-    expect(mockCalculate).toHaveBeenCalledTimes(2);
-    expect(mockCalculate).toHaveBeenCalledWith(
-      received[0].output,
-      expected[0].output
-    );
-    expect(mockCalculate).toHaveBeenCalledWith(
-      received[1].output,
-      expected[1].output
-    );
+    expect(mockCalculate).toHaveBeenNthCalledWith(1, ['x', 'y'], ['y', 'x']);
+    expect(mockCalculate).toHaveBeenNthCalledWith(2, ['z'], ['q']);
   });
 
-  test('instantiates RBO with provided p value', () => {
-    const mockCalculate = jest.fn().mockReturnValue(0.5);
+  test('uses provided p value', () => {
     RBO.mockImplementation(() => ({
-      calculate: mockCalculate,
+      calculate: jest.fn().mockReturnValue(0.5),
     }));
-    const received = [{ category: 'cat1', input: 'a', output: ['x'] }];
-    const expected = [{ category: 'cat1', input: 'a', output: ['x'] }];
-    const pValue = 0.5;
-    computeRBOScores(received, expected, pValue);
-    expect(RBO).toHaveBeenCalledTimes(1);
-    expect(RBO).toHaveBeenCalledWith(pValue);
+    const result = [{ input: 'a', output: ['x'] }];
+    computeRBOScores(result, result, 0.5);
+    expect(RBO).toHaveBeenCalledWith(0.5);
   });
 });
 
 describe('formatRBODiffs', () => {
-  test('returns empty array when no records provided', () => {
-    const result = formatRBODiffs([]);
-    expect(result).toEqual([]);
+  test('returns empty array for empty records', () => {
+    expect(formatRBODiffs([])).toEqual([]);
   });
 
-  test('formats a single record into multiple lines', () => {
+  test('formats a single record', () => {
     const records = [
       {
-        category: 'canonical',
         input: 'Canada',
         score: 0.5,
         received: ['Canada', 'CAN'],
         expected: ['Canada'],
       },
     ];
-    const result = formatRBODiffs(records);
-    expect(result.length).toBeGreaterThan(1);
-    expect(result.join('\n')).toContain('canonical');
-    expect(result.join('\n')).toContain('Canada');
-    expect(result.join('\n')).toContain('0.5');
+    expect(formatRBODiffs(records)).toEqual([
+      'Input: Canada',
+      'Score: 0.50',
+      'received: [Canada, CAN]',
+      'expected: [Canada]',
+    ]);
   });
 
-  test('formats multiple records separated clearly', () => {
+  test('separates multiple records', () => {
     const records = [
       {
-        category: 'canonical',
         input: 'Canada',
         score: 0.5,
-        received: ['Canada', 'CAN'],
+        received: ['CAN'],
         expected: ['Canada'],
       },
       {
-        category: 'synonymsAbbreviations',
         input: 'USA',
         score: 0.3,
-        received: ['United States', 'US'],
-        expected: ['United States of America'],
+        received: ['US'],
+        expected: ['United States'],
       },
     ];
-    const result = formatRBODiffs(records);
-    const output = result.join('\n');
-    expect(output).toContain('canonical');
-    expect(output).toContain('synonymsAbbreviations');
-    // Ensure ordering is preserved
-    expect(output.indexOf('canonical')).toBeLessThan(
-      output.indexOf('synonymsAbbreviations')
-    );
+
+    expect(formatRBODiffs(records)).toEqual([
+      'Input: Canada',
+      'Score: 0.50',
+      'received: [CAN]',
+      'expected: [Canada]',
+      '---',
+      'Input: USA',
+      'Score: 0.30',
+      'received: [US]',
+      'expected: [United States]',
+    ]);
   });
 
-  test('formats scores consistently', () => {
+  test('formats scores to two decimal places', () => {
     const records = [
       {
-        category: 'canonical',
-        input: 'Canada',
+        input: 'a',
         score: 0.3333333,
-        received: ['Canada'],
-        expected: ['Canada'],
+        received: ['x'],
+        expected: ['y'],
       },
     ];
-    const result = formatRBODiffs(records);
-    const output = result.join('\n');
-    expect(output).toContain('Score: 0.33');
+    expect(formatRBODiffs(records)).toContain('Score: 0.33');
   });
 
-  test('shows received and expected lists in readable form', () => {
+  test('handles empty output arrays', () => {
     const records = [
       {
-        category: 'canonical',
-        input: 'Canada',
-        score: 0.5,
-        received: ['Canada', 'CAN'],
-        expected: ['Canada'],
-      },
-    ];
-    const result = formatRBODiffs(records);
-    const output = result.join('\n');
-    expect(output).toContain('received: [Canada, CAN]');
-    expect(output).toContain('expected: [Canada]');
-  });
-
-  test('does not crash on empty received or expected arrays', () => {
-    const records = [
-      {
-        category: 'canonical',
-        input: 'Canada',
-        score: 0.0,
+        input: 'a',
+        score: 0,
         received: [],
         expected: [],
       },
     ];
-    const result = formatRBODiffs(records);
-    expect(result).toEqual([
-      expect.stringContaining('canonical'),
-      expect.stringContaining('Canada'),
-      expect.stringContaining('Score: 0.00'),
-      expect.stringContaining('received: []'),
-      expect.stringContaining('expected: []'),
+    expect(formatRBODiffs(records)).toEqual([
+      'Input: a',
+      'Score: 0.00',
+      'received: []',
+      'expected: []',
     ]);
-  });
-
-  test('formats records consistently (snapshot)', () => {
-    const records = [
-      {
-        category: 'canonical',
-        input: 'Canada',
-        score: 0.5,
-        received: ['Canada', 'CAN'],
-        expected: ['Canada'],
-      },
-      {
-        category: 'synonymsAbbreviations',
-        input: 'USA',
-        score: 0.3,
-        received: ['United States', 'US'],
-        expected: ['United States of America'],
-      },
-    ];
-
-    const result = formatRBODiffs(records);
-    expect(result).toMatchInlineSnapshot(`
-      [
-        "Category: canonical",
-        "Input: Canada",
-        "Score: 0.50",
-        "received: [Canada, CAN]",
-        "expected: [Canada]",
-        "---",
-        "Category: synonymsAbbreviations",
-        "Input: USA",
-        "Score: 0.30",
-        "received: [United States, US]",
-        "expected: [United States of America]",
-      ]
-    `);
   });
 });
 
@@ -429,61 +218,44 @@ describe('toMatchRBOSnapshot', () => {
     jest.clearAllMocks();
   });
 
-  test('passes when all RBO scores meet threshold', () => {
-    const received = [
-      { category: 'cat', results: [{ input: 'a', output: ['x'] }] },
-    ];
-    const expected = [
-      { category: 'cat', results: [{ input: 'a', output: ['x'] }] },
-    ];
-    // RBO returns 1.0 for identical lists
-    const mockCalculate = jest.fn().mockReturnValue(1.0);
-    RBO.mockImplementation(() => ({ calculate: mockCalculate }));
-    const result = toMatchRBOSnapshot(received, expected, 0.7, 0.9);
+  test('passes when all scores meet threshold', () => {
+    RBO.mockImplementation(() => ({
+      calculate: jest.fn().mockReturnValue(0.8),
+    }));
+    const received = [{ input: 'a', output: ['x'] }];
+    const expected = [{ input: 'a', output: ['y'] }];
+    const result = toMatchRBOSnapshot(received, expected);
     expect(result.pass).toBe(true);
     expect(result.message()).toBe('');
   });
 
-  test('fails when any RBO score is below threshold', () => {
-    const received = [
-      { category: 'cat', results: [{ input: 'a', output: ['x'] }] },
-    ];
-    const expected = [
-      { category: 'cat', results: [{ input: 'a', output: ['y'] }] },
-    ];
-    // RBO returns 0.5 (below threshold)
-    const mockCalculate = jest.fn().mockReturnValue(0.5);
-    RBO.mockImplementation(() => ({ calculate: mockCalculate }));
-    const result = toMatchRBOSnapshot(received, expected, 0.7, 0.9);
+  test('fails when any score is below threshold', () => {
+    RBO.mockImplementation(() => ({
+      calculate: jest.fn().mockReturnValue(0.5),
+    }));
+    const received = [{ input: 'a', output: ['x'] }];
+    const expected = [{ input: 'a', output: ['y'] }];
+    const result = toMatchRBOSnapshot(received, expected);
     expect(result.pass).toBe(false);
     expect(result.message()).toContain('Score: 0.50');
-    expect(result.message()).toContain('received');
-    expect(result.message()).toContain('expected');
+    expect(result.message()).toContain('Input: a');
   });
 
   test('uses provided p value', () => {
-    const received = [
-      { category: 'cat', results: [{ input: 'a', output: ['x'] }] },
-    ];
-    const expected = [
-      { category: 'cat', results: [{ input: 'a', output: ['x'] }] },
-    ];
-    const mockCalculate = jest.fn().mockReturnValue(1.0);
-    RBO.mockImplementation(() => ({ calculate: mockCalculate }));
-    toMatchRBOSnapshot(received, expected, 0.8, 0.5);
+    RBO.mockImplementation(() => ({
+      calculate: jest.fn().mockReturnValue(1),
+    }));
+    const result = [{ input: 'a', output: ['x'] }];
+    toMatchRBOSnapshot(result, result, 0.8, 0.5);
     expect(RBO).toHaveBeenCalledWith(0.5);
   });
 
-  test('validates structure and order before computing RBO', () => {
-    const received = [
-      { category: 'cat1', results: [{ input: 'a', output: ['x'] }] },
-    ];
-    const expected = [
-      { category: 'cat2', results: [{ input: 'a', output: ['x'] }] },
-    ];
+  test('fails on mismatched inputs before computing RBO', () => {
+    const received = [{ input: 'a', output: ['x'] }];
+    const expected = [{ input: 'b', output: ['x'] }];
     const result = toMatchRBOSnapshot(received, expected);
     expect(result.pass).toBe(false);
-    expect(result.message()).toContain('Category mismatch');
+    expect(result.message()).toContain('Input mismatch');
     expect(RBO).not.toHaveBeenCalled();
   });
 });
@@ -496,54 +268,58 @@ describe('toMatchRBOSnapshot (property-based)', () => {
 
   test('passes when received and expected are identical', () => {
     fc.assert(
+      fc.property(arbComparableOutputs, (output) => {
+        const result = toMatchRBOSnapshot(output, output);
+        return result.pass === true;
+      }),
+      { numRuns: 10 }
+    );
+  });
+
+  test('input order does not affect comparison', () => {
+    fc.assert(
+      fc.property(arbComparableOutputs, (output) => {
+        const reversed = [...output].reverse();
+        const result = toMatchRBOSnapshot(output, reversed);
+        return result.pass === true;
+      }),
+      { numRuns: 10 }
+    );
+  });
+
+  test('fails for disjoint output rankings', () => {
+    fc.assert(
       fc.property(
-        arbMappingEvaluationResultFixture,
-        (mappingEvaluationResult) => {
-          const result = toMatchRBOSnapshot(
-            mappingEvaluationResult,
-            mappingEvaluationResult
-          );
-          return result.pass === true;
+        fc.uniqueArray(arbString, { minLength: 2, maxLength: 2 }),
+        ([a, b]) => {
+          const received = [{ input: 'term', output: [a] }];
+          const expected = [{ input: 'term', output: [b] }];
+          const result = toMatchRBOSnapshot(received, expected);
+          return result.pass === false;
         }
       ),
       { numRuns: 10 }
     );
   });
-
-  test('fails when received and expected structures differ', () => {
-    fc.assert(
-      fc.property(
-        arbMappingEvaluationResultFixture,
-        arbMappingEvaluationResultFixture,
-        (received, expected) => {
-          // Skip identical cases
-          fc.pre(JSON.stringify(received) !== JSON.stringify(expected));
-          const result = toMatchRBOSnapshot(received, expected);
-          // Should fail
-          if (result.pass !== false) return false;
-          // Message must exist and contain some text
-          const message = result.message();
-          return typeof message === 'string' && message.length > 0;
-        }
-      )
-    );
-  });
 });
 
 describe('toMatchRBOSnapshot (golden fixtures)', () => {
-  /**
-   * Static fixtures for testing toMatchRBOSnapshot.
-   * These simulate realistic MappingEvaluationResult for the matcher.
-   *
-   * - `rboGoldenFixture` is used as both received and expected → should pass.
-   * - `rboAlteredFixture` is a slightly modified version → comparing it to
-   *   the golden fixture should fail and produce diffs.
-   */
-  const rboGoldenFixture = parseMappingEvaluationResultJSON(
-    'test/helpers/snapshot_helpers/rboSnapshot.golden.fixture.json'
+  // eslint-disable-next-line jsdoc/require-jsdoc
+  const toComparable = (result) =>
+    result.flatMap(({ results }) =>
+      results.map(({ input, output }) => ({ input, output }))
+    );
+
+  const rboGoldenFixture = toComparable(
+    parseMappingEvaluationResultJSON(
+      'test/helpers/snapshot_helpers/rboSnapshot.golden.fixture.json'
+    )
   );
-  const rboAlteredFixture = parseMappingEvaluationResultJSON(
-    'test/helpers/snapshot_helpers/rboSnapshot.altered.fixture.json'
+
+  const rboAlteredFixture = toComparable(
+    parseMappingEvaluationResultJSON(
+      'test/helpers/snapshot_helpers/rboSnapshot.altered.fixture.json'
+    )
   );
 
   beforeEach(() => {
@@ -556,11 +332,10 @@ describe('toMatchRBOSnapshot (golden fixtures)', () => {
     expect(result.pass).toBe(true);
   });
 
-  test('fails when received differs from golden & matches snapshot', () => {
+  test('fails when received differs from golden', () => {
     const result = toMatchRBOSnapshot(
       rboAlteredFixture,
       rboGoldenFixture,
-      // High threshold; just for these two golden test files
       0.95,
       0.9
     );

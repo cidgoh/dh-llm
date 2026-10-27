@@ -15,3 +15,17 @@ Score: 0.81
 received: [México, Mexico, MX, Mex, Mexico (country), Mexican Republic]
 expected: [Mexico, MX, Mex, Mexico (country), México, Mexican Republic]"
 `;
+
+exports[`toMatchRBOSnapshot (golden fixtures) fails when received differs from golden 1`] = `
+"RBO snapshot mismatch (2 failing comparisons):
+
+Input: United States
+Score: 0.90
+received: [USA, United States, US, United States of America, U.S., America, United States (country)]
+expected: [United States, USA, US, United States of America, U.S., America, United States (country)]
+---
+Input: Mexico
+Score: 0.81
+received: [México, Mexico, MX, Mex, Mexico (country), Mexican Republic]
+expected: [Mexico, MX, Mex, Mexico (country), México, Mexican Republic]"
+`;
