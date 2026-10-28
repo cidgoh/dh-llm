@@ -60,6 +60,44 @@ describe('goldenSnapshot', () => {
   test('Throws when golden file contains invalid JSON', () => {
     jest.spyOn(fs, 'existsSync').mockReturnValue(true);
     jest.spyOn(fs, 'readFileSync').mockReturnValue('invalid json');
-    expect(() => goldenSnapshot(output, goldenFilePath, jest.fn())).toThrow();
+    const assertion = jest.fn();
+    expect(() => goldenSnapshot(output, goldenFilePath, assertion)).toThrow();
+    expect(assertion).not.toHaveBeenCalled();
+  });
+
+  test('Generates golden file when generateGolden is true', () => {
+    const mkdirSync = jest.spyOn(fs, 'mkdirSync').mockImplementation(() => {});
+    const writeFileSync = jest
+      .spyOn(fs, 'writeFileSync')
+      .mockImplementation(() => {});
+    const assertion = jest.fn();
+    goldenSnapshot(output, goldenFilePath, assertion, true);
+    expect(mkdirSync).toHaveBeenCalledWith(path.dirname(goldenFilePath), {
+      recursive: true,
+    });
+    expect(writeFileSync).toHaveBeenCalledWith(
+      goldenFilePath,
+      JSON.stringify(output, null, 2)
+    );
+    expect(assertion).not.toHaveBeenCalled();
+  });
+
+  test('Does not read previous golden when generateGolden is true', () => {
+    const existsSync = jest.spyOn(fs, 'existsSync');
+    const readFileSync = jest.spyOn(fs, 'readFileSync');
+    jest.spyOn(fs, 'mkdirSync').mockImplementation(() => {});
+    jest.spyOn(fs, 'writeFileSync').mockImplementation(() => {});
+    goldenSnapshot(output, goldenFilePath, jest.fn(), true);
+    expect(existsSync).not.toHaveBeenCalled();
+    expect(readFileSync).not.toHaveBeenCalled();
+  });
+
+  test('Does not generate golden file when generateGolden is false', () => {
+    jest.spyOn(fs, 'existsSync').mockReturnValue(false);
+    const writeFileSync = jest.spyOn(fs, 'writeFileSync');
+    const assertion = jest.fn();
+    goldenSnapshot(output, goldenFilePath, assertion, false);
+    expect(assertion).toHaveBeenCalledWith(output, null);
+    expect(writeFileSync).not.toHaveBeenCalled();
   });
 });
