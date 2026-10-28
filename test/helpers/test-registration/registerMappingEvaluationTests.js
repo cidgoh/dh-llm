@@ -4,7 +4,7 @@ import Types from '../../../src/types.js';
 import buildMappingEvaluationTestTbl from '../test-tables/buildMappingEvaluationTestTbl.js';
 import goldenSnapshot from '../snapshot_helpers/goldenSnapshot.js';
 
-const GOLDEN_DIR = path.join('test', 'golden', 'mappingEvaluationResolver');
+const GOLDEN_DIR = path.join('test', 'golden', 'mapping-evaluation');
 
 /**
  * Converts a `MappingEvaluationResult` into `RBOComparableOutputs`.

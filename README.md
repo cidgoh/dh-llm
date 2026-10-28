@@ -34,7 +34,7 @@ files are found in [test/fixtures/mappingEvaluationResults/](test/fixtures/mappi
 `MappingEvaluationResolver` will map terms from the `MappingEvaluation` object against the
 DataHarmonizer schema object, using a variety of mapping techniques, and then
 output a `MappingEvaluationResult` object. Examples of `MappingEvaluationResult` outputs
-are found in [test/golden/mappingEvaluationResolver/](test/golden/mappingEvaluationResolver).
+are found in [test/golden/mappingEvaluationResolver/](test/golden/mapping-evaluation).
 
 ## Limitations and Responsible Use
 
