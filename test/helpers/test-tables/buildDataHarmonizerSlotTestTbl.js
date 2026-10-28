@@ -11,7 +11,7 @@ const DH_SCHEMA_DIR = path.join('test', 'fixtures', 'dh-schemas');
 const DATA_HARMONIZER_SLOT_DIR = path.join(
   'test',
   'fixtures',
-  'data-harmonizer-slot'
+  'dataharmonizer-slot'
 );
 
 /**

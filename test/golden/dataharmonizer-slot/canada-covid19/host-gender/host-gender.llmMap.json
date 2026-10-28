@@ -1,0 +1,20 @@
+{
+  "M": [
+    "Male"
+  ],
+  "F": [
+    "Female"
+  ],
+  "man": [
+    "Male"
+  ],
+  "woman": [
+    "Female"
+  ],
+  "unknown": [
+    "Missing",
+    "Not Collected",
+    "Not Provided",
+    "Undeclared"
+  ]
+}

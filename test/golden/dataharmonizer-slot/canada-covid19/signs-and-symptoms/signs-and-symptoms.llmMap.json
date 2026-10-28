@@ -1,0 +1,135 @@
+{
+  "Abnormal lung": [
+    "Abnormal lung auscultation",
+    "Pneumonia",
+    "Pleural effusion",
+    "Ground Glass Opacities (GGO)"
+  ],
+  "Abnormal taste": [
+    "Abnormality of taste sensation",
+    "Parageusia (distorted sense of taste)",
+    "Hypogeusia (reduced sense of taste)",
+    "Ageusia (complete loss of taste)"
+  ],
+  "loss of taste": [
+    "Ageusia (complete loss of taste)",
+    "Abnormality of taste sensation",
+    "Hypogeusia (reduced sense of taste)"
+  ],
+  "strange taste": [
+    "Parageusia (distorted sense of taste)",
+    "Abnormality of taste sensation",
+    "Hypogeusia (reduced sense of taste)"
+  ],
+  "los of smell": [
+    "Anosmia (lost sense of smell)",
+    "Abnormality of the sense of smell",
+    "Hyposmia (reduced sense of smell)"
+  ],
+  "ARDS": [
+    "Acute Respiratory Distress Syndrome",
+    "Hypoxemia (low blood oxygen)",
+    "Ground Glass Opacities (GGO)"
+  ],
+  "mental status": [
+    "Altered mental status",
+    "Cognitive impairment",
+    "Encephalopathy"
+  ],
+  "confusion": [
+    "Confusion",
+    "Delirium (sudden severe confusion)",
+    "Altered mental status"
+  ],
+  "can't stay awake": [
+    "Inability to arouse (inability to stay awake)",
+    "Altered mental status",
+    "Coma"
+  ],
+  "delirious": [
+    "Delirium (sudden severe confusion)",
+    "Confusion",
+    "Altered mental status"
+  ],
+  "irritible": [
+    "Irritability"
+  ],
+  "heart arrythmia": [
+    "Arrhythmia"
+  ],
+  "tight chest": [
+    "Chest tightness or pressure",
+    "Chest pain"
+  ],
+  "fever induced shakes": [
+    "Rigors (fever shakes)",
+    "Fever",
+    "Fever (>=38°C)"
+  ],
+  "pink eye": [
+    "Conjunctivitis (pink eye)",
+    "Conjunctival injection"
+  ],
+  "eye infection": [
+    "Conjunctivitis (pink eye)",
+    "Conjunctival injection"
+  ],
+  "cough, sputum": [
+    "Productive cough (wet cough)",
+    "Sputum Production",
+    "Cough"
+  ],
+  "blue lips": [
+    "Cyanotic lips (bluish lips)",
+    "Cyanosis (blueish skin discolouration)",
+    "Circumoral cyanosis (bluish around mouth)"
+  ],
+  "breathing difficulties": [
+    "Dyspnea (breathing difficulty)",
+    "Tachypnea (accelerated respiratory rate)",
+    "Hypoxemia (low blood oxygen)"
+  ],
+  "diarea": [
+    "Diarrhea (watery stool)"
+  ],
+  "gangrenous tissue": [
+    "Dry gangrene"
+  ],
+  "tired": [
+    "Fatigue (tiredness)",
+    "Asthenia (generalized weakness)",
+    "Malaise (general discomfort/unease)"
+  ],
+  "fever (over 40)": [
+    "Fever (>=38°C)",
+    "Fever"
+  ],
+  "sore head": [
+    "Headache"
+  ],
+  "hypoxic": [
+    "Hypoxemia (low blood oxygen)",
+    "Silent hypoxemia"
+  ],
+  "blocked nose": [
+    "Nasal obstruction (stuffy nose)",
+    "Coryza (rhinitis)"
+  ],
+  "feel sick": [
+    "Malaise (general discomfort/unease)",
+    "Nausea"
+  ],
+  "bleeding nose several times a day": [
+    "Nose bleed"
+  ],
+  "pain": [
+    "Pain"
+  ],
+  "puke": [
+    "Vomiting (throwing up)",
+    "Nausea"
+  ],
+  "red raised bumps": [
+    "Rash"
+  ]
+}

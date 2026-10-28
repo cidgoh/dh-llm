@@ -1,0 +1,77 @@
+{
+  "AAFC": [],
+  "Agriculture & AgriFoods Canada": [
+    "Agriculture and Agri-Food Canada (AAFC) [GENEPIO:0100553]",
+    "Canadian Food Inspection Agency (CFIA) [GENEPIO:0100552]",
+    "Fisheries and Oceans Canada (DFO) [GENEPIO:0100556]",
+    "Public Health Agency of Canada (PHAC) [GENEPIO:0100551]"
+  ],
+  "Ag Can": [],
+  "PHAC": [
+    "Public Health Agency of Canada (PHAC) [GENEPIO:0100551]"
+  ],
+  "Canadian federal public health agency": [
+    "Public Health Agency of Canada (PHAC) [GENEPIO:0100551]",
+    "Health Canada (HC) [GENEPIO:0100554]",
+    "Agriculture and Agri-Food Canada (AAFC) [GENEPIO:0100553]",
+    "Canadian Food Inspection Agency (CFIA) [GENEPIO:0100552]"
+  ],
+  "Public Health Agency": [
+    "Public Health Agency of Canada (PHAC) [GENEPIO:0100551]"
+  ],
+  "Enviro Can": [],
+  "ECCC": [],
+  "Environment Canada": [
+    "Environment and Climate Change Canada (ECCC) [GENEPIO:0100555]",
+    "Canadian Food Inspection Agency (CFIA) [GENEPIO:0100552]",
+    "Fisheries and Oceans Canada (DFO) [GENEPIO:0100556]",
+    "Public Health Agency of Canada (PHAC) [GENEPIO:0100551]"
+  ],
+  "BCCDC": [
+    "BCCDC Public Health Laboratory [GENEPIO:0102053]"
+  ],
+  "BCCDC PHL": [
+    "BCCDC Public Health Laboratory [GENEPIO:0102053]",
+    "Public Health Agency of Canada (PHAC) [GENEPIO:0100551]"
+  ],
+  "CFIA": [
+    "Canadian Food Inspection Agency (CFIA) [GENEPIO:0100552]"
+  ],
+  "CFIA (St Hy)": [
+    "Canadian Food Inspection Agency (CFIA) [GENEPIO:0100552]"
+  ],
+  "CFIA - Ottawa": [
+    "Canadian Food Inspection Agency (CFIA) [GENEPIO:0100552]"
+  ],
+  "Burnaby Lab for Canadian Food Inspection Agency": [
+    "Canadian Food Inspection Agency (CFIA) [GENEPIO:0100552]"
+  ],
+  "DFO": [],
+  "Department of Oceans and FIsheries": [
+    "Fisheries and Oceans Canada (DFO) [GENEPIO:0100556]"
+  ],
+  "Fisheries & Oceans": [
+    "Fisheries and Oceans Canada (DFO) [GENEPIO:0100556]"
+  ],
+  "Health Can": [],
+  "HC": [],
+  "Laboratoire de sante publique du Quebec": [
+    "Laboratoire de santé publique du Québec (LSPQ) [GENEPIO:0102056]",
+    "Manitoba Cadham Provincial Laboratory [GENEPIO:0102054]",
+    "Public Health Agency of Canada (PHAC) [GENEPIO:0100551]"
+  ],
+  "INSPQ": [],
+  "Cadham": [],
+  "Manitoba Prov Lab": [
+    "Manitoba Cadham Provincial Laboratory [GENEPIO:0102054]",
+    "University of Manitoba (UM) [GENEPIO:0004434]",
+    "Laboratoire de santé publique du Québec (LSPQ) [GENEPIO:0102056]"
+  ],
+  "Vitalite Health": [
+    "New Brunswick - Vitalité Health Network [GENEPIO:0102055]"
+  ],
+  "U Manitoba": [
+    "University of Manitoba (UM) [GENEPIO:0004434]",
+    "Manitoba Cadham Provincial Laboratory [GENEPIO:0102054]"
+  ]
+}

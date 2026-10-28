@@ -1,7 +1,6 @@
 import toMatchRBOSnapshot from './helpers/snapshot_helpers/rboSnapshot.js';
 import registerMappingEvaluationTests from './helpers/test-registration/registerMappingEvaluationTests.js';
-// import registerDataHarmonizerSlotTests from
-// './helpers/test-registration/registerDataHarmonizerSlotTests.js';
+import registerDataHarmonizerSlotTests from './helpers/test-registration/registerDataHarmonizerSlotTests.js';
 
 expect.extend({ toMatchRBOSnapshot });
 
@@ -11,6 +10,6 @@ describe('MappingEvaluationResolver', () => {
   registerMappingEvaluationTests(generateGolden);
 });
 
-// describe('DataHarmonizerSlotResolver', () => {
-//   registerDataHarmonizerSlotTests(generateGolden);
-// });
+describe('DataHarmonizerSlotResolver', () => {
+  registerDataHarmonizerSlotTests(generateGolden);
+});

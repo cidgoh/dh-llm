@@ -1,0 +1,122 @@
+{
+  "Balut": [
+    "Balut [FOODON:03302184]",
+    "Poultry egg (whole, shell on) [FOODON:03000415]"
+  ],
+  "Black Pepper": [
+    "Black pepper (whole or parts) [FOODON:03000242]"
+  ],
+  "Blade Steak": [
+    "Beef shoulder [FOODON:02000069]",
+    "Beef (pieces) [FOODON:02000412]",
+    "Beef shoulder chop [FOODON:03000387]",
+    "Meat (whole or parts) [FOODON:03317170]"
+  ],
+  "Blood Meal": [
+    "Blood meal [FOODON:00001564]"
+  ],
+  "Breast": [
+    "Meat (whole or parts) [FOODON:03317170]",
+    "Poultry meat [FOODON:03315883]",
+    "Chicken breast [FOODON:00002703]"
+  ],
+  "chicken Breast back off": [
+    "Chicken breast (back off) [FOODON:03000385]"
+  ],
+  "Breast cutlets, chicken": [
+    "Chicken breast cutlet [FOODON:00004308]",
+    "Cutlet [FOODON:00003001]"
+  ],
+  "turkey Breast Skinless": [
+    "Turkey breast (skinless) [FOODON:02020495]",
+    "Turkey breast [FOODON:00002690]"
+  ],
+  "terkey Breast Skinless Boneless": [
+    "Turkey breast (skinless, boneless) [FOODON:02020499]"
+  ],
+  "tofurky Breast with Skin": [
+    "Food product analog (food subsitute) [FOODON:00001871]",
+    "Turkey breast (with skin) [FOODON:02020497]"
+  ],
+  "Brisket": [
+    "Brisket [FOODON:03530020]"
+  ],
+  "Burger": [
+    "Beef hamburger (dish) [FOODON:00002737]"
+  ],
+  "Ground beef ( lean)": [
+    "Beef (ground, lean) [FOODON:02000425]",
+    "Beef (ground or minced, lean) [FOODON:02000425]"
+  ],
+  "Ground (Angus)": [
+    "Beef (ground or minced) [FOODON:00001282]"
+  ],
+  "Ground (Extra Lean)": [
+    "Beef (ground, extra lean) [FOODON:02000426]"
+  ],
+  "Ground beef (extra-lan)": [
+    "Beef (ground, extra lean) [FOODON:02000426]"
+  ],
+  "Ground (Extra-Lean), beef": [
+    "Beef (ground, extra lean) [FOODON:02000426]"
+  ],
+  "Ground (Lean), chicken": [
+    "Chicken meat (ground or minced, lean) [FOODON:03000392]"
+  ],
+  "Ground (Medium), turkey": [
+    "Turkey meat (ground or minced, medium) [FOODON:03000401]"
+  ],
+  "Ground cow (Regular)": [
+    "Beef (ground, regular) [FOODON:02000428]"
+  ],
+  "Ground (Sirloin)": [
+    "Beef (ground, sirloin) [FOODON:02000429]"
+  ],
+  "Leg with Skin-Drumstick and Thigh": [
+    "Leg (poultry meat cut) [FOODON:03530159]",
+    "Chicken drumstick [FOODON:00002716]",
+    "Chicken thigh  [FOODON:02020219]",
+    "Poultry drumstick [FOODON:00003469]",
+    "Thigh (poultry meat cut) [FOODON:03530160]"
+  ],
+  "Nuggets": [
+    "Chicken nugget [FOODON:00002672]"
+  ],
+  "Salami": [
+    "Salami [FOODON:03312067]"
+  ],
+  "Sausage": [
+    "Sausage (whole) [FOODON:03315904]"
+  ],
+  "Sausage (Pepper)": [
+    "Sausage (whole) [FOODON:03315904]",
+    "Pepperoni [FOODON:03311003]"
+  ],
+  "Tenderloin": [
+    "Beef tenderloin [FOODON:00003302]",
+    "Pork tenderloin [FOODON:02000306]"
+  ],
+  "sprouts": [
+    "Sprout [FOODON:03420183]",
+    "Germinated or sprouted seed [FOODON:03420102]",
+    "Mixed sprouts [FOODON:03000182]"
+  ],
+  "Canteloupe": [
+    "Cantaloupe (whole or parts) [FOODON:03000243]"
+  ],
+  "Coriander": [
+    "Coriander powder [FOODON:00004274]",
+    "Coriander seed (whole or parts) [FOODON:03000224]",
+    "Spice or herb [FOODON:00001242]"
+  ],
+  "Cumin seeds": [
+    "Cumin seed (whole) [FOODON:00003396]"
+  ],
+  "cherry tomatoe": [
+    "Tomato (whole or pieces) [FOODON:00002318]"
+  ],
+  "skim milk": [
+    "Milk [UBERON:0001913]",
+    "Dairy food product [FOODON:00001256]"
+  ]
+}

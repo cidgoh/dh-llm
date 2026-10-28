@@ -4,7 +4,7 @@ import Types from '../../../src/types.js';
 import buildDataHarmonizerSlotTestTbl from '../test-tables/buildDataHarmonizerSlotTestTbl.js';
 import goldenSnapshot from '../snapshot_helpers/goldenSnapshot.js';
 
-const GOLDEN_DIR = path.join('test', 'golden', 'dataHarmonizerSlotResolver');
+const GOLDEN_DIR = path.join('test', 'golden', 'dataharmonizer-slot');
 
 /**
  * Converts `MappingResult` into `RBOComparableOutputs`.

@@ -1,0 +1,131 @@
+{
+  "Abnormal lung": [
+    "Abnormal lung auscultation",
+    "Abnormality of taste sensation",
+    "Abnormality of the sense of smell"
+  ],
+  "Abnormal taste": [
+    "Abnormality of taste sensation",
+    "Parageusia (distorted sense of taste)",
+    "Ageusia (complete loss of taste)",
+    "Hypogeusia (reduced sense of taste)",
+    "Abnormal lung auscultation"
+  ],
+  "loss of taste": [
+    "Abnormality of taste sensation",
+    "Ageusia (complete loss of taste)",
+    "Hypogeusia (reduced sense of taste)",
+    "Parageusia (distorted sense of taste)",
+    "Abnormality of the sense of smell"
+  ],
+  "strange taste": [
+    "Abnormality of taste sensation",
+    "Parageusia (distorted sense of taste)",
+    "Ageusia (complete loss of taste)",
+    "Hypogeusia (reduced sense of taste)",
+    "Abnormality of the sense of smell"
+  ],
+  "los of smell": [
+    "Abnormality of the sense of smell",
+    "Anosmia (lost sense of smell)",
+    "Hyposmia (reduced sense of smell)",
+    "Hypogeusia (reduced sense of taste)"
+  ],
+  "ARDS": [],
+  "mental status": [
+    "Altered mental status"
+  ],
+  "confusion": [
+    "Confusion",
+    "Delirium (sudden severe confusion)"
+  ],
+  "can't stay awake": [
+    "Inability to arouse (inability to stay awake)"
+  ],
+  "delirious": [
+    "Delirium (sudden severe confusion)"
+  ],
+  "irritible": [
+    "Irritability"
+  ],
+  "heart arrythmia": [
+    "Arrhythmia"
+  ],
+  "tight chest": [
+    "Chest tightness or pressure",
+    "Chest pain",
+    "Dyspnea (breathing difficulty)",
+    "Pleuritic chest pain"
+  ],
+  "fever induced shakes": [
+    "Rigors (fever shakes)",
+    "Shivering (involuntary muscle twitching)",
+    "Fever",
+    "Fever (>=38°C)"
+  ],
+  "pink eye": [
+    "Conjunctivitis (pink eye)"
+  ],
+  "eye infection": [
+    "Conjunctivitis (pink eye)",
+    "Conjunctival injection"
+  ],
+  "cough, sputum": [
+    "Productive cough (wet cough)",
+    "Sputum Production",
+    "Cough",
+    "Hemoptysis (coughing up blood)",
+    "Nonproductive cough (dry cough)"
+  ],
+  "blue lips": [
+    "Cyanotic lips (bluish lips)",
+    "Cyanosis (blueish skin discolouration)",
+    "Circumoral cyanosis (bluish around mouth)",
+    "Cyanotic face (bluish face)"
+  ],
+  "breathing difficulties": [
+    "Dyspnea (breathing difficulty)"
+  ],
+  "diarea": [
+    "Diarrhea (watery stool)"
+  ],
+  "gangrenous tissue": [
+    "Dry gangrene"
+  ],
+  "tired": [
+    "Fatigue (tiredness)"
+  ],
+  "fever (over 40)": [
+    "Fever",
+    "Fever (>=38°C)",
+    "Rigors (fever shakes)"
+  ],
+  "sore head": [
+    "Headache",
+    "Pharyngitis (sore throat)"
+  ],
+  "hypoxic": [
+    "Hypoxemia (low blood oxygen)",
+    "Silent hypoxemia",
+    "Hypocapnia"
+  ],
+  "blocked nose": [
+    "Nasal obstruction (stuffy nose)",
+    "Nose bleed"
+  ],
+  "feel sick": [
+    "Nausea"
+  ],
+  "bleeding nose several times a day": [
+    "Nose bleed",
+    "Rhinorrhea (runny nose)"
+  ],
+  "pain": [
+    "Pain"
+  ],
+  "puke": [
+    "Vomiting (throwing up)",
+    "Nausea"
+  ],
+  "red raised bumps": []
+}
