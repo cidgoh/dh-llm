@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`canada-covid19 exposure_event fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver canada-covid19 exposure_event fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -511,7 +511,7 @@ exports[`canada-covid19 exposure_event fuzzyMap 1`] = `
 ]
 `;
 
-exports[`canada-covid19 exposure_event normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver canada-covid19 exposure_event normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
@@ -954,7 +954,7 @@ exports[`canada-covid19 exposure_event normalizedExactMap 1`] = `
 ]
 `;
 
-exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -1288,7 +1288,7 @@ exports[`canada-covid19 geo_loc_name-(country) fuzzyMap 1`] = `
 ]
 `;
 
-exports[`canada-covid19 geo_loc_name-(country) normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver canada-covid19 geo_loc_name-(country) normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
@@ -1528,7 +1528,7 @@ exports[`canada-covid19 geo_loc_name-(country) normalizedExactMap 1`] = `
 ]
 `;
 
-exports[`canada-covid19 host_vaccination_status fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver canada-covid19 host_vaccination_status fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -1811,7 +1811,7 @@ exports[`canada-covid19 host_vaccination_status fuzzyMap 1`] = `
 ]
 `;
 
-exports[`canada-covid19 host_vaccination_status normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver canada-covid19 host_vaccination_status normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
@@ -2051,7 +2051,7 @@ exports[`canada-covid19 host_vaccination_status normalizedExactMap 1`] = `
 ]
 `;
 
-exports[`canada-covid19 organism fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver canada-covid19 organism fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -2242,7 +2242,7 @@ exports[`canada-covid19 organism fuzzyMap 1`] = `
 ]
 `;
 
-exports[`canada-covid19 organism normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver canada-covid19 organism normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
@@ -2433,7 +2433,7 @@ exports[`canada-covid19 organism normalizedExactMap 1`] = `
 ]
 `;
 
-exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver canada-covid19 sample-collected-by fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -2720,7 +2720,7 @@ exports[`canada-covid19 sample-collected-by fuzzyMap 1`] = `
 ]
 `;
 
-exports[`canada-covid19 sample-collected-by normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver canada-covid19 sample-collected-by normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
@@ -2953,7 +2953,7 @@ exports[`canada-covid19 sample-collected-by normalizedExactMap 1`] = `
 ]
 `;
 
-exports[`grdi environmental-site fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver grdi environmental-site fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -3236,7 +3236,7 @@ exports[`grdi environmental-site fuzzyMap 1`] = `
 ]
 `;
 
-exports[`grdi environmental-site normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver grdi environmental-site normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
@@ -3469,7 +3469,7 @@ exports[`grdi environmental-site normalizedExactMap 1`] = `
 ]
 `;
 
-exports[`grdi presampling-activity fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver grdi presampling-activity fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -3757,7 +3757,7 @@ exports[`grdi presampling-activity fuzzyMap 1`] = `
 ]
 `;
 
-exports[`grdi presampling-activity normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver grdi presampling-activity normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
@@ -3997,7 +3997,7 @@ exports[`grdi presampling-activity normalizedExactMap 1`] = `
 ]
 `;
 
-exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver grdi purpose-of-sampling fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -4343,7 +4343,7 @@ exports[`grdi purpose-of-sampling fuzzyMap 1`] = `
 ]
 `;
 
-exports[`grdi purpose-of-sampling normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver grdi purpose-of-sampling normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
@@ -4646,7 +4646,7 @@ exports[`grdi purpose-of-sampling normalizedExactMap 1`] = `
 ]
 `;
 
-exports[`influenza geo_loc_name-(state-province-territory) fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver influenza geo_loc_name-(state-province-territory) fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -5022,7 +5022,7 @@ exports[`influenza geo_loc_name-(state-province-territory) fuzzyMap 1`] = `
 ]
 `;
 
-exports[`influenza geo_loc_name-(state-province-territory) normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver influenza geo_loc_name-(state-province-territory) normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
@@ -5367,7 +5367,7 @@ exports[`influenza geo_loc_name-(state-province-territory) normalizedExactMap 1`
 ]
 `;
 
-exports[`mpox collection-device fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver mpox collection-device fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -5781,7 +5781,7 @@ exports[`mpox collection-device fuzzyMap 1`] = `
 ]
 `;
 
-exports[`mpox collection-device normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver mpox collection-device normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
@@ -6098,7 +6098,7 @@ exports[`mpox collection-device normalizedExactMap 1`] = `
 ]
 `;
 
-exports[`pha4ge anatomical-part fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver pha4ge anatomical-part fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -6779,7 +6779,7 @@ exports[`pha4ge anatomical-part fuzzyMap 1`] = `
 ]
 `;
 
-exports[`pha4ge anatomical-part normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver pha4ge anatomical-part normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
@@ -7313,7 +7313,7 @@ exports[`pha4ge anatomical-part normalizedExactMap 1`] = `
 ]
 `;
 
-exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -7549,7 +7549,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment fuzzyMap 1`] = `
 ]
 `;
 
-exports[`pha4ge prior-sarscov2-antiviral-treatment normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver pha4ge prior-sarscov2-antiviral-treatment normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
@@ -7775,7 +7775,7 @@ exports[`pha4ge prior-sarscov2-antiviral-treatment normalizedExactMap 1`] = `
 ]
 `;
 
-exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
+exports[`MappingEvaluationResolver pha4ge signs-and-symptoms fuzzyMap 1`] = `
 [
   {
     "category": "canonical",
@@ -8065,7 +8065,7 @@ exports[`pha4ge signs-and-symptoms fuzzyMap 1`] = `
 ]
 `;
 
-exports[`pha4ge signs-and-symptoms normalizedExactMap 1`] = `
+exports[`MappingEvaluationResolver pha4ge signs-and-symptoms normalizedExactMap 1`] = `
 [
   {
     "category": "canonical",
