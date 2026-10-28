@@ -1,5 +1,6 @@
 import path from 'path';
 import { DataHarmonizerSlotResolver } from '../../../src/index.js';
+import Types from '../../../src/types.js';
 import buildDataHarmonizerSlotTestTbl from '../test-tables/buildDataHarmonizerSlotTestTbl.js';
 import goldenSnapshot from '../snapshot_helpers/goldenSnapshot.js';
 
@@ -9,7 +10,7 @@ const GOLDEN_DIR = path.join('test', 'golden', 'dataHarmonizerSlotResolver');
  * Converts MappingResult into comparable input/output pairs.
  * @param {object} result
  * Mapping result.
- * @returns {{input: string, output: string[]}[]}
+ * @returns {Types.RBOComparableOutputs}
  * Comparable outputs.
  */
 const toComparable = (result) =>

@@ -1,11 +1,12 @@
 import RBO from 'rbo';
+import Types from '../../../src/types.js';
 
 /**
  * Validates that received and expected contain the same unique input terms.
  * Input ordering does not matter.
- * @param {{input: string, output: string[]}[]} received
+ * @param {Types.RBOComparableOutputs} received
  * Actual comparable outputs.
- * @param {{input: string, output: string[]}[]} expected
+ * @param {Types.RBOComparableOutputs} expected
  * Expected comparable outputs.
  * @throws {Error} If inputs are duplicated or differ between results.
  */
@@ -27,16 +28,13 @@ const validateInputs = (received, expected) => {
 /**
  * Computes RBO scores for corresponding input terms.
  * Assumes inputs have already been validated.
- * @param {{input: string, output: string[]}[]} received
+ * @param {Types.RBOComparableOutputs} received
  * Actual comparable outputs.
- * @param {{input: string, output: string[]}[]} expected
+ * @param {Types.RBOComparableOutputs} expected
  * Expected comparable outputs.
  * @param {number} [p]
  * RBO weighting parameter.
- * @returns {{input: string,
- *            score: number,
- *            received: string[],
- *            expected: string[]}[]}
+ * @returns {Types.RBOScoreRecords}
  * RBO scores with their corresponding outputs.
  */
 const computeRBOScores = (received, expected, p = 0.9) => {
@@ -59,10 +57,7 @@ const computeRBOScores = (received, expected, p = 0.9) => {
 /**
  * Formats failing RBO comparisons into a human-readable diff.
  * Scores are formatted to two decimal places.
- * @param {{input: string,
- *          score: number,
- *          received: string[],
- *          expected: string[]}[]} rboScoreRecords
+ * @param {Types.RBOScoreRecords} rboScoreRecords
  * RBO score records.
  * @returns {string[]}
  * Formatted diff lines.
@@ -90,9 +85,9 @@ const formatRBODiffs = (rboScoreRecords) => {
  *
  * Both arguments must be arrays of objects containing an input term and
  * a ranked array of output terms.
- * @param {{input: string, output: string[]}[]} received
+ * @param {Types.RBOComparableOutputs} received
  * Actual mapping outputs.
- * @param {{input: string, output: string[]}[]} expected
+ * @param {Types.RBOComparableOutputs} expected
  * Expected mapping outputs.
  * @param {number} [threshold]
  * Minimum RBO score required for each comparison (0–1).
