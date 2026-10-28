@@ -1,0 +1,49 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`registerMappingEvaluationTests constructs resolver with schema and mapping evaluation 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "apple",
+        "output": [
+          "foo",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "banana",
+        "output": [
+          "bar",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
+
+exports[`registerMappingEvaluationTests uses ordinary Jest snapshots for deterministic methods 1`] = `
+[
+  {
+    "category": "canonical",
+    "results": [
+      {
+        "input": "apple",
+        "output": [
+          "foo",
+        ],
+        "transformed": true,
+      },
+      {
+        "input": "banana",
+        "output": [
+          "bar",
+        ],
+        "transformed": true,
+      },
+    ],
+  },
+]
+`;
