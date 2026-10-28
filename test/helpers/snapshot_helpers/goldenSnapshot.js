@@ -14,14 +14,15 @@ const writeGolden = (output, goldenFilePath) => {
 };
 
 /**
- * Compares output against a previous golden file, or generates a new one.
- * On assertion failure, always writes the received output to the golden file.
+ * Compares received JSON type object against a previous golden JSON file, or
+ * generates a new golden JSON file.
+ * On assertion failure, always writes the received object to the golden file.
  * @param {object} output
- * Current mapping result.
+ * Received JSON type object.
  * @param {string} goldenFilePath
  * Path to the golden JSON file.
  * @param {Function} assertion
- * Callback receiving the current output and previous golden result.
+ * Callback receiving `output` and the parsed object from `goldenFilePath`.
  * @param {boolean} [generateGolden]
  * Whether to overwrite the golden file without running assertions.
  */

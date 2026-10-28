@@ -2,13 +2,14 @@ import RBO from 'rbo';
 import Types from '../../../src/types.js';
 
 /**
- * Validates that received and expected contain the same unique input terms.
- * Input ordering does not matter.
+ * Validates that received and expected `RBOComparableOutputs` contain the same
+ * unique input terms. Input ordering does not matter.
  * @param {Types.RBOComparableOutputs} received
- * Actual comparable outputs.
+ * Received `RBOComparableOutputs`.
  * @param {Types.RBOComparableOutputs} expected
- * Expected comparable outputs.
- * @throws {Error} If inputs are duplicated or differ between results.
+ * Expected `RBOComparableOutputs`.
+ * @throws {Error}
+ * If inputs are duplicated or differ between received and expected.
  */
 const validateInputs = (received, expected) => {
   const receivedInputs = received.map(({ input }) => input);
@@ -26,16 +27,16 @@ const validateInputs = (received, expected) => {
 };
 
 /**
- * Computes RBO scores for corresponding input terms.
+ * Computes `RBOScoreRecords` for received and expected `RBOComparableOutputs`.
  * Assumes inputs have already been validated.
  * @param {Types.RBOComparableOutputs} received
- * Actual comparable outputs.
+ * Received `RBOComparableOutputs`.
  * @param {Types.RBOComparableOutputs} expected
- * Expected comparable outputs.
+ * Expected `RBOComparableOutputs`.
  * @param {number} [p]
  * RBO weighting parameter.
  * @returns {Types.RBOScoreRecords}
- * RBO scores with their corresponding outputs.
+ * `RBOScoreRecords` output.
  */
 const computeRBOScores = (received, expected, p = 0.9) => {
   const expectedByInput = new Map(
@@ -55,7 +56,7 @@ const computeRBOScores = (received, expected, p = 0.9) => {
 };
 
 /**
- * Formats failing RBO comparisons into a human-readable diff.
+ * Formats failing `RBOScoreRecords` into a human-readable diff.
  * Scores are formatted to two decimal places.
  * @param {Types.RBOScoreRecords} rboScoreRecords
  * RBO score records.
@@ -80,15 +81,12 @@ const formatRBODiffs = (rboScoreRecords) => {
 };
 
 /**
- * Compares ranked mapping outputs using RBO and returns a Jest matcher result.
- * Input ordering does not matter, but output ranking does.
- *
- * Both arguments must be arrays of objects containing an input term and
- * a ranked array of output terms.
+ * Compare received and expected `RBOComparableOutputs` using RBO and returns a
+ * Jest matcher result. Input ordering does not matter, but output ranking does.
  * @param {Types.RBOComparableOutputs} received
- * Actual mapping outputs.
+ * Actual `RBOComparableOutputs`.
  * @param {Types.RBOComparableOutputs} expected
- * Expected mapping outputs.
+ * Expected `RBOComparableOutputs`.
  * @param {number} [threshold]
  * Minimum RBO score required for each comparison (0–1).
  * @param {number} [p]

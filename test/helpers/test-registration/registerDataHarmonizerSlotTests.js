@@ -7,17 +7,17 @@ import goldenSnapshot from '../snapshot_helpers/goldenSnapshot.js';
 const GOLDEN_DIR = path.join('test', 'golden', 'dataHarmonizerSlotResolver');
 
 /**
- * Converts MappingResult into comparable input/output pairs.
- * @param {object} result
- * Mapping result.
+ * Converts `MappingResult` into `RBOComparableOutputs`.
+ * @param {Types.MappingResult} result
+ * `MappingResult` input.
  * @returns {Types.RBOComparableOutputs}
- * Comparable outputs.
+ * `RBOComparableOutputs` output.
  */
 const toComparable = (result) =>
   Object.entries(result).map(([input, output]) => ({ input, output }));
 
 /**
- * Registers snapshot tests for DataHarmonizerSlotResolver.
+ * Registers snapshot tests for `DataHarmonizerSlotResolver`.
  * @param {boolean} [generateGolden]
  * See {@link goldenSnapshot} `generateGolden` parameter.
  */
