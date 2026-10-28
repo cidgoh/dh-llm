@@ -24,7 +24,7 @@ const { default: buildDataHarmonizerSlotTestTbl } = await import(
 
 describe('buildDataHarmonizerSlotTestTbl', () => {
   const schemaDir = path.join('test', 'fixtures', 'dh-schemas');
-  const fixtureDir = path.join('test', 'fixtures', 'data-harmonizer-slot');
+  const fixtureDir = path.join('test', 'fixtures', 'dataharmonizer-slot');
 
   afterEach(() => {
     jest.restoreAllMocks();

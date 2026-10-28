@@ -168,7 +168,7 @@ describe('registerMappingEvaluationTests', () => {
       path.join(
         'test',
         'golden',
-        'mappingEvaluationResolver',
+        'mapping-evaluation',
         'exampleSchema',
         'someSlot',
         'someSlot.llmMap.json'

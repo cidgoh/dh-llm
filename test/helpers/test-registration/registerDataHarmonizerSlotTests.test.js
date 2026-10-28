@@ -127,7 +127,7 @@ describe('registerDataHarmonizerSlotTests', () => {
       path.join(
         'test',
         'golden',
-        'dataHarmonizerSlotResolver',
+        'dataharmonizer-slot',
         'exampleSchema',
         'someSlot',
         'someSlot.llmMap.json'

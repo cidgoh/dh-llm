@@ -47,7 +47,7 @@ test('Valid MappingEvaluationResult fixture', () => {
   expect(() =>
     parseMappingEvaluationResultJSON(
       path.resolve(
-        'test/golden/mappingEvaluationResolver/' +
+        'test/golden/mapping-evaluation/' +
           'canada-covid19/organism/organism.fuzzyMap.json'
       )
     )
