@@ -9,7 +9,9 @@
           "British Columbia",
           "Manitoba",
           "Newfoundland and Labrador",
-          "Ontario"
+          "Ontario",
+          "Quebec",
+          "Saskatchewan"
         ],
         "transformed": false
       },
@@ -20,7 +22,8 @@
           "Alberta",
           "Manitoba",
           "Ontario",
-          "Quebec"
+          "Quebec",
+          "Saskatchewan"
         ],
         "transformed": false
       },
@@ -31,7 +34,12 @@
           "Alberta",
           "British Columbia",
           "New Brunswick",
-          "Newfoundland and Labrador"
+          "Newfoundland and Labrador",
+          "Northwest Territories",
+          "Nunavut",
+          "Ontario",
+          "Quebec",
+          "Saskatchewan"
         ],
         "transformed": false
       },
@@ -42,7 +50,10 @@
           "British Columbia",
           "Manitoba",
           "Newfoundland and Labrador",
-          "Nova Scotia"
+          "Nova Scotia",
+          "Nunavut",
+          "Prince Edward Island",
+          "Quebec"
         ],
         "transformed": false
       },
@@ -53,7 +64,11 @@
           "Alberta",
           "Manitoba",
           "New Brunswick",
-          "Northwest Territories"
+          "Northwest Territories",
+          "Nova Scotia",
+          "Nunavut",
+          "Prince Edward Island",
+          "Quebec"
         ],
         "transformed": false
       },
@@ -75,7 +90,10 @@
           "British Columbia",
           "New Brunswick",
           "Newfoundland and Labrador",
-          "Ontario"
+          "Ontario",
+          "Prince Edward Island",
+          "Quebec",
+          "Saskatchewan"
         ],
         "transformed": false
       },
@@ -86,7 +104,10 @@
           "Manitoba",
           "New Brunswick",
           "Newfoundland and Labrador",
-          "Northwest Territories"
+          "Northwest Territories",
+          "Nova Scotia",
+          "Quebec",
+          "Yukon"
         ],
         "transformed": false
       },
@@ -97,7 +118,9 @@
           "Alberta",
           "British Columbia",
           "Manitoba",
-          "Nova Scotia"
+          "Nova Scotia",
+          "Quebec",
+          "Saskatchewan"
         ],
         "transformed": false
       },
@@ -119,7 +142,12 @@
           "Alberta",
           "British Columbia",
           "Manitoba",
-          "New Brunswick"
+          "New Brunswick",
+          "Newfoundland and Labrador",
+          "Nunavut",
+          "Ontario",
+          "Prince Edward Island",
+          "Saskatchewan"
         ],
         "transformed": false
       },
@@ -130,7 +158,9 @@
           "Alberta",
           "British Columbia",
           "Manitoba",
-          "Nova Scotia"
+          "Nova Scotia",
+          "Ontario",
+          "Quebec"
         ],
         "transformed": false
       },
@@ -167,9 +197,12 @@
         "output": [
           "Ontario",
           "Quebec",
+          "Manitoba",
           "Alberta",
           "British Columbia",
-          "Manitoba"
+          "New Brunswick",
+          "Northwest Territories",
+          "Saskatchewan"
         ],
         "transformed": true
       },
@@ -228,9 +261,11 @@
         "output": [
           "Ontario",
           "Quebec",
+          "Manitoba",
           "Alberta",
           "British Columbia",
-          "Manitoba"
+          "Northwest Territories",
+          "Saskatchewan"
         ],
         "transformed": true
       },
@@ -363,7 +398,9 @@
           "British Columbia",
           "Manitoba",
           "Newfoundland and Labrador",
-          "Ontario"
+          "Ontario",
+          "Quebec",
+          "Saskatchewan"
         ],
         "transformed": true
       },
@@ -374,7 +411,8 @@
           "Alberta",
           "Manitoba",
           "Ontario",
-          "Quebec"
+          "Quebec",
+          "Saskatchewan"
         ],
         "transformed": true
       },
@@ -385,7 +423,10 @@
           "Manitoba",
           "New Brunswick",
           "Northwest Territories",
-          "Nova Scotia"
+          "Nova Scotia",
+          "Nunavut",
+          "Prince Edward Island",
+          "Quebec"
         ],
         "transformed": true
       },
@@ -396,7 +437,10 @@
           "British Columbia",
           "Manitoba",
           "Newfoundland and Labrador",
-          "Nova Scotia"
+          "Nova Scotia",
+          "Nunavut",
+          "Prince Edward Island",
+          "Quebec"
         ],
         "transformed": true
       },
@@ -407,7 +451,10 @@
           "British Columbia",
           "New Brunswick",
           "Newfoundland and Labrador",
-          "Ontario"
+          "Ontario",
+          "Prince Edward Island",
+          "Quebec",
+          "Saskatchewan"
         ],
         "transformed": true
       },

@@ -13,8 +13,8 @@
   "Canadian federal public health agency": [
     "Public Health Agency of Canada (PHAC) [GENEPIO:0100551]",
     "Health Canada (HC) [GENEPIO:0100554]",
-    "Agriculture and Agri-Food Canada (AAFC) [GENEPIO:0100553]",
-    "Canadian Food Inspection Agency (CFIA) [GENEPIO:0100552]"
+    "Canadian Food Inspection Agency (CFIA) [GENEPIO:0100552]",
+    "Agriculture and Agri-Food Canada (AAFC) [GENEPIO:0100553]"
   ],
   "Public Health Agency": [
     "Public Health Agency of Canada (PHAC) [GENEPIO:0100551]"
@@ -64,8 +64,8 @@
   "Cadham": [],
   "Manitoba Prov Lab": [
     "Manitoba Cadham Provincial Laboratory [GENEPIO:0102054]",
-    "Laboratoire de santé publique du Québec (LSPQ) [GENEPIO:0102056]",
-    "University of Manitoba (UM) [GENEPIO:0004434]"
+    "University of Manitoba (UM) [GENEPIO:0004434]",
+    "Laboratoire de santé publique du Québec (LSPQ) [GENEPIO:0102056]"
   ],
   "Vitalite Health": [
     "New Brunswick - Vitalité Health Network [GENEPIO:0102055]"

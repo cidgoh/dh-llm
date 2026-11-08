@@ -7,8 +7,8 @@
   "Abnormal taste": [
     "Abnormality of taste sensation",
     "Parageusia (distorted sense of taste)",
-    "Ageusia (complete loss of taste)",
     "Hypogeusia (reduced sense of taste)",
+    "Ageusia (complete loss of taste)",
     "Abnormal lung auscultation",
     "Abnormality of the sense of smell"
   ],
@@ -16,23 +16,23 @@
     "Ageusia (complete loss of taste)",
     "Abnormality of taste sensation",
     "Hypogeusia (reduced sense of taste)",
-    "Parageusia (distorted sense of taste)",
     "Abnormality of the sense of smell",
     "Anosmia (lost sense of smell)",
     "Hyposmia (reduced sense of smell)",
+    "Parageusia (distorted sense of taste)",
     "Loss of Fine Movements",
     "Loss of speech"
   ],
   "strange taste": [
     "Abnormality of taste sensation",
     "Parageusia (distorted sense of taste)",
+    "Ageusia (complete loss of taste)",
     "Hypogeusia (reduced sense of taste)",
-    "Abnormality of the sense of smell",
-    "Ageusia (complete loss of taste)"
+    "Abnormality of the sense of smell"
   ],
   "los of smell": [
-    "Abnormality of the sense of smell",
     "Anosmia (lost sense of smell)",
+    "Abnormality of the sense of smell",
     "Hyposmia (reduced sense of smell)",
     "Hypogeusia (reduced sense of taste)"
   ],
@@ -76,16 +76,16 @@
     "Conjunctival injection"
   ],
   "cough, sputum": [
-    "Cough",
     "Productive cough (wet cough)",
     "Sputum Production",
+    "Cough",
     "Hemoptysis (coughing up blood)",
     "Nonproductive cough (dry cough)"
   ],
   "blue lips": [
     "Cyanotic lips (bluish lips)",
-    "Cyanosis (blueish skin discolouration)",
     "Circumoral cyanosis (bluish around mouth)",
+    "Cyanosis (blueish skin discolouration)",
     "Cyanotic face (bluish face)"
   ],
   "breathing difficulties": [

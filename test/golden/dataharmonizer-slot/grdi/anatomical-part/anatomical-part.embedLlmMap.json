@@ -16,9 +16,9 @@
     "Respiratory system mucosa [UBERON:0004785]"
   ],
   "Duodenum/Ileum": [
-    "Intestine [UBERON:0000160]",
     "Small intestine [UBERON:0002108]",
     "Duodenum [UBERON:0002114]",
+    "Intestine [UBERON:0000160]",
     "Jejunum [UBERON:0002115]"
   ],
   "estomac": [

@@ -11,8 +11,8 @@
           "Probiotic pre-treatment [GENEPIO:0100547]",
           "Cleaning/disinfection [GENEPIO:0100541]",
           "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Wastewater microbial treatment [GENEPIO:0100883]",
           "Change in storage conditions [GENEPIO:0100540]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
           "Not Applicable [GENEPIO:0001619]",
           "Not Provided [GENEPIO:0001668]"
         ],
@@ -28,9 +28,9 @@
           "Probiotic pre-treatment [GENEPIO:0100547]",
           "Change in storage conditions [GENEPIO:0100540]",
           "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
           "Not Applicable [GENEPIO:0001619]",
-          "Not Provided [GENEPIO:0001668]",
-          "Wastewater microbial treatment [GENEPIO:0100883]"
+          "Not Provided [GENEPIO:0001668]"
         ],
         "transformed": false
       },
@@ -54,15 +54,15 @@
         "input": "Cleaning/disinfection [GENEPIO:0100541]",
         "output": [
           "Cleaning/disinfection [GENEPIO:0100541]",
-          "Addition of substances to food/water [GENEPIO:0100536]",
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
           "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
           "Change in storage conditions [GENEPIO:0100540]",
           "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Microbial pre-treatment [GENEPIO:0100546]",
           "Probiotic pre-treatment [GENEPIO:0100547]",
-          "Wastewater grit removal [GENEPIO:0100882]",
-          "Wastewater microbial treatment [GENEPIO:0100883]"
+          "Wastewater grit removal [GENEPIO:0100882]"
         ],
         "transformed": false
       },
@@ -78,14 +78,14 @@
         "output": [
           "Wastewater microbial treatment [GENEPIO:0100883]",
           "Microbial pre-treatment [GENEPIO:0100546]",
+          "Wastewater treatment process [ENVO:06105300]",
+          "Probiotic pre-treatment [GENEPIO:0100547]",
           "Wastewater filtration [GENEPIO:0100881]",
-          "Wastewater grit removal [GENEPIO:0100882]",
           "Wastewater primary sedimentation [GENEPIO:0100884]",
           "Wastewater secondary sedimentation [GENEPIO:0100885]",
-          "Wastewater treatment process [ENVO:06105300]",
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
           "Fertilizer pre-treatment [GENEPIO:0100543]",
-          "Probiotic pre-treatment [GENEPIO:0100547]"
+          "Wastewater grit removal [GENEPIO:0100882]"
         ],
         "transformed": false
       }
@@ -235,9 +235,9 @@
           "Wastewater filtration [GENEPIO:0100881]",
           "Wastewater treatment process [ENVO:06105300]",
           "Wastewater grit removal [GENEPIO:0100882]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
           "Wastewater primary sedimentation [GENEPIO:0100884]",
-          "Wastewater secondary sedimentation [GENEPIO:0100885]",
-          "Wastewater microbial treatment [GENEPIO:0100883]"
+          "Wastewater secondary sedimentation [GENEPIO:0100885]"
         ],
         "transformed": true
       }
@@ -258,12 +258,12 @@
         "output": [
           "Antimicrobial pre-treatment [GENEPIO:0100537]",
           "Cleaning/disinfection [GENEPIO:0100541]",
-          "Addition of substances to food/water [GENEPIO:0100536]",
           "Microbial pre-treatment [GENEPIO:0100546]",
-          "Change in storage conditions [GENEPIO:0100540]",
           "Probiotic pre-treatment [GENEPIO:0100547]",
-          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Addition of substances to food/water [GENEPIO:0100536]",
           "Fertilizer pre-treatment [GENEPIO:0100543]",
+          "Wastewater microbial treatment [GENEPIO:0100883]",
+          "Change in storage conditions [GENEPIO:0100540]",
           "Not Applicable [GENEPIO:0001619]",
           "Not Provided [GENEPIO:0001668]"
         ],
@@ -296,8 +296,8 @@
         "input": "wastewater microbial treatment",
         "output": [
           "Wastewater microbial treatment [GENEPIO:0100883]",
-          "Microbial pre-treatment [GENEPIO:0100546]",
           "Wastewater treatment process [ENVO:06105300]",
+          "Microbial pre-treatment [GENEPIO:0100546]",
           "Wastewater filtration [GENEPIO:0100881]",
           "Wastewater grit removal [GENEPIO:0100882]",
           "Wastewater primary sedimentation [GENEPIO:0100884]",

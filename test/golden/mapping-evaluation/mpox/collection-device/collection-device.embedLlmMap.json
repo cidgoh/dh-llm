@@ -49,9 +49,9 @@
           "Collection Container",
           "Collection Container [OBI:0002088]",
           "Blood Collection Tube",
-          "Serum Collection Tube",
           "Sputum Collection Tube",
           "Urine Collection Tube",
+          "Serum Collection Tube",
           "Suction Catheter"
         ],
         "transformed": false
@@ -94,12 +94,12 @@
           "Sputum Collection Tube [OBI:0002861]",
           "Collection Container",
           "Blood Collection Tube",
+          "Dry swab",
           "Serum Collection Tube",
           "Serum Collection Tube [OBI:0002860]",
           "Suction Catheter",
           "Urine Collection Tube",
-          "Urine Collection Tube [OBI:0002862]",
-          "Dry swab"
+          "Urine Collection Tube [OBI:0002862]"
         ],
         "transformed": false
       },
@@ -109,10 +109,10 @@
           "Suction Catheter",
           "Suction Catheter [OBI:0002831]",
           "Collection Cup",
-          "Sputum Collection Tube",
-          "Sputum Collection Tube [OBI:0002861]",
           "Dry swab",
           "Serum Collection Tube",
+          "Sputum Collection Tube",
+          "Sputum Collection Tube [OBI:0002861]",
           "Urine Collection Tube"
         ],
         "transformed": false
@@ -252,11 +252,11 @@
         "output": [
           "Collection Container",
           "Collection Cup",
-          "Sputum Collection Tube",
           "Sputum Collection Tube [OBI:0002861]",
+          "Sputum Collection Tube",
           "Suction Catheter",
-          "Dry swab",
           "Blood Collection Tube",
+          "Dry swab",
           "Serum Collection Tube",
           "Urine Collection Tube"
         ],
@@ -426,9 +426,9 @@
         "output": [
           "Collection Container",
           "Collection Container [OBI:0002088]",
-          "Blood Collection Tube",
-          "Collection Cup",
           "Collection Cup [GENEPIO:0100026]",
+          "Collection Cup",
+          "Blood Collection Tube",
           "Serum Collection Tube",
           "Sputum Collection Tube",
           "Urine Collection Tube"
@@ -445,8 +445,8 @@
           "Blood Collection Tube",
           "Serum Collection Tube",
           "Sputum Collection Tube",
-          "Suction Catheter",
-          "Urine Collection Tube"
+          "Urine Collection Tube",
+          "Suction Catheter"
         ],
         "transformed": true
       },

@@ -18,13 +18,10 @@
     "Aquarium [ENVO:00002196]"
   ],
   "wet land": [
-    "Artificial wetland [ENVO:03501406]",
-    "Freshwater environment [ENVO:01000306]"
+    "Artificial wetland [ENVO:03501406]"
   ],
   "breeder pen": [
-    "Animal pen [ENVO:03501387]",
-    "Breeder barn [ENVO:03501383]",
-    "Breeder farm [ENVO:03501384]"
+    "Animal pen [ENVO:03501387]"
   ],
   "lab": [
     "Laboratory facility [ENVO:01001406]"
@@ -40,24 +37,21 @@
     "Ditch [ENVO:00000037]"
   ],
   "feedlot": [
-    "Feedlot [ENVO:01000627]",
-    "Beef cattle feedlot [ENVO:03501444]"
+    "Feedlot [ENVO:01000627]"
   ],
   "window": [
-    "Building part (organizational term)",
     "Window sill [ENVO:03501381]"
   ],
   "lagoon": [
-    "Manure lagoon (Anaerobic lagoon) [ENVO:03501423]",
-    "Pond [ENVO:00000033]"
+    "Manure lagoon (Anaerobic lagoon) [ENVO:03501423]"
   ],
   "drain": [
     "Plumbing drain [ENVO:01000924 ]",
-    "Drainage ditch [ENVO:00000140]"
+    "Drainage ditch [ENVO:00000140]",
+    "Ditch [ENVO:00000037]"
   ],
   "retail": [
-    "Retail environment [ENVO:01001448]",
-    "Shop [ENVO:00002221]"
+    "Retail environment [ENVO:01001448]"
   ],
   "city": [
     "Urban area [ENVO:03501437]"
@@ -67,6 +61,7 @@
   ],
   "grocery store": [
     "Supermarket [ENVO:01000984]",
+    "Shop [ENVO:00002221]",
     "Retail environment [ENVO:01001448]"
   ]
 }

@@ -6,14 +6,14 @@
         "input": "Anus [UBERON:0001245]",
         "output": [
           "Anus [UBERON:0001245]",
-          "Intestine [UBERON:0000160]",
           "Rectum [UBERON:0001052]",
-          "Skin [UBERON:0001003]",
+          "Intestine [UBERON:0000160]",
           "Bronchiole [UBERON:0002186]",
           "Duodenum [UBERON:0002114]",
           "Esophagus [UBERON:0001043]",
           "Eye [UBERON:0000970]",
           "Lung [UBERON:0002048]",
+          "Skin [UBERON:0001003]",
           "Stomach [UBERON:0000945]"
         ],
         "transformed": false
@@ -23,13 +23,13 @@
         "output": [
           "Buccal mucosa [UBERON:0006956]",
           "Oropharynx (OP) [UBERON:0001729]",
-          "Upper respiratory tract [UBERON:0001557]",
+          "Bronchiole [UBERON:0002186]",
+          "Bronchus [UBERON:0002185]",
           "Esophagus [UBERON:0001043]",
           "Inferior Nasal Turbinate [UBERON:0005922]",
           "Middle Nasal Turbinate [UBERON:0005921]",
           "Nasal Cavity [UBERON:0001707]",
-          "Bronchiole [UBERON:0002186]",
-          "Bronchus [UBERON:0002185]",
+          "Upper respiratory tract [UBERON:0001557]",
           "Duodenum [UBERON:0002114]"
         ],
         "transformed": false
@@ -54,7 +54,6 @@
         "input": "Eye [UBERON:0000970]",
         "output": [
           "Eye [UBERON:0000970]",
-          "Skin [UBERON:0001003]",
           "Anus [UBERON:0001245]",
           "Bronchiole [UBERON:0002186]",
           "Esophagus [UBERON:0001043]",
@@ -62,6 +61,7 @@
           "Lower respiratory tract [UBERON:0001558]",
           "Lung [UBERON:0002048]",
           "Rectum [UBERON:0001052]",
+          "Skin [UBERON:0001003]",
           "Stomach [UBERON:0000945]"
         ],
         "transformed": false
@@ -73,9 +73,9 @@
           "Duodenum [UBERON:0002114]",
           "Rectum [UBERON:0001052]",
           "Anus [UBERON:0001245]",
+          "Esophagus [UBERON:0001043]",
           "Stomach [UBERON:0000945]",
           "Buccal mucosa [UBERON:0006956]",
-          "Esophagus [UBERON:0001043]",
           "Eye [UBERON:0000970]",
           "Lower respiratory tract [UBERON:0001558]",
           "Skin [UBERON:0001003]"
@@ -102,8 +102,8 @@
         "input": "Bronchus [UBERON:0002185]",
         "output": [
           "Bronchus [UBERON:0002185]",
-          "Bronchiole [UBERON:0002186]",
           "Lower respiratory tract [UBERON:0001558]",
+          "Bronchiole [UBERON:0002186]",
           "Trachea [UBERON:0003126]",
           "Buccal mucosa [UBERON:0006956]",
           "Esophagus [UBERON:0001043]",
@@ -134,9 +134,9 @@
         "input": "Bronchiole [UBERON:0002186]",
         "output": [
           "Bronchiole [UBERON:0002186]",
-          "Bronchus [UBERON:0002185]",
           "Lower respiratory tract [UBERON:0001558]",
           "Alveolar sac [UBERON:0002169]",
+          "Bronchus [UBERON:0002185]",
           "Trachea [UBERON:0003126]",
           "Esophagus [UBERON:0001043]",
           "Nasal Cavity [UBERON:0001707]",
@@ -150,8 +150,8 @@
         "input": "Alveolar sac [UBERON:0002169]",
         "output": [
           "Alveolar sac [UBERON:0002169]",
-          "Bronchiole [UBERON:0002186]",
           "Lower respiratory tract [UBERON:0001558]",
+          "Bronchiole [UBERON:0002186]",
           "Bronchus [UBERON:0002185]",
           "Buccal mucosa [UBERON:0006956]",
           "Ethmoid sinus [UBERON:0002453]",
@@ -167,13 +167,13 @@
         "output": [
           "Pleural sac [UBERON:0009778]",
           "Pleural cavity [UBERON:0002402]",
-          "Lower respiratory tract [UBERON:0001558]",
           "Alveolar sac [UBERON:0002169]",
+          "Lower respiratory tract [UBERON:0001558]",
           "Bronchiole [UBERON:0002186]",
           "Bronchus [UBERON:0002185]",
+          "Trachea [UBERON:0003126]",
           "Ethmoid sinus [UBERON:0002453]",
           "Nasal Cavity [UBERON:0001707]",
-          "Trachea [UBERON:0003126]",
           "Upper respiratory tract [UBERON:0001557]"
         ],
         "transformed": false
@@ -188,9 +188,9 @@
           "Bronchiole [UBERON:0002186]",
           "Bronchus [UBERON:0002185]",
           "Nasal Cavity [UBERON:0001707]",
-          "Oropharynx (OP) [UBERON:0001729]",
           "Trachea [UBERON:0003126]",
-          "Upper respiratory tract [UBERON:0001557]"
+          "Upper respiratory tract [UBERON:0001557]",
+          "Oropharynx (OP) [UBERON:0001729]"
         ],
         "transformed": false
       },
@@ -217,8 +217,8 @@
           "Intestine [UBERON:0000160]",
           "Anus [UBERON:0001245]",
           "Duodenum [UBERON:0002114]",
-          "Stomach [UBERON:0000945]",
           "Esophagus [UBERON:0001043]",
+          "Stomach [UBERON:0000945]",
           "Eye [UBERON:0000970]",
           "Lower respiratory tract [UBERON:0001558]",
           "Lung [UBERON:0002048]",
@@ -232,8 +232,8 @@
           "Skin [UBERON:0001003]",
           "Anus [UBERON:0001245]",
           "Eye [UBERON:0000970]",
-          "Bronchiole [UBERON:0002186]",
           "Duodenum [UBERON:0002114]",
+          "Esophagus [UBERON:0001043]",
           "Intestine [UBERON:0000160]",
           "Lower respiratory tract [UBERON:0001558]",
           "Lung [UBERON:0002048]",
@@ -246,10 +246,10 @@
         "input": "Stomach [UBERON:0000945]",
         "output": [
           "Stomach [UBERON:0000945]",
-          "Anus [UBERON:0001245]",
           "Duodenum [UBERON:0002114]",
           "Esophagus [UBERON:0001043]",
           "Intestine [UBERON:0000160]",
+          "Anus [UBERON:0001245]",
           "Rectum [UBERON:0001052]",
           "Buccal mucosa [UBERON:0006956]",
           "Lung [UBERON:0002048]",
@@ -262,14 +262,14 @@
         "input": "Upper respiratory tract [UBERON:0001557]",
         "output": [
           "Upper respiratory tract [UBERON:0001557]",
-          "Ethmoid sinus [UBERON:0002453]",
-          "Middle Nasal Turbinate [UBERON:0005921]",
           "Nasal Cavity [UBERON:0001707]",
           "Nasopharynx (NP) [UBERON:0001728]",
+          "Ethmoid sinus [UBERON:0002453]",
+          "Middle Nasal Turbinate [UBERON:0005921]",
           "Oropharynx (OP) [UBERON:0001729]",
+          "Lower respiratory tract [UBERON:0001558]",
           "Bronchiole [UBERON:0002186]",
           "Bronchus [UBERON:0002185]",
-          "Lower respiratory tract [UBERON:0001558]",
           "Trachea [UBERON:0003126]"
         ],
         "transformed": false
@@ -280,13 +280,13 @@
           "Anterior Nares [UBERON:2001427]",
           "Nasal Cavity [UBERON:0001707]",
           "Upper respiratory tract [UBERON:0001557]",
+          "Ethmoid sinus [UBERON:0002453]",
           "Inferior Nasal Turbinate [UBERON:0005922]",
           "Middle Nasal Turbinate [UBERON:0005921]",
-          "Ethmoid sinus [UBERON:0002453]",
           "Nasopharynx (NP) [UBERON:0001728]",
+          "Bronchus [UBERON:0002185]",
           "Lower respiratory tract [UBERON:0001558]",
-          "Oropharynx (OP) [UBERON:0001729]",
-          "Trachea [UBERON:0003126]"
+          "Oropharynx (OP) [UBERON:0001729]"
         ],
         "transformed": false
       },
@@ -294,15 +294,15 @@
         "input": "Esophagus [UBERON:0001043]",
         "output": [
           "Esophagus [UBERON:0001043]",
-          "Oropharynx (OP) [UBERON:0001729]",
           "Stomach [UBERON:0000945]",
-          "Bronchiole [UBERON:0002186]",
-          "Bronchus [UBERON:0002185]",
-          "Buccal mucosa [UBERON:0006956]",
           "Duodenum [UBERON:0002114]",
           "Intestine [UBERON:0000160]",
+          "Oropharynx (OP) [UBERON:0001729]",
+          "Bronchus [UBERON:0002185]",
+          "Buccal mucosa [UBERON:0006956]",
           "Nasopharynx (NP) [UBERON:0001728]",
-          "Trachea [UBERON:0003126]"
+          "Trachea [UBERON:0003126]",
+          "Bronchiole [UBERON:0002186]"
         ],
         "transformed": false
       },
@@ -326,14 +326,14 @@
         "input": "Nasal Cavity [UBERON:0001707]",
         "output": [
           "Nasal Cavity [UBERON:0001707]",
+          "Upper respiratory tract [UBERON:0001557]",
           "Anterior Nares [UBERON:2001427]",
           "Inferior Nasal Turbinate [UBERON:0005922]",
           "Middle Nasal Turbinate [UBERON:0005921]",
-          "Upper respiratory tract [UBERON:0001557]",
           "Ethmoid sinus [UBERON:0002453]",
           "Nasopharynx (NP) [UBERON:0001728]",
-          "Oropharynx (OP) [UBERON:0001729]",
           "Lower respiratory tract [UBERON:0001558]",
+          "Oropharynx (OP) [UBERON:0001729]",
           "Pleural cavity [UBERON:0002402]"
         ],
         "transformed": false
@@ -344,13 +344,13 @@
           "Middle Nasal Turbinate [UBERON:0005921]",
           "Nasal Cavity [UBERON:0001707]",
           "Upper respiratory tract [UBERON:0001557]",
-          "Ethmoid sinus [UBERON:0002453]",
           "Inferior Nasal Turbinate [UBERON:0005922]",
+          "Ethmoid sinus [UBERON:0002453]",
           "Nasopharynx (NP) [UBERON:0001728]",
-          "Lower respiratory tract [UBERON:0001558]",
           "Oropharynx (OP) [UBERON:0001729]",
-          "Trachea [UBERON:0003126]",
-          "Bronchus [UBERON:0002185]"
+          "Bronchus [UBERON:0002185]",
+          "Lower respiratory tract [UBERON:0001558]",
+          "Trachea [UBERON:0003126]"
         ],
         "transformed": false
       },
@@ -360,12 +360,12 @@
           "Inferior Nasal Turbinate [UBERON:0005922]",
           "Nasal Cavity [UBERON:0001707]",
           "Upper respiratory tract [UBERON:0001557]",
+          "Middle Nasal Turbinate [UBERON:0005921]",
           "Anterior Nares [UBERON:2001427]",
           "Ethmoid sinus [UBERON:0002453]",
-          "Middle Nasal Turbinate [UBERON:0005921]",
           "Nasopharynx (NP) [UBERON:0001728]",
-          "Oropharynx (OP) [UBERON:0001729]",
           "Lower respiratory tract [UBERON:0001558]",
+          "Oropharynx (OP) [UBERON:0001729]",
           "Trachea [UBERON:0003126]"
         ],
         "transformed": false
@@ -375,14 +375,14 @@
         "output": [
           "Nasopharynx (NP) [UBERON:0001728]",
           "Upper respiratory tract [UBERON:0001557]",
-          "Ethmoid sinus [UBERON:0002453]",
-          "Inferior Nasal Turbinate [UBERON:0005922]",
-          "Middle Nasal Turbinate [UBERON:0005921]",
-          "Nasal Cavity [UBERON:0001707]",
           "Oropharynx (OP) [UBERON:0001729]",
+          "Nasal Cavity [UBERON:0001707]",
           "Anterior Nares [UBERON:2001427]",
           "Esophagus [UBERON:0001043]",
-          "Lower respiratory tract [UBERON:0001558]"
+          "Ethmoid sinus [UBERON:0002453]",
+          "Inferior Nasal Turbinate [UBERON:0005922]",
+          "Lower respiratory tract [UBERON:0001558]",
+          "Middle Nasal Turbinate [UBERON:0005921]"
         ],
         "transformed": false
       },
@@ -391,9 +391,9 @@
         "output": [
           "Oropharynx (OP) [UBERON:0001729]",
           "Upper respiratory tract [UBERON:0001557]",
+          "Nasopharynx (NP) [UBERON:0001728]",
           "Buccal mucosa [UBERON:0006956]",
           "Esophagus [UBERON:0001043]",
-          "Nasopharynx (NP) [UBERON:0001728]",
           "Nasal Cavity [UBERON:0001707]",
           "Bronchiole [UBERON:0002186]",
           "Bronchus [UBERON:0002185]",
@@ -528,8 +528,8 @@
         "input": "Nasofarynx",
         "output": [
           "Nasopharynx (NP) [UBERON:0001728]",
-          "Nasal Cavity [UBERON:0001707]",
-          "Oropharynx (OP) [UBERON:0001729]"
+          "Oropharynx (OP) [UBERON:0001729]",
+          "Nasal Cavity [UBERON:0001707]"
         ],
         "transformed": true
       },
@@ -764,8 +764,8 @@
         "input": "nasopharynx (np)",
         "output": [
           "Nasopharynx (NP) [UBERON:0001728]",
-          "Nasal Cavity [UBERON:0001707]",
-          "Oropharynx (OP) [UBERON:0001729]"
+          "Oropharynx (OP) [UBERON:0001729]",
+          "Nasal Cavity [UBERON:0001707]"
         ],
         "transformed": true
       },

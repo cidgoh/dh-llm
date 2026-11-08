@@ -46,8 +46,7 @@
       {
         "input": "vacksinated",
         "output": [
-          "Fully Vaccinated",
-          "Partially Vaccinated"
+          "Not Vaccinated"
         ],
         "transformed": true
       },
@@ -80,17 +79,16 @@
       {
         "input": "yes",
         "output": [
-          "Fully Vaccinated",
-          "Partially Vaccinated"
+          "yes"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "no",
         "output": [
-          "Not Vaccinated"
+          "no"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "jabbed",
@@ -103,9 +101,9 @@
       {
         "input": "vaccination status",
         "output": [
-          "Not Applicable"
+          "vaccination status"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Fully boosted",
@@ -117,16 +115,16 @@
       {
         "input": "not boosted",
         "output": [
-          "Partially Vaccinated"
+          "not boosted"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "partially boosted",
         "output": [
-          "Partially Vaccinated"
+          "partially boosted"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -166,8 +164,8 @@
       {
         "input": "not fully immunized",
         "output": [
-          "Partially Vaccinated",
-          "Not Vaccinated"
+          "Not Vaccinated",
+          "Partially Vaccinated"
         ],
         "transformed": true
       },

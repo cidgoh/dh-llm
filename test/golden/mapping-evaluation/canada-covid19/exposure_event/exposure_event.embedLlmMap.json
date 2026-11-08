@@ -7,12 +7,12 @@
         "output": [
           "Mass Gathering",
           "Community Event",
-          "Convocation",
           "Religious Gathering",
           "Social Gathering",
+          "Convocation",
           "Mass",
-          "Party",
-          "Family Gathering"
+          "Family Gathering",
+          "Party"
         ],
         "transformed": false
       },
@@ -30,8 +30,8 @@
         "input": "Convention",
         "output": [
           "Convention",
-          "Community Event",
           "Convocation",
+          "Community Event",
           "Party"
         ],
         "transformed": false
@@ -40,9 +40,9 @@
         "input": "Convocation",
         "output": [
           "Convocation",
-          "Community Event",
           "Convention",
           "Mass Gathering",
+          "Community Event",
           "Religious Gathering",
           "Social Gathering",
           "Concert",
@@ -54,10 +54,10 @@
         "input": "Recreational Event",
         "output": [
           "Recreational Event",
-          "Community Event",
-          "Social Gathering",
           "Sporting Event",
+          "Community Event",
           "Other exposure event",
+          "Social Gathering",
           "Agricultural Event"
         ],
         "transformed": false
@@ -87,8 +87,8 @@
         "input": "Religious Gathering",
         "output": [
           "Religious Gathering",
-          "Community Event",
           "Mass Gathering",
+          "Community Event",
           "Convocation",
           "Social Gathering",
           "Family Gathering",
@@ -110,11 +110,11 @@
           "Social Gathering",
           "Community Event",
           "Party",
-          "Potluck",
-          "Recreational Event",
           "Family Gathering",
           "Family Reunion",
           "Mass Gathering",
+          "Potluck",
+          "Recreational Event",
           "Religious Gathering",
           "Convocation"
         ],
@@ -131,12 +131,12 @@
         "input": "Community Event",
         "output": [
           "Community Event",
-          "Concert",
-          "Party",
-          "Recreational Event",
           "Social Gathering",
           "Family Gathering",
           "Mass Gathering",
+          "Concert",
+          "Party",
+          "Recreational Event",
           "Sporting Event",
           "Agricultural Event",
           "Other exposure event"
@@ -149,12 +149,12 @@
           "Family Gathering",
           "Family Reunion",
           "Social Gathering",
+          "Community Event",
           "Party",
           "Potluck",
-          "Community Event",
+          "Mass Gathering",
           "Religious Gathering",
-          "Convocation",
-          "Mass Gathering"
+          "Convocation"
         ],
         "transformed": false
       },
@@ -164,10 +164,10 @@
           "Family Reunion",
           "Family Gathering",
           "Social Gathering",
-          "Party",
           "Community Event",
-          "Religious Gathering",
-          "Mass Gathering"
+          "Mass Gathering",
+          "Party",
+          "Religious Gathering"
         ],
         "transformed": false
       },
@@ -184,10 +184,10 @@
         "output": [
           "Party",
           "Social Gathering",
-          "Community Event",
+          "Mass Gathering",
           "Potluck",
-          "Concert",
-          "Mass Gathering"
+          "Community Event",
+          "Concert"
         ],
         "transformed": false
       },
@@ -236,8 +236,8 @@
         "output": [
           "Social Gathering",
           "Community Event",
-          "Family Gathering",
           "Mass Gathering",
+          "Family Gathering",
           "Religious Gathering"
         ],
         "transformed": true
@@ -299,8 +299,8 @@
       {
         "input": "Parade",
         "output": [
-          "Party",
-          "Convocation"
+          "Convocation",
+          "Party"
         ],
         "transformed": true
       },
@@ -329,8 +329,8 @@
           "Party",
           "Social Gathering",
           "Family Gathering",
-          "Community Event",
           "Baby Shower",
+          "Community Event",
           "Wedding"
         ],
         "transformed": true
@@ -338,16 +338,16 @@
       {
         "input": "Reunion",
         "output": [
-          "Family Gathering",
           "Family Reunion",
           "Social Gathering",
+          "Family Gathering",
           "Community Event",
-          "Party",
           "Convention",
           "Mass Gathering",
+          "Party",
+          "Convocation",
           "Recreational Event",
-          "Religious Gathering",
-          "Convocation"
+          "Religious Gathering"
         ],
         "transformed": true
       },
@@ -440,10 +440,10 @@
         "output": [
           "Party",
           "Social Gathering",
-          "Family Gathering",
-          "Potluck",
+          "Mass Gathering",
           "Community Event",
-          "Mass Gathering"
+          "Family Gathering",
+          "Potluck"
         ],
         "transformed": true
       },
@@ -485,8 +485,8 @@
       {
         "input": "Block party",
         "output": [
-          "Party",
           "Community Event",
+          "Party",
           "Social Gathering",
           "Mass Gathering"
         ],
@@ -528,9 +528,9 @@
         "output": [
           "Mass Gathering",
           "Community Event",
-          "Convocation",
           "Religious Gathering",
           "Social Gathering",
+          "Convocation",
           "Family Gathering",
           "Mass",
           "Party"
@@ -555,13 +555,13 @@
         "output": [
           "Family Gathering",
           "Family Reunion",
-          "Party",
           "Social Gathering",
-          "Potluck",
           "Community Event",
+          "Party",
           "Mass Gathering",
-          "Religious Gathering",
-          "Convocation"
+          "Potluck",
+          "Convocation",
+          "Religious Gathering"
         ],
         "transformed": true
       },
@@ -571,8 +571,8 @@
           "Sporting Event",
           "Recreational Event",
           "Community Event",
-          "Other exposure event",
-          "Agricultural Event"
+          "Agricultural Event",
+          "Other exposure event"
         ],
         "transformed": true
       },

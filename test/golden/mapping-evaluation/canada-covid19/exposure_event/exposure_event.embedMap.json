@@ -259,8 +259,8 @@
       {
         "input": "Consert",
         "output": [
-          "Concert",
           "Community Event",
+          "Concert",
           "Convention"
         ],
         "transformed": true
@@ -462,9 +462,9 @@
         "input": "rec event",
         "output": [
           "Community Event",
+          "Other exposure event",
           "Recreational Event",
           "Agricultural Event",
-          "Other exposure event",
           "Sporting Event"
         ],
         "transformed": true

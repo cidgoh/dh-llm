@@ -125,10 +125,10 @@
         "input": "Ontario Publich Health",
         "output": [
           "Public Health Ontario (PHO)",
-          "BCCDC Public Health Laboratory",
           "Eastern Ontario Regional Laboratory Association",
           "Kingston Health Sciences Centre",
-          "Lake of the Woods District Hospital - Ontario"
+          "Lake of the Woods District Hospital - Ontario",
+          "LifeLabs (Ontario)"
         ],
         "transformed": true
       }

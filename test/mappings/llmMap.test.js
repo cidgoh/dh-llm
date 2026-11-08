@@ -78,7 +78,7 @@ describe('zeroShotCandidateMapResponsesAPICall', () => {
     });
     await zeroShotCandidateMapResponsesAPICall(prompt, mockClient, topN);
     expect(mockClient.responses.create).toHaveBeenCalledWith({
-      model: 'gpt-5-mini',
+      model: 'gpt-6-luna',
       input: prompt,
       text: {
         format: {

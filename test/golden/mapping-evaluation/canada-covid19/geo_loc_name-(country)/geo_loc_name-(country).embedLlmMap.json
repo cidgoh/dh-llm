@@ -9,7 +9,8 @@
           "Australia",
           "India",
           "Japan",
-          "Mexico"
+          "Mexico",
+          "Norway"
         ],
         "transformed": false
       },
@@ -20,7 +21,12 @@
           "Bassas da India",
           "Canada",
           "China",
-          "Indonesia"
+          "Indonesia",
+          "Ireland",
+          "Japan",
+          "Nepal",
+          "Pakistan",
+          "Thailand"
         ],
         "transformed": false
       },
@@ -29,9 +35,14 @@
         "output": [
           "Germany",
           "Austria",
-          "Czech Republic",
           "Denmark",
-          "France"
+          "France",
+          "Greece",
+          "Japan",
+          "Netherlands",
+          "Poland",
+          "Sweden",
+          "Switzerland"
         ],
         "transformed": false
       },
@@ -52,8 +63,13 @@
           "South Africa",
           "Angola",
           "Botswana",
-          "Malawi",
-          "Mozambique"
+          "Mozambique",
+          "Namibia",
+          "South Korea",
+          "South Sudan",
+          "Sudan",
+          "Swaziland",
+          "Zimbabwe"
         ],
         "transformed": false
       },
@@ -107,7 +123,12 @@
           "Angola",
           "Botswana",
           "Lesotho",
-          "Mozambique"
+          "Mozambique",
+          "Namibia",
+          "South Korea",
+          "South Sudan",
+          "Sudan",
+          "Swaziland"
         ],
         "transformed": true
       },
@@ -227,7 +248,8 @@
           "Australia",
           "India",
           "Japan",
-          "Mexico"
+          "Mexico",
+          "Norway"
         ],
         "transformed": true
       },
@@ -238,7 +260,12 @@
           "Bassas da India",
           "Canada",
           "China",
-          "Indonesia"
+          "Indonesia",
+          "Ireland",
+          "Japan",
+          "Nepal",
+          "Pakistan",
+          "Thailand"
         ],
         "transformed": true
       },
@@ -247,9 +274,14 @@
         "output": [
           "Germany",
           "Austria",
-          "Czech Republic",
           "Denmark",
-          "France"
+          "France",
+          "Greece",
+          "Japan",
+          "Netherlands",
+          "Poland",
+          "Sweden",
+          "Switzerland"
         ],
         "transformed": true
       },
@@ -270,8 +302,13 @@
           "South Africa",
           "Angola",
           "Botswana",
-          "Malawi",
-          "Mozambique"
+          "Mozambique",
+          "Namibia",
+          "South Korea",
+          "South Sudan",
+          "Sudan",
+          "Swaziland",
+          "Zimbabwe"
         ],
         "transformed": true
       },

@@ -158,7 +158,8 @@
       {
         "input": "Pacific Northwest",
         "output": [
-          "British Columbia"
+          "British Columbia",
+          "Yukon"
         ],
         "transformed": true
       },
