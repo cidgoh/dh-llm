@@ -24,27 +24,21 @@
     "Animal transportation equipment [AGRO:00000671]"
   ],
   "trailer": [
+    "Animal transportation equipment [AGRO:00000671]",
     "Dead haul trailer [GENEPIO:0100896]",
-    "Live haul trailer [GENEPIO:0100897]",
-    "Animal transportation equipment [AGRO:00000671]"
+    "Live haul trailer [GENEPIO:0100897]"
   ],
   "truck": [
+    "Animal transportation equipment [AGRO:00000671]",
     "Dead haul truck [AGRO:00000673]",
-    "Live haul truck [AGRO:00000674]",
-    "Animal transportation equipment [AGRO:00000671]"
+    "Live haul truck [AGRO:00000674]"
   ],
   "bootie": [
-    "Boot cover [OBI:0002806]",
-    "Boot [GSSO:012935]"
+    "Boot cover [OBI:0002806]"
   ],
   "manure": [
     "Manure [ENVO:00003031]",
     "Animal manure [AGRO:00000079]"
-  ],
-  "feces": [
-    "Manure [ENVO:00003031]",
-    "Animal manure [AGRO:00000079]",
-    "Fecal slurry [ENVO:03501436]"
   ],
   "fluid, meat rinse": [
     "Fluid from meat rinse [GENEPIO:0004323]"
@@ -70,5 +64,10 @@
   "tap water": [
     "Drinking water [ENVO:00003064]",
     "Water [CHEBI:15377]"
+  ],
+  "feces": [
+    "Manure [ENVO:00003031]",
+    "Animal manure [AGRO:00000079]",
+    "Fecal slurry [ENVO:03501436]"
   ]
 }

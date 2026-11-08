@@ -39,12 +39,16 @@
     "Public Health Ontario (PHO)"
   ],
   "Roy Romanov": [
-    "Saskatchewan - Roy Romanow Provincial Laboratory (RRPL)"
+    "Saskatchewan - Roy Romanow Provincial Laboratory (RRPL)",
+    "Saskatchewan - Roy Romanov Provincial Laboratory (RRPL)"
   ],
   "PEI PHL": [
     "Prince Edward Island - Health PEI"
   ],
   "Sunnybrooke HSC": [
     "Sunnybrook Health Sciences Centre"
+  ],
+  "Alberta Precision Labs (APL": [
+    "Alberta Precision Labs (APL)"
   ]
 }

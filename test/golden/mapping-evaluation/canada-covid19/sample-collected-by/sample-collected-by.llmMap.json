@@ -106,13 +106,9 @@
       {
         "input": "Hospital in Toronto",
         "output": [
-          "Mount Sinai Hospital",
-          "Sunnybrook Health Sciences Centre",
-          "The Hospital for Sick Children (SickKids)",
-          "Unity Health Toronto",
-          "William Osler Health System"
+          "Hospital in Toronto"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "COVID testing lab in BC",
@@ -131,11 +127,7 @@
       {
         "input": "Microbiology research facility",
         "output": [
-          "National Microbiology Laboratory (NML)",
-          "Public Health Ontario (PHO)",
-          "BCCDC Public Health Laboratory",
-          "Alberta Precision Labs (APL)",
-          "LifeLabs"
+          "National Microbiology Laboratory (NML)"
         ],
         "transformed": true
       }

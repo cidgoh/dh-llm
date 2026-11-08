@@ -61,7 +61,8 @@
       {
         "input": "Mass",
         "output": [
-          "Mass"
+          "Mass",
+          "Religious Gathering"
         ],
         "transformed": false
       },
@@ -96,7 +97,8 @@
       {
         "input": "Family Reunion",
         "output": [
-          "Family Reunion"
+          "Family Reunion",
+          "Family Gathering"
         ],
         "transformed": false
       },
@@ -164,7 +166,8 @@
       {
         "input": "Family Runion",
         "output": [
-          "Family Reunion"
+          "Family Reunion",
+          "Family Gathering"
         ],
         "transformed": true
       },
@@ -204,14 +207,15 @@
       {
         "input": "Parade",
         "output": [
-          "Mass Gathering",
-          "Community Event"
+          "Community Event",
+          "Mass Gathering"
         ],
         "transformed": true
       },
       {
         "input": "protest",
         "output": [
+          "Community Event",
           "Mass Gathering"
         ],
         "transformed": true
@@ -226,7 +230,8 @@
       {
         "input": "Birthday party",
         "output": [
-          "Party"
+          "Party",
+          "Social Gathering"
         ],
         "transformed": true
       },
@@ -234,6 +239,7 @@
         "input": "Reunion",
         "output": [
           "Family Reunion",
+          "Social Gathering",
           "Family Gathering"
         ],
         "transformed": true
@@ -241,6 +247,7 @@
       {
         "input": "SICU during hospitalisation",
         "output": [
+          "Not Applicable",
           "Other exposure event"
         ],
         "transformed": true
@@ -262,11 +269,7 @@
       {
         "input": "consumption of contaminated food products",
         "output": [
-          "Other exposure event",
-          "Potluck",
-          "Party",
-          "Community Event",
-          "Social Gathering"
+          "Other exposure event"
         ],
         "transformed": true
       },
@@ -280,8 +283,7 @@
       {
         "input": "Contact with carrier",
         "output": [
-          "Other exposure event",
-          "Social Gathering"
+          "Other exposure event"
         ],
         "transformed": true
       },
@@ -289,29 +291,24 @@
         "input": "private parties",
         "output": [
           "Party",
-          "Social Gathering",
-          "Family Gathering",
-          "Other exposure event"
+          "Social Gathering"
         ],
         "transformed": true
       },
       {
         "input": "large event with sexual contacts (private party, club, sauna)",
         "output": [
-          "Mass Gathering",
           "Party",
+          "Mass Gathering",
           "Recreational Event",
-          "Social Gathering",
-          "Other exposure event"
+          "Social Gathering"
         ],
         "transformed": true
       },
       {
         "input": "sexual contact",
         "output": [
-          "Other exposure event",
-          "Party",
-          "Social Gathering"
+          "Other exposure event"
         ],
         "transformed": true
       },
@@ -330,15 +327,15 @@
       {
         "input": "graduation",
         "output": [
-          "Convocation",
-          "Community Event"
+          "Convocation"
         ],
         "transformed": true
       },
       {
         "input": "house party",
         "output": [
-          "Party"
+          "Party",
+          "Social Gathering"
         ],
         "transformed": true
       },
@@ -443,7 +440,8 @@
       {
         "input": "mass",
         "output": [
-          "Mass"
+          "Mass",
+          "Religious Gathering"
         ],
         "transformed": true
       },

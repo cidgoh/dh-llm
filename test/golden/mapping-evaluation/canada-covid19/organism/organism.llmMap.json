@@ -38,9 +38,9 @@
       {
         "input": "Sever acute respiratory syndrome coronavirus",
         "output": [
-          "Severe acute respiratory syndrome coronavirus 2"
+          "Sever acute respiratory syndrome coronavirus"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "SARS cornovirus 2",

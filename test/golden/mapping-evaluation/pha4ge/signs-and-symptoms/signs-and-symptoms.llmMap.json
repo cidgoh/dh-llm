@@ -99,20 +99,14 @@
       {
         "input": "Respiratory symptom",
         "output": [
-          "Cough [HP:0012735]",
-          "Dyspnea (breathing difficulty) [HP:0002094]",
-          "Abnormal lung auscultation [HP:0030829]",
-          "Sputum Production [HP:0033709]",
-          "Tachypnea (accelerated respiratory rate) [HP:0002789]"
+          "Respiratory symptom"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "General malaise",
         "output": [
-          "Malaise (general discomfort/unease) [HP:0033834]",
-          "Fatigue (tiredness) [HP:0012378]",
-          "Asthenia (generalized weakness) [HP:0025406]"
+          "Malaise (general discomfort/unease) [HP:0033834]"
         ],
         "transformed": true
       },
@@ -134,24 +128,16 @@
       {
         "input": "Gastrointestinal symptom",
         "output": [
-          "Diarrhea (watery stool) [HP:0002014]",
-          "Nausea [HP:0002018]",
-          "Vomiting (throwing up) [HP:0002013]",
-          "Abdominal pain [HP:0002027]",
-          "Low appetite [HP:0004396]"
+          "Gastrointestinal symptom"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Viral symptom",
         "output": [
-          "Cough [HP:0012735]",
-          "Fever [HP:0001945]",
-          "Malaise (general discomfort/unease) [HP:0033834]",
-          "Pharyngitis (sore throat) [HP:0025439]",
-          "Fatigue (tiredness) [HP:0012378]"
+          "Viral symptom"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -169,8 +155,7 @@
       {
         "input": "High temperature",
         "output": [
-          "Fever [HP:0001945]",
-          "Fever (>=38°C) [GENEPIO:0100066]"
+          "Fever [HP:0001945]"
         ],
         "transformed": true
       },

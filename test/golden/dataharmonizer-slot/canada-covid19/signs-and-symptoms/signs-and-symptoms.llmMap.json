@@ -1,55 +1,35 @@
 {
   "Abnormal lung": [
-    "Abnormal lung auscultation",
-    "Pneumonia",
-    "Pleural effusion",
-    "Ground Glass Opacities (GGO)"
+    "Abnormal lung auscultation"
   ],
   "Abnormal taste": [
-    "Abnormality of taste sensation",
-    "Parageusia (distorted sense of taste)",
-    "Hypogeusia (reduced sense of taste)",
-    "Ageusia (complete loss of taste)"
+    "Abnormality of taste sensation"
   ],
   "loss of taste": [
-    "Ageusia (complete loss of taste)",
-    "Abnormality of taste sensation",
-    "Hypogeusia (reduced sense of taste)"
+    "Ageusia (complete loss of taste)"
   ],
   "strange taste": [
     "Parageusia (distorted sense of taste)",
-    "Abnormality of taste sensation",
-    "Hypogeusia (reduced sense of taste)"
+    "Abnormality of taste sensation"
   ],
   "los of smell": [
     "Anosmia (lost sense of smell)",
-    "Abnormality of the sense of smell",
-    "Hyposmia (reduced sense of smell)"
+    "Abnormality of the sense of smell"
   ],
   "ARDS": [
-    "Acute Respiratory Distress Syndrome",
-    "Hypoxemia (low blood oxygen)",
-    "Ground Glass Opacities (GGO)"
+    "Acute Respiratory Distress Syndrome"
   ],
   "mental status": [
-    "Altered mental status",
-    "Cognitive impairment",
-    "Encephalopathy"
+    "Altered mental status"
   ],
   "confusion": [
-    "Confusion",
-    "Delirium (sudden severe confusion)",
-    "Altered mental status"
+    "Confusion"
   ],
   "can't stay awake": [
-    "Inability to arouse (inability to stay awake)",
-    "Altered mental status",
-    "Coma"
+    "Inability to arouse (inability to stay awake)"
   ],
   "delirious": [
-    "Delirium (sudden severe confusion)",
-    "Confusion",
-    "Altered mental status"
+    "Delirium (sudden severe confusion)"
   ],
   "irritible": [
     "Irritability"
@@ -58,21 +38,19 @@
     "Arrhythmia"
   ],
   "tight chest": [
-    "Chest tightness or pressure",
-    "Chest pain"
+    "Chest tightness or pressure"
   ],
   "fever induced shakes": [
     "Rigors (fever shakes)",
-    "Fever",
-    "Fever (>=38°C)"
+    "Chills (sudden cold sensation)",
+    "Shivering (involuntary muscle twitching)"
   ],
   "pink eye": [
     "Conjunctivitis (pink eye)",
     "Conjunctival injection"
   ],
   "eye infection": [
-    "Conjunctivitis (pink eye)",
-    "Conjunctival injection"
+    "Conjunctivitis (pink eye)"
   ],
   "cough, sputum": [
     "Productive cough (wet cough)",
@@ -81,13 +59,10 @@
   ],
   "blue lips": [
     "Cyanotic lips (bluish lips)",
-    "Cyanosis (blueish skin discolouration)",
-    "Circumoral cyanosis (bluish around mouth)"
+    "Cyanosis (blueish skin discolouration)"
   ],
   "breathing difficulties": [
-    "Dyspnea (breathing difficulty)",
-    "Tachypnea (accelerated respiratory rate)",
-    "Hypoxemia (low blood oxygen)"
+    "Dyspnea (breathing difficulty)"
   ],
   "diarea": [
     "Diarrhea (watery stool)"
@@ -96,9 +71,7 @@
     "Dry gangrene"
   ],
   "tired": [
-    "Fatigue (tiredness)",
-    "Asthenia (generalized weakness)",
-    "Malaise (general discomfort/unease)"
+    "Fatigue (tiredness)"
   ],
   "fever (over 40)": [
     "Fever (>=38°C)",
@@ -108,16 +81,14 @@
     "Headache"
   ],
   "hypoxic": [
-    "Hypoxemia (low blood oxygen)",
-    "Silent hypoxemia"
+    "Hypoxemia (low blood oxygen)"
   ],
   "blocked nose": [
-    "Nasal obstruction (stuffy nose)",
-    "Coryza (rhinitis)"
+    "Nasal obstruction (stuffy nose)"
   ],
   "feel sick": [
-    "Malaise (general discomfort/unease)",
-    "Nausea"
+    "Nausea",
+    "Malaise (general discomfort/unease)"
   ],
   "bleeding nose several times a day": [
     "Nose bleed"
@@ -126,8 +97,7 @@
     "Pain"
   ],
   "puke": [
-    "Vomiting (throwing up)",
-    "Nausea"
+    "Vomiting (throwing up)"
   ],
   "red raised bumps": [
     "Rash"

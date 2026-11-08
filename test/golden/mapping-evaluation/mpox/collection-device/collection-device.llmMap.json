@@ -5,70 +5,80 @@
       {
         "input": "Blood Collection Tube",
         "output": [
-          "Blood Collection Tube"
+          "Blood Collection Tube",
+          "Blood Collection Tube [OBI:0002859]"
         ],
         "transformed": false
       },
       {
         "input": "Bronchoscope",
         "output": [
-          "Bronchoscope"
+          "Bronchoscope",
+          "Bronchoscope [OBI:0002826]"
         ],
         "transformed": false
       },
       {
         "input": "Collection Container",
         "output": [
-          "Collection Container"
+          "Collection Container",
+          "Collection Container [OBI:0002088]"
         ],
         "transformed": false
       },
       {
         "input": "Collection Cup",
         "output": [
-          "Collection Cup"
+          "Collection Cup",
+          "Collection Cup [GENEPIO:0100026]"
         ],
         "transformed": false
       },
       {
         "input": "Filter",
         "output": [
-          "Filter"
+          "Filter",
+          "Filter [GENEPIO:0100103]"
         ],
         "transformed": false
       },
       {
         "input": "Needle",
         "output": [
-          "Needle"
+          "Needle",
+          "Needle [OBI:0000436]"
         ],
         "transformed": false
       },
       {
         "input": "Serum Collection Tube",
         "output": [
-          "Serum Collection Tube"
+          "Serum Collection Tube",
+          "Serum Collection Tube [OBI:0002860]"
         ],
         "transformed": false
       },
       {
         "input": "Sputum Collection Tube",
         "output": [
-          "Sputum Collection Tube"
+          "Sputum Collection Tube",
+          "Sputum Collection Tube [OBI:0002861]"
         ],
         "transformed": false
       },
       {
         "input": "Suction Catheter",
         "output": [
-          "Suction Catheter"
+          "Suction Catheter",
+          "Suction Catheter [OBI:0002831]"
         ],
         "transformed": false
       },
       {
         "input": "Swab",
         "output": [
-          "Swab"
+          "Swab",
+          "Swab [GENEPIO:0100027]"
         ],
         "transformed": false
       },
@@ -76,28 +86,31 @@
         "input": "Dry swab",
         "output": [
           "Dry swab",
-          "Swab"
+          "Dry swab [GENEPIO:0100493]"
         ],
         "transformed": false
       },
       {
         "input": "Urine Collection Tube",
         "output": [
-          "Urine Collection Tube"
+          "Urine Collection Tube",
+          "Urine Collection Tube [OBI:0002862]"
         ],
         "transformed": false
       },
       {
         "input": "Universal Transport Medium (UTM)",
         "output": [
-          "Universal Transport Medium (UTM)"
+          "Universal Transport Medium (UTM)",
+          "Universal Transport Medium (UTM) [GENEPIO:0100509]"
         ],
         "transformed": false
       },
       {
         "input": "Virus Transport Medium",
         "output": [
-          "Virus Transport Medium"
+          "Virus Transport Medium",
+          "Virus Transport Medium [OBI:0002866]"
         ],
         "transformed": false
       }
@@ -109,35 +122,40 @@
       {
         "input": "blood colection tube",
         "output": [
-          "Blood Collection Tube"
+          "Blood Collection Tube",
+          "Blood Collection Tube [OBI:0002859]"
         ],
         "transformed": true
       },
       {
         "input": "Needl",
         "output": [
-          "Needle"
+          "Needle",
+          "Needle [OBI:0000436]"
         ],
         "transformed": true
       },
       {
         "input": "catheret",
         "output": [
-          "Suction Catheter"
+          "Suction Catheter",
+          "Suction Catheter [OBI:0002831]"
         ],
         "transformed": true
       },
       {
         "input": "Bronscoscope",
         "output": [
-          "Bronchoscope"
+          "Bronchoscope",
+          "Bronchoscope [OBI:0002826]"
         ],
         "transformed": true
       },
       {
         "input": "Urine Collection Tub",
         "output": [
-          "Urine Collection Tube"
+          "Urine Collection Tube",
+          "Urine Collection Tube [OBI:0002862]"
         ],
         "transformed": true
       }
@@ -149,7 +167,8 @@
       {
         "input": "collected whole blood",
         "output": [
-          "Blood Collection Tube"
+          "Blood Collection Tube",
+          "Blood Collection Tube [OBI:0002859]"
         ],
         "transformed": true
       },
@@ -157,7 +176,7 @@
         "input": "sputum collector",
         "output": [
           "Sputum Collection Tube",
-          "Collection Container"
+          "Sputum Collection Tube [OBI:0002861]"
         ],
         "transformed": true
       },
@@ -165,23 +184,24 @@
         "input": "swab device",
         "output": [
           "Swab",
-          "Dry swab"
+          "Swab [GENEPIO:0100027]"
         ],
         "transformed": true
       },
       {
         "input": "particle separator",
         "output": [
-          "Filter"
+          "Filter",
+          "Filter [GENEPIO:0100103]"
         ],
         "transformed": true
       },
       {
         "input": "medical device",
         "output": [
-          "Not Applicable"
+          "medical device"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -191,63 +211,72 @@
       {
         "input": "UTM",
         "output": [
-          "Universal Transport Medium (UTM)"
+          "Universal Transport Medium (UTM)",
+          "Universal Transport Medium (UTM) [GENEPIO:0100509]"
         ],
         "transformed": true
       },
       {
         "input": "VTM",
         "output": [
-          "Virus Transport Medium"
+          "Virus Transport Medium",
+          "Virus Transport Medium [OBI:0002866]"
         ],
         "transformed": true
       },
       {
         "input": "scope",
         "output": [
-          "Bronchoscope"
+          "Bronchoscope",
+          "Bronchoscope [OBI:0002826]"
         ],
         "transformed": true
       },
       {
         "input": "serum separator tube (SST)",
         "output": [
-          "Serum Collection Tube"
+          "Serum Collection Tube",
+          "Serum Collection Tube [OBI:0002860]"
         ],
         "transformed": true
       },
       {
         "input": "universal transporting medium",
         "output": [
-          "Universal Transport Medium (UTM)"
+          "Universal Transport Medium (UTM)",
+          "Universal Transport Medium (UTM) [GENEPIO:0100509]"
         ],
         "transformed": true
       },
       {
         "input": "BD Vacutainer Urine Collection",
         "output": [
-          "Urine Collection Tube"
+          "Urine Collection Tube",
+          "Urine Collection Tube [OBI:0002862]"
         ],
         "transformed": true
       },
       {
         "input": "viral transport media",
         "output": [
-          "Virus Transport Medium"
+          "Virus Transport Medium",
+          "Virus Transport Medium [OBI:0002866]"
         ],
         "transformed": true
       },
       {
         "input": "viral transport medium (VTM)",
         "output": [
-          "Virus Transport Medium"
+          "Virus Transport Medium",
+          "Virus Transport Medium [OBI:0002866]"
         ],
         "transformed": true
       },
       {
         "input": "dry sterile tube",
         "output": [
-          "Collection Container"
+          "Collection Container",
+          "Collection Container [OBI:0002088]"
         ],
         "transformed": true
       },
@@ -255,7 +284,7 @@
         "input": "Dacron swab",
         "output": [
           "Swab",
-          "Dry swab"
+          "Swab [GENEPIO:0100027]"
         ],
         "transformed": true
       }
@@ -267,42 +296,48 @@
       {
         "input": "swab",
         "output": [
-          "Swab"
+          "Swab",
+          "Swab [GENEPIO:0100027]"
         ],
         "transformed": true
       },
       {
         "input": "swabs",
         "output": [
-          "Swab"
+          "Swab",
+          "Swab [GENEPIO:0100027]"
         ],
         "transformed": true
       },
       {
         "input": "Collection container",
         "output": [
-          "Collection Container"
+          "Collection Container",
+          "Collection Container [OBI:0002088]"
         ],
         "transformed": true
       },
       {
         "input": "collection cup",
         "output": [
-          "Collection Cup"
+          "Collection Cup",
+          "Collection Cup [GENEPIO:0100026]"
         ],
         "transformed": true
       },
       {
         "input": "Serum collection tube",
         "output": [
-          "Serum Collection Tube"
+          "Serum Collection Tube",
+          "Serum Collection Tube [OBI:0002860]"
         ],
         "transformed": true
       },
       {
         "input": "catheter",
         "output": [
-          "Suction Catheter"
+          "Suction Catheter",
+          "Suction Catheter [OBI:0002831]"
         ],
         "transformed": true
       },
@@ -310,7 +345,7 @@
         "input": "dryswab",
         "output": [
           "Dry swab",
-          "Swab"
+          "Dry swab [GENEPIO:0100493]"
         ],
         "transformed": true
       }

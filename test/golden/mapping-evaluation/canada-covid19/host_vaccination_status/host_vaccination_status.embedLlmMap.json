@@ -190,8 +190,8 @@
       {
         "input": "not fully immunized",
         "output": [
-          "Not Vaccinated",
           "Partially Vaccinated",
+          "Not Vaccinated",
           "Fully Vaccinated"
         ],
         "transformed": true

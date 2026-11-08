@@ -9,7 +9,10 @@
           "Alberta ProvLab North (APLN)",
           "Alberta ProvLab South (APLS)",
           "Eastern Ontario Regional Laboratory Association",
-          "LifeLabs"
+          "LifeLabs",
+          "LifeLabs (Ontario)",
+          "Manitoba Cadham Provincial Laboratory",
+          "Saskatchewan - Roy Romanow Provincial Laboratory (RRPL)"
         ],
         "transformed": false
       },
@@ -40,7 +43,12 @@
           "BCCDC Public Health Laboratory",
           "Eastern Ontario Regional Laboratory Association",
           "Kingston Health Sciences Centre",
-          "Laboratoire de santé publique du Québec (LSPQ)"
+          "Laboratoire de santé publique du Québec (LSPQ)",
+          "Lake of the Woods District Hospital - Ontario",
+          "LifeLabs (Ontario)",
+          "Nova Scotia Health Authority",
+          "Ontario Institute for Cancer Research (OICR)",
+          "Queen's University / Kingston Health Sciences Centre"
         ],
         "transformed": false
       },
@@ -60,7 +68,11 @@
           "St. John's Rehab at Sunnybrook Hospital",
           "Hamilton Health Sciences",
           "Kingston Health Sciences Centre",
-          "LifeLabs (Ontario)"
+          "LifeLabs (Ontario)",
+          "Nova Scotia Health Authority",
+          "Queen's University / Kingston Health Sciences Centre",
+          "Shared Hospital Laboratory",
+          "The Hospital for Sick Children (SickKids)"
         ],
         "transformed": false
       }
@@ -76,7 +88,8 @@
           "Alberta ProvLab South (APLS)",
           "BCCDC Public Health Laboratory",
           "LifeLabs",
-          "LifeLabs (Ontario)"
+          "LifeLabs (Ontario)",
+          "Manitoba Cadham Provincial Laboratory"
         ],
         "transformed": true
       },
@@ -95,8 +108,13 @@
           "Public Health Ontario (PHO)",
           "BCCDC Public Health Laboratory",
           "Eastern Ontario Regional Laboratory Association",
+          "Lake of the Woods District Hospital - Ontario",
+          "LifeLabs (Ontario)",
+          "Ontario Institute for Cancer Research (OICR)",
+          "Queen's University / Kingston Health Sciences Centre",
+          "Sunnybrook Health Sciences Centre",
           "Kingston Health Sciences Centre",
-          "Lake of the Woods District Hospital - Ontario"
+          "Nova Scotia Health Authority"
         ],
         "transformed": true
       },
@@ -117,7 +135,8 @@
           "St. John's Rehab at Sunnybrook Hospital",
           "Hamilton Health Sciences",
           "Kingston Health Sciences Centre",
-          "Queen's University / Kingston Health Sciences Centre"
+          "Queen's University / Kingston Health Sciences Centre",
+          "Shared Hospital Laboratory"
         ],
         "transformed": true
       },
@@ -128,7 +147,12 @@
           "BCCDC Public Health Laboratory",
           "Eastern Ontario Regional Laboratory Association",
           "Kingston Health Sciences Centre",
-          "Lake of the Woods District Hospital - Ontario"
+          "Lake of the Woods District Hospital - Ontario",
+          "LifeLabs (Ontario)",
+          "Nova Scotia Health Authority",
+          "Ontario Institute for Cancer Research (OICR)",
+          "Queen's University / Kingston Health Sciences Centre",
+          "Sunnybrook Health Sciences Centre"
         ],
         "transformed": true
       }
@@ -140,11 +164,16 @@
       {
         "input": "Canadian public health lab",
         "output": [
-          "Alberta Precision Labs (APL)",
           "BCCDC Public Health Laboratory",
-          "Eastern Ontario Regional Laboratory Association",
           "Laboratoire de santé publique du Québec (LSPQ)",
-          "Manitoba Cadham Provincial Laboratory"
+          "Manitoba Cadham Provincial Laboratory",
+          "Public Health Ontario (PHO)",
+          "Saskatchewan - Roy Romanow Provincial Laboratory (RRPL)",
+          "Alberta Precision Labs (APL)",
+          "Eastern Ontario Regional Laboratory Association",
+          "LifeLabs",
+          "LifeLabs (Ontario)",
+          "Shared Hospital Laboratory"
         ],
         "transformed": true
       },
@@ -155,7 +184,12 @@
           "Sunnybrook Health Sciences Centre",
           "The Hospital for Sick Children (SickKids)",
           "Unity Health Toronto",
-          "Hamilton Health Sciences"
+          "Shared Hospital Laboratory",
+          "LifeLabs (Ontario)",
+          "Dynacare (Brampton)",
+          "Hamilton Health Sciences",
+          "Kingston Health Sciences Centre",
+          "Lake of the Woods District Hospital - Ontario"
         ],
         "transformed": true
       },
@@ -166,18 +200,22 @@
           "LifeLabs",
           "Shared Hospital Laboratory",
           "Alberta Precision Labs (APL)",
-          "LifeLabs (Ontario)"
+          "LifeLabs (Ontario)",
+          "Manitoba Cadham Provincial Laboratory",
+          "Saskatchewan - Roy Romanow Provincial Laboratory (RRPL)"
         ],
         "transformed": true
       },
       {
         "input": "Health agency in Ontario",
         "output": [
-          "Eastern Ontario Regional Laboratory Association",
-          "LifeLabs (Ontario)",
           "Public Health Ontario (PHO)",
+          "Eastern Ontario Regional Laboratory Association",
+          "Lake of the Woods District Hospital - Ontario",
+          "LifeLabs (Ontario)",
           "Sunnybrook Health Sciences Centre",
-          "Lake of the Woods District Hospital - Ontario"
+          "Ontario Institute for Cancer Research (OICR)",
+          "Nova Scotia Health Authority"
         ],
         "transformed": true
       },
@@ -230,7 +268,8 @@
           "Dynacare (Brampton)",
           "Dynacare (Manitoba)",
           "Alberta Precision Labs (APL)",
-          "BCCDC Public Health Laboratory"
+          "BCCDC Public Health Laboratory",
+          "LifeLabs"
         ],
         "transformed": true
       },
@@ -253,7 +292,10 @@
           "Alberta ProvLab North (APLN)",
           "Alberta ProvLab South (APLS)",
           "Eastern Ontario Regional Laboratory Association",
-          "LifeLabs"
+          "LifeLabs",
+          "LifeLabs (Ontario)",
+          "Manitoba Cadham Provincial Laboratory",
+          "Saskatchewan - Roy Romanow Provincial Laboratory (RRPL)"
         ],
         "transformed": true
       },
@@ -271,8 +313,8 @@
       {
         "input": "Dynacare (brampton)",
         "output": [
-          "Dynacare",
           "Dynacare (Brampton)",
+          "Dynacare",
           "Dynacare (Manitoba)",
           "LifeLabs (Ontario)",
           "Sunnybrook Health Sciences Centre"
@@ -283,10 +325,15 @@
         "input": "  Public Health Ontario",
         "output": [
           "Public Health Ontario (PHO)",
-          "BCCDC Public Health Laboratory",
           "Eastern Ontario Regional Laboratory Association",
           "Hamilton Health Sciences",
-          "Kingston Health Sciences Centre"
+          "Kingston Health Sciences Centre",
+          "Lake of the Woods District Hospital - Ontario",
+          "LifeLabs (Ontario)",
+          "Nova Scotia Health Authority",
+          "Ontario Institute for Cancer Research (OICR)",
+          "Queen's University / Kingston Health Sciences Centre",
+          "Sunnybrook Health Sciences Centre"
         ],
         "transformed": true
       },
@@ -307,7 +354,8 @@
           "St. John's Rehab at Sunnybrook Hospital",
           "Hamilton Health Sciences",
           "Kingston Health Sciences Centre",
-          "Queen's University / Kingston Health Sciences Centre"
+          "Queen's University / Kingston Health Sciences Centre",
+          "Shared Hospital Laboratory"
         ],
         "transformed": true
       }

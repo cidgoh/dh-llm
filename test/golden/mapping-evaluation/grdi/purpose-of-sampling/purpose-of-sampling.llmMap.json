@@ -148,8 +148,7 @@
       {
         "input": "Epidemiological study",
         "output": [
-          "Research [GENEPIO:0100003]",
-          "Survey study [GENEPIO:0100582]"
+          "Research [GENEPIO:0100003]"
         ],
         "transformed": true
       },
@@ -217,6 +216,7 @@
       {
         "input": "pilot experiment",
         "output": [
+          "Research [GENEPIO:0100003]",
           "Field experiment [GENEPIO:0100550]"
         ],
         "transformed": true

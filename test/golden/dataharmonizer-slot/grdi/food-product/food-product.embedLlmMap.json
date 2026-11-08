@@ -33,12 +33,12 @@
   ],
   "Breast cutlets, chicken": [
     "Chicken breast cutlet [FOODON:00004308]",
-    "Chicken breast (skinless, boneless) [FOODON:02020235]",
-    "Chicken breast (skinless) [FOODON:02020231]",
     "Chicken breast [FOODON:00002703]",
     "Cutlet [FOODON:00003001]",
-    "Chicken breast (back off) [FOODON:03000385]",
+    "Chicken breast (skinless, boneless) [FOODON:02020235]",
+    "Chicken breast (skinless) [FOODON:02020231]",
     "Chicken breast (with skin) [FOODON:02020233]",
+    "Chicken breast (back off) [FOODON:03000385]",
     "Turkey breast [FOODON:00002690]"
   ],
   "turkey Breast Skinless": [
@@ -57,21 +57,21 @@
     "Turkey breast (skinless, boneless) [FOODON:02020499]",
     "Turkey breast (skinless) [FOODON:02020495]",
     "Chicken breast (skinless, boneless) [FOODON:02020235]",
+    "Turkey breast (with skin) [FOODON:02020497]",
+    "Turkey thigh (skinless, boneless) [FOODON:02020491]",
+    "Turkey thigh (skinless) [FOODON:00003329]",
     "Chicken breast (skinless) [FOODON:02020231]",
     "Chicken thigh (skinless, boneless) [FOODON:02020228]",
     "Chicken thigh (skinless, with bone) [FOODON:02020227]",
-    "Chicken thigh (skinless) [FOODON:00003331]",
-    "Turkey breast (with skin) [FOODON:02020497]",
-    "Turkey thigh (skinless, boneless) [FOODON:02020491]",
-    "Turkey thigh (skinless) [FOODON:00003329]"
+    "Chicken thigh (skinless) [FOODON:00003331]"
   ],
   "tofurky Breast with Skin": [
     "Turkey breast (with skin) [FOODON:02020497]",
     "Turkey breast [FOODON:00002690]",
-    "Chicken breast (with skin) [FOODON:02020233]",
-    "Turkey breast (back off) [FOODON:03000386]",
     "Turkey breast (skinless, boneless) [FOODON:02020499]",
     "Turkey breast (skinless) [FOODON:02020495]",
+    "Chicken breast (with skin) [FOODON:02020233]",
+    "Turkey breast (back off) [FOODON:03000386]",
     "Turkey drumstick (with skin) [FOODON:02020503]",
     "Turkey thigh (skinless) [FOODON:00003329]",
     "Turkey thigh (with skin) [FOODON:00003328]",
@@ -83,9 +83,9 @@
   "Burger": [],
   "Ground beef ( lean)": [
     "Beef (ground, lean) [FOODON:02000425]",
+    "Beef (ground or minced, boneless) [FOODON:0001282]",
     "Beef (ground or minced) [FOODON:00001282]",
     "Beef (ground, extra lean) [FOODON:02000426]",
-    "Beef (ground or minced, boneless) [FOODON:0001282]",
     "Beef (ground, medium) [FOODON:02000427]",
     "Beef (ground, regular) [FOODON:02000428]",
     "Chicken meat (ground or minced, extra lean) [FOODON:03000396]",
@@ -95,27 +95,26 @@
   ],
   "Ground (Angus)": [
     "Beef (ground or minced) [FOODON:00001282]",
-    "Beef (ground, regular) [FOODON:02000428]",
+    "Beef (ground, extra lean) [FOODON:02000426]",
     "Beef (ground, lean) [FOODON:02000425]",
     "Beef (ground, medium) [FOODON:02000427]",
-    "Beef (ground, extra lean) [FOODON:02000426]"
+    "Beef (ground, regular) [FOODON:02000428]"
   ],
   "Ground (Extra Lean)": [
     "Beef (ground, extra lean) [FOODON:02000426]",
     "Beef (ground, lean) [FOODON:02000425]",
     "Chicken meat (ground or minced, extra lean) [FOODON:03000396]",
-    "Chicken meat (ground or minced, lean) [FOODON:03000392]",
     "Pork meat (ground or minced, extra lean) [FOODON:03000399]",
-    "Pork meat (ground or minced, lean) [FOODON:03000395]"
+    "Chicken meat (ground or minced, lean) [FOODON:03000392]"
   ],
   "Ground beef (extra-lan)": [
     "Beef (ground, extra lean) [FOODON:02000426]",
     "Beef (ground or minced, boneless) [FOODON:0001282]",
     "Beef (ground or minced) [FOODON:00001282]",
     "Beef (ground, lean) [FOODON:02000425]",
+    "Beef (ground, sirloin) [FOODON:02000429]",
     "Beef (ground, medium) [FOODON:02000427]",
     "Beef (ground, regular) [FOODON:02000428]",
-    "Beef (ground, sirloin) [FOODON:02000429]",
     "Beef (pieces) [FOODON:02000412]",
     "Beef hamburger (dish) [FOODON:00002737]",
     "Beef stew chunk [FOODON:00004288]"
@@ -123,35 +122,35 @@
   "Ground (Extra-Lean), beef": [
     "Beef (ground, extra lean) [FOODON:02000426]",
     "Beef (ground or minced) [FOODON:00001282]",
-    "Beef (ground, lean) [FOODON:02000425]",
     "Beef (ground or minced, boneless) [FOODON:0001282]",
+    "Beef (ground, lean) [FOODON:02000425]",
+    "Beef (ground, sirloin) [FOODON:02000429]",
+    "Turkey meat (ground or minced, extra lean) [FOODON:03000397]",
     "Beef (ground, medium) [FOODON:02000427]",
     "Beef (ground, regular) [FOODON:02000428]",
-    "Beef (ground, sirloin) [FOODON:02000429]",
     "Chicken meat (ground or minced, extra lean) [FOODON:03000396]",
-    "Pork meat (ground or minced, extra lean) [FOODON:03000399]",
-    "Turkey meat (ground or minced, extra lean) [FOODON:03000397]"
+    "Pork meat (ground or minced, extra lean) [FOODON:03000399]"
   ],
   "Ground (Lean), chicken": [
-    "Chicken meat (ground or minced, extra lean) [FOODON:03000396]",
     "Chicken meat (ground or minced, lean) [FOODON:03000392]",
-    "Chicken meat (ground) [FOODON:02020311]",
     "Chicken meat (ground or minced, boneless) [FOODON:03000410]",
+    "Chicken meat (ground or minced, extra lean) [FOODON:03000396]",
+    "Chicken meat (ground) [FOODON:02020311]",
     "Chicken meat (ground or minced, regular) [FOODON:03000404]",
+    "Beef (ground, lean) [FOODON:02000425]",
     "Chicken breast [FOODON:00002703]",
     "Chicken thigh (with skin) [FOODON:00003330]",
     "Chicken upper thigh (with skin) [FOODON:03000383]",
-    "Beef (ground, extra lean) [FOODON:02000426]",
-    "Beef (ground, lean) [FOODON:02000425]"
+    "Beef (ground, extra lean) [FOODON:02000426]"
   ],
   "Ground (Medium), turkey": [
     "Turkey meat (ground or minced, medium) [FOODON:03000401]",
+    "Turkey meat (ground or minced, extra lean) [FOODON:03000397]",
+    "Turkey meat (ground or minced, lean) [FOODON:03000393]",
+    "Turkey meat (ground or minced, regular) [FOODON:03000405]",
     "Turkey meat (ground) [FOODON:02020577]",
     "Turkey meat (ground or minced, boneless) [FOODON:03000411]",
-    "Turkey meat (ground or minced, regular) [FOODON:03000405]",
-    "Turkey meat (ground or minced, lean) [FOODON:03000393]",
     "Turkey meat [FOODON:00001286]",
-    "Turkey meat (ground or minced, extra lean) [FOODON:03000397]",
     "Turkey thigh [FOODON:00003325]",
     "Turkey upper thigh (with skin) [FOODON:03000384]",
     "Turkey upper thigh [FOODON:03000382]"
@@ -167,18 +166,18 @@
     "Beef (ground, lean) [FOODON:02000425]",
     "Beef (ground, medium) [FOODON:02000427]",
     "Beef sirloin chop [FOODON:03000389]",
-    "Pork meat (ground or minced, Sirloin) [FOODON:03000409]",
     "Beef tenderloin [FOODON:00003302]",
+    "Pork meat (ground or minced, Sirloin) [FOODON:03000409]",
     "Pork meat (ground or minced, extra lean) [FOODON:03000399]"
   ],
   "Leg with Skin-Drumstick and Thigh": [
+    "Chicken drumstick(with skin) [FOODON:02020239]",
     "Chicken thigh (with skin, with bone) [FOODON:00003363]",
     "Chicken thigh (with skin) [FOODON:00003330]",
-    "Poultry drumstick [FOODON:00003469]",
+    "Turkey drumstick (with skin) [FOODON:02020503]",
     "Turkey thigh (with skin) [FOODON:00003328]",
     "Turkey upper thigh (with skin) [FOODON:03000384]",
-    "Chicken drumstick(with skin) [FOODON:02020239]",
-    "Turkey drumstick (with skin) [FOODON:02020503]",
+    "Poultry drumstick [FOODON:00003469]",
     "Turkey drumstick [FOODON:02020477]",
     "Chicken drumstick (skinless) [FOODON:02020237]",
     "Turkey drumstick (skinless) [FOODON:02020501]"
@@ -204,26 +203,26 @@
     "Pork tenderloin [FOODON:02000306]"
   ],
   "sprouts": [
-    "Germinated or sprouted seed [FOODON:03420102]",
     "Sprout [FOODON:03420183]",
-    "Mixed sprouts [FOODON:03000182]",
     "Bean sprout [FOODON:00002576]",
-    "Mung bean sprout [FOODON:03301446]",
+    "Germinated or sprouted seed [FOODON:03420102]",
+    "Mixed sprouts [FOODON:03000182]",
     "Alfalfa sprout [FOODON:00002670]",
-    "Chia sprout [FOODON:03000180]"
+    "Chia sprout [FOODON:03000180]",
+    "Mung bean sprout [FOODON:03301446]"
   ],
   "Canteloupe": [
     "Cantaloupe (whole or parts) [FOODON:03000243]"
   ],
   "Coriander": [
-    "Coriander powder [FOODON:00004274]",
     "Coriander seed (whole or parts) [FOODON:03000224]",
+    "Coriander powder [FOODON:00004274]",
     "Cardamom (whole or parts) [FOODON:03000246]"
   ],
   "Cumin seeds": [
     "Cumin seed (whole) [FOODON:00003396]",
-    "Cumin powder [FOODON:00004275]",
     "Black cumin seed (whole or parts) [FOODON:03000247]",
+    "Cumin powder [FOODON:00004275]",
     "Cardamom (whole or parts) [FOODON:03000246]",
     "Chia seed (whole or parts) [FOODON:03000241]",
     "Coriander seed (whole or parts) [FOODON:03000224]"
@@ -232,8 +231,8 @@
     "Tomato (whole or pieces) [FOODON:00002318]"
   ],
   "skim milk": [
-    "Cow skim milk (powdered) [FOODON:03310016]",
     "Milk [UBERON:0001913]",
+    "Cow skim milk (powdered) [FOODON:03310016]",
     "Milk substitute [FOODON:03305408]"
   ]
 }

@@ -6,8 +6,7 @@
     "Aspiration"
   ],
   "tissue biopsy": [
-    "Biopsy",
-    "Needle Biopsy"
+    "Biopsy"
   ],
   "lung wash": [
     "Bronchoalveolar lavage (BAL)",
@@ -34,7 +33,6 @@
     "Rinsing"
   ],
   "salt water gargle": [
-    "Saline gargle (mouth rinse and gargle)",
-    "Rinsing"
+    "Saline gargle (mouth rinse and gargle)"
   ]
 }

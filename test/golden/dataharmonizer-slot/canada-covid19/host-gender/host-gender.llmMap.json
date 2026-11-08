@@ -12,9 +12,9 @@
     "Female"
   ],
   "unknown": [
+    "Undeclared",
     "Missing",
-    "Not Collected",
     "Not Provided",
-    "Undeclared"
+    "Not Collected"
   ]
 }

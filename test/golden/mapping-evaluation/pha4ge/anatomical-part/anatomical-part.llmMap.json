@@ -316,10 +316,10 @@
       {
         "input": "digestive tract",
         "output": [
-          "Intestine [UBERON:0000160]",
           "Duodenum [UBERON:0002114]",
           "Esophagus [UBERON:0001043]",
-          "Anus [UBERON:0001245]",
+          "Intestine [UBERON:0000160]",
+          "Rectum [UBERON:0001052]",
           "Stomach [UBERON:0000945]"
         ],
         "transformed": true
@@ -328,18 +328,15 @@
         "input": "respiratory tract",
         "output": [
           "Lower respiratory tract [UBERON:0001558]",
-          "Upper respiratory tract [UBERON:0001557]",
-          "Lung [UBERON:0002048]",
-          "Nasal Cavity [UBERON:0001707]",
-          "Trachea [UBERON:0003126]"
+          "Upper respiratory tract [UBERON:0001557]"
         ],
         "transformed": true
       },
       {
         "input": "throat",
         "output": [
-          "Oropharynx (OP) [UBERON:0001729]",
-          "Nasopharynx (NP) [UBERON:0001728]"
+          "Nasopharynx (NP) [UBERON:0001728]",
+          "Oropharynx (OP) [UBERON:0001729]"
         ],
         "transformed": true
       },
@@ -348,6 +345,8 @@
         "output": [
           "Lower respiratory tract [UBERON:0001558]",
           "Upper respiratory tract [UBERON:0001557]",
+          "Bronchus [UBERON:0002185]",
+          "Bronchiole [UBERON:0002186]",
           "Trachea [UBERON:0003126]"
         ],
         "transformed": true
@@ -355,15 +354,17 @@
       {
         "input": "bowel",
         "output": [
-          "Intestine [UBERON:0000160]"
+          "Intestine [UBERON:0000160]",
+          "Rectum [UBERON:0001052]",
+          "Anus [UBERON:0001245]"
         ],
         "transformed": true
       },
       {
         "input": "facial cavity",
         "output": [
-          "Buccal mucosa [UBERON:0006956]",
-          "Nasal Cavity [UBERON:0001707]"
+          "Nasal Cavity [UBERON:0001707]",
+          "Ethmoid sinus [UBERON:0002453]"
         ],
         "transformed": true
       },
@@ -384,9 +385,9 @@
       {
         "input": "abdominal region",
         "output": [
-          "Stomach [UBERON:0000945]",
+          "Duodenum [UBERON:0002114]",
           "Intestine [UBERON:0000160]",
-          "Duodenum [UBERON:0002114]"
+          "Stomach [UBERON:0000945]"
         ],
         "transformed": true
       }
@@ -426,7 +427,8 @@
       {
         "input": "nose",
         "output": [
-          "Nasal Cavity [UBERON:0001707]"
+          "Nasal Cavity [UBERON:0001707]",
+          "Anterior Nares [UBERON:2001427]"
         ],
         "transformed": true
       },
@@ -468,9 +470,9 @@
       {
         "input": "mucosal membrane",
         "output": [
-          "Buccal mucosa [UBERON:0006956]"
+          "mucosal membrane"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },

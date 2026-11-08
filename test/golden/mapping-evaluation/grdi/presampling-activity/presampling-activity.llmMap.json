@@ -127,16 +127,16 @@
       {
         "input": "Changes before sampling",
         "output": [
-          "Change in storage conditions [GENEPIO:0100540]"
+          "Changes before sampling"
         ],
-        "transformed": true
+        "transformed": false
       },
       {
         "input": "Farm intervention step",
         "output": [
-          "Conventional farming practices [GENEPIO:0100895]"
+          "Farm intervention step"
         ],
-        "transformed": true
+        "transformed": false
       }
     ]
   },
@@ -153,8 +153,7 @@
       {
         "input": "water chlorination",
         "output": [
-          "Addition of substances to food/water [GENEPIO:0100536]",
-          "Cleaning/disinfection [GENEPIO:0100541]"
+          "Addition of substances to food/water [GENEPIO:0100536]"
         ],
         "transformed": true
       },
@@ -182,7 +181,8 @@
       {
         "input": "wastewater filtering step",
         "output": [
-          "Wastewater filtration [GENEPIO:0100881]"
+          "Wastewater filtration [GENEPIO:0100881]",
+          "Wastewater treatment process [ENVO:06105300]"
         ],
         "transformed": true
       }
