@@ -1,0 +1,28 @@
+{
+  "Homo sapiens": [
+    "Homo sapiens"
+  ],
+  "Bos": [
+    "Bos taurus"
+  ],
+  "Canis lupus": [
+    "Canis lupus familiaris"
+  ],
+  "Chiropteradae": [
+    "Chiroptera",
+    "Rhinolophidae",
+    "Rhinolophus affinis"
+  ],
+  "Cat catus": [
+    "Felis catus"
+  ],
+  "G gallus": [
+    "Gallus gallus"
+  ],
+  "tiger": [
+    "Panthera tigris"
+  ],
+  "Sus scrofa": [
+    "Sus scrofa domesticus"
+  ]
+}

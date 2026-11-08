@@ -1,0 +1,78 @@
+{
+  "slaughterhouse": [],
+  "Abbatoir": [
+    "Abattoir [ENVO:01000925]"
+  ],
+  "Field [ENVO:00000114]": [
+    "Agricultural Field [ENVO:00000114]",
+    "Farm [ENVO:00000078]",
+    "Building [ENVO:00000073]",
+    "Fish farm [ENVO:00000294]",
+    "Lake [ENVO:00000020]",
+    "Pond [ENVO:00000033]",
+    "River [ENVO:00000022]",
+    "Stream [ENVO:00000023]",
+    "Woodland area [ENVO:00000109]",
+    "Marine environment [ENVO:01000320]"
+  ],
+  "bird perch": [],
+  "cage [ENVO:01000922]": [
+    "Animal cage [ENVO:01000922]",
+    "Animal pen [ENVO:03501387]",
+    "Hatchery [ENVO:01001873]",
+    "Laboratory facility [ENVO:01001406]",
+    "Zoo [ENVO:00010625]",
+    "Abattoir [ENVO:01000925]",
+    "Aquarium [ENVO:00002196]",
+    "Feedlot [ENVO:01000627]",
+    "Park [ENVO:00000562]",
+    "Shop [ENVO:00002221]"
+  ],
+  "ENVO:00002196": [
+    "Building [ENVO:00000073]",
+    "Zoo [ENVO:00010625]",
+    "Park [ENVO:00000562]",
+    "Pond [ENVO:00000033]",
+    "Retail environment [ENVO:01001448]",
+    "Farm [ENVO:00000078]",
+    "Hospital [ENVO:00002173]",
+    "River [ENVO:00000022]",
+    "Shop [ENVO:00002221]",
+    "Stream [ENVO:00000023]"
+  ],
+  "wet land": [
+    "Artificial wetland [ENVO:03501406]"
+  ],
+  "breeder pen": [
+    "Breeder barn [ENVO:03501383]",
+    "Breeder farm [ENVO:03501384]",
+    "Breeding ground [ENVO:03501441]"
+  ],
+  "lab": [],
+  "air vent": [
+    "Air intake [ENVO:03501380]"
+  ],
+  "counter": [],
+  "irrigation canal": [
+    "Irrigation ditch [ENVO:00000139]",
+    "Irrigation reservoir [ENVO:00000450]"
+  ],
+  "feedlot": [
+    "Feedlot [ENVO:01000627]",
+    "Beef cattle feedlot [ENVO:03501444]"
+  ],
+  "window": [],
+  "lagoon": [
+    "Manure lagoon (Anaerobic lagoon) [ENVO:03501423]"
+  ],
+  "drain": [
+    "Drainage ditch [ENVO:00000140]",
+    "Plumbing drain [ENVO:01000924 ]"
+  ],
+  "retail": [
+    "Retail environment [ENVO:01001448]"
+  ],
+  "city": [],
+  "WWTP": [],
+  "grocery store": []
+}

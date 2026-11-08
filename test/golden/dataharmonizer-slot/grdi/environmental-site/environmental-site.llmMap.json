@@ -1,0 +1,72 @@
+{
+  "slaughterhouse": [
+    "Abattoir [ENVO:01000925]"
+  ],
+  "Abbatoir": [
+    "Abattoir [ENVO:01000925]"
+  ],
+  "Field [ENVO:00000114]": [
+    "Agricultural Field [ENVO:00000114]"
+  ],
+  "bird perch": [
+    "Roost (bird) [ENVO:03501439]"
+  ],
+  "cage [ENVO:01000922]": [
+    "Animal cage [ENVO:01000922]"
+  ],
+  "ENVO:00002196": [
+    "Aquarium [ENVO:00002196]"
+  ],
+  "wet land": [
+    "Artificial wetland [ENVO:03501406]",
+    "Freshwater environment [ENVO:01000306]"
+  ],
+  "breeder pen": [
+    "Animal pen [ENVO:03501387]",
+    "Breeder barn [ENVO:03501383]",
+    "Breeder farm [ENVO:03501384]"
+  ],
+  "lab": [
+    "Laboratory facility [ENVO:01001406]"
+  ],
+  "air vent": [
+    "Air intake [ENVO:03501380]"
+  ],
+  "counter": [
+    "Countertop [ENVO:03501404]"
+  ],
+  "irrigation canal": [
+    "Irrigation ditch [ENVO:00000139]",
+    "Ditch [ENVO:00000037]"
+  ],
+  "feedlot": [
+    "Feedlot [ENVO:01000627]",
+    "Beef cattle feedlot [ENVO:03501444]"
+  ],
+  "window": [
+    "Building part (organizational term)",
+    "Window sill [ENVO:03501381]"
+  ],
+  "lagoon": [
+    "Manure lagoon (Anaerobic lagoon) [ENVO:03501423]",
+    "Pond [ENVO:00000033]"
+  ],
+  "drain": [
+    "Plumbing drain [ENVO:01000924 ]",
+    "Drainage ditch [ENVO:00000140]"
+  ],
+  "retail": [
+    "Retail environment [ENVO:01001448]",
+    "Shop [ENVO:00002221]"
+  ],
+  "city": [
+    "Urban area [ENVO:03501437]"
+  ],
+  "WWTP": [
+    "Wastewater treatment plant [ENVO:00002272]"
+  ],
+  "grocery store": [
+    "Supermarket [ENVO:01000984]",
+    "Retail environment [ENVO:01001448]"
+  ]
+}

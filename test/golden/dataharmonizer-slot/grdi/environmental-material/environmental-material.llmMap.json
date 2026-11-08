@@ -1,0 +1,74 @@
+{
+  "ENVO:00002005": [
+    "Air [ENVO:00002005]"
+  ],
+  "ENVO_01001202": [
+    "Alluvium [ENVO:01001202]"
+  ],
+  "feeding equipment": [
+    "Animal feeding equipment [AGRO:00000675]"
+  ],
+  "feeder": [
+    "Animal feeder [AGRO:00000679]"
+  ],
+  "drinker": [
+    "Animal drinker [AGRO:00000680]"
+  ],
+  "water bowl": [
+    "Watering bowl [AGRO:00000677]"
+  ],
+  "litter": [
+    "Poultry litter [AGRO:00000080]"
+  ],
+  "transport vehicle for animals": [
+    "Animal transportation equipment [AGRO:00000671]"
+  ],
+  "trailer": [
+    "Dead haul trailer [GENEPIO:0100896]",
+    "Live haul trailer [GENEPIO:0100897]",
+    "Animal transportation equipment [AGRO:00000671]"
+  ],
+  "truck": [
+    "Dead haul truck [AGRO:00000673]",
+    "Live haul truck [AGRO:00000674]",
+    "Animal transportation equipment [AGRO:00000671]"
+  ],
+  "bootie": [
+    "Boot cover [OBI:0002806]",
+    "Boot [GSSO:012935]"
+  ],
+  "manure": [
+    "Manure [ENVO:00003031]",
+    "Animal manure [AGRO:00000079]"
+  ],
+  "feces": [
+    "Manure [ENVO:00003031]",
+    "Animal manure [AGRO:00000079]",
+    "Fecal slurry [ENVO:03501436]"
+  ],
+  "fluid, meat rinse": [
+    "Fluid from meat rinse [GENEPIO:0004323]"
+  ],
+  "surface water run off": [
+    "Surface runoff [ENVO:03501408]"
+  ],
+  "fluid, weep": [
+    "Weep fluid [AGRO:00000692]"
+  ],
+  "garbage can": [
+    "Dumpster [ENVO:03501400]"
+  ],
+  "belt, pulling out feathers": [
+    "Plucking belt [AGRO:00000669]",
+    "Belt [NCIT:C49844]"
+  ],
+  "straw; barley/oats": [
+    "Barley straw [FOODON:00004559]",
+    "Oat straw [FOODON:03309878]",
+    "Straw [ENVO:00003869]"
+  ],
+  "tap water": [
+    "Drinking water [ENVO:00003064]",
+    "Water [CHEBI:15377]"
+  ]
+}

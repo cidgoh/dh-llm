@@ -1,0 +1,22 @@
+slotName: environmental_site
+inputVals:
+  - slaughterhouse
+  - Abbatoir
+  - Field [ENVO:00000114]
+  - bird perch
+  - cage [ENVO:01000922]
+  - ENVO:00002196
+  - wet land
+  - breeder pen
+  - lab
+  - air vent
+  - counter
+  - irrigation canal
+  - feedlot
+  - window
+  - lagoon
+  - drain
+  - retail
+  - city
+  - WWTP
+  - grocery store

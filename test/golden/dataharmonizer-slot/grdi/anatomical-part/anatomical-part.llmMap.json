@@ -1,0 +1,82 @@
+{
+  "Carcuss": [
+    "Carcass [UBERON:0008979]"
+  ],
+  "porcine carcass": [
+    "Swine carcass [FOODON:03311719]",
+    "Carcass [UBERON:0008979]"
+  ],
+  "Ceca": [
+    "Caecum [UBERON:0001153]",
+    "Intestine [UBERON:0000160]",
+    "Colon [UBERON:0001155]",
+    "Hindgut [UBERON:0001046]",
+    "Digestive system [UBERON:0001007]"
+  ],
+  "gland": [
+    "Digestive gland [UBERON:0006925]",
+    "Anal gland [UBERON:0011253]",
+    "Organ [UBERON:0000062]",
+    "Organs or organ parts [GENEPIO:0001117]",
+    "Liver [UBERON:0002107]"
+  ],
+  "GI mucosa": [
+    "Gastrointestinal system mucosa [UBERON:0004786]",
+    "Digestive system [UBERON:0001007]"
+  ],
+  "Duodenum/Ileum": [
+    "Duodenum [UBERON:0002114]",
+    "Ileum [UBERON:0002116]",
+    "Small intestine [UBERON:0002108]",
+    "Intestine [UBERON:0000160]",
+    "Jejunum [UBERON:0002115]"
+  ],
+  "estomac": [
+    "Stomach [UBERON:0000945]"
+  ],
+  "rumin": [
+    "Rumen [UBERON:0007365]"
+  ],
+  "anis": [
+    "Anus [UBERON:0001245]"
+  ],
+  "nip": [
+    "Udder [UBERON:0013216]"
+  ],
+  "left nipple": [
+    "Udder [UBERON:0013216]"
+  ],
+  "nostril": [
+    "Pair of nares [UBERON:0002109]",
+    "Nose [UBERON:0000004]"
+  ],
+  "nare": [
+    "Pair of nares [UBERON:0002109]",
+    "Nose [UBERON:0000004]"
+  ],
+  "muscle": [
+    "Muscle organ [UBERON:0001630]",
+    "Organ [UBERON:0000062]",
+    "Organs or organ parts [GENEPIO:0001117]"
+  ],
+  "mantle": [
+    "Mantle (bird) [GENEPIO:0100927]"
+  ],
+  "vent": [
+    "Vent (anatomical) [UBERON:2000298]",
+    "Bird vent [UBERON:0012464]",
+    "Fish vent [GENEPIO:0100902]"
+  ],
+  "mosquito ovary": [
+    "Ovary [UBERON:0000992]",
+    "Reproductive system [UBERON:0000990]"
+  ],
+  "vagine": [
+    "Vagina [UBERON:0000996]",
+    "Reproductive system [UBERON:0000990]"
+  ],
+  "schnoze": [
+    "Nose [UBERON:0000004]",
+    "Snout [UBERON:0006333]"
+  ]
+}

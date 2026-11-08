@@ -1,0 +1,45 @@
+{
+  "Amnio": [
+    "Amniocentesis"
+  ],
+  "Aspirate": [
+    "Aspiration",
+    "Tracheal aspiration",
+    "Suprapubic Aspiration",
+    "Vacuum Aspiration"
+  ],
+  "tissue biopsy": [
+    "Biopsy",
+    "Needle Biopsy",
+    "Necropsy"
+  ],
+  "lung wash": [
+    "Bronchoalveolar lavage (BAL)",
+    "Tracheal aspiration",
+    "Gastric Lavage"
+  ],
+  "filtering air": [
+    "Air filtration",
+    "Filtration"
+  ],
+  "air filter": [
+    "Air filtration",
+    "Filtration"
+  ],
+  "lumbar tap": [
+    "Lumbar Puncture"
+  ],
+  "necropsies": [
+    "Necropsy"
+  ],
+  "scrape": [
+    "Scraping"
+  ],
+  "rinse 3 times": [
+    "Rinsing",
+    "Saline gargle (mouth rinse and gargle)"
+  ],
+  "salt water gargle": [
+    "Saline gargle (mouth rinse and gargle)"
+  ]
+}

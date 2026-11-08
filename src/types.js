@@ -277,46 +277,6 @@ Types.MappingEvaluation = null;
 /** @type {MappingEvaluationResult} */
 Types.MappingEvaluationResult = null;
 
-/**
- * @typedef {object} MappingEvaluationResultComparableOutput
- * @description
- *  A flattened record extracted from {@link MappingEvaluationResult} for RBO
- *  comparison.
- * @property {string} category - The category name this result belongs to.
- * @property {string} input - The original input string for the mapping.
- * @property {string[]} output - The ranked output list to compare with RBO.
- * @example { category: "canonical", input: "Canada", output: ["Canada"]}
- */
-
-/** @type {MappingEvaluationResultComparableOutput} */
-Types.MappingEvaluationResultComparableOutput = null;
-
-/**
- * @typedef {object} RBOScoreRecord
- * @description
- *  A flattened record containing an RBO score and the corresponding received
- *  and expected outputs for a specific category/input pair.
- * @property {string} category - The category name this result belongs to.
- * @property {string} input - The original input string for the mapping.
- * @property {number} score - The computed RBO score between received and
- *  expected outputs.
- * @property {string[]} received - The ranked output list produced by the
- *  matcher.
- * @property {string[]} expected - The ranked output list from the expected
- *  snapshot.
- * @example
- *  {
- *    category: "canonical",
- *    input: "Canada",
- *    score: 0.85,
- *    received: ["Canada", "CAN"],
- *    expected: ["Canada"]
- *  }
- */
-
-/** @type {RBOScoreRecord} */
-Types.RBOScoreRecord = null;
-
 // -----------------------------------------------------------------------------
 // Mapping candidate and scoring types
 // Intermediate representations of candidate target terms and associated scores
@@ -460,5 +420,58 @@ Types.ScoredTermCandidatePairs = null;
  *   ]
  * ]
  */
+
+// -----------------------------------------------------------------------------
+// Rank-biased overlap (RBO) types
+// Intermediate representations used to compare ranked mapping results against
+// golden snapshots, including input/output pairs and similarity scores.
+// -----------------------------------------------------------------------------
+
+/**
+ * @typedef {object} RBOComparableOutput
+ * @description
+ * An input term and its ranked mapping candidates, used for RBO comparison.
+ * @property {string} input - The original input term.
+ * @property {string[]} output - Ranked mapping candidates.
+ * @example
+ * { input: "Canada", output: ["Canada", "CAN"] }
+ */
+
+/** @type {RBOComparableOutput} */
+Types.RBOComparableOutput = null;
+
+/**
+ * @typedef {RBOComparableOutput[]} RBOComparableOutputs
+ */
+
+/** @type {RBOComparableOutputs} */
+Types.RBOComparableOutputs = null;
+
+/**
+ * @typedef {object} RBOScoreRecord
+ * @description
+ * An RBO comparison score for a single input term.
+ * @property {string} input - The original input term.
+ * @property {number} score - RBO similarity score.
+ * @property {string[]} received - Ranked candidates from the current result.
+ * @property {string[]} expected - Ranked candidates from the golden result.
+ * @example
+ *  {
+ *    input: "Canada",
+ *    score: 0.85,
+ *    received: ["Canada", "CAN"],
+ *    expected: ["Canada"]
+ *  }
+ */
+
+/** @type {RBOScoreRecord} */
+Types.RBOScoreRecord = null;
+
+/**
+ * @typedef {RBOScoreRecord[]} RBOScoreRecords
+ */
+
+/** @type {RBOScoreRecords} */
+Types.RBOScoreRecords = null;
 
 export default Types;

@@ -1,0 +1,49 @@
+{
+  "Carcuss": [
+    "Carcass [UBERON:0008979]"
+  ],
+  "porcine carcass": [
+    "Swine carcass [FOODON:03311719]",
+    "Carcass [UBERON:0008979]"
+  ],
+  "Ceca": [],
+  "gland": [
+    "Organs or organ parts [GENEPIO:0001117]",
+    "Digestive gland [UBERON:0006925]"
+  ],
+  "GI mucosa": [
+    "Gastrointestinal system mucosa [UBERON:0004786]",
+    "Respiratory system mucosa [UBERON:0004785]"
+  ],
+  "Duodenum/Ileum": [
+    "Intestine [UBERON:0000160]",
+    "Small intestine [UBERON:0002108]",
+    "Duodenum [UBERON:0002114]",
+    "Jejunum [UBERON:0002115]"
+  ],
+  "estomac": [
+    "Stomach [UBERON:0000945]"
+  ],
+  "rumin": [
+    "Rumen [UBERON:0007365]"
+  ],
+  "anis": [],
+  "nip": [],
+  "left nipple": [],
+  "nostril": [],
+  "nare": [],
+  "muscle": [
+    "Muscle organ [UBERON:0001630]",
+    "Muscle of abdomen [UBERON:0002378]"
+  ],
+  "mantle": [
+    "Mantle (bird) [GENEPIO:0100927]"
+  ],
+  "vent": [],
+  "wing": [],
+  "mosquito ovary": [
+    "Ovary [UBERON:0000992]"
+  ],
+  "vagine": [],
+  "schnoze": []
+}
