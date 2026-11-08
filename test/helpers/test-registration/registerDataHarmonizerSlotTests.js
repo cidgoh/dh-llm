@@ -37,7 +37,13 @@ const registerDataHarmonizerSlotTests = (generateGolden = false) => {
                     fixture.inputVals
                   );
 
-                  const output = await instance[mappingFnName]();
+                  const options = {};
+                  // This allows for consistent snapshots
+                  if (mappingFnName === 'embedLlmMap') {
+                    options.topN = 10;
+                    options.topK = 10;
+                  }
+                  const output = await instance[mappingFnName](options);
 
                   const goldenFilePath = path.join(
                     GOLDEN_DIR,

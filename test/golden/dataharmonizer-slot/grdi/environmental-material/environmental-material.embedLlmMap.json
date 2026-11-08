@@ -1,17 +1,27 @@
 {
   "ENVO:00002005": [
     "Air [ENVO:00002005]",
-    "Alluvium [ENVO:01001202]",
     "Compost [ENVO:00002170]",
-    "Contaminated water [ENVO:00002186]",
-    "Crate [ENVO:03501372]"
+    "Dust [ENVO:00002008]",
+    "Effluent [ENVO:03501407]",
+    "Groundwater [ENVO:01001004]",
+    "Manure [ENVO:00003031]",
+    "Nest [ENVO:03501432]",
+    "Sediment [ENVO:00002007]",
+    "Soil [ENVO:00001998]",
+    "Wastewater [ENVO:00002001]"
   ],
   "ENVO_01001202": [
     "Alluvium [ENVO:01001202]",
+    "Air [ENVO:00002005]",
+    "Crate [ENVO:03501372]",
+    "Dust [ENVO:00002008]",
+    "Effluent [ENVO:03501407]",
     "Groundwater [ENVO:01001004]",
-    "Sediment [ENVO:00002007]",
+    "Influent [ENVO:03501442]",
+    "Nest [ENVO:03501432]",
     "Soil [ENVO:00001998]",
-    "Air [ENVO:00002005]"
+    "Wastewater [ENVO:00002001]"
   ],
   "feeding equipment": [
     "Animal feeding equipment [AGRO:00000675]",
@@ -36,8 +46,8 @@
   "truck": [],
   "bootie": [],
   "manure": [
-    "Manure [ENVO:00003031]",
     "Animal manure [AGRO:00000079]",
+    "Manure [ENVO:00003031]",
     "Pig manure [ENVO:00003860]",
     "Manure digester equipment [ENVO:03501424]"
   ],

@@ -4,7 +4,10 @@
     "Alberta ProvLab North (APLN)",
     "Alberta ProvLab South (APLS)",
     "Eastern Ontario Regional Laboratory Association",
-    "LifeLabs"
+    "LifeLabs",
+    "LifeLabs (Ontario)",
+    "Manitoba Cadham Provincial Laboratory",
+    "Saskatchewan - Roy Romanow Provincial Laboratory (RRPL)"
   ],
   "Alberta North": [
     "Alberta ProvLab North (APLN)",
@@ -44,14 +47,20 @@
     "Eastern Ontario Regional Laboratory Association",
     "Hamilton Health Sciences",
     "Kingston Health Sciences Centre",
-    "Nova Scotia Health Authority"
+    "Nova Scotia Health Authority",
+    "Public Health Ontario (PHO)"
   ],
   "Newfoundland and Labrador Health Services": [
     "Newfoundland and Labrador - Newfoundland and Labrador Health Services",
     "Newfoundland and Labrador - Eastern Health",
     "Kingston Health Sciences Centre",
     "Laboratoire de santé publique du Québec (LSPQ)",
-    "LifeLabs (Ontario)"
+    "LifeLabs (Ontario)",
+    "Manitoba Cadham Provincial Laboratory",
+    "New Brunswick - Vitalité Health Network",
+    "Nova Scotia Health Authority",
+    "Prince Edward Island - Health PEI",
+    "Queen's University / Kingston Health Sciences Centre"
   ],
   "OICR": [
     "Ontario Institute for Cancer Research (OICR)"
