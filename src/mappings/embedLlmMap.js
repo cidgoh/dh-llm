@@ -365,6 +365,8 @@ const generateScoredTermCandidatePairCollectionByBatch = async (
  * Number of repeated LLM calls to make for each batch.
  * @param {number} [options.concurrency]
  * Maximum number of concurrent LLM calls.
+ * @param {number} [options.maxAttempts]
+ * Maximum number of attempts to obtain a valid LLM response.
  * @returns {Promise<Types.MappingResult>}
  * `MappingResult` output.
  */
@@ -380,6 +382,7 @@ const embedLlmMap = async (
     batchSize = 50,
     samplesPerBatch = 3,
     concurrency = 15,
+    maxAttempts = 3,
   } = {}
 ) => {
   const { fieldName, fieldDescription, inputTerms } = mappingRequest;
@@ -408,7 +411,8 @@ const embedLlmMap = async (
       fieldDescription,
       client,
       samplesPerBatch,
-      concurrency
+      concurrency,
+      maxAttempts
     );
 
   const averagedTermCandidateScores = averageTermCandidatePairCollection(
