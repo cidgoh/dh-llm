@@ -244,7 +244,8 @@ describe('generateScoredTermCandidatePairs', () => {
     const result = await generateScoredTermCandidatePairs(
       prompt,
       termCandidatePairs,
-      mockClient
+      mockClient,
+      3
     );
     expect(result).toStrictEqual(scoredTermCandidatePairs);
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(1);
@@ -259,7 +260,8 @@ describe('generateScoredTermCandidatePairs', () => {
     const result = await generateScoredTermCandidatePairs(
       prompt,
       termCandidatePairs,
-      mockClient
+      mockClient,
+      3
     );
     expect(result).toStrictEqual(scoredTermCandidatePairs);
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);
@@ -274,7 +276,8 @@ describe('generateScoredTermCandidatePairs', () => {
     const result = await generateScoredTermCandidatePairs(
       prompt,
       termCandidatePairs,
-      mockClient
+      mockClient,
+      3
     );
     expect(result).toStrictEqual(scoredTermCandidatePairs);
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);

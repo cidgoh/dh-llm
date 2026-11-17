@@ -230,7 +230,7 @@ const generateScoredTermCandidatePairs = async (
   prompt,
   termCandidatePairs,
   client,
-  maxAttempts = 3
+  maxAttempts
 ) => {
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     // eslint-disable-next-line no-console
