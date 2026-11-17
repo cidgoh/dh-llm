@@ -6,6 +6,7 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 }));
 
 const {
+  generateScoredTermCandidatePairs,
   generateScoredTermCandidatePairCollectionByBatch,
   parseZeroShotCandidateConfidenceOutput,
   zeroShotCandidateConfidenceChatCompletionsAPICall,
@@ -208,6 +209,106 @@ describe('parseZeroShotCandidateConfidenceOutput', () => {
       ).toThrow(ZodError);
     }
   );
+});
+
+describe('generateScoredTermCandidatePairs', () => {
+  const mockClient = {
+    chat: {
+      completions: {
+        create: jest.fn(),
+      },
+    },
+  };
+
+  const prompt = 'Score the following term-candidate pairs.';
+  const termCandidatePairs = [
+    { term: 'blood sugar check', candidate: 'Glucose monitoring' },
+  ];
+  const scoredTermCandidatePairs = [
+    { term: 'blood sugar check', candidate: 'Glucose monitoring', score: 0.95 },
+  ];
+
+  // eslint-disable-next-line jsdoc/require-jsdoc
+  const mockResponse = (content) => ({
+    choices: [{ message: { content } }],
+  });
+
+  afterEach(() => {
+    jest.resetAllMocks();
+  });
+
+  test('returns parsed scored pairs on first attempt', async () => {
+    mockClient.chat.completions.create.mockResolvedValueOnce(
+      mockResponse(JSON.stringify({ results: scoredTermCandidatePairs }))
+    );
+    const result = await generateScoredTermCandidatePairs(
+      prompt,
+      termCandidatePairs,
+      mockClient
+    );
+    expect(result).toStrictEqual(scoredTermCandidatePairs);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(1);
+  });
+
+  test('retries after invalid Zod output', async () => {
+    mockClient.chat.completions.create
+      .mockResolvedValueOnce(mockResponse(JSON.stringify({ results: [] })))
+      .mockResolvedValueOnce(
+        mockResponse(JSON.stringify({ results: scoredTermCandidatePairs }))
+      );
+    const result = await generateScoredTermCandidatePairs(
+      prompt,
+      termCandidatePairs,
+      mockClient
+    );
+    expect(result).toStrictEqual(scoredTermCandidatePairs);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);
+  });
+
+  test('retries after LLM client errors', async () => {
+    mockClient.chat.completions.create
+      .mockRejectedValueOnce(new Error('LLM down'))
+      .mockResolvedValueOnce(
+        mockResponse(JSON.stringify({ results: scoredTermCandidatePairs }))
+      );
+    const result = await generateScoredTermCandidatePairs(
+      prompt,
+      termCandidatePairs,
+      mockClient
+    );
+    expect(result).toStrictEqual(scoredTermCandidatePairs);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);
+  });
+
+  test('throws after exhausting all attempts', async () => {
+    mockClient.chat.completions.create.mockResolvedValue(
+      mockResponse(JSON.stringify({ results: [] }))
+    );
+    await expect(
+      generateScoredTermCandidatePairs(
+        prompt,
+        termCandidatePairs,
+        mockClient,
+        3
+      )
+    ).rejects.toBeInstanceOf(ZodError);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(3);
+  });
+
+  test('respects custom maxAttempts', async () => {
+    mockClient.chat.completions.create.mockResolvedValue(
+      mockResponse(JSON.stringify({ results: [] }))
+    );
+    await expect(
+      generateScoredTermCandidatePairs(
+        prompt,
+        termCandidatePairs,
+        mockClient,
+        5
+      )
+    ).rejects.toBeInstanceOf(ZodError);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(5);
+  });
 });
 
 describe('generateScoredTermCandidatePairCollectionByBatch', () => {
