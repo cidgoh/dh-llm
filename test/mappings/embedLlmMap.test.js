@@ -329,7 +329,7 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
     jest.clearAllMocks();
   });
 
-  // eslint-disable-next-line
+  // eslint-disable-next-line jsdoc/require-jsdoc
   const mockLLMResponses = (responses) => {
     responses.forEach((response) => {
       mockClient.chat.completions.create.mockResolvedValueOnce({
@@ -343,23 +343,12 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
   test('generates repeated samples for each batch', async () => {
     const batches = [
       [
-        {
-          term: 'blood sugar check',
-          candidate: 'Glucose monitoring',
-        },
-        {
-          term: 'cholesterol test',
-          candidate: 'Lipid profile',
-        },
+        { term: 'blood sugar check', candidate: 'Glucose monitoring' },
+        { term: 'cholesterol test', candidate: 'Lipid profile' },
       ],
-      [
-        {
-          term: 'BS check',
-          candidate: 'Blood test',
-        },
-      ],
+      [{ term: 'BS check', candidate: 'Blood test' }],
     ];
-    mockLLMResponses([
+    const responses = [
       [
         {
           term: 'blood sugar check',
@@ -384,68 +373,19 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
           score: 0.8,
         },
       ],
-      [
-        {
-          term: 'BS check',
-          candidate: 'Blood test',
-          score: 0.75,
-        },
-      ],
-      [
-        {
-          term: 'BS check',
-          candidate: 'Blood test',
-          score: 0.7,
-        },
-      ],
-    ]);
+      [{ term: 'BS check', candidate: 'Blood test', score: 0.75 }],
+      [{ term: 'BS check', candidate: 'Blood test', score: 0.7 }],
+    ];
+    mockLLMResponses(responses);
     const result = await generateScoredTermCandidatePairCollectionByBatch(
       batches,
       fieldDescription,
       mockClient,
       2,
-      15
+      15,
+      3
     );
-    expect(result).toStrictEqual([
-      [
-        {
-          term: 'blood sugar check',
-          candidate: 'Glucose monitoring',
-          score: 0.95,
-        },
-        {
-          term: 'cholesterol test',
-          candidate: 'Lipid profile',
-          score: 0.9,
-        },
-      ],
-      [
-        {
-          term: 'blood sugar check',
-          candidate: 'Glucose monitoring',
-          score: 0.85,
-        },
-        {
-          term: 'cholesterol test',
-          candidate: 'Lipid profile',
-          score: 0.8,
-        },
-      ],
-      [
-        {
-          term: 'BS check',
-          candidate: 'Blood test',
-          score: 0.75,
-        },
-      ],
-      [
-        {
-          term: 'BS check',
-          candidate: 'Blood test',
-          score: 0.7,
-        },
-      ],
-    ]);
+    expect(result).toStrictEqual(responses);
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(4);
   });
 
@@ -455,7 +395,8 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
       fieldDescription,
       mockClient,
       2,
-      15
+      15,
+      99
     );
     expect(result).toStrictEqual([]);
     expect(mockClient.chat.completions.create).not.toHaveBeenCalled();
@@ -465,20 +406,15 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
     mockClient.chat.completions.create.mockRejectedValue(new Error('LLM down'));
     await expect(
       generateScoredTermCandidatePairCollectionByBatch(
-        [
-          [
-            {
-              term: 'blood sugar check',
-              candidate: 'Glucose monitoring',
-            },
-          ],
-        ],
+        [[{ term: 'blood sugar check', candidate: 'Glucose monitoring' }]],
         fieldDescription,
         mockClient,
         1,
-        15
+        15,
+        3
       )
     ).rejects.toThrow('LLM down');
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(3);
   });
 
   test('does not exceed configured concurrency', async () => {
@@ -504,7 +440,7 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
         ],
       };
     });
-    await generateScoredTermCandidatePairCollectionByBatch(
+    const result = await generateScoredTermCandidatePairCollectionByBatch(
       [
         [{ term: 'a', candidate: 'A' }],
         [{ term: 'b', candidate: 'B' }],
@@ -513,8 +449,10 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
       fieldDescription,
       mockClient,
       3,
-      2
+      2,
+      3
     );
+    expect(result).toHaveLength(9);
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(9);
     expect(maxActiveCalls).toBe(2);
   });

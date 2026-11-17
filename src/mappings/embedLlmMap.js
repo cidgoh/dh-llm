@@ -262,12 +262,11 @@ const generateScoredTermCandidatePairs = async (
  *
  * For each batch, a prompt is generated using
  * {@link zeroShotCandidateConfidencePrompt}, then
- * {@link zeroShotCandidateConfidenceChatCompletionsAPICall} is invoked
- * `samplesPerBatch` times.
+ * {@link generateScoredTermCandidatePairs} is invoked `samplesPerBatch` times.
  *
- * Calls across batches and samples are limited to `concurrency`
- * concurrent requests, and each response is parsed using
- * {@link parseZeroShotCandidateConfidenceOutput}.
+ * At most `concurrency` samples are processed concurrently, including their
+ * retry attempts. Each sample is attempted up to `maxAttempts` times until
+ * a valid response is obtained.
  * @param {Types.TermCandidatePairCollection} batches
  * `TermCandidatePairCollection` input, containing term-candidate pairs divided
  * into sequential batches.
@@ -280,7 +279,9 @@ const generateScoredTermCandidatePairs = async (
  * Number of repeated LLM calls to make for each batch.
  * @param {number} concurrency
  * Maximum number of concurrent LLM calls.
- * @returns {Promise<ScoredTermCandidatePairCollection>}
+ * @param {number} maxAttempts
+ * Maximum number of attempts to obtain a valid LLM response.
+ * @returns {Promise<Types.ScoredTermCandidatePairCollection>}
  * `ScoredTermCandidatePairCollection` across all batches and samples.
  */
 const generateScoredTermCandidatePairCollectionByBatch = async (
@@ -288,7 +289,8 @@ const generateScoredTermCandidatePairCollectionByBatch = async (
   fieldDescription,
   client,
   samplesPerBatch,
-  concurrency
+  concurrency,
+  maxAttempts
 ) => {
   const limit = pLimit(concurrency);
 
@@ -305,13 +307,12 @@ const generateScoredTermCandidatePairCollectionByBatch = async (
             `(size ${batch.length})`
         );
 
-        const outputText =
-          await zeroShotCandidateConfidenceChatCompletionsAPICall(
-            prompt,
-            client
-          );
-
-        return parseZeroShotCandidateConfidenceOutput(outputText, batch);
+        return generateScoredTermCandidatePairs(
+          prompt,
+          batch,
+          client,
+          maxAttempts
+        );
       })
     );
   });
