@@ -218,7 +218,7 @@ const parseZeroShotCandidateConfidenceOutput = (
  * `TermCandidatePairs` input.
  * @param {object} client
  * LLM client with a Chat Completions API interface.
- * @param {number} [maxAttempts]
+ * @param {number} maxAttempts
  * Maximum number of attempts to obtain a valid LLM response.
  * @returns {Promise<Types.ScoredTermCandidatePairs>}
  * `ScoredTermCandidatePairs` output.
