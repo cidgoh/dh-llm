@@ -105,20 +105,38 @@ Scoring expectations:
 Output format:
 
 - Return valid JSON only.
-- Output must be an array of objects.
-- Each object must include:
-  - "term" (unchanged)
-  - "candidate" (unchanged)
-  - "score" (number between 0 and 1)
+- The top-level JSON value must be an object.
+- This object must contain exactly one property named "results".
+- "results" must be an array of objects.
+- The array must contain exactly the same number of objects as the input.
+- Preserve the original order of the input objects.
+- Each object must contain exactly these three properties:
+  - "term": the original input term, unchanged
+  - "candidate": the original candidate, unchanged
+  - "score": a JSON number between 0 and 1 (inclusive)
+- Do not omit, add, duplicate, or combine any input objects.
+- Do not include explanations, markdown, or additional properties.
+
+Example output structure:
+
+{
+  "results": [
+    {
+      "term": "example term",
+      "candidate": "example candidate",
+      "score": 0.85
+    }
+  ]
+}
 
 ---
 
-Input:
+Input (${termCandidatePairs.length} objects):
 ${JSON.stringify(termCandidatePairs, null, 2)}
 
 ---
 
-Output:
+Return exactly ${termCandidatePairs.length} scored objects inside "results".
 `;
 
 /**

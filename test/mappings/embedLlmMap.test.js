@@ -55,7 +55,7 @@ describe('zeroShotCandidateConfidencePrompt', () => {
       prompt = zeroShotCandidateConfidencePrompt([], '');
     }).not.toThrow();
     expect(typeof prompt).toBe('string');
-    expect(prompt).toContain('Input:');
+    expect(prompt).toContain('Input (0 objects):');
     expect(prompt).toContain('[]');
     expect(prompt).toMatchSnapshot();
   });
