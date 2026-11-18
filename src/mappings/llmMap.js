@@ -197,9 +197,10 @@ const generateTermCandidateOutputsByBatch = async (
  * generation and rank aggregation.
  *
  * Input terms are processed in batches. For each batch, the LLM generates
- * candidate target terms across multiple outputs. Candidate rankings from
- * these outputs are converted to normalized Borda-style scores, summed across
- * outputs, and ranked to produce the final candidates for each input term.
+ * candidate target terms across multiple samples, with each sample retried up
+ * to `maxAttempts` times if necessary. Candidate rankings from these outputs
+ * are converted to normalized Borda-style scores, summed across outputs, and
+ * ranked to produce the final candidates for each input term.
  *
  * A maximum of `topN` candidate target terms is returned for each input term.
  * @param {Types.MappingRequest} mappingRequest
@@ -216,13 +217,21 @@ const generateTermCandidateOutputsByBatch = async (
  * Number of repeated LLM calls to make for each batch.
  * @param {number} [options.concurrency]
  * Maximum number of concurrent LLM calls.
+ * @param {number} [options.maxAttempts]
+ * Maximum number of attempts to obtain a valid LLM response.
  * @returns {Promise<Types.MappingResult>}
  * `MappingResult` output.
  */
 const llmMap = async (
   mappingRequest,
   client,
-  { topN = 5, batchSize = 50, samplesPerBatch = 3, concurrency = 15 } = {}
+  {
+    topN = 5,
+    batchSize = 50,
+    samplesPerBatch = 3,
+    concurrency = 15,
+    maxAttempts = 3,
+  } = {}
 ) => {
   const { fieldName, fieldDescription, inputTerms, targetTerms } =
     mappingRequest;
@@ -241,7 +250,8 @@ const llmMap = async (
     client,
     topN,
     samplesPerBatch,
-    concurrency
+    concurrency,
+    maxAttempts
   );
 
   const scoredTermCandidatePairCollection = termCandidateOutputs.map(
