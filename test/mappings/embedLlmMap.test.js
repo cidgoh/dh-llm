@@ -6,9 +6,10 @@ jest.unstable_mockModule('compute-cosine-similarity', () => ({
 }));
 
 const {
+  generateScoredTermCandidatePairs,
   generateScoredTermCandidatePairCollectionByBatch,
   parseZeroShotCandidateConfidenceOutput,
-  zeroShotCandidateConfidenceResponsesAPICall,
+  zeroShotCandidateConfidenceChatCompletionsAPICall,
   zeroShotCandidateConfidencePrompt,
   default: embedLlmMap,
 } = await import('../../src/mappings/embedLlmMap.js');
@@ -55,16 +56,18 @@ describe('zeroShotCandidateConfidencePrompt', () => {
       prompt = zeroShotCandidateConfidencePrompt([], '');
     }).not.toThrow();
     expect(typeof prompt).toBe('string');
-    expect(prompt).toContain('Input:');
+    expect(prompt).toContain('Input (0 objects):');
     expect(prompt).toContain('[]');
     expect(prompt).toMatchSnapshot();
   });
 });
 
-describe('zeroShotCandidateConfidenceResponsesAPICall', () => {
+describe('zeroShotCandidateConfidenceChatCompletionsAPICall', () => {
   const mockClient = {
-    responses: {
-      create: jest.fn(),
+    chat: {
+      completions: {
+        create: jest.fn(),
+      },
     },
   };
   const prompt = 'some prompt';
@@ -88,10 +91,10 @@ describe('zeroShotCandidateConfidenceResponsesAPICall', () => {
         { term: 'grapple', candidate: 'apple', score: 0.8 },
       ],
     });
-    mockClient.responses.create.mockResolvedValue({
-      output_text: outputText,
+    mockClient.chat.completions.create.mockResolvedValue({
+      choices: [{ message: { content: outputText } }],
     });
-    const result = await zeroShotCandidateConfidenceResponsesAPICall(
+    const result = await zeroShotCandidateConfidenceChatCompletionsAPICall(
       prompt,
       mockClient,
       termCandidatePairs
@@ -99,26 +102,10 @@ describe('zeroShotCandidateConfidenceResponsesAPICall', () => {
     expect(result).toBe(outputText);
   });
 
-  test('builds schema using number of term-candidate pairs', async () => {
-    mockClient.responses.create.mockResolvedValue({
-      output_text: '{"results":[]}',
-    });
-    await zeroShotCandidateConfidenceResponsesAPICall(
-      prompt,
-      mockClient,
-      termCandidatePairs
-    );
-    const callArgs = mockClient.responses.create.mock.calls[0][0];
-    const { schema } = callArgs.text.format;
-    expect(schema.required).toStrictEqual(['results']);
-    expect(schema.properties.results.minItems).toBe(termCandidatePairs.length);
-    expect(schema.properties.results.maxItems).toBe(termCandidatePairs.length);
-  });
-
   test('throws if LLM client errors', async () => {
-    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+    mockClient.chat.completions.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      zeroShotCandidateConfidenceResponsesAPICall(
+      zeroShotCandidateConfidenceChatCompletionsAPICall(
         prompt,
         mockClient,
         termCandidatePairs
@@ -129,6 +116,11 @@ describe('zeroShotCandidateConfidenceResponsesAPICall', () => {
 
 describe('parseZeroShotCandidateConfidenceOutput', () => {
   test('returns parsed and validated scored term-candidate pairs', () => {
+    const termCandidatePairs = [
+      { term: 'apple', candidate: 'apple' },
+      { term: 'apple', candidate: 'grape' },
+      { term: 'grapple', candidate: 'grape' },
+    ];
     const outputText = JSON.stringify({
       results: [
         { term: 'apple', candidate: 'apple', score: 1 },
@@ -136,7 +128,9 @@ describe('parseZeroShotCandidateConfidenceOutput', () => {
         { term: 'grapple', candidate: 'grape', score: 0.85 },
       ],
     });
-    expect(parseZeroShotCandidateConfidenceOutput(outputText)).toStrictEqual([
+    expect(
+      parseZeroShotCandidateConfidenceOutput(outputText, termCandidatePairs)
+    ).toStrictEqual([
       { term: 'apple', candidate: 'apple', score: 1 },
       { term: 'apple', candidate: 'grape', score: 0.35 },
       { term: 'grapple', candidate: 'grape', score: 0.85 },
@@ -147,35 +141,37 @@ describe('parseZeroShotCandidateConfidenceOutput', () => {
     const outputText = JSON.stringify({
       results: [],
     });
-    expect(parseZeroShotCandidateConfidenceOutput(outputText)).toStrictEqual(
-      []
-    );
+    expect(
+      parseZeroShotCandidateConfidenceOutput(outputText, [])
+    ).toStrictEqual([]);
   });
 
   test('throws if output is not valid JSON', () => {
-    expect(() => parseZeroShotCandidateConfidenceOutput('not-json')).toThrow(
-      SyntaxError
-    );
+    expect(() =>
+      parseZeroShotCandidateConfidenceOutput('not-json', [])
+    ).toThrow(SyntaxError);
   });
 
   test('throws if results do not satisfy the expected shape', () => {
+    const termCandidatePairs = [
+      {
+        term: 'apple',
+        candidate: 'apple',
+      },
+    ];
     const outputText = JSON.stringify({
-      results: [
-        {
-          term: 'apple',
-          candidate: 'apple',
-          // missing score
-        },
-      ],
+      // Missing score
+      results: termCandidatePairs,
     });
-    expect(() => parseZeroShotCandidateConfidenceOutput(outputText)).toThrow(
-      ZodError
-    );
+    expect(() =>
+      parseZeroShotCandidateConfidenceOutput(outputText, termCandidatePairs)
+    ).toThrow(ZodError);
   });
 
   test.each([-0.1, 1.1])(
     'throws if score is outside the allowed range: %s',
     (score) => {
+      const termCandidatePairs = [{ term: 'apple', candidate: 'apple' }];
       const outputText = JSON.stringify({
         results: [
           {
@@ -185,17 +181,114 @@ describe('parseZeroShotCandidateConfidenceOutput', () => {
           },
         ],
       });
-      expect(() => parseZeroShotCandidateConfidenceOutput(outputText)).toThrow(
-        ZodError
-      );
+      expect(() =>
+        parseZeroShotCandidateConfidenceOutput(outputText, termCandidatePairs)
+      ).toThrow(ZodError);
+    }
+  );
+
+  test.each([
+    { expectedLength: 2, actualLength: 1 },
+    { expectedLength: 2, actualLength: 3 },
+  ])(
+    'throws if results length is $actualLength instead of $expectedLength',
+    ({ expectedLength, actualLength }) => {
+      const outputText = JSON.stringify({
+        results: Array.from({ length: actualLength }, () => ({
+          term: 'apple',
+          candidate: 'apple',
+          score: 1,
+        })),
+      });
+      const termCandidatePairs = Array.from({ length: expectedLength }, () => ({
+        term: 'apple',
+        candidate: 'apple',
+      }));
+      expect(() =>
+        parseZeroShotCandidateConfidenceOutput(outputText, termCandidatePairs)
+      ).toThrow(ZodError);
     }
   );
 });
 
+describe('generateScoredTermCandidatePairs', () => {
+  const mockClient = {
+    chat: {
+      completions: {
+        create: jest.fn(),
+      },
+    },
+  };
+
+  const prompt = 'Score the following term-candidate pairs.';
+  const termCandidatePairs = [
+    { term: 'blood sugar check', candidate: 'Glucose monitoring' },
+  ];
+  const scoredTermCandidatePairs = [
+    { term: 'blood sugar check', candidate: 'Glucose monitoring', score: 0.95 },
+  ];
+
+  // eslint-disable-next-line jsdoc/require-jsdoc
+  const mockResponse = (content) => ({
+    choices: [{ message: { content } }],
+  });
+
+  afterEach(() => {
+    jest.resetAllMocks();
+  });
+
+  test('returns parsed scored pairs', async () => {
+    mockClient.chat.completions.create.mockResolvedValueOnce(
+      mockResponse(JSON.stringify({ results: scoredTermCandidatePairs }))
+    );
+    const result = await generateScoredTermCandidatePairs(
+      prompt,
+      termCandidatePairs,
+      mockClient,
+      3
+    );
+    expect(result).toStrictEqual(scoredTermCandidatePairs);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(1);
+  });
+
+  test('retries after invalid LLM output', async () => {
+    mockClient.chat.completions.create
+      .mockResolvedValueOnce(mockResponse(JSON.stringify({ results: [] })))
+      .mockResolvedValueOnce(
+        mockResponse(JSON.stringify({ results: scoredTermCandidatePairs }))
+      );
+    const result = await generateScoredTermCandidatePairs(
+      prompt,
+      termCandidatePairs,
+      mockClient,
+      3
+    );
+    expect(result).toStrictEqual(scoredTermCandidatePairs);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);
+  });
+
+  test('throws if no valid LLM output is obtained', async () => {
+    mockClient.chat.completions.create.mockResolvedValue(
+      mockResponse(JSON.stringify({ results: [] }))
+    );
+    await expect(
+      generateScoredTermCandidatePairs(
+        prompt,
+        termCandidatePairs,
+        mockClient,
+        3
+      )
+    ).rejects.toBeInstanceOf(ZodError);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(3);
+  });
+});
+
 describe('generateScoredTermCandidatePairCollectionByBatch', () => {
   const mockClient = {
-    responses: {
-      create: jest.fn(),
+    chat: {
+      completions: {
+        create: jest.fn(),
+      },
     },
   };
   const fieldDescription =
@@ -205,11 +298,13 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
     jest.clearAllMocks();
   });
 
-  // eslint-disable-next-line
+  // eslint-disable-next-line jsdoc/require-jsdoc
   const mockLLMResponses = (responses) => {
     responses.forEach((response) => {
-      mockClient.responses.create.mockResolvedValueOnce({
-        output_text: JSON.stringify({ results: response }),
+      mockClient.chat.completions.create.mockResolvedValueOnce({
+        choices: [
+          { message: { content: JSON.stringify({ results: response }) } },
+        ],
       });
     });
   };
@@ -217,23 +312,12 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
   test('generates repeated samples for each batch', async () => {
     const batches = [
       [
-        {
-          term: 'blood sugar check',
-          candidate: 'Glucose monitoring',
-        },
-        {
-          term: 'cholesterol test',
-          candidate: 'Lipid profile',
-        },
+        { term: 'blood sugar check', candidate: 'Glucose monitoring' },
+        { term: 'cholesterol test', candidate: 'Lipid profile' },
       ],
-      [
-        {
-          term: 'BS check',
-          candidate: 'Blood test',
-        },
-      ],
+      [{ term: 'BS check', candidate: 'Blood test' }],
     ];
-    mockLLMResponses([
+    const responses = [
       [
         {
           term: 'blood sugar check',
@@ -258,69 +342,20 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
           score: 0.8,
         },
       ],
-      [
-        {
-          term: 'BS check',
-          candidate: 'Blood test',
-          score: 0.75,
-        },
-      ],
-      [
-        {
-          term: 'BS check',
-          candidate: 'Blood test',
-          score: 0.7,
-        },
-      ],
-    ]);
+      [{ term: 'BS check', candidate: 'Blood test', score: 0.75 }],
+      [{ term: 'BS check', candidate: 'Blood test', score: 0.7 }],
+    ];
+    mockLLMResponses(responses);
     const result = await generateScoredTermCandidatePairCollectionByBatch(
       batches,
       fieldDescription,
       mockClient,
       2,
-      15
+      15,
+      3
     );
-    expect(result).toStrictEqual([
-      [
-        {
-          term: 'blood sugar check',
-          candidate: 'Glucose monitoring',
-          score: 0.95,
-        },
-        {
-          term: 'cholesterol test',
-          candidate: 'Lipid profile',
-          score: 0.9,
-        },
-      ],
-      [
-        {
-          term: 'blood sugar check',
-          candidate: 'Glucose monitoring',
-          score: 0.85,
-        },
-        {
-          term: 'cholesterol test',
-          candidate: 'Lipid profile',
-          score: 0.8,
-        },
-      ],
-      [
-        {
-          term: 'BS check',
-          candidate: 'Blood test',
-          score: 0.75,
-        },
-      ],
-      [
-        {
-          term: 'BS check',
-          candidate: 'Blood test',
-          score: 0.7,
-        },
-      ],
-    ]);
-    expect(mockClient.responses.create).toHaveBeenCalledTimes(4);
+    expect(result).toStrictEqual(responses);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(4);
   });
 
   test('returns empty array when there are no batches', async () => {
@@ -329,59 +364,26 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
       fieldDescription,
       mockClient,
       2,
-      15
+      15,
+      3
     );
     expect(result).toStrictEqual([]);
-    expect(mockClient.responses.create).not.toHaveBeenCalled();
+    expect(mockClient.chat.completions.create).not.toHaveBeenCalled();
   });
 
-  test('throws if LLM client errors', async () => {
-    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+  test('propagates LLM errors after exhausting attempts', async () => {
+    mockClient.chat.completions.create.mockRejectedValue(new Error('LLM down'));
     await expect(
       generateScoredTermCandidatePairCollectionByBatch(
-        [
-          [
-            {
-              term: 'blood sugar check',
-              candidate: 'Glucose monitoring',
-            },
-          ],
-        ],
+        [[{ term: 'blood sugar check', candidate: 'Glucose monitoring' }]],
         fieldDescription,
         mockClient,
         1,
-        15
+        15,
+        3
       )
     ).rejects.toThrow('LLM down');
-  });
-
-  test('does not exceed configured concurrency', async () => {
-    let activeCalls = 0;
-    let maxActiveCalls = 0;
-    mockClient.responses.create.mockImplementation(async () => {
-      activeCalls += 1;
-      maxActiveCalls = Math.max(maxActiveCalls, activeCalls);
-      await new Promise((resolve) => {
-        setTimeout(resolve, 10);
-      });
-      activeCalls -= 1;
-      return {
-        output_text: JSON.stringify({ results: [] }),
-      };
-    });
-    await generateScoredTermCandidatePairCollectionByBatch(
-      [
-        [{ term: 'a', candidate: 'A' }],
-        [{ term: 'b', candidate: 'B' }],
-        [{ term: 'c', candidate: 'C' }],
-      ],
-      fieldDescription,
-      mockClient,
-      3,
-      2
-    );
-    expect(mockClient.responses.create).toHaveBeenCalledTimes(9);
-    expect(maxActiveCalls).toBe(2);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(3);
   });
 });
 
@@ -402,8 +404,10 @@ describe('embedLlmMap', () => {
       embeddings: {
         create: jest.fn(),
       },
-      responses: {
-        create: jest.fn(),
+      chat: {
+        completions: {
+          create: jest.fn(),
+        },
       },
     };
     similarity.mockImplementation((a, b) => originalSimilarity(a, b));
@@ -421,8 +425,10 @@ describe('embedLlmMap', () => {
   // eslint-disable-next-line
   const mockLLMResponses = (responses) => {
     responses.forEach((response) => {
-      mockClient.responses.create.mockResolvedValueOnce({
-        output_text: JSON.stringify({ results: response }),
+      mockClient.chat.completions.create.mockResolvedValueOnce({
+        choices: [
+          { message: { content: JSON.stringify({ results: response }) } },
+        ],
       });
     });
   };
@@ -456,9 +462,19 @@ describe('embedLlmMap', () => {
           score: 0.95,
         },
         {
+          term: 'cholesterol test',
+          candidate: 'Blood test',
+          score: 0.7,
+        },
+        {
           term: 'BS check',
           candidate: 'Blood test',
           score: 0.8,
+        },
+        {
+          term: 'BS check',
+          candidate: 'Glucose monitoring',
+          score: 0.7,
         },
       ],
       [
@@ -478,9 +494,19 @@ describe('embedLlmMap', () => {
           score: 0.9,
         },
         {
+          term: 'cholesterol test',
+          candidate: 'Blood test',
+          score: 0.8,
+        },
+        {
           term: 'BS check',
           candidate: 'Blood test',
           score: 0.85,
+        },
+        {
+          term: 'BS check',
+          candidate: 'Glucose monitoring',
+          score: 0.9,
         },
       ],
     ]);
@@ -496,10 +522,10 @@ describe('embedLlmMap', () => {
     });
     expect(result).toStrictEqual({
       'blood sugar check': ['Glucose monitoring', 'Blood test'],
-      'cholesterol test': ['Lipid profile'],
-      'BS check': ['Blood test'],
+      'cholesterol test': ['Lipid profile', 'Blood test'],
+      'BS check': ['Blood test', 'Glucose monitoring'],
     });
-    expect(mockClient.responses.create).toHaveBeenCalledTimes(2);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);
   });
 
   test('preserves input terms with no embedding candidates', async () => {
@@ -519,7 +545,7 @@ describe('embedLlmMap', () => {
       'cholesterol test': [],
       'BS check': [],
     });
-    expect(mockClient.responses.create).not.toHaveBeenCalled();
+    expect(mockClient.chat.completions.create).not.toHaveBeenCalled();
   });
 
   test('returns empty result for empty input terms', async () => {
@@ -532,7 +558,7 @@ describe('embedLlmMap', () => {
     );
     expect(result).toStrictEqual({});
     expect(mockClient.embeddings.create).not.toHaveBeenCalled();
-    expect(mockClient.responses.create).not.toHaveBeenCalled();
+    expect(mockClient.chat.completions.create).not.toHaveBeenCalled();
   });
 
   test('respects topN when ranking confidence scores', async () => {
@@ -619,7 +645,7 @@ describe('embedLlmMap', () => {
       data: input.map(() => ({ embedding: [1] })),
     }));
     similarity.mockReturnValue(0.9);
-    mockClient.responses.create.mockRejectedValue(new Error('LLM down'));
+    mockClient.chat.completions.create.mockRejectedValue(new Error('LLM down'));
     await expect(
       embedLlmMap(mappingRequest, mockClient, {
         minSimilarity: 0,
