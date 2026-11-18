@@ -265,9 +265,8 @@ const generateScoredTermCandidatePairs = async (
  * See {@link generateScoredTermCandidatePairs} `maxAttempts` parameter.
  * @returns {Promise<ScoredTermCandidatePairCollection>}
  * `ScoredTermCandidatePairCollection` across all batches and samples.
- * TODO make sync
  */
-const generateScoredTermCandidatePairCollectionByBatch = async (
+const generateScoredTermCandidatePairCollectionByBatch = (
   batches,
   fieldDescription,
   client,

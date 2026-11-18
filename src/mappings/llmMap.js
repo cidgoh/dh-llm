@@ -168,11 +168,10 @@ const generateTermCandidates = async (prompt, client, topN, maxAttempts) =>
  * See {@link generateLlmOutputsByBatch} `concurrency` parameter.
  * @param {number} maxAttempts
  * See {@link generateTermCandidates} `maxAttempts` parameter.
- * @returns {Promise<Types.TermCandidateOutputs>}
+ * @returns {Types.TermCandidateOutputs}
  * `TermCandidateOutputs` across all batches and samples.
- * TODO make sync
  */
-const generateTermCandidateOutputsByBatch = async (
+const generateTermCandidateOutputsByBatch = (
   batches,
   targetTerms,
   fieldDescription,
