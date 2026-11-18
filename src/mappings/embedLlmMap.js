@@ -295,16 +295,16 @@ const generateScoredTermCandidatePairCollectionByBatch = async (
  * scores below `minSimilarity` are excluded.
  *
  * Retrieved term-candidate pairs are processed in batches. For each batch,
- * the LLM assigns confidence scores across multiple samples. Scores for
- * repeated term-candidate pairs are averaged, then ranked using
- * `confidenceGroupMargin` to produce the final candidates for each input
- * term.
+ * the LLM assigns confidence scores across multiple samples, with each
+ * sample retried up to `maxAttempts` times if necessary. Scores for repeated
+ * term-candidate pairs are averaged, then ranked using `confidenceGroupMargin`
+ * to produce the final candidates for each input term.
  *
  * A maximum of `topN` candidate target terms is returned for each input term.
  * @param {Types.MappingRequest} mappingRequest
  * `MappingRequest` input.
  * @param {OpenAI} client
- * Configured OpenAI client.
+ * LLM client supporting Embeddings and Chat Completions API interfaces.
  * @param {object} [options]
  * Mapping options.
  * @param {number} [options.topN]
