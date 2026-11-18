@@ -225,9 +225,6 @@ const parseZeroShotCandidateConfidenceOutput = (
  * `ScoredTermCandidatePairs` output.
  * @throws {Error}
  * Error from the final attempt. See {@link retryAsync}.
- * @throws {z.ZodError}
- * Error from output validation. See
- * {@link parseZeroShotCandidateConfidenceOutput}.
  */
 const generateScoredTermCandidatePairs = async (
   prompt,
