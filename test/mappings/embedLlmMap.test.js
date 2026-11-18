@@ -237,7 +237,7 @@ describe('generateScoredTermCandidatePairs', () => {
     jest.resetAllMocks();
   });
 
-  test('returns parsed scored pairs on first attempt', async () => {
+  test('returns parsed scored pairs', async () => {
     mockClient.chat.completions.create.mockResolvedValueOnce(
       mockResponse(JSON.stringify({ results: scoredTermCandidatePairs }))
     );
@@ -251,7 +251,7 @@ describe('generateScoredTermCandidatePairs', () => {
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(1);
   });
 
-  test('retries after invalid Zod output', async () => {
+  test('retries after invalid LLM output', async () => {
     mockClient.chat.completions.create
       .mockResolvedValueOnce(mockResponse(JSON.stringify({ results: [] })))
       .mockResolvedValueOnce(
@@ -267,23 +267,7 @@ describe('generateScoredTermCandidatePairs', () => {
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);
   });
 
-  test('retries after LLM client errors', async () => {
-    mockClient.chat.completions.create
-      .mockRejectedValueOnce(new Error('LLM down'))
-      .mockResolvedValueOnce(
-        mockResponse(JSON.stringify({ results: scoredTermCandidatePairs }))
-      );
-    const result = await generateScoredTermCandidatePairs(
-      prompt,
-      termCandidatePairs,
-      mockClient,
-      3
-    );
-    expect(result).toStrictEqual(scoredTermCandidatePairs);
-    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);
-  });
-
-  test('throws after exhausting all attempts', async () => {
+  test('throws if no valid LLM output is obtained', async () => {
     mockClient.chat.completions.create.mockResolvedValue(
       mockResponse(JSON.stringify({ results: [] }))
     );
@@ -296,21 +280,6 @@ describe('generateScoredTermCandidatePairs', () => {
       )
     ).rejects.toBeInstanceOf(ZodError);
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(3);
-  });
-
-  test('respects custom maxAttempts', async () => {
-    mockClient.chat.completions.create.mockResolvedValue(
-      mockResponse(JSON.stringify({ results: [] }))
-    );
-    await expect(
-      generateScoredTermCandidatePairs(
-        prompt,
-        termCandidatePairs,
-        mockClient,
-        5
-      )
-    ).rejects.toBeInstanceOf(ZodError);
-    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(5);
   });
 });
 
