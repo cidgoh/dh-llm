@@ -1,6 +1,7 @@
 import { jest } from '@jest/globals';
 import { ZodError } from 'zod';
 import llmMap, {
+  generateTermCandidates,
   generateTermCandidateOutputsByBatch,
   parseZeroShotCandidateMapOutput,
   zeroShotCandidateMapChatCompletionsAPICall,
@@ -166,6 +167,59 @@ describe('parseZeroShotCandidateMapOutput', () => {
   test('accepts empty term candidates', () => {
     const result = parseZeroShotCandidateMapOutput('{}', 3);
     expect(result).toStrictEqual({});
+  });
+});
+
+describe('generateTermCandidates', () => {
+  const mockClient = {
+    chat: {
+      completions: {
+        create: jest.fn(),
+      },
+    },
+  };
+
+  const prompt = 'Map the following terms to candidates.';
+  const termCandidates = {
+    canada: ['Canada', 'CAN'],
+    usa: ['United States'],
+  };
+
+  // eslint-disable-next-line jsdoc/require-jsdoc
+  const mockResponse = (content) => ({
+    choices: [{ message: { content } }],
+  });
+
+  afterEach(() => {
+    jest.resetAllMocks();
+  });
+
+  test('returns parsed term candidates', async () => {
+    mockClient.chat.completions.create.mockResolvedValueOnce(
+      mockResponse(JSON.stringify(termCandidates))
+    );
+    const result = await generateTermCandidates(prompt, mockClient, 3, 3);
+    expect(result).toStrictEqual(termCandidates);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(1);
+  });
+
+  test('retries after invalid LLM output', async () => {
+    mockClient.chat.completions.create
+      .mockResolvedValueOnce(mockResponse(JSON.stringify({ canada: 'Canada' })))
+      .mockResolvedValueOnce(mockResponse(JSON.stringify(termCandidates)));
+    const result = await generateTermCandidates(prompt, mockClient, 3, 3);
+    expect(result).toStrictEqual(termCandidates);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);
+  });
+
+  test('throws if no valid LLM output is obtained', async () => {
+    mockClient.chat.completions.create.mockResolvedValue(
+      mockResponse(JSON.stringify({ canada: 'Canada' }))
+    );
+    await expect(
+      generateTermCandidates(prompt, mockClient, 3, 3)
+    ).rejects.toBeInstanceOf(ZodError);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(3);
   });
 });
 
