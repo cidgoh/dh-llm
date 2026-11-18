@@ -1,4 +1,3 @@
-import pLimit from 'p-limit';
 import z from 'zod';
 import { OpenAI } from 'openai';
 import Types from '../types.js';
@@ -8,8 +7,9 @@ import {
   rankTermCandidateScoresByMargin,
   termCandidatePairsFromTermCandidates,
 } from '../utils/termCandidates.js';
-import retryAsync from '../utils/retryAsync.js';
 import batchItems from '../utils/batchItems.js';
+import generateLlmOutputsByBatch from '../utils/generateLlmOutputsByBatch.js';
+import retryAsync from '../utils/retryAsync.js';
 
 const { ScoredTermCandidatePairCollection } = Types;
 
@@ -246,30 +246,24 @@ const generateScoredTermCandidatePairs = async (
 /**
  * Generates
  * {@link ScoredTermCandidatePairCollection ScoredTermCandidatePairCollection}
- * from batches of {@link Types.TermCandidatePairs TermCandidatePairs}.
- *
- * For each batch, a prompt is generated using
- * {@link zeroShotCandidateConfidencePrompt}, then
- * {@link generateScoredTermCandidatePairs} is invoked `samplesPerBatch` times.
- *
- * At most `concurrency` samples are processed concurrently, including their
- * retry attempts. Each sample is attempted up to `maxAttempts` times until
- * a valid response is obtained.
+ * from batches of {@link Types.TermCandidatePairs TermCandidatePairs} using
+ * {@link zeroShotCandidateConfidencePrompt} and
+ * {@link generateScoredTermCandidatePairs}, with sampling and concurrency
+ * handled by {@link generateLlmOutputsByBatch}.
  * @param {Types.TermCandidatePairCollection} batches
- * `TermCandidatePairCollection` input, containing term-candidate pairs divided
- * into sequential batches.
+ * `TermCandidatePairCollection` input divided into sequential batches.
  * @param {string} fieldDescription
  * Description providing context for interpreting the terms and candidates in
  * `batches`.
  * @param {object} client
- * LLM client with a Chat Completions API interface.
+ * See {@link generateScoredTermCandidatePairs} `client` parameter.
  * @param {number} samplesPerBatch
- * Number of repeated LLM calls to make for each batch.
+ * See {@link generateLlmOutputsByBatch} `samplesPerBatch` parameter.
  * @param {number} concurrency
- * Maximum number of concurrent LLM calls.
+ * See {@link generateLlmOutputsByBatch} `concurrency` parameter.
  * @param {number} maxAttempts
- * Maximum number of attempts to obtain a valid LLM response.
- * @returns {Promise<Types.ScoredTermCandidatePairCollection>}
+ * See {@link generateScoredTermCandidatePairs} `maxAttempts` parameter.
+ * @returns {Promise<ScoredTermCandidatePairCollection>}
  * `ScoredTermCandidatePairCollection` across all batches and samples.
  */
 const generateScoredTermCandidatePairCollectionByBatch = async (
@@ -279,34 +273,15 @@ const generateScoredTermCandidatePairCollectionByBatch = async (
   samplesPerBatch,
   concurrency,
   maxAttempts
-) => {
-  const limit = pLimit(concurrency);
-
-  const llmCalls = batches.flatMap((batch, batchIndex) => {
-    const prompt = zeroShotCandidateConfidencePrompt(batch, fieldDescription);
-
-    return Array.from({ length: samplesPerBatch }, (_, sampleIndex) =>
-      limit(async () => {
-        // eslint-disable-next-line no-console
-        console.log(
-          `[generateScoredTermCandidatePairCollectionByBatch] ` +
-            `Batch ${batchIndex + 1} of ${batches.length}, ` +
-            `sample ${sampleIndex + 1} of ${samplesPerBatch} ` +
-            `(size ${batch.length})`
-        );
-
-        return generateScoredTermCandidatePairs(
-          prompt,
-          batch,
-          client,
-          maxAttempts
-        );
-      })
-    );
-  });
-
-  return Promise.all(llmCalls);
-};
+) =>
+  generateLlmOutputsByBatch(
+    batches,
+    samplesPerBatch,
+    concurrency,
+    (batch) => zeroShotCandidateConfidencePrompt(batch, fieldDescription),
+    (prompt, batch) =>
+      generateScoredTermCandidatePairs(prompt, batch, client, maxAttempts)
+  );
 
 /**
  * Transforms a {@link Types.MappingRequest MappingRequest} into a

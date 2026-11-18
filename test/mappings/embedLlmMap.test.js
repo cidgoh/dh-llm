@@ -365,13 +365,13 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
       mockClient,
       2,
       15,
-      99
+      3
     );
     expect(result).toStrictEqual([]);
     expect(mockClient.chat.completions.create).not.toHaveBeenCalled();
   });
 
-  test('throws if LLM client errors', async () => {
+  test('propagates LLM errors after exhausting attempts', async () => {
     mockClient.chat.completions.create.mockRejectedValue(new Error('LLM down'));
     await expect(
       generateScoredTermCandidatePairCollectionByBatch(
@@ -384,46 +384,6 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
       )
     ).rejects.toThrow('LLM down');
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(3);
-  });
-
-  test('does not exceed configured concurrency', async () => {
-    let activeCalls = 0;
-    let maxActiveCalls = 0;
-    mockClient.chat.completions.create.mockImplementation(async () => {
-      activeCalls += 1;
-      maxActiveCalls = Math.max(maxActiveCalls, activeCalls);
-      await new Promise((resolve) => {
-        setTimeout(resolve, 10);
-      });
-      activeCalls -= 1;
-      return {
-        choices: [
-          {
-            message: {
-              content: JSON.stringify({
-                // Stub result
-                results: [{ term: 'a', candidate: 'A', score: 1 }],
-              }),
-            },
-          },
-        ],
-      };
-    });
-    const result = await generateScoredTermCandidatePairCollectionByBatch(
-      [
-        [{ term: 'a', candidate: 'A' }],
-        [{ term: 'b', candidate: 'B' }],
-        [{ term: 'c', candidate: 'C' }],
-      ],
-      fieldDescription,
-      mockClient,
-      3,
-      2,
-      3
-    );
-    expect(result).toHaveLength(9);
-    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(9);
-    expect(maxActiveCalls).toBe(2);
   });
 });
 
