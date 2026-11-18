@@ -239,7 +239,7 @@ describe('generateTermCandidateOutputsByBatch', () => {
     jest.clearAllMocks();
   });
 
-  // eslint-disable-next-line
+  // eslint-disable-next-line jsdoc/require-jsdoc
   const mockLLMResponses = (responses) => {
     responses.forEach((response) => {
       mockClient.chat.completions.create.mockResolvedValueOnce({
@@ -250,7 +250,7 @@ describe('generateTermCandidateOutputsByBatch', () => {
 
   test('generates repeated samples for each batch', async () => {
     const batches = [['blood sugar check', 'cholesterol test'], ['BS check']];
-    mockLLMResponses([
+    const responses = [
       {
         'blood sugar check': ['Glucose monitoring'],
         'cholesterol test': ['Lipid profile'],
@@ -265,7 +265,8 @@ describe('generateTermCandidateOutputsByBatch', () => {
       {
         'BS check': ['Glucose monitoring'],
       },
-    ]);
+    ];
+    mockLLMResponses(responses);
     const result = await generateTermCandidateOutputsByBatch(
       batches,
       targetTerms,
@@ -273,24 +274,10 @@ describe('generateTermCandidateOutputsByBatch', () => {
       mockClient,
       3,
       2,
-      15
+      15,
+      3
     );
-    expect(result).toStrictEqual([
-      {
-        'blood sugar check': ['Glucose monitoring'],
-        'cholesterol test': ['Lipid profile'],
-      },
-      {
-        'blood sugar check': ['Blood test'],
-        'cholesterol test': ['Lipid profile'],
-      },
-      {
-        'BS check': ['Blood test'],
-      },
-      {
-        'BS check': ['Glucose monitoring'],
-      },
-    ]);
+    expect(result).toStrictEqual(responses);
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(4);
   });
 
@@ -302,13 +289,14 @@ describe('generateTermCandidateOutputsByBatch', () => {
       mockClient,
       3,
       2,
-      15
+      15,
+      3
     );
     expect(result).toStrictEqual([]);
     expect(mockClient.chat.completions.create).not.toHaveBeenCalled();
   });
 
-  test('throws if LLM client errors', async () => {
+  test('propagates LLM errors after exhausting attempts', async () => {
     mockClient.chat.completions.create.mockRejectedValue(new Error('LLM down'));
     await expect(
       generateTermCandidateOutputsByBatch(
@@ -318,36 +306,11 @@ describe('generateTermCandidateOutputsByBatch', () => {
         mockClient,
         3,
         1,
-        15
+        15,
+        3
       )
     ).rejects.toThrow('LLM down');
-  });
-
-  test('does not exceed configured concurrency', async () => {
-    let activeCalls = 0;
-    let maxActiveCalls = 0;
-    mockClient.chat.completions.create.mockImplementation(async () => {
-      activeCalls += 1;
-      maxActiveCalls = Math.max(maxActiveCalls, activeCalls);
-      await new Promise((resolve) => {
-        setTimeout(resolve, 10);
-      });
-      activeCalls -= 1;
-      return {
-        choices: [{ message: { content: JSON.stringify({}) } }],
-      };
-    });
-    await generateTermCandidateOutputsByBatch(
-      [['a'], ['b'], ['c']],
-      targetTerms,
-      fieldDescription,
-      mockClient,
-      3,
-      3,
-      2
-    );
-    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(9);
-    expect(maxActiveCalls).toBe(2);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(3);
   });
 });
 

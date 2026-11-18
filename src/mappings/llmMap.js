@@ -1,4 +1,3 @@
-import pLimit from 'p-limit';
 import z from 'zod';
 import Types from '../types.js';
 import batchItems from '../utils/batchItems.js';
@@ -7,6 +6,7 @@ import {
   rankTermCandidateScores,
   sumTermCandidatePairCollection,
 } from '../utils/termCandidates.js';
+import generateLlmOutputsByBatch from '../utils/generateLlmOutputsByBatch.js';
 import retryAsync from '../utils/retryAsync.js';
 
 /**
@@ -146,17 +146,11 @@ const generateTermCandidates = async (prompt, client, topN, maxAttempts) =>
   }, maxAttempts);
 
 /**
- * Generates {@link Types.TermCandidateOutputs TermCandidateOutputs} for
- * batches of input terms.
- *
- * For each batch, a prompt is generated using
- * {@link zeroShotCandidateMapPrompt}, then
- * {@link zeroShotCandidateMapChatCompletionsAPICall} is invoked
- * `samplesPerBatch` times.
- *
- * Calls across batches and samples are limited to `concurrency`
- * concurrent requests, and each response is parsed using
- * {@link parseZeroShotCandidateMapOutput}.
+ * Generates
+ * {@link Types.TermCandidateOutputs TermCandidateOutputs} from batches of
+ * input terms using {@link zeroShotCandidateMapPrompt} and
+ * {@link generateTermCandidates}, with sampling and concurrency handled by
+ * {@link generateLlmOutputsByBatch}.
  * @param {string[][]} batches
  * Input terms divided into sequential batches.
  * @param {string[]} targetTerms
@@ -164,15 +158,19 @@ const generateTermCandidates = async (prompt, client, topN, maxAttempts) =>
  * @param {string} fieldDescription
  * Description providing context for interpreting the input terms.
  * @param {object} client
- * LLM client with a Chat Completions API interface.
+ * See {@link generateTermCandidates} `client` parameter.
  * @param {number} topN
- * Maximum number of candidate mappings per input term.
+ * See {@link generateTermCandidates} and {@link zeroShotCandidateMapPrompt}
+ * `topN` parameters.
  * @param {number} samplesPerBatch
- * Number of repeated LLM calls to make for each batch.
+ * See {@link generateLlmOutputsByBatch} `samplesPerBatch` parameter.
  * @param {number} concurrency
- * Maximum number of concurrent LLM calls.
+ * See {@link generateLlmOutputsByBatch} `concurrency` parameter.
+ * @param {number} maxAttempts
+ * See {@link generateTermCandidates} `maxAttempts` parameter.
  * @returns {Promise<Types.TermCandidateOutputs>}
  * `TermCandidateOutputs` across all batches and samples.
+ * TODO make sync
  */
 const generateTermCandidateOutputsByBatch = async (
   batches,
@@ -181,41 +179,17 @@ const generateTermCandidateOutputsByBatch = async (
   client,
   topN,
   samplesPerBatch,
-  concurrency
-) => {
-  const limit = pLimit(concurrency);
-
-  const llmCalls = batches.flatMap((batch, batchIndex) => {
-    const prompt = zeroShotCandidateMapPrompt(
-      batch,
-      targetTerms,
-      fieldDescription,
-      topN
-    );
-
-    return Array.from({ length: samplesPerBatch }, (_, sampleIndex) =>
-      limit(async () => {
-        // eslint-disable-next-line no-console
-        console.log(
-          `[generateTermCandidateOutputsByBatch] ` +
-            `Batch ${batchIndex + 1} of ${batches.length}, ` +
-            `sample ${sampleIndex + 1} of ${samplesPerBatch} ` +
-            `(size ${batch.length})`
-        );
-
-        const outputText = await zeroShotCandidateMapChatCompletionsAPICall(
-          prompt,
-          client,
-          topN
-        );
-
-        return parseZeroShotCandidateMapOutput(outputText, topN);
-      })
-    );
-  });
-
-  return Promise.all(llmCalls);
-};
+  concurrency,
+  maxAttempts
+) =>
+  generateLlmOutputsByBatch(
+    batches,
+    samplesPerBatch,
+    concurrency,
+    (batch) =>
+      zeroShotCandidateMapPrompt(batch, targetTerms, fieldDescription, topN),
+    (prompt) => generateTermCandidates(prompt, client, topN, maxAttempts)
+  );
 
 /**
  * Transforms a {@link Types.MappingRequest MappingRequest} into a
