@@ -75,7 +75,7 @@ Output:
  * @param {object} client
  * LLM client with a Chat Completions API interface.
  * @returns {Promise<string>}
- * JSON-encoded output text returned by the LLM.
+ * Output text returned by the LLM.
  */
 const zeroShotCandidateMapChatCompletionsAPICall = async (prompt, client) => {
   const response = await client.chat.completions.create({
@@ -86,9 +86,6 @@ const zeroShotCandidateMapChatCompletionsAPICall = async (prompt, client) => {
         content: prompt,
       },
     ],
-    response_format: {
-      type: 'json_object',
-    },
   });
 
   return response.choices[0].message.content;

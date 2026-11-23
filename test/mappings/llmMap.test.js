@@ -87,9 +87,6 @@ describe('zeroShotCandidateMapChatCompletionsAPICall', () => {
           content: prompt,
         },
       ],
-      response_format: {
-        type: 'json_object',
-      },
     });
   });
 
