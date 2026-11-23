@@ -2,7 +2,7 @@ import { OpenAI } from 'openai';
 import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import MappingEvaluationSchema from '../schemas/mappingEvaluationSchema.zod.js';
 import Types from '../types.js';
-import createOpenAIClient from '../lib/openaiClient.js';
+import createOpenAIClient from '../lib/chatCompletionsClient.js';
 import embedMapFn from '../mappings/embedMap.js';
 import embedLlmMapFn from '../mappings/embedLlmMap.js';
 import fuzzyMapFn from '../mappings/fuzzyMap.js';

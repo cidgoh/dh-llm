@@ -1,6 +1,6 @@
 import { jest } from '@jest/globals';
 import OpenAI from 'openai';
-import createOpenAIClient from '../../src/lib/openaiClient.js';
+import createOpenAIClient from '../../src/lib/chatCompletionsClient.js';
 
 describe('createOpenAIClient', () => {
   let spy;
