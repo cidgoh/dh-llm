@@ -283,7 +283,6 @@ describe('embedTerms', () => {
   let mockClient;
 
   beforeEach(() => {
-    // Mock OpenAI client
     mockClient = {
       embeddings: {
         create: jest.fn(),

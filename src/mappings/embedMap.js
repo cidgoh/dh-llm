@@ -1,4 +1,3 @@
-import { OpenAI } from 'openai';
 import similarity from 'compute-cosine-similarity';
 import { z } from 'zod';
 import Types from '../types.js';
@@ -62,14 +61,15 @@ const validateEmbeddings = (embeddings, expectedLength) => {
 };
 
 /**
- * Requests embeddings for a list of non-empty terms using the OpenAI
- * embeddings API, splitting the terms across requests according to `batchSize`.
+ * Requests embeddings for a list of non-empty terms using an
+ * {@link Types.EmbeddingsClient EmbeddingsClient} API, splitting the terms
+ * across requests according to `batchSize`.
  *
  * Embeddings are returned in the same order as the input terms.
  * @param {string[]} terms
  *  Non-empty terms to embed.
- * @param {OpenAI} client
- *  Configured OpenAI client.
+ * @param {Types.EmbeddingsClient} client
+ *  `EmbeddingClient` input.
  * @param {number} batchSize
  *  Positive integer specifying the maximum number of terms per request.
  * @returns {Promise<number[][]>}
@@ -130,7 +130,8 @@ const reconstructEmbeddings = (embeddableTerms, termEmbeddings, numTerms) => {
 };
 
 /**
- * Generates vector embeddings for terms using the OpenAI embeddings API.
+ * Generates vector embeddings for terms using an
+ * {@link Types.EmbeddingsClient EmbeddingsClient} API.
  *
  * Empty and whitespace-only terms are excluded from API requests and
  * represented by zero vectors in the returned embedding matrix. Embeddings
@@ -140,7 +141,7 @@ const reconstructEmbeddings = (embeddableTerms, termEmbeddings, numTerms) => {
  * dimensionality is inferred from generated embeddings when available, with a
  * fallback of 1536 dimensions for `text-embedding-3-small`.
  * @param {string[]} terms - Terms to embed.
- * @param {OpenAI} client - Configured OpenAI client.
+ * @param {Types.EmbeddingsClient} client - `EmbeddingsClient` input.
  * @param {number} [batchSize]
  *  Positive integer specifying the maximum number of terms per API request.
  * @returns {Promise<number[][]>}
@@ -209,7 +210,7 @@ const computeSimilarities = (
 
 /**
  * Transforms a {@link Types.MappingRequest MappingRequest} into a
- * {@link Types.MappingResult MappingResult} using OpenAI embeddings and cosine
+ * {@link Types.MappingResult MappingResult} using embeddings and cosine
  * similarity.
  *
  * For each input term in `mappingRequest`, the function:
@@ -224,8 +225,8 @@ const computeSimilarities = (
  *    {@link rankTermCandidateScoresByMargin}.
  * @param {Types.MappingRequest} mappingRequest
  * `MappingRequest` input.
- * @param {OpenAI} client
- * Configured OpenAI client.
+ * @param {Types.EmbeddingsClient} client
+ * `EmbeddingsClient` input.
  * @param {object} [options]
  * Mapping options.
  * @param {number} [options.topN]
