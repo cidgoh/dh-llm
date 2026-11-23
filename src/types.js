@@ -31,6 +31,18 @@ Types.EmbeddingsClient = null;
 /** @type {LLMClient} */
 Types.LLMClient = null;
 
+/**
+ * Model identifiers for `ChatCompletionsClient` and `EmbeddingsClient` APIs.
+ * @typedef {object} ClientModels
+ * @property {string} chat
+ * Chat Completions model identifier.
+ * @property {string} embedding
+ * Embeddings model identifier.
+ */
+
+/** @type {ClientModels} */
+Types.ClientModels = null;
+
 // -----------------------------------------------------------------------------
 // Core mapping types
 // -----------------------------------------------------------------------------
