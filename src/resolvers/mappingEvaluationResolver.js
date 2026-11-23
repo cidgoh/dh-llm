@@ -1,8 +1,6 @@
-import { OpenAI } from 'openai';
 import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import MappingEvaluationSchema from '../schemas/mappingEvaluationSchema.zod.js';
 import Types from '../types.js';
-import createOpenAIClient from '../lib/chatCompletionsClient.js';
 import embedMapFn from '../mappings/embedMap.js';
 import embedLlmMapFn from '../mappings/embedLlmMap.js';
 import fuzzyMapFn from '../mappings/fuzzyMap.js';
@@ -36,14 +34,10 @@ export default class MappingEvaluationResolver {
    * MappingEvaluation to resolve.
    * @param {Types.DHSchema} dhSchema
    * DH schema used for resolving slots and values.
-   * @param {string} [apiKey] - Optional OpenAI key, falls back to
-   * `process.env.OPENAI_API_KEY`.
+   * @param {Types.LLMClient} client
+   * {@link Types.LLMClient LLMClient} input.
    */
-  constructor(
-    mappingEvaluation,
-    dhSchema,
-    apiKey = process.env.OPENAI_API_KEY
-  ) {
+  constructor(mappingEvaluation, dhSchema, client) {
     const parsedMappingEvaluation =
       MappingEvaluationSchema.parse(mappingEvaluation);
     const parsedDhSchema = DHSchemaSchema.parse(dhSchema);
@@ -80,12 +74,7 @@ export default class MappingEvaluationResolver {
       targetTerms: slotPermissibleVals,
     });
 
-    /**
-     * Configured OpenAI client.
-     * @type {OpenAI}
-     * @public
-     */
-    this.client = createOpenAIClient(apiKey);
+    this.client = client;
   }
 
   /**
