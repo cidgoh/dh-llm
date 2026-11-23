@@ -1,8 +1,6 @@
-import { OpenAI } from 'openai';
 import z from 'zod';
 import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import Types from '../types.js';
-import createOpenAIClient from '../lib/chatCompletionsClient.js';
 import embedLlmMapFn from '../mappings/embedLlmMap.js';
 import llmMapFn from '../mappings/llmMap.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
@@ -25,15 +23,10 @@ export default class DataHarmonizerSlotResolver {
    * Input values to resolve against the permissible values defined for the
    * {@link Types.DHSlot DHSlot} referenced by `slotName`. Non-string values are
    * ignored.
-   * @param {string} [apiKey]
-   * Optional OpenAI API key. Falls back to `process.env.OPENAI_API_KEY`.
+   * @param {Types.LLMClient} client
+   * {@link Types.LLMClient LLMClient} input.
    */
-  constructor(
-    dhSchema,
-    slotName,
-    inputVals,
-    apiKey = process.env.OPENAI_API_KEY
-  ) {
+  constructor(dhSchema, slotName, inputVals, client) {
     const parsedDhSchema = DHSchemaSchema.parse(dhSchema);
     const parsedSlotName = z.string().parse(slotName);
 
@@ -69,12 +62,7 @@ export default class DataHarmonizerSlotResolver {
       targetTerms: slotPermissibleVals,
     });
 
-    /**
-     * Configured OpenAI client.
-     * @type {OpenAI}
-     * @public
-     */
-    this.client = createOpenAIClient(apiKey);
+    this.client = client;
   }
 
   /**
