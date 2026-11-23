@@ -1,4 +1,35 @@
+import { OpenAI } from 'openai';
+
 const Types = {};
+
+// -----------------------------------------------------------------------------
+// LLM client types
+// -----------------------------------------------------------------------------
+
+/**
+ * Client supporting the OpenAI-compatible Chat Completions API.
+ * @typedef {Pick<OpenAI, 'chat'>} ChatCompletionsClient
+ */
+
+/** @type {ChatCompletionsClient} */
+Types.ChatCompletionsClient = null;
+
+/**
+ * Client supporting the OpenAI-compatible Embeddings API.
+ * @typedef {Pick<OpenAI, 'embeddings'>} EmbeddingsClient
+ */
+
+/** @type {EmbeddingsClient} */
+Types.EmbeddingsClient = null;
+
+/**
+ * Client supporting both the OpenAI-compatible Chat Completions and Embeddings
+ * APIs.
+ * @typedef {ChatCompletionsClient & EmbeddingsClient} LLMClient
+ */
+
+/** @type {LLMClient} */
+Types.LLMClient = null;
 
 // -----------------------------------------------------------------------------
 // Core mapping types
