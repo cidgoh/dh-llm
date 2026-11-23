@@ -10,7 +10,7 @@ const client = new OpenAI({ timeout: 60000 });
 const generateGolden = process.env.GENERATE_GOLDEN === 'true';
 
 describe('MappingEvaluationResolver', () => {
-  registerMappingEvaluationTests(generateGolden);
+  registerMappingEvaluationTests(client, generateGolden);
 });
 
 describe('DataHarmonizerSlotResolver', () => {
