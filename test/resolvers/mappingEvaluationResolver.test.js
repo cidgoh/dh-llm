@@ -191,13 +191,69 @@ describe('MappingEvaluationResolver constructor', () => {
     );
   });
 
-  test('Constructor stores the supplied client', () => {
+  test('Constructor accepts clients with different capabilities', () => {
+    const chatClient = {
+      chat: {
+        completions: {
+          create: jest.fn(),
+        },
+      },
+    };
+    const embeddingsClient = {
+      embeddings: {
+        create: jest.fn(),
+      },
+    };
+    [chatClient, embeddingsClient, mockClient].forEach((client) => {
+      const instance = new MappingEvaluationResolver(
+        simpleMappingEvaluation,
+        simpleDHSchema,
+        client
+      );
+      expect(instance.client).toBe(client);
+    });
+  });
+
+  test.each([
+    undefined,
+    null,
+    {},
+    { chat: {} },
+    { chat: { completions: {} } },
+    { chat: { completions: { create: 'not a function' } } },
+    { embeddings: {} },
+    { embeddings: { create: 'not a function' } },
+  ])('Constructor rejects invalid client: %p', (client) => {
+    expect(
+      () =>
+        new MappingEvaluationResolver(
+          simpleMappingEvaluation,
+          simpleDHSchema,
+          client
+        )
+    ).toThrow();
+  });
+
+  test('Constructor preserves additional client properties', () => {
+    const client = {
+      chat: {
+        completions: {
+          create: jest.fn(),
+        },
+      },
+      embeddings: {
+        create: jest.fn(),
+      },
+      baseURL: 'http://localhost:8000/v1',
+      customProperty: 'preserved',
+    };
     const instance = new MappingEvaluationResolver(
       simpleMappingEvaluation,
       simpleDHSchema,
-      mockClient
+      client
     );
-    expect(instance.client).toBe(mockClient);
+    expect(instance.client).toBe(client);
+    expect(instance.client.customProperty).toBe('preserved');
   });
 });
 

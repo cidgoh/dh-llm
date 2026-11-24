@@ -1,3 +1,4 @@
+import LlmClientSchema from '../schemas/llmClientSchema.zod.js';
 import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import MappingEvaluationSchema from '../schemas/mappingEvaluationSchema.zod.js';
 import Types from '../types.js';
@@ -38,6 +39,10 @@ export default class MappingEvaluationResolver {
    * {@link Types.LlmClient LlmClient} input.
    */
   constructor(mappingEvaluation, dhSchema, client) {
+    LlmClientSchema.parse(client);
+    // Zod schema strips nested internals
+    this.client = client;
+
     const parsedMappingEvaluation =
       MappingEvaluationSchema.parse(mappingEvaluation);
     const parsedDhSchema = DHSchemaSchema.parse(dhSchema);
@@ -73,8 +78,6 @@ export default class MappingEvaluationResolver {
       inputTerms: Object.values(parsedMappingEvaluation.terms).flat(),
       targetTerms: slotPermissibleVals,
     });
-
-    this.client = client;
   }
 
   /**

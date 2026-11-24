@@ -1,4 +1,5 @@
 import z from 'zod';
+import LlmClientSchema from '../schemas/llmClientSchema.zod.js';
 import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import Types from '../types.js';
 import embedLlmMapFn from '../mappings/embedLlmMap.js';
@@ -27,6 +28,10 @@ export default class DataHarmonizerSlotResolver {
    * {@link Types.LlmClient LlmClient} input.
    */
   constructor(dhSchema, slotName, inputVals, client) {
+    LlmClientSchema.parse(client);
+    // Zod schema strips nested internals
+    this.client = client;
+
     const parsedDhSchema = DHSchemaSchema.parse(dhSchema);
     const parsedSlotName = z.string().parse(slotName);
 
@@ -61,8 +66,6 @@ export default class DataHarmonizerSlotResolver {
       inputTerms: processedInputVals,
       targetTerms: slotPermissibleVals,
     });
-
-    this.client = client;
   }
 
   /**
