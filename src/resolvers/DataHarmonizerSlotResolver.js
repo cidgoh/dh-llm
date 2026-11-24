@@ -6,6 +6,7 @@ import embedLlmMapFn from '../mappings/embedLlmMap.js';
 import llmMapFn from '../mappings/llmMap.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
+import requireClientCapabilities from '../utils/requireClientCapabilities.js';
 import DHSchemaSchema from '../schemas/dhSchemaSchema.zod.js';
 import MappingResultSchema from '../schemas/mappingResultSchema.zod.js';
 
@@ -76,10 +77,12 @@ export default class DataHarmonizerSlotResolver {
    * @returns {Promise<Types.MappingResult>}
    * `MappingResult` output.
    */
-  llmMap = async (options = {}) =>
-    MappingResultSchema.parse(
+  llmMap = async (options = {}) => {
+    requireClientCapabilities(this.client, ['chat']);
+    return MappingResultSchema.parse(
       await llmMapFn(this.mappingRequest, this.client, options)
     );
+  };
 
   /**
    * Call inherited [embedLlmMap]{@link embedLlmMapFn}, and produce a
@@ -89,8 +92,10 @@ export default class DataHarmonizerSlotResolver {
    * @returns {Promise<Types.MappingResult>}
    * `MappingResult` output.
    */
-  embedLlmMap = async (options = {}) =>
-    MappingResultSchema.parse(
+  embedLlmMap = async (options = {}) => {
+    requireClientCapabilities(this.client, ['chat', 'embeddings']);
+    return MappingResultSchema.parse(
       await embedLlmMapFn(this.mappingRequest, this.client, options)
     );
+  };
 }

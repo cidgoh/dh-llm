@@ -257,6 +257,113 @@ describe('MappingEvaluationResolver constructor', () => {
   });
 });
 
+describe('MappingEvaluationResolver client capabilities', () => {
+  const chatClient = {
+    chat: {
+      completions: {
+        create: jest.fn(),
+      },
+    },
+  };
+  const embeddingsClient = {
+    embeddings: {
+      create: jest.fn(),
+    },
+  };
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test('embedMap works with embeddings-only client', async () => {
+    const instance = new MappingEvaluationResolver(
+      simpleMappingEvaluation,
+      simpleDHSchema,
+      embeddingsClient
+    );
+    embedMap.mockResolvedValue('mockMappingResult');
+    mappingEvaluationResultFromMappingResult.mockReturnValue(
+      'mockMappingEvaluationResult'
+    );
+    await expect(instance.embedMap()).resolves.toBe(
+      'mockMappingEvaluationResult'
+    );
+    expect(embedMap).toHaveBeenCalledWith(
+      instance.mappingRequest,
+      embeddingsClient,
+      expect.any(Object)
+    );
+  });
+
+  test('embedMap rejects chat-only client', async () => {
+    const instance = new MappingEvaluationResolver(
+      simpleMappingEvaluation,
+      simpleDHSchema,
+      chatClient
+    );
+    await expect(instance.embedMap()).rejects.toThrow(
+      new TypeError('Client does not support embeddings.')
+    );
+    expect(embedMap).not.toHaveBeenCalled();
+  });
+
+  test('llmMap works with chat-only client', async () => {
+    const instance = new MappingEvaluationResolver(
+      simpleMappingEvaluation,
+      simpleDHSchema,
+      chatClient
+    );
+    llmMap.mockResolvedValue('mockMappingResult');
+    mappingEvaluationResultFromMappingResult.mockReturnValue(
+      'mockMappingEvaluationResult'
+    );
+    await expect(instance.llmMap()).resolves.toBe(
+      'mockMappingEvaluationResult'
+    );
+    expect(llmMap).toHaveBeenCalledWith(
+      instance.mappingRequest,
+      chatClient,
+      expect.any(Object)
+    );
+  });
+
+  test('llmMap rejects embeddings-only client', async () => {
+    const instance = new MappingEvaluationResolver(
+      simpleMappingEvaluation,
+      simpleDHSchema,
+      embeddingsClient
+    );
+    await expect(instance.llmMap()).rejects.toThrow(
+      new TypeError('Client does not support chat.')
+    );
+    expect(llmMap).not.toHaveBeenCalled();
+  });
+
+  test('embedLlmMap rejects chat-only client', async () => {
+    const instance = new MappingEvaluationResolver(
+      simpleMappingEvaluation,
+      simpleDHSchema,
+      chatClient
+    );
+    await expect(instance.embedLlmMap()).rejects.toThrow(
+      new TypeError('Client does not support embeddings.')
+    );
+    expect(embedLlmMap).not.toHaveBeenCalled();
+  });
+
+  test('embedLlmMap rejects embeddings-only client', async () => {
+    const instance = new MappingEvaluationResolver(
+      simpleMappingEvaluation,
+      simpleDHSchema,
+      embeddingsClient
+    );
+    await expect(instance.embedLlmMap()).rejects.toThrow(
+      new TypeError('Client does not support chat.')
+    );
+    expect(embedLlmMap).not.toHaveBeenCalled();
+  });
+});
+
 describe('MappingEvaluationResolver wrappers called correctly', () => {
   let instance;
 

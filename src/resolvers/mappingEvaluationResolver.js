@@ -10,6 +10,7 @@ import mappingEvaluationResultFromMappingResult from '../adapters/mappingEvaluat
 import normalizedExactMapFn from '../mappings/normalizedExactMap.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
+import requireClientCapabilities from '../utils/requireClientCapabilities.js';
 import DHSchemaSchema from '../schemas/dhSchemaSchema.zod.js';
 
 /**
@@ -121,6 +122,7 @@ export default class MappingEvaluationResolver {
     minSimilarity = 0.5,
     contextWeight = 0.2,
   } = {}) => {
+    requireClientCapabilities(this.client, ['embeddings']);
     const mappingResult = await embedMapFn(this.mappingRequest, this.client, {
       topN,
       groupMargin,
@@ -147,6 +149,7 @@ export default class MappingEvaluationResolver {
     samplesPerBatch = 3,
     concurrency = 15,
   } = {}) => {
+    requireClientCapabilities(this.client, ['chat']);
     const mappingResult = await llmMapFn(this.mappingRequest, this.client, {
       topN,
       batchSize,
@@ -177,6 +180,7 @@ export default class MappingEvaluationResolver {
     samplesPerBatch = 3,
     concurrency = 15,
   } = {}) => {
+    requireClientCapabilities(this.client, ['chat', 'embeddings']);
     const mappingResult = await embedLlmMapFn(
       this.mappingRequest,
       this.client,

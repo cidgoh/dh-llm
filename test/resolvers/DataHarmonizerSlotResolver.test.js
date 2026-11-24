@@ -194,6 +194,80 @@ describe('DataHarmonizerSlotResolver constructor', () => {
   });
 });
 
+describe('DataHarmonizerSlotResolver client capabilities', () => {
+  const chatClient = {
+    chat: {
+      completions: {
+        create: jest.fn(),
+      },
+    },
+  };
+  const embeddingsClient = {
+    embeddings: {
+      create: jest.fn(),
+    },
+  };
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  test('llmMap works with chat-only client', async () => {
+    const instance = new DataHarmonizerSlotResolver(
+      simpleDHSchema,
+      'someSlot',
+      simpleInputVals,
+      chatClient
+    );
+    llmMap.mockResolvedValue(mockMappingResult);
+    await expect(instance.llmMap()).resolves.toStrictEqual(mockMappingResult);
+    expect(llmMap).toHaveBeenCalledWith(
+      instance.mappingRequest,
+      chatClient,
+      {}
+    );
+  });
+
+  test('llmMap rejects embeddings-only client', async () => {
+    const instance = new DataHarmonizerSlotResolver(
+      simpleDHSchema,
+      'someSlot',
+      simpleInputVals,
+      embeddingsClient
+    );
+    await expect(instance.llmMap()).rejects.toThrow(
+      new TypeError('Client does not support chat.')
+    );
+    expect(llmMap).not.toHaveBeenCalled();
+  });
+
+  test('embedLlmMap rejects chat-only client', async () => {
+    const instance = new DataHarmonizerSlotResolver(
+      simpleDHSchema,
+      'someSlot',
+      simpleInputVals,
+      chatClient
+    );
+    await expect(instance.embedLlmMap()).rejects.toThrow(
+      new TypeError('Client does not support embeddings.')
+    );
+    expect(embedLlmMap).not.toHaveBeenCalled();
+  });
+
+  test('embedLlmMap rejects embeddings-only client', async () => {
+    const instance = new DataHarmonizerSlotResolver(
+      simpleDHSchema,
+      'someSlot',
+      simpleInputVals,
+      embeddingsClient
+    );
+    await expect(instance.embedLlmMap()).rejects.toThrow(
+      new TypeError('Client does not support chat.')
+    );
+    expect(embedLlmMap).not.toHaveBeenCalled();
+  });
+});
+
 describe('DataHarmonizerSlotResolver wrappers called correctly', () => {
   let instance;
 
