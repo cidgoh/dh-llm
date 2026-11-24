@@ -1,3 +1,4 @@
+import ClientModelsSchema from '../schemas/clientModelsSchema.zod.js';
 import LlmClientSchema from '../schemas/llmClientSchema.zod.js';
 import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import MappingEvaluationSchema from '../schemas/mappingEvaluationSchema.zod.js';
@@ -38,11 +39,15 @@ export default class MappingEvaluationResolver {
    * DH schema used for resolving slots and values.
    * @param {Types.LlmClient} client
    * {@link Types.LlmClient LlmClient} input.
+   * @param {Types.ClientModels} clientModels
+   * {@link Types.ClientModels ClientModels} input.
    */
-  constructor(mappingEvaluation, dhSchema, client) {
+  constructor(mappingEvaluation, dhSchema, client, clientModels) {
     LlmClientSchema.parse(client);
     // Zod schema strips nested internals
     this.client = client;
+
+    this.clientModels = ClientModelsSchema.parse(clientModels);
 
     const parsedMappingEvaluation =
       MappingEvaluationSchema.parse(mappingEvaluation);
@@ -122,7 +127,7 @@ export default class MappingEvaluationResolver {
     minSimilarity = 0.5,
     contextWeight = 0.2,
   } = {}) => {
-    requireMappingCapabilities(this.client, ['embeddings']);
+    requireMappingCapabilities(this.client, this.clientModels, ['embeddings']);
     const mappingResult = await embedMapFn(this.mappingRequest, this.client, {
       topN,
       groupMargin,
@@ -149,7 +154,7 @@ export default class MappingEvaluationResolver {
     samplesPerBatch = 3,
     concurrency = 15,
   } = {}) => {
-    requireMappingCapabilities(this.client, ['chat']);
+    requireMappingCapabilities(this.client, this.clientModels, ['chat']);
     const mappingResult = await llmMapFn(this.mappingRequest, this.client, {
       topN,
       batchSize,
@@ -180,7 +185,10 @@ export default class MappingEvaluationResolver {
     samplesPerBatch = 3,
     concurrency = 15,
   } = {}) => {
-    requireMappingCapabilities(this.client, ['chat', 'embeddings']);
+    requireMappingCapabilities(this.client, this.clientModels, [
+      'chat',
+      'embeddings',
+    ]);
     const mappingResult = await embedLlmMapFn(
       this.mappingRequest,
       this.client,

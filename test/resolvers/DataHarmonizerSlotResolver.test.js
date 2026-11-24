@@ -46,13 +46,25 @@ const mockClient = {
   },
 };
 
+const mockClientModels = {
+  chat: 'chat-model',
+  embedding: 'embedding-model',
+};
+const chatModels = {
+  chat: 'chat-model',
+};
+const embeddingModels = {
+  embedding: 'embedding-model',
+};
+
 describe('DataHarmonizerSlotResolver constructor', () => {
   test('Constructor sets mappingRequest values correctly', () => {
     const instance = new DataHarmonizerSlotResolver(
       simpleDHSchema,
       'someSlot',
       ['apple', 'banana', 'apple'],
-      mockClient
+      mockClient,
+      mockClientModels
     );
     expect(instance.mappingRequest).toStrictEqual({
       fieldName: 'someSlot',
@@ -67,7 +79,8 @@ describe('DataHarmonizerSlotResolver constructor', () => {
       simpleDHSchema,
       'someSlot',
       ['apple', null, 123, 'banana'],
-      mockClient
+      mockClient,
+      mockClientModels
     );
     expect(instance.mappingRequest.inputTerms).toStrictEqual([
       'apple',
@@ -93,7 +106,8 @@ describe('DataHarmonizerSlotResolver constructor', () => {
         simpleDHSchema,
         'someSlot',
         simpleInputVals,
-        client
+        client,
+        mockClientModels
       );
       expect(instance.client).toBe(client);
     });
@@ -115,7 +129,8 @@ describe('DataHarmonizerSlotResolver constructor', () => {
           simpleDHSchema,
           'someSlot',
           simpleInputVals,
-          client
+          client,
+          mockClientModels
         )
     ).toThrow();
   });
@@ -137,10 +152,43 @@ describe('DataHarmonizerSlotResolver constructor', () => {
       simpleDHSchema,
       'someSlot',
       simpleInputVals,
-      client
+      client,
+      mockClientModels
     );
     expect(instance.client).toBe(client);
     expect(instance.client.customProperty).toBe('preserved');
+  });
+
+  test('Constructor stores the supplied models', () => {
+    const instance = new DataHarmonizerSlotResolver(
+      simpleDHSchema,
+      'someSlot',
+      simpleInputVals,
+      mockClient,
+      mockClientModels
+    );
+    expect(instance.clientModels).toStrictEqual(mockClientModels);
+  });
+
+  test.each([
+    undefined,
+    null,
+    {},
+    { chat: '' },
+    { embedding: '' },
+    { chat: 123 },
+    { embedding: 123 },
+  ])('Constructor rejects invalid models: %p', (clientModels) => {
+    expect(
+      () =>
+        new DataHarmonizerSlotResolver(
+          simpleDHSchema,
+          'someSlot',
+          simpleInputVals,
+          mockClient,
+          clientModels
+        )
+    ).toThrow();
   });
 
   test('Throws if slotName not in permissible values', () => {
@@ -150,7 +198,8 @@ describe('DataHarmonizerSlotResolver constructor', () => {
           simpleDHSchema,
           'missingSlot',
           simpleInputVals,
-          mockClient
+          mockClient,
+          mockClientModels
         )
     ).toThrow(
       'Slot "missingSlot" does not have an any_of pointing to enums in schema'
@@ -164,7 +213,8 @@ describe('DataHarmonizerSlotResolver constructor', () => {
           {},
           'someSlot',
           simpleInputVals,
-          mockClient
+          mockClient,
+          mockClientModels
         )
     ).toThrow();
   });
@@ -176,7 +226,8 @@ describe('DataHarmonizerSlotResolver constructor', () => {
           simpleDHSchema,
           123,
           simpleInputVals,
-          mockClient
+          mockClient,
+          mockClientModels
         )
     ).toThrow();
   });
@@ -188,13 +239,14 @@ describe('DataHarmonizerSlotResolver constructor', () => {
           simpleDHSchema,
           'someSlot',
           123,
-          mockClient
+          mockClient,
+          mockClientModels
         )
     ).toThrow();
   });
 });
 
-describe('DataHarmonizerSlotResolver client capabilities', () => {
+describe('DataHarmonizerSlotResolver mapping capabilities', () => {
   const chatClient = {
     chat: {
       completions: {
@@ -208,46 +260,50 @@ describe('DataHarmonizerSlotResolver client capabilities', () => {
     },
   };
 
+  // eslint-disable-next-line jsdoc/require-jsdoc
+  const createResolver = (client, clientModels) =>
+    new DataHarmonizerSlotResolver(
+      simpleDHSchema,
+      'someSlot',
+      simpleInputVals,
+      client,
+      clientModels
+    );
+
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
-  test('llmMap works with chat-only client', async () => {
-    const instance = new DataHarmonizerSlotResolver(
-      simpleDHSchema,
-      'someSlot',
-      simpleInputVals,
-      chatClient
-    );
+  test('llmMap works with chat-only configuration', async () => {
+    const instance = createResolver(chatClient, chatModels);
     llmMap.mockResolvedValue(mockMappingResult);
     await expect(instance.llmMap()).resolves.toStrictEqual(mockMappingResult);
     expect(llmMap).toHaveBeenCalledWith(
       instance.mappingRequest,
       chatClient,
+      chatModels.chat,
       {}
     );
   });
 
   test('llmMap rejects embeddings-only client', async () => {
-    const instance = new DataHarmonizerSlotResolver(
-      simpleDHSchema,
-      'someSlot',
-      simpleInputVals,
-      embeddingsClient
-    );
+    const instance = createResolver(embeddingsClient, mockClientModels);
     await expect(instance.llmMap()).rejects.toThrow(
       new TypeError('Client does not support chat.')
     );
     expect(llmMap).not.toHaveBeenCalled();
   });
 
-  test('embedLlmMap rejects chat-only client', async () => {
-    const instance = new DataHarmonizerSlotResolver(
-      simpleDHSchema,
-      'someSlot',
-      simpleInputVals,
-      chatClient
+  test('llmMap rejects missing chat model', async () => {
+    const instance = createResolver(mockClient, embeddingModels);
+    await expect(instance.llmMap()).rejects.toThrow(
+      new TypeError('No chat model configured.')
     );
+    expect(llmMap).not.toHaveBeenCalled();
+  });
+
+  test('embedLlmMap rejects chat-only client', async () => {
+    const instance = createResolver(chatClient, mockClientModels);
     await expect(instance.embedLlmMap()).rejects.toThrow(
       new TypeError('Client does not support embeddings.')
     );
@@ -255,14 +311,25 @@ describe('DataHarmonizerSlotResolver client capabilities', () => {
   });
 
   test('embedLlmMap rejects embeddings-only client', async () => {
-    const instance = new DataHarmonizerSlotResolver(
-      simpleDHSchema,
-      'someSlot',
-      simpleInputVals,
-      embeddingsClient
-    );
+    const instance = createResolver(embeddingsClient, mockClientModels);
     await expect(instance.embedLlmMap()).rejects.toThrow(
       new TypeError('Client does not support chat.')
+    );
+    expect(embedLlmMap).not.toHaveBeenCalled();
+  });
+
+  test('embedLlmMap rejects missing chat model', async () => {
+    const instance = createResolver(mockClient, embeddingModels);
+    await expect(instance.embedLlmMap()).rejects.toThrow(
+      new TypeError('No chat model configured.')
+    );
+    expect(embedLlmMap).not.toHaveBeenCalled();
+  });
+
+  test('embedLlmMap rejects missing embedding model', async () => {
+    const instance = createResolver(mockClient, chatModels);
+    await expect(instance.embedLlmMap()).rejects.toThrow(
+      new TypeError('No embedding model configured.')
     );
     expect(embedLlmMap).not.toHaveBeenCalled();
   });
@@ -277,7 +344,8 @@ describe('DataHarmonizerSlotResolver wrappers called correctly', () => {
       simpleDHSchema,
       'someSlot',
       simpleInputVals,
-      mockClient
+      mockClient,
+      mockClientModels
     );
   });
 

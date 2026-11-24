@@ -59,6 +59,17 @@ const mockClient = {
   },
 };
 
+const mockClientModels = {
+  chat: 'chat-model',
+  embedding: 'embedding-model',
+};
+const chatModels = {
+  chat: 'chat-model',
+};
+const embeddingModels = {
+  embedding: 'embedding-model',
+};
+
 const actualDHSchemaFixture = parseDHSchemaYaml(
   'test/fixtures/dh-schemas/canada-covid19.yaml'
 );
@@ -115,7 +126,8 @@ describe('MappingEvaluationResolver constructor', () => {
           const instance = new MappingEvaluationResolver(
             mappingEvaluationFixture,
             dhSchemaFixture,
-            mockClient
+            mockClient,
+            mockClientModels
           );
           expect(() => {
             MappingEvaluationSchema.parse(instance.mappingEvaluation);
@@ -131,7 +143,8 @@ describe('MappingEvaluationResolver constructor', () => {
     const instance = new MappingEvaluationResolver(
       actualMappingEvaluationFixture,
       actualDHSchemaFixture,
-      mockClient
+      mockClient,
+      mockClientModels
     );
     expect(() => {
       MappingEvaluationSchema.parse(instance.mappingEvaluation);
@@ -140,14 +153,25 @@ describe('MappingEvaluationResolver constructor', () => {
 
   test('Throws if mappingEvaluation is invalid', () => {
     expect(
-      () => new MappingEvaluationResolver({}, simpleDHSchema, mockClient)
+      () =>
+        new MappingEvaluationResolver(
+          {},
+          simpleDHSchema,
+          mockClient,
+          mockClientModels
+        )
     ).toThrow();
   });
 
   test('Throws if dhSchema is invalid', () => {
     expect(
       () =>
-        new MappingEvaluationResolver(simpleMappingEvaluation, {}, mockClient)
+        new MappingEvaluationResolver(
+          simpleMappingEvaluation,
+          {},
+          mockClient,
+          mockClientModels
+        )
     ).toThrow();
   });
 
@@ -155,7 +179,8 @@ describe('MappingEvaluationResolver constructor', () => {
     const instance = new MappingEvaluationResolver(
       simpleMappingEvaluation,
       simpleDHSchema,
-      mockClient
+      mockClient,
+      mockClientModels
     );
     expect(instance.mappingRequest).toEqual({
       fieldName: 'someSlot',
@@ -179,7 +204,8 @@ describe('MappingEvaluationResolver constructor', () => {
               new MappingEvaluationResolver(
                 someMappingEvaluationFixture,
                 dhSchemaFixture,
-                mockClient
+                mockClient,
+                mockClientModels
               )
           ).toThrow(
             `Slot "${someMappingEvaluationFixture.slot}" does not ` +
@@ -208,7 +234,8 @@ describe('MappingEvaluationResolver constructor', () => {
       const instance = new MappingEvaluationResolver(
         simpleMappingEvaluation,
         simpleDHSchema,
-        client
+        client,
+        mockClientModels
       );
       expect(instance.client).toBe(client);
     });
@@ -229,7 +256,8 @@ describe('MappingEvaluationResolver constructor', () => {
         new MappingEvaluationResolver(
           simpleMappingEvaluation,
           simpleDHSchema,
-          client
+          client,
+          mockClientModels
         )
     ).toThrow();
   });
@@ -250,14 +278,45 @@ describe('MappingEvaluationResolver constructor', () => {
     const instance = new MappingEvaluationResolver(
       simpleMappingEvaluation,
       simpleDHSchema,
-      client
+      client,
+      mockClientModels
     );
     expect(instance.client).toBe(client);
     expect(instance.client.customProperty).toBe('preserved');
   });
+
+  test('Constructor stores the supplied models', () => {
+    const instance = new MappingEvaluationResolver(
+      simpleMappingEvaluation,
+      simpleDHSchema,
+      mockClient,
+      mockClientModels
+    );
+    expect(instance.clientModels).toStrictEqual(mockClientModels);
+  });
+
+  test.each([
+    undefined,
+    null,
+    {},
+    { chat: '' },
+    { embedding: '' },
+    { chat: 123 },
+    { embedding: 123 },
+  ])('Constructor rejects invalid models: %p', (clientModels) => {
+    expect(
+      () =>
+        new MappingEvaluationResolver(
+          simpleMappingEvaluation,
+          simpleDHSchema,
+          mockClient,
+          clientModels
+        )
+    ).toThrow();
+  });
 });
 
-describe('MappingEvaluationResolver client capabilities', () => {
+describe('MappingEvaluationResolver mapping capabilities', () => {
   const chatClient = {
     chat: {
       completions: {
@@ -271,16 +330,21 @@ describe('MappingEvaluationResolver client capabilities', () => {
     },
   };
 
+  // eslint-disable-next-line jsdoc/require-jsdoc
+  const createResolver = (client, clientModels) =>
+    new MappingEvaluationResolver(
+      simpleMappingEvaluation,
+      simpleDHSchema,
+      client,
+      clientModels
+    );
+
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
-  test('embedMap works with embeddings-only client', async () => {
-    const instance = new MappingEvaluationResolver(
-      simpleMappingEvaluation,
-      simpleDHSchema,
-      embeddingsClient
-    );
+  test('embedMap works with embeddings-only configuration', async () => {
+    const instance = createResolver(embeddingsClient, embeddingModels);
     embedMap.mockResolvedValue('mockMappingResult');
     mappingEvaluationResultFromMappingResult.mockReturnValue(
       'mockMappingEvaluationResult'
@@ -291,28 +355,29 @@ describe('MappingEvaluationResolver client capabilities', () => {
     expect(embedMap).toHaveBeenCalledWith(
       instance.mappingRequest,
       embeddingsClient,
+      embeddingModels.embedding,
       expect.any(Object)
     );
   });
 
   test('embedMap rejects chat-only client', async () => {
-    const instance = new MappingEvaluationResolver(
-      simpleMappingEvaluation,
-      simpleDHSchema,
-      chatClient
-    );
+    const instance = createResolver(chatClient, mockClientModels);
     await expect(instance.embedMap()).rejects.toThrow(
       new TypeError('Client does not support embeddings.')
     );
     expect(embedMap).not.toHaveBeenCalled();
   });
 
-  test('llmMap works with chat-only client', async () => {
-    const instance = new MappingEvaluationResolver(
-      simpleMappingEvaluation,
-      simpleDHSchema,
-      chatClient
+  test('embedMap rejects missing embedding model', async () => {
+    const instance = createResolver(mockClient, chatModels);
+    await expect(instance.embedMap()).rejects.toThrow(
+      new TypeError('No embedding model configured.')
     );
+    expect(embedMap).not.toHaveBeenCalled();
+  });
+
+  test('llmMap works with chat-only configuration', async () => {
+    const instance = createResolver(chatClient, chatModels);
     llmMap.mockResolvedValue('mockMappingResult');
     mappingEvaluationResultFromMappingResult.mockReturnValue(
       'mockMappingEvaluationResult'
@@ -323,28 +388,29 @@ describe('MappingEvaluationResolver client capabilities', () => {
     expect(llmMap).toHaveBeenCalledWith(
       instance.mappingRequest,
       chatClient,
+      chatModels.chat,
       expect.any(Object)
     );
   });
 
   test('llmMap rejects embeddings-only client', async () => {
-    const instance = new MappingEvaluationResolver(
-      simpleMappingEvaluation,
-      simpleDHSchema,
-      embeddingsClient
-    );
+    const instance = createResolver(embeddingsClient, mockClientModels);
     await expect(instance.llmMap()).rejects.toThrow(
       new TypeError('Client does not support chat.')
     );
     expect(llmMap).not.toHaveBeenCalled();
   });
 
-  test('embedLlmMap rejects chat-only client', async () => {
-    const instance = new MappingEvaluationResolver(
-      simpleMappingEvaluation,
-      simpleDHSchema,
-      chatClient
+  test('llmMap rejects missing chat model', async () => {
+    const instance = createResolver(mockClient, embeddingModels);
+    await expect(instance.llmMap()).rejects.toThrow(
+      new TypeError('No chat model configured.')
     );
+    expect(llmMap).not.toHaveBeenCalled();
+  });
+
+  test('embedLlmMap rejects chat-only client', async () => {
+    const instance = createResolver(chatClient, mockClientModels);
     await expect(instance.embedLlmMap()).rejects.toThrow(
       new TypeError('Client does not support embeddings.')
     );
@@ -352,13 +418,25 @@ describe('MappingEvaluationResolver client capabilities', () => {
   });
 
   test('embedLlmMap rejects embeddings-only client', async () => {
-    const instance = new MappingEvaluationResolver(
-      simpleMappingEvaluation,
-      simpleDHSchema,
-      embeddingsClient
-    );
+    const instance = createResolver(embeddingsClient, mockClientModels);
     await expect(instance.embedLlmMap()).rejects.toThrow(
       new TypeError('Client does not support chat.')
+    );
+    expect(embedLlmMap).not.toHaveBeenCalled();
+  });
+
+  test('embedLlmMap rejects missing chat model', async () => {
+    const instance = createResolver(mockClient, embeddingModels);
+    await expect(instance.embedLlmMap()).rejects.toThrow(
+      new TypeError('No chat model configured.')
+    );
+    expect(embedLlmMap).not.toHaveBeenCalled();
+  });
+
+  test('embedLlmMap rejects missing embedding model', async () => {
+    const instance = createResolver(mockClient, chatModels);
+    await expect(instance.embedLlmMap()).rejects.toThrow(
+      new TypeError('No embedding model configured.')
     );
     expect(embedLlmMap).not.toHaveBeenCalled();
   });
@@ -372,7 +450,8 @@ describe('MappingEvaluationResolver wrappers called correctly', () => {
     instance = new MappingEvaluationResolver(
       simpleMappingEvaluation,
       simpleDHSchema,
-      mockClient
+      mockClient,
+      mockClientModels
     );
   });
 

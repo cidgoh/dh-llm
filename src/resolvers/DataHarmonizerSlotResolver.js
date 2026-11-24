@@ -1,4 +1,5 @@
 import z from 'zod';
+import ClientModelsSchema from '../schemas/clientModelsSchema.zod.js';
 import LlmClientSchema from '../schemas/llmClientSchema.zod.js';
 import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import Types from '../types.js';
@@ -27,11 +28,15 @@ export default class DataHarmonizerSlotResolver {
    * ignored.
    * @param {Types.LlmClient} client
    * {@link Types.LlmClient LlmClient} input.
+   * @param {Types.ClientModels} clientModels
+   * {@link Types.ClientModels ClientModels} input.
    */
-  constructor(dhSchema, slotName, inputVals, client) {
+  constructor(dhSchema, slotName, inputVals, client, clientModels) {
     LlmClientSchema.parse(client);
     // Zod schema strips nested internals
     this.client = client;
+
+    this.clientModels = ClientModelsSchema.parse(clientModels);
 
     const parsedDhSchema = DHSchemaSchema.parse(dhSchema);
     const parsedSlotName = z.string().parse(slotName);
@@ -78,7 +83,7 @@ export default class DataHarmonizerSlotResolver {
    * `MappingResult` output.
    */
   llmMap = async (options = {}) => {
-    requireMappingCapabilities(this.client, ['chat']);
+    requireMappingCapabilities(this.client, this.clientModels, ['chat']);
     return MappingResultSchema.parse(
       await llmMapFn(this.mappingRequest, this.client, options)
     );
@@ -93,7 +98,10 @@ export default class DataHarmonizerSlotResolver {
    * `MappingResult` output.
    */
   embedLlmMap = async (options = {}) => {
-    requireMappingCapabilities(this.client, ['chat', 'embeddings']);
+    requireMappingCapabilities(this.client, this.clientModels, [
+      'chat',
+      'embeddings',
+    ]);
     return MappingResultSchema.parse(
       await embedLlmMapFn(this.mappingRequest, this.client, options)
     );
