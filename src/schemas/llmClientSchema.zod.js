@@ -2,7 +2,7 @@ import z from 'zod';
 
 const FunctionSchema = z.custom((value) => typeof value === 'function');
 
-const LLMClientSchema = z
+const LlmClientSchema = z
   .object({
     chat: z
       .object({
@@ -21,4 +21,4 @@ const LLMClientSchema = z
     message: 'Client must support Chat Completions or Embeddings.',
   });
 
-export default LLMClientSchema;
+export default LlmClientSchema;

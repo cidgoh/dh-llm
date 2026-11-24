@@ -25,11 +25,11 @@ Types.EmbeddingsClient = null;
 /**
  * Client supporting both the OpenAI-compatible Chat Completions and Embeddings
  * APIs.
- * @typedef {ChatCompletionsClient & EmbeddingsClient} LLMClient
+ * @typedef {ChatCompletionsClient & EmbeddingsClient} LlmClient
  */
 
-/** @type {LLMClient} */
-Types.LLMClient = null;
+/** @type {LlmClient} */
+Types.LlmClient = null;
 
 /**
  * Model identifiers for `ChatCompletionsClient` and `EmbeddingsClient` APIs.

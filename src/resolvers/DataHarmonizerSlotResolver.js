@@ -23,8 +23,8 @@ export default class DataHarmonizerSlotResolver {
    * Input values to resolve against the permissible values defined for the
    * {@link Types.DHSlot DHSlot} referenced by `slotName`. Non-string values are
    * ignored.
-   * @param {Types.LLMClient} client
-   * {@link Types.LLMClient LLMClient} input.
+   * @param {Types.LlmClient} client
+   * {@link Types.LlmClient LlmClient} input.
    */
   constructor(dhSchema, slotName, inputVals, client) {
     const parsedDhSchema = DHSchemaSchema.parse(dhSchema);

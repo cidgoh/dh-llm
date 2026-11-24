@@ -298,8 +298,8 @@ const generateScoredTermCandidatePairCollectionByBatch = (
  * A maximum of `topN` candidate target terms is returned for each input term.
  * @param {Types.MappingRequest} mappingRequest
  * `MappingRequest` input.
- * @param {Types.LLMClient} client
- * `LLMClient` input.
+ * @param {Types.LlmClient} client
+ * `LlmClient` input.
  * @param {object} [options]
  * Mapping options.
  * @param {number} [options.topN]

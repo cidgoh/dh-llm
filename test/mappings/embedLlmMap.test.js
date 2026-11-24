@@ -299,7 +299,7 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
   });
 
   // eslint-disable-next-line jsdoc/require-jsdoc
-  const mockLLMResponses = (responses) => {
+  const mockLlmResponses = (responses) => {
     responses.forEach((response) => {
       mockClient.chat.completions.create.mockResolvedValueOnce({
         choices: [
@@ -345,7 +345,7 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
       [{ term: 'BS check', candidate: 'Blood test', score: 0.75 }],
       [{ term: 'BS check', candidate: 'Blood test', score: 0.7 }],
     ];
-    mockLLMResponses(responses);
+    mockLlmResponses(responses);
     const result = await generateScoredTermCandidatePairCollectionByBatch(
       batches,
       fieldDescription,
@@ -423,7 +423,7 @@ describe('embedLlmMap', () => {
   };
 
   // eslint-disable-next-line
-  const mockLLMResponses = (responses) => {
+  const mockLlmResponses = (responses) => {
     responses.forEach((response) => {
       mockClient.chat.completions.create.mockResolvedValueOnce({
         choices: [
@@ -444,7 +444,7 @@ describe('embedLlmMap', () => {
       [mappingRequest.fieldDescription]: 0,
     });
     similarity.mockReturnValue(0.9);
-    mockLLMResponses([
+    mockLlmResponses([
       [
         {
           term: 'blood sugar check',
@@ -566,7 +566,7 @@ describe('embedLlmMap', () => {
       data: input.map(() => ({ embedding: [1] })),
     }));
     similarity.mockReturnValue(0.9);
-    mockLLMResponses([
+    mockLlmResponses([
       [
         {
           term: 'blood sugar check',

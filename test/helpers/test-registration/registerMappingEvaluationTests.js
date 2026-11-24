@@ -20,8 +20,8 @@ const toComparable = (result) =>
 
 /**
  * Registers snapshot tests for `MappingEvaluationResolver`.
- * @param {Types.LLMClient} client
- * `LLMClient` input.
+ * @param {Types.LlmClient} client
+ * `LlmClient` input.
  * @param {boolean} [generateGolden]
  * See {@link goldenSnapshot} `generateGolden` parameter.
  */

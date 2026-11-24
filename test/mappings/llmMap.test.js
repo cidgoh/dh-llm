@@ -237,7 +237,7 @@ describe('generateTermCandidateOutputsByBatch', () => {
   });
 
   // eslint-disable-next-line jsdoc/require-jsdoc
-  const mockLLMResponses = (responses) => {
+  const mockLlmResponses = (responses) => {
     responses.forEach((response) => {
       mockClient.chat.completions.create.mockResolvedValueOnce({
         choices: [{ message: { content: JSON.stringify(response) } }],
@@ -263,7 +263,7 @@ describe('generateTermCandidateOutputsByBatch', () => {
         'BS check': ['Glucose monitoring'],
       },
     ];
-    mockLLMResponses(responses);
+    mockLlmResponses(responses);
     const result = await generateTermCandidateOutputsByBatch(
       batches,
       targetTerms,
@@ -333,7 +333,7 @@ describe('llmMap', () => {
   });
 
   // eslint-disable-next-line
-  const mockLLMResponses = (responses) => {
+  const mockLlmResponses = (responses) => {
     responses.forEach((response) => {
       mockClient.chat.completions.create.mockResolvedValueOnce({
         choices: [{ message: { content: JSON.stringify(response) } }],
@@ -342,7 +342,7 @@ describe('llmMap', () => {
   };
 
   test('returns ranked candidates aggregated across LLM samples', async () => {
-    mockLLMResponses([
+    mockLlmResponses([
       {
         'blood sugar check': ['Glucose monitoring', 'Blood test'],
         'cholesterol test': ['Lipid profile'],
@@ -381,7 +381,7 @@ describe('llmMap', () => {
   });
 
   test('respects topN when ranking candidates across samples', async () => {
-    mockLLMResponses([
+    mockLlmResponses([
       {
         'blood sugar check': ['Glucose monitoring'],
         'cholesterol test': ['Lipid profile'],

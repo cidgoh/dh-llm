@@ -1,5 +1,5 @@
 import fc from 'fast-check';
-import LLMClientSchema from '../../src/schemas/llmClientSchema.zod.js';
+import LlmClientSchema from '../../src/schemas/llmClientSchema.zod.js';
 
 const chatArb = fc.record({
   chat: fc.record({
@@ -24,10 +24,10 @@ const llmClientArb = fc.oneof(
   })
 );
 
-test('Valid LLMClientSchema shape', () => {
+test('Valid LlmClientSchema shape', () => {
   fc.assert(
     fc.property(llmClientArb, (fixture) => {
-      expect(() => LLMClientSchema.parse(fixture)).not.toThrow();
+      expect(() => LlmClientSchema.parse(fixture)).not.toThrow();
     }),
     { verbose: 1 }
   );

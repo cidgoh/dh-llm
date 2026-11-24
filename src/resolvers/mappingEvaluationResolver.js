@@ -34,8 +34,8 @@ export default class MappingEvaluationResolver {
    * MappingEvaluation to resolve.
    * @param {Types.DHSchema} dhSchema
    * DH schema used for resolving slots and values.
-   * @param {Types.LLMClient} client
-   * {@link Types.LLMClient LLMClient} input.
+   * @param {Types.LlmClient} client
+   * {@link Types.LlmClient LlmClient} input.
    */
   constructor(mappingEvaluation, dhSchema, client) {
     const parsedMappingEvaluation =
