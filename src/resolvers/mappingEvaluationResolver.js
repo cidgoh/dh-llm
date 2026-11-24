@@ -128,12 +128,17 @@ export default class MappingEvaluationResolver {
     contextWeight = 0.2,
   } = {}) => {
     requireMappingCapabilities(this.client, this.clientModels, ['embeddings']);
-    const mappingResult = await embedMapFn(this.mappingRequest, this.client, {
-      topN,
-      groupMargin,
-      minSimilarity,
-      contextWeight,
-    });
+    const mappingResult = await embedMapFn(
+      this.mappingRequest,
+      this.client,
+      this.clientModels.embedding,
+      {
+        topN,
+        groupMargin,
+        minSimilarity,
+        contextWeight,
+      }
+    );
     return mappingEvaluationResultFromMappingResult(
       this.mappingEvaluation,
       mappingResult
@@ -155,12 +160,17 @@ export default class MappingEvaluationResolver {
     concurrency = 15,
   } = {}) => {
     requireMappingCapabilities(this.client, this.clientModels, ['chat']);
-    const mappingResult = await llmMapFn(this.mappingRequest, this.client, {
-      topN,
-      batchSize,
-      samplesPerBatch,
-      concurrency,
-    });
+    const mappingResult = await llmMapFn(
+      this.mappingRequest,
+      this.client,
+      this.clientModels.chat,
+      {
+        topN,
+        batchSize,
+        samplesPerBatch,
+        concurrency,
+      }
+    );
     return mappingEvaluationResultFromMappingResult(
       this.mappingEvaluation,
       mappingResult
@@ -192,6 +202,8 @@ export default class MappingEvaluationResolver {
     const mappingResult = await embedLlmMapFn(
       this.mappingRequest,
       this.client,
+      this.clientModels.embedding,
+      this.clientModels.chat,
       {
         topN,
         topK,

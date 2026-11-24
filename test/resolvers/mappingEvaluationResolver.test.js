@@ -503,12 +503,17 @@ describe('MappingEvaluationResolver wrappers called correctly', () => {
       'mockMappingEvaluationResult'
     );
     const result = await instance.embedMap();
-    expect(embedMap).toHaveBeenCalledWith(instance.mappingRequest, mockClient, {
-      topN: 5,
-      groupMargin: 0.1,
-      minSimilarity: 0.5,
-      contextWeight: 0.2,
-    });
+    expect(embedMap).toHaveBeenCalledWith(
+      instance.mappingRequest,
+      mockClient,
+      'embedding-model',
+      {
+        topN: 5,
+        groupMargin: 0.1,
+        minSimilarity: 0.5,
+        contextWeight: 0.2,
+      }
+    );
     expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
       instance.mappingEvaluation,
       'mockMappingResult'
@@ -527,12 +532,17 @@ describe('MappingEvaluationResolver wrappers called correctly', () => {
       minSimilarity: 1,
       contextWeight: 0.4,
     });
-    expect(embedMap).toHaveBeenCalledWith(instance.mappingRequest, mockClient, {
-      topN: 10,
-      groupMargin: 0.2,
-      minSimilarity: 1,
-      contextWeight: 0.4,
-    });
+    expect(embedMap).toHaveBeenCalledWith(
+      instance.mappingRequest,
+      mockClient,
+      'embedding-model',
+      {
+        topN: 10,
+        groupMargin: 0.2,
+        minSimilarity: 1,
+        contextWeight: 0.4,
+      }
+    );
     expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
       instance.mappingEvaluation,
       'mockMappingResult'
@@ -546,12 +556,17 @@ describe('MappingEvaluationResolver wrappers called correctly', () => {
       'mockMappingEvaluationResult'
     );
     const result = await instance.llmMap();
-    expect(llmMap).toHaveBeenCalledWith(instance.mappingRequest, mockClient, {
-      topN: 5,
-      batchSize: 50,
-      samplesPerBatch: 3,
-      concurrency: 15,
-    });
+    expect(llmMap).toHaveBeenCalledWith(
+      instance.mappingRequest,
+      mockClient,
+      'chat-model',
+      {
+        topN: 5,
+        batchSize: 50,
+        samplesPerBatch: 3,
+        concurrency: 15,
+      }
+    );
     expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
       instance.mappingEvaluation,
       'mockMappingResult'
@@ -570,12 +585,17 @@ describe('MappingEvaluationResolver wrappers called correctly', () => {
       samplesPerBatch: 6,
       concurrency: 3,
     });
-    expect(llmMap).toHaveBeenCalledWith(instance.mappingRequest, mockClient, {
-      topN: 10,
-      batchSize: 25,
-      samplesPerBatch: 6,
-      concurrency: 3,
-    });
+    expect(llmMap).toHaveBeenCalledWith(
+      instance.mappingRequest,
+      mockClient,
+      'chat-model',
+      {
+        topN: 10,
+        batchSize: 25,
+        samplesPerBatch: 6,
+        concurrency: 3,
+      }
+    );
     expect(mappingEvaluationResultFromMappingResult).toHaveBeenCalledWith(
       instance.mappingEvaluation,
       'mockMappingResult'
@@ -592,6 +612,8 @@ describe('MappingEvaluationResolver wrappers called correctly', () => {
     expect(embedLlmMap).toHaveBeenCalledWith(
       instance.mappingRequest,
       mockClient,
+      'embedding-model',
+      'chat-model',
       {
         topN: 10,
         topK: 10,
@@ -628,6 +650,8 @@ describe('MappingEvaluationResolver wrappers called correctly', () => {
     expect(embedLlmMap).toHaveBeenCalledWith(
       instance.mappingRequest,
       mockClient,
+      'embedding-model',
+      'chat-model',
       {
         topN: 10,
         topK: 20,

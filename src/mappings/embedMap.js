@@ -227,6 +227,8 @@ const computeSimilarities = (
  * `MappingRequest` input.
  * @param {Types.EmbeddingsClient} client
  * `EmbeddingsClient` input.
+ * @param {Types.EmbeddingsModel} embeddingsModel
+ * `EmbeddingsModel` input.
  * @param {object} [options]
  * Mapping options.
  * @param {number} [options.topN]
@@ -247,6 +249,7 @@ const computeSimilarities = (
 const embedMap = async (
   mappingRequest,
   client,
+  embeddingsModel,
   { topN = 3, groupMargin = 0.1, minSimilarity = 0.5, contextWeight = 0.2 } = {}
 ) => {
   const { fieldName, fieldDescription, inputTerms, targetTerms } =
