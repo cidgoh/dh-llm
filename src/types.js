@@ -32,18 +32,26 @@ Types.EmbeddingsClient = null;
 Types.LlmClient = null;
 
 /**
- * @typedef {object} ChatCompletionsModel
- * @property {string} chat Chat Completions model identifier.
+ * @typedef {string} ChatCompletionsModel
+ * Chat Completions model identifier.
  */
 
-/**
- * @typedef {object} EmbeddingsModel
- * @property {string} embedding Embeddings model identifier.
- */
+/** @type {ChatCompletionsModel} */
+Types.ChatCompletionsModel = null;
 
 /**
- * Model identifiers for `ChatCompletionsClient` and `EmbeddingsClient` APIs.
- * @typedef {ChatCompletionsModel | EmbeddingsModel} ClientModels
+ * @typedef {string} EmbeddingsModel
+ * Embeddings model identifier.
+ */
+
+/** @type {EmbeddingsModel} */
+Types.EmbeddingsModel = null;
+
+/**
+ * Model identifiers for Chat Completions and Embeddings APIs.
+ * @typedef {object} ClientModels
+ * @property {ChatCompletionsModel} [chat] See {@link ChatCompletionsModel}.
+ * @property {EmbeddingsModel} [embedding] See {@link EmbeddingsModel}.
  */
 
 /** @type {ClientModels} */
