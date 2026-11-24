@@ -300,6 +300,10 @@ const generateScoredTermCandidatePairCollectionByBatch = (
  * `MappingRequest` input.
  * @param {Types.LlmClient} client
  * `LlmClient` input.
+ * @param {Types.EmbeddingsModel} embeddingsModel
+ * `EmbeddingsModel` input.
+ * @param {Types.ChatCompletionsModel} chatCompletionsModel
+ * `ChatCompletionsModel` input.
  * @param {object} [options]
  * Mapping options.
  * @param {number} [options.topN]
@@ -332,6 +336,8 @@ const generateScoredTermCandidatePairCollectionByBatch = (
 const embedLlmMap = async (
   mappingRequest,
   client,
+  embeddingsModel,
+  chatCompletionsModel,
   {
     topN = 5,
     topK = 20,

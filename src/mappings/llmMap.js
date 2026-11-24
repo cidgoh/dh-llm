@@ -204,6 +204,8 @@ const generateTermCandidateOutputsByBatch = (
  * `MappingRequest` input.
  * @param {Types.ChatCompletionsClient} client
  * `ChatCompletionsClient` input.
+ * @param {Types.ChatCompletionsModel} chatCompletionsModel
+ * `ChatCompletionsModel` input.
  * @param {object} [options]
  * Mapping options.
  * @param {number} [options.topN]
@@ -222,6 +224,7 @@ const generateTermCandidateOutputsByBatch = (
 const llmMap = async (
   mappingRequest,
   client,
+  chatCompletionsModel,
   {
     topN = 5,
     batchSize = 50,

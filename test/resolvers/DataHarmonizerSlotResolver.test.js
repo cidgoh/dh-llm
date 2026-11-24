@@ -355,6 +355,7 @@ describe('DataHarmonizerSlotResolver wrappers called correctly', () => {
     expect(llmMap).toHaveBeenCalledWith(
       instance.mappingRequest,
       mockClient,
+      'chat-model',
       {}
     );
     expect(result).toStrictEqual(mockMappingResult);
@@ -372,6 +373,7 @@ describe('DataHarmonizerSlotResolver wrappers called correctly', () => {
     expect(llmMap).toHaveBeenCalledWith(
       instance.mappingRequest,
       mockClient,
+      'chat-model',
       options
     );
     expect(result).toStrictEqual(mockMappingResult);
@@ -383,6 +385,8 @@ describe('DataHarmonizerSlotResolver wrappers called correctly', () => {
     expect(embedLlmMap).toHaveBeenCalledWith(
       instance.mappingRequest,
       mockClient,
+      'embedding-model',
+      'chat-model',
       {}
     );
     expect(result).toStrictEqual(mockMappingResult);
@@ -404,6 +408,8 @@ describe('DataHarmonizerSlotResolver wrappers called correctly', () => {
     expect(embedLlmMap).toHaveBeenCalledWith(
       instance.mappingRequest,
       mockClient,
+      'embedding-model',
+      'chat-model',
       options
     );
     expect(result).toStrictEqual(mockMappingResult);

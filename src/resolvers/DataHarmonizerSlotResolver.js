@@ -85,7 +85,12 @@ export default class DataHarmonizerSlotResolver {
   llmMap = async (options = {}) => {
     requireMappingCapabilities(this.client, this.clientModels, ['chat']);
     return MappingResultSchema.parse(
-      await llmMapFn(this.mappingRequest, this.client, options)
+      await llmMapFn(
+        this.mappingRequest,
+        this.client,
+        this.clientModels.chat,
+        options
+      )
     );
   };
 
@@ -103,7 +108,13 @@ export default class DataHarmonizerSlotResolver {
       'embeddings',
     ]);
     return MappingResultSchema.parse(
-      await embedLlmMapFn(this.mappingRequest, this.client, options)
+      await embedLlmMapFn(
+        this.mappingRequest,
+        this.client,
+        this.clientModels.embedding,
+        this.clientModels.chat,
+        options
+      )
     );
   };
 }
