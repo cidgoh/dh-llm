@@ -8,6 +8,8 @@ import llmMap, {
   zeroShotCandidateMapPrompt,
 } from '../../src/mappings/llmMap.js';
 
+const mockChatCompletionsModel = 'test-chat-model';
+
 describe('zeroShotCandidateMapPrompt', () => {
   test('default prompt construction', () => {
     const inputTerms = ['blood sugar check', 'cholesterol test'];
@@ -78,9 +80,13 @@ describe('zeroShotCandidateMapChatCompletionsAPICall', () => {
     mockClient.chat.completions.create.mockResolvedValue({
       choices: [{ message: { content: '{}' } }],
     });
-    await zeroShotCandidateMapChatCompletionsAPICall(prompt, mockClient);
+    await zeroShotCandidateMapChatCompletionsAPICall(
+      prompt,
+      mockClient,
+      mockChatCompletionsModel
+    );
     expect(mockClient.chat.completions.create).toHaveBeenCalledWith({
-      model: 'gpt-6-luna',
+      model: mockChatCompletionsModel,
       messages: [
         {
           role: 'user',
@@ -100,7 +106,8 @@ describe('zeroShotCandidateMapChatCompletionsAPICall', () => {
     });
     const result = await zeroShotCandidateMapChatCompletionsAPICall(
       prompt,
-      mockClient
+      mockClient,
+      mockChatCompletionsModel
     );
     expect(result).toStrictEqual(outputText);
   });
@@ -108,7 +115,11 @@ describe('zeroShotCandidateMapChatCompletionsAPICall', () => {
   test('propagates LLM client errors', async () => {
     mockClient.chat.completions.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      zeroShotCandidateMapChatCompletionsAPICall(prompt, mockClient)
+      zeroShotCandidateMapChatCompletionsAPICall(
+        prompt,
+        mockClient,
+        mockChatCompletionsModel
+      )
     ).rejects.toThrow('LLM down');
   });
 });
@@ -195,7 +206,13 @@ describe('generateTermCandidates', () => {
     mockClient.chat.completions.create.mockResolvedValueOnce(
       mockResponse(JSON.stringify(termCandidates))
     );
-    const result = await generateTermCandidates(prompt, mockClient, 3, 3);
+    const result = await generateTermCandidates(
+      prompt,
+      mockClient,
+      mockChatCompletionsModel,
+      3,
+      3
+    );
     expect(result).toStrictEqual(termCandidates);
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(1);
   });
@@ -204,7 +221,13 @@ describe('generateTermCandidates', () => {
     mockClient.chat.completions.create
       .mockResolvedValueOnce(mockResponse(JSON.stringify({ canada: 'Canada' })))
       .mockResolvedValueOnce(mockResponse(JSON.stringify(termCandidates)));
-    const result = await generateTermCandidates(prompt, mockClient, 3, 3);
+    const result = await generateTermCandidates(
+      prompt,
+      mockClient,
+      mockChatCompletionsModel,
+      3,
+      3
+    );
     expect(result).toStrictEqual(termCandidates);
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);
   });
@@ -214,7 +237,7 @@ describe('generateTermCandidates', () => {
       mockResponse(JSON.stringify({ canada: 'Canada' }))
     );
     await expect(
-      generateTermCandidates(prompt, mockClient, 3, 3)
+      generateTermCandidates(prompt, mockClient, mockChatCompletionsModel, 3, 3)
     ).rejects.toBeInstanceOf(ZodError);
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(3);
   });
@@ -269,6 +292,7 @@ describe('generateTermCandidateOutputsByBatch', () => {
       targetTerms,
       fieldDescription,
       mockClient,
+      mockChatCompletionsModel,
       3,
       2,
       15,
@@ -284,6 +308,7 @@ describe('generateTermCandidateOutputsByBatch', () => {
       targetTerms,
       fieldDescription,
       mockClient,
+      mockChatCompletionsModel,
       3,
       2,
       15,
@@ -301,6 +326,7 @@ describe('generateTermCandidateOutputsByBatch', () => {
         targetTerms,
         fieldDescription,
         mockClient,
+        mockChatCompletionsModel,
         3,
         1,
         15,
@@ -354,12 +380,17 @@ describe('llmMap', () => {
         'BS check': ['Glucose monitoring'],
       },
     ]);
-    const result = await llmMap(mappingRequest, mockClient, {
-      topN: 3,
-      batchSize: 50,
-      samplesPerBatch: 2,
-      concurrency: 15,
-    });
+    const result = await llmMap(
+      mappingRequest,
+      mockClient,
+      mockChatCompletionsModel,
+      {
+        topN: 3,
+        batchSize: 50,
+        samplesPerBatch: 2,
+        concurrency: 15,
+      }
+    );
     expect(result).toStrictEqual({
       'blood sugar check': ['Blood test', 'Glucose monitoring'],
       'cholesterol test': ['Lipid profile'],
@@ -374,7 +405,8 @@ describe('llmMap', () => {
         ...mappingRequest,
         inputTerms: [],
       },
-      mockClient
+      mockClient,
+      mockChatCompletionsModel
     );
     expect(result).toStrictEqual({});
     expect(mockClient.chat.completions.create).not.toHaveBeenCalled();
@@ -393,12 +425,17 @@ describe('llmMap', () => {
         'BS check': ['Glucose monitoring'],
       },
     ]);
-    const result = await llmMap(mappingRequest, mockClient, {
-      topN: 1,
-      batchSize: 50,
-      samplesPerBatch: 2,
-      concurrency: 15,
-    });
+    const result = await llmMap(
+      mappingRequest,
+      mockClient,
+      mockChatCompletionsModel,
+      {
+        topN: 1,
+        batchSize: 50,
+        samplesPerBatch: 2,
+        concurrency: 15,
+      }
+    );
     Object.values(result).forEach((candidates) => {
       expect(candidates).toHaveLength(1);
     });
@@ -407,12 +444,34 @@ describe('llmMap', () => {
   test('throws if LLM client errors', async () => {
     mockClient.chat.completions.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      llmMap(mappingRequest, mockClient, {
+      llmMap(mappingRequest, mockClient, mockChatCompletionsModel, {
         topN: 3,
         batchSize: 50,
         samplesPerBatch: 1,
         concurrency: 15,
       })
     ).rejects.toThrow('LLM down');
+  });
+
+  test('uses the specified chat model for all requests', async () => {
+    mockLlmResponses([
+      {
+        'blood sugar check': ['Glucose monitoring'],
+        'cholesterol test': ['Lipid profile'],
+        'BS check': ['Blood test'],
+      },
+      {
+        'blood sugar check': ['Glucose monitoring'],
+        'cholesterol test': ['Lipid profile'],
+        'BS check': ['Blood test'],
+      },
+    ]);
+    await llmMap(mappingRequest, mockClient, mockChatCompletionsModel, {
+      samplesPerBatch: 2,
+    });
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);
+    mockClient.chat.completions.create.mock.calls.forEach(([request]) => {
+      expect(request.model).toBe(mockChatCompletionsModel);
+    });
   });
 });
