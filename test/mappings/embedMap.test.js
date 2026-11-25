@@ -417,8 +417,13 @@ describe('embedMap', () => {
     mockClient.embeddings.create.mockImplementation(() => {
       throw new Error('embedding failed');
     });
+    const mappingRequest = {
+      ...baseMappingRequest,
+      inputTerms: ['apple', 'banana'],
+      targetTerms: ['apple', 'banana'],
+    };
     await expect(
-      embedMap(baseMappingRequest, mockClient, mockEmbeddingsModel)
+      embedMap(mappingRequest, mockClient, mockEmbeddingsModel)
     ).rejects.toThrow('embedding failed');
   });
 

@@ -214,6 +214,15 @@ const embedMap = async (
 
   const normalizedInputTerms = inputTerms.map(preprocessStr);
   const embeddableInputTerms = getEmbeddableTerms(normalizedInputTerms);
+
+  const normalizedTargetTerms = targetTerms.map(preprocessStr);
+  const embeddableTargetTerms = getEmbeddableTerms(normalizedTargetTerms);
+
+  // No mappings possible
+  if (embeddableInputTerms.length === 0 || embeddableTargetTerms.length === 0) {
+    return Object.fromEntries(inputTerms.map((term) => [term, []]));
+  }
+
   // eslint-disable-next-line no-console
   console.log(`[embedMap] Embedding terms from ${fieldName}`);
   const normalizedInputTermEmbeddings = await requestEmbeddingsInBatches(
@@ -238,8 +247,6 @@ const embedMap = async (
     );
   }
 
-  const normalizedTargetTerms = targetTerms.map(preprocessStr);
-  const embeddableTargetTerms = getEmbeddableTerms(normalizedTargetTerms);
   const normalizedTargetTermEmbeddings = await requestEmbeddingsInBatches(
     embeddableTargetTerms.map(({ term }) => term),
     client,
