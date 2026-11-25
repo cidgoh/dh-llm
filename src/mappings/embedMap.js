@@ -107,69 +107,6 @@ const requestEmbeddingsInBatches = async (
 };
 
 /**
- * Reconstructs the original term-to-embedding alignment after non-embeddable
- * terms have been excluded by {@link getEmbeddableTerms}.
- *
- * Combines the indexed terms returned by {@link getEmbeddableTerms} with the
- * embeddings returned by {@link requestEmbeddingsInBatches}, inserting zero
- * vectors at the positions of terms that were not embedded.
- * @param {{index: number, term: string}[]} embeddableTerms
- *  `getEmbeddableTerms` return value.
- * @param {number[][]} termEmbeddings
- *  `requestEmbeddingsInBatches` return value.
- * @param {number} numTerms
- *  Positive integer specifying number of terms originally passed to
- *  `getEmbeddableTerms`.
- * @returns {number[][]}
- *  Embeddings corresponding positionally to the original term list.
- */
-const reconstructEmbeddings = (embeddableTerms, termEmbeddings, numTerms) => {
-  const embeddingDim = termEmbeddings[0]?.length ?? 1536;
-
-  const embeddings = Array.from({ length: numTerms }, () =>
-    Array(embeddingDim).fill(0)
-  );
-
-  embeddableTerms.forEach(({ index }, i) => {
-    embeddings[index] = termEmbeddings[i];
-  });
-
-  return embeddings;
-};
-
-/**
- * Generates vector embeddings for terms using a specified
- * {@link Types.EmbeddingsClient EmbeddingsClient} and
- * {@link Types.EmbeddingsModel EmbeddingsModel}.
- *
- * Empty and whitespace-only terms are excluded from API requests and
- * represented by zero vectors in the returned embedding matrix. Embeddings
- * retain the positional alignment of the original `terms` array.
- *
- * Terms are embedded in batches according to `batchSize`. Zero-vector
- * dimensionality is inferred from generated embeddings when available, with a
- * fallback of 1536 dimensions consistent with the OpenAI model
- * `text-embedding-3-small`.
- * @param {string[]} terms - Terms to embed.
- * @param {Types.EmbeddingsClient} client - `EmbeddingsClient` input.
- * @param {Types.EmbeddingsModel} embeddingsModel - `EmbeddingsModel` input.
- * @param {number} [batchSize]
- *  Positive integer specifying the maximum number of terms per API request.
- * @returns {Promise<number[][]>}
- *  Embeddings corresponding positionally to the input terms.
- */
-const embedTerms = async (terms, client, embeddingsModel, batchSize = 100) => {
-  const embeddableTerms = getEmbeddableTerms(terms);
-  const termEmbeddings = await requestEmbeddingsInBatches(
-    embeddableTerms.map(({ term }) => term),
-    client,
-    embeddingsModel,
-    batchSize
-  );
-  return reconstructEmbeddings(embeddableTerms, termEmbeddings, terms.length);
-};
-
-/**
  * Contextualizes a list of input embeddings using a description embedding,
  * providing additional information about what the input data represents.
  * @param {number[][]} inputEmbeddings
@@ -227,7 +164,7 @@ const computeSimilarities = (
  *
  * For each input term in `mappingRequest`, the function:
  * 1. Generates embeddings for the input and target terms using
- *    {@link embedTerms}.
+ *    {@link requestEmbeddingsInBatches}.
  * 2. Contextualizes input embeddings with `fieldDescription` using
  *    {@link contextualizeEmbeddings}.
  * 3. Computes cosine similarity scores for each target term using
@@ -255,6 +192,8 @@ const computeSimilarities = (
  * Weight applied to the `fieldDescription` embedding by
  * {@link contextualizeEmbeddings}. The input-term embedding receives the
  * complementary weight (1 - contextWeight).
+ * @param {number} options.batchSize
+ * Positive integer specifying the maximum number of terms to embed at a time.
  * @returns {Promise<Types.MappingResult>}
  * `MappingResult` output.
  */
@@ -262,7 +201,13 @@ const embedMap = async (
   mappingRequest,
   client,
   embeddingsModel,
-  { topN = 3, groupMargin = 0.1, minSimilarity = 0.5, contextWeight = 0.2 } = {}
+  {
+    topN = 3,
+    groupMargin = 0.1,
+    minSimilarity = 0.5,
+    contextWeight = 0.2,
+    batchSize = 100,
+  } = {}
 ) => {
   const { fieldName, fieldDescription, inputTerms, targetTerms } =
     mappingRequest;
@@ -270,16 +215,18 @@ const embedMap = async (
   const normalizedInputTerms = inputTerms.map(preprocessStr);
   // eslint-disable-next-line no-console
   console.log(`[embedMap] Embedding terms from ${fieldName}`);
-  const normalizedInputTermEmbeddings = await embedTerms(
+  const normalizedInputTermEmbeddings = await requestEmbeddingsInBatches(
     normalizedInputTerms,
     client,
-    embeddingsModel
+    embeddingsModel,
+    batchSize
   );
 
-  const [descriptionEmbedding] = await embedTerms(
+  const [descriptionEmbedding] = await requestEmbeddingsInBatches(
     [fieldDescription],
     client,
-    embeddingsModel
+    embeddingsModel,
+    batchSize
   );
   const contextualizedInputTermEmbeddings = contextualizeEmbeddings(
     normalizedInputTermEmbeddings,
@@ -288,10 +235,11 @@ const embedMap = async (
   );
 
   const normalizedTargetTerms = targetTerms.map(preprocessStr);
-  const normalizedTargetTermEmbeddings = await embedTerms(
+  const normalizedTargetTermEmbeddings = await requestEmbeddingsInBatches(
     normalizedTargetTerms,
     client,
-    embeddingsModel
+    embeddingsModel,
+    batchSize
   );
 
   const termCandidateScores = Object.fromEntries(
@@ -325,8 +273,6 @@ const embedMap = async (
 export {
   getEmbeddableTerms,
   requestEmbeddingsInBatches,
-  reconstructEmbeddings,
-  embedTerms,
   contextualizeEmbeddings,
   computeSimilarities,
   validateEmbeddings,
