@@ -68,7 +68,7 @@ const validateEmbeddings = (embeddings, expectedLength) => {
  *
  * Embeddings are returned in the same order as the input terms.
  * @param {string[]} terms
- *  Non-empty terms to embed.
+ *  Non-empty terms to embed, as per the criteria in {@link getEmbeddableTerms}.
  * @param {Types.EmbeddingsClient} client
  *  `EmbeddingsClient` input.
  * @param {Types.EmbeddingsModel} embeddingsModel
