@@ -255,26 +255,27 @@ const embedMap = async (
   );
 
   const termCandidateScores = Object.fromEntries(
-    contextualizedInputTermEmbeddings.map(
-      (contextualizedInputTermEmbedding, i) => {
-        const candidateScores = computeSimilarities(
-          contextualizedInputTermEmbedding,
-          embeddableTargetTerms.map(({ index }) => targetTerms[index]),
-          normalizedTargetTermEmbeddings
-        );
+    inputTerms.map((term) => [term, {}])
+  );
 
-        const filteredCandidateScores = Object.fromEntries(
+  const embeddableTargetLabels = embeddableTargetTerms.map(
+    ({ index }) => targetTerms[index]
+  );
+  contextualizedInputTermEmbeddings.forEach(
+    (contextualizedInputTermEmbedding, i) => {
+      const candidateScores = computeSimilarities(
+        contextualizedInputTermEmbedding,
+        embeddableTargetLabels,
+        normalizedTargetTermEmbeddings
+      );
+
+      termCandidateScores[inputTerms[embeddableInputTerms[i].index]] =
+        Object.fromEntries(
           Object.entries(candidateScores).filter(
             ([, score]) => score >= minSimilarity
           )
         );
-
-        return [
-          inputTerms[embeddableInputTerms[i].index],
-          filteredCandidateScores,
-        ];
-      }
-    )
+    }
   );
 
   // `TermCandidates` is currently identical to `MappingResult`
