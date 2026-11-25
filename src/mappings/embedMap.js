@@ -61,21 +61,29 @@ const validateEmbeddings = (embeddings, expectedLength) => {
 };
 
 /**
- * Requests embeddings for a list of non-empty terms using an
- * {@link Types.EmbeddingsClient EmbeddingsClient} API, splitting the terms
+ * Requests embeddings for a list of non-empty terms using a specified
+ * {@link Types.EmbeddingsClient EmbeddingsClient} and
+ * {@link Types.EmbeddingsModel EmbeddingsModel}, splitting the terms
  * across requests according to `batchSize`.
  *
  * Embeddings are returned in the same order as the input terms.
  * @param {string[]} terms
  *  Non-empty terms to embed.
  * @param {Types.EmbeddingsClient} client
- *  `EmbeddingClient` input.
+ *  `EmbeddingsClient` input.
+ * @param {Types.EmbeddingsModel} embeddingsModel
+ *  `EmbeddingsModel` input.
  * @param {number} batchSize
  *  Positive integer specifying the maximum number of terms per request.
  * @returns {Promise<number[][]>}
  *  Matrix of embeddings corresponding positionally to `terms`.
  */
-const requestEmbeddingsInBatches = async (terms, client, batchSize) => {
+const requestEmbeddingsInBatches = async (
+  terms,
+  client,
+  embeddingsModel,
+  batchSize
+) => {
   const batches = batchItems(terms, batchSize);
 
   const batchEmbeddings = await Promise.all(
@@ -87,7 +95,7 @@ const requestEmbeddingsInBatches = async (terms, client, batchSize) => {
       );
 
       const response = await client.embeddings.create({
-        model: 'text-embedding-3-small',
+        model: embeddingsModel,
         input: batch,
       });
 
@@ -130,8 +138,9 @@ const reconstructEmbeddings = (embeddableTerms, termEmbeddings, numTerms) => {
 };
 
 /**
- * Generates vector embeddings for terms using an
- * {@link Types.EmbeddingsClient EmbeddingsClient} API.
+ * Generates vector embeddings for terms using a specified
+ * {@link Types.EmbeddingsClient EmbeddingsClient} and
+ * {@link Types.EmbeddingsModel EmbeddingsModel}.
  *
  * Empty and whitespace-only terms are excluded from API requests and
  * represented by zero vectors in the returned embedding matrix. Embeddings
@@ -139,19 +148,22 @@ const reconstructEmbeddings = (embeddableTerms, termEmbeddings, numTerms) => {
  *
  * Terms are embedded in batches according to `batchSize`. Zero-vector
  * dimensionality is inferred from generated embeddings when available, with a
- * fallback of 1536 dimensions for `text-embedding-3-small`.
+ * fallback of 1536 dimensions consistent with the OpenAI model
+ * `text-embedding-3-small`.
  * @param {string[]} terms - Terms to embed.
  * @param {Types.EmbeddingsClient} client - `EmbeddingsClient` input.
+ * @param {Types.EmbeddingsModel} embeddingsModel - `EmbeddingsModel` input.
  * @param {number} [batchSize]
  *  Positive integer specifying the maximum number of terms per API request.
  * @returns {Promise<number[][]>}
  *  Embeddings corresponding positionally to the input terms.
  */
-const embedTerms = async (terms, client, batchSize = 100) => {
+const embedTerms = async (terms, client, embeddingsModel, batchSize = 100) => {
   const embeddableTerms = getEmbeddableTerms(terms);
   const termEmbeddings = await requestEmbeddingsInBatches(
     embeddableTerms.map(({ term }) => term),
     client,
+    embeddingsModel,
     batchSize
   );
   return reconstructEmbeddings(embeddableTerms, termEmbeddings, terms.length);
@@ -260,10 +272,15 @@ const embedMap = async (
   console.log(`[embedMap] Embedding terms from ${fieldName}`);
   const normalizedInputTermEmbeddings = await embedTerms(
     normalizedInputTerms,
-    client
+    client,
+    embeddingsModel
   );
 
-  const [descriptionEmbedding] = await embedTerms([fieldDescription], client);
+  const [descriptionEmbedding] = await embedTerms(
+    [fieldDescription],
+    client,
+    embeddingsModel
+  );
   const contextualizedInputTermEmbeddings = contextualizeEmbeddings(
     normalizedInputTermEmbeddings,
     descriptionEmbedding,
@@ -273,7 +290,8 @@ const embedMap = async (
   const normalizedTargetTerms = targetTerms.map(preprocessStr);
   const normalizedTargetTermEmbeddings = await embedTerms(
     normalizedTargetTerms,
-    client
+    client,
+    embeddingsModel
   );
 
   const termCandidateScores = Object.fromEntries(

@@ -25,6 +25,8 @@ const { default: originalSimilarity } = await import(
   'compute-cosine-similarity'
 );
 
+const mockEmbeddingsModel = 'test-embedding-model';
+
 describe('getEmbeddableTerms', () => {
   test('Pseudo-oracle', () => {
     const arbTerms = fc.array(arbString);
@@ -126,10 +128,15 @@ describe('requestEmbeddingsInBatches', () => {
     mockClient.embeddings.create.mockResolvedValue({
       data: fakeEmbeddings.map((embedding) => ({ embedding })),
     });
-    const result = await requestEmbeddingsInBatches(terms, mockClient, 10);
+    const result = await requestEmbeddingsInBatches(
+      terms,
+      mockClient,
+      mockEmbeddingsModel,
+      10
+    );
     expect(mockClient.embeddings.create).toHaveBeenCalledTimes(1);
     expect(mockClient.embeddings.create).toHaveBeenCalledWith({
-      model: 'text-embedding-3-small',
+      model: mockEmbeddingsModel,
       input: terms,
     });
     expect(result).toStrictEqual(fakeEmbeddings);
@@ -153,21 +160,31 @@ describe('requestEmbeddingsInBatches', () => {
       .mockResolvedValueOnce({
         data: [{ embedding: [3] }, { embedding: [4] }],
       });
-    const result = await requestEmbeddingsInBatches(terms, mockClient, 2);
+    const result = await requestEmbeddingsInBatches(
+      terms,
+      mockClient,
+      mockEmbeddingsModel,
+      2
+    );
     expect(mockClient.embeddings.create).toHaveBeenCalledTimes(2);
     expect(mockClient.embeddings.create).toHaveBeenNthCalledWith(1, {
-      model: 'text-embedding-3-small',
+      model: mockEmbeddingsModel,
       input: ['a', 'b'],
     });
     expect(mockClient.embeddings.create).toHaveBeenNthCalledWith(2, {
-      model: 'text-embedding-3-small',
+      model: mockEmbeddingsModel,
       input: ['c', 'd'],
     });
     expect(result).toStrictEqual([[1], [2], [3], [4]]);
   });
 
   test('handles empty input', async () => {
-    const result = await requestEmbeddingsInBatches([], mockClient, 10);
+    const result = await requestEmbeddingsInBatches(
+      [],
+      mockClient,
+      mockEmbeddingsModel,
+      10
+    );
     expect(result).toStrictEqual([]);
     expect(mockClient.embeddings.create).not.toHaveBeenCalled();
   });
@@ -178,7 +195,7 @@ describe('requestEmbeddingsInBatches', () => {
       data: [{ embedding: [0.1, 0.2, 0.3] }],
     });
     await expect(
-      requestEmbeddingsInBatches(terms, mockClient, 10)
+      requestEmbeddingsInBatches(terms, mockClient, mockEmbeddingsModel, 10)
     ).rejects.toThrow(ZodError);
   });
 });
@@ -299,7 +316,7 @@ describe('embedTerms', () => {
     mockClient.embeddings.create.mockResolvedValue({
       data: fakeEmbeddings.map((embedding) => ({ embedding })),
     });
-    const result = await embedTerms(terms, mockClient);
+    const result = await embedTerms(terms, mockClient, mockEmbeddingsModel);
     expect(result).toStrictEqual(fakeEmbeddings);
   });
 
@@ -312,9 +329,9 @@ describe('embedTerms', () => {
     mockClient.embeddings.create.mockResolvedValue({
       data: fakeEmbeddings.map((embedding) => ({ embedding })),
     });
-    const result = await embedTerms(terms, mockClient);
+    const result = await embedTerms(terms, mockClient, mockEmbeddingsModel);
     expect(mockClient.embeddings.create).toHaveBeenCalledWith({
-      model: 'text-embedding-3-small',
+      model: mockEmbeddingsModel,
       input: ['apple', 'banana'],
     });
     expect(result).toStrictEqual([
@@ -326,7 +343,7 @@ describe('embedTerms', () => {
   });
 
   test('handles empty input', async () => {
-    const result = await embedTerms([], mockClient);
+    const result = await embedTerms([], mockClient, mockEmbeddingsModel);
 
     expect(result).toStrictEqual([]);
     expect(mockClient.embeddings.create).not.toHaveBeenCalled();
@@ -504,12 +521,17 @@ describe('embedMap', () => {
         embedding: [...term].map((char) => char.charCodeAt(0)).slice(0, 3),
       })),
     }));
-    const result = await embedMap(mappingRequest, mockClient, {
-      topN: 2,
-      groupMargin: 0,
-      minSimilarity: 0,
-      contextWeight: 0,
-    });
+    const result = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      {
+        topN: 2,
+        groupMargin: 0,
+        minSimilarity: 0,
+        contextWeight: 0,
+      }
+    );
     expect(result).toStrictEqual({
       apple: ['apple', 'banana'],
       grapple: ['grape', 'apple'],
@@ -521,7 +543,11 @@ describe('embedMap', () => {
       ...baseMappingRequest,
       targetTerms: ['apple', 'banana'],
     };
-    const result = await embedMap(mappingRequest, mockClient, 20);
+    const result = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel
+    );
     expect(result).toStrictEqual({});
   });
 
@@ -531,7 +557,11 @@ describe('embedMap', () => {
       inputTerms: ['apple'],
       targetTerms: [],
     };
-    const result = await embedMap(mappingRequest, mockClient, 99);
+    const result = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel
+    );
     expect(result).toStrictEqual({ apple: [] });
   });
 
@@ -539,9 +569,9 @@ describe('embedMap', () => {
     mockClient.embeddings.create.mockImplementation(() => {
       throw new Error('embedding failed');
     });
-    await expect(embedMap(baseMappingRequest, mockClient, 0)).rejects.toThrow(
-      'embedding failed'
-    );
+    await expect(
+      embedMap(baseMappingRequest, mockClient, mockEmbeddingsModel)
+    ).rejects.toThrow('embedding failed');
   });
 
   test('propagates computeSimilarities single term error', async () => {
@@ -562,7 +592,7 @@ describe('embedMap', () => {
       return originalSimilarity(a, b);
     });
     await expect(
-      embedMap(mappingRequest, mockClient, {
+      embedMap(mappingRequest, mockClient, mockEmbeddingsModel, {
         topN: 1,
         groupMargin: 0.1,
         minSimilarity: 0.1,
@@ -577,7 +607,12 @@ describe('embedMap', () => {
       inputTerms: ['apple'],
       targetTerms: ['apple', 'banana'],
     };
-    const result = await embedMap(mappingRequest, mockClient, { topN: 0 });
+    const result = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      { topN: 0 }
+    );
     expect(result).toStrictEqual({ apple: [] });
   });
 
@@ -607,10 +642,15 @@ describe('embedMap', () => {
       };
       return scores[b[0]];
     });
-    const result = await embedMap(mappingRequest, mockClient, {
-      topN: 3,
-      groupMargin: 0.02,
-    });
+    const result = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      {
+        topN: 3,
+        groupMargin: 0.02,
+      }
+    );
     expect(result).toStrictEqual({
       apple: ['apple', 'applf', 'applg'],
     });
@@ -626,11 +666,16 @@ describe('embedMap', () => {
       data: input.map((term) => ({ embedding: term === 'apple' ? [0] : [1] })),
     }));
     similarity.mockImplementation((a, b) => (b[0] === 0 ? 0.9 : 0.5));
-    const result = await embedMap(mappingRequest, mockClient, {
-      topN: 3,
-      groupMargin: 0.01,
-      minSimilarity: 0.8,
-    });
+    const result = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      {
+        topN: 3,
+        groupMargin: 0.01,
+        minSimilarity: 0.8,
+      }
+    );
     expect(result).toStrictEqual({
       apple: ['apple'],
     });
@@ -643,11 +688,16 @@ describe('embedMap', () => {
       targetTerms: ['apple', 'banana'],
     };
     similarity.mockReturnValue(0.5);
-    const result = await embedMap(mappingRequest, mockClient, {
-      topN: 3,
-      groupMargin: 0.01,
-      minSimilarity: 0.8,
-    });
+    const result = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      {
+        topN: 3,
+        groupMargin: 0.01,
+        minSimilarity: 0.8,
+      }
+    );
     expect(result).toStrictEqual({
       pear: [],
     });
@@ -680,12 +730,17 @@ describe('embedMap', () => {
       // others
       return 0.4;
     });
-    const result = await embedMap(mappingRequest, mockClient, {
-      topN: 3,
-      groupMargin: 0.01,
-      minSimilarity: 0.8,
-      contextWeight: 0,
-    });
+    const result = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      {
+        topN: 3,
+        groupMargin: 0.01,
+        minSimilarity: 0.8,
+        contextWeight: 0,
+      }
+    );
     expect(result.apple).toStrictEqual(['apple', 'grape']);
     expect(result.grape).toStrictEqual(['grape', 'apple']);
   });
@@ -709,19 +764,29 @@ describe('embedMap', () => {
     mockClient.embeddings.create.mockImplementation(({ input }) => ({
       data: input.map((term) => ({ embedding: embeddingMap[term] })),
     }));
-    const lowContext = await embedMap(mappingRequest, mockClient, {
-      topN: 1,
-      groupMargin: 0,
-      minSimilarity: 0,
-      contextWeight: 0.1,
-    });
+    const lowContext = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      {
+        topN: 1,
+        groupMargin: 0,
+        minSimilarity: 0,
+        contextWeight: 0.1,
+      }
+    );
     expect(lowContext['previous infection']).toStrictEqual(['Prior infection']);
-    const highContext = await embedMap(mappingRequest, mockClient, {
-      topN: 1,
-      groupMargin: 0,
-      minSimilarity: 0,
-      contextWeight: 0.9,
-    });
+    const highContext = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      {
+        topN: 1,
+        groupMargin: 0,
+        minSimilarity: 0,
+        contextWeight: 0.9,
+      }
+    );
     expect(highContext['previous infection']).not.toStrictEqual([
       'Prior infection',
     ]);
@@ -736,12 +801,17 @@ describe('embedMap', () => {
     mockClient.embeddings.create.mockImplementation(({ input }) => ({
       data: input.map(() => ({ embedding: Array(1536).fill(1) })),
     }));
-    const result = await embedMap(mappingRequest, mockClient, {
-      topN: 2,
-      groupMargin: 0,
-      minSimilarity: 0,
-      contextWeight: 0.5,
-    });
+    const result = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      {
+        topN: 2,
+        groupMargin: 0,
+        minSimilarity: 0,
+        contextWeight: 0.5,
+      }
+    );
     expect(result).toStrictEqual({
       '': ['apple', 'banana'],
     });
@@ -764,13 +834,31 @@ describe('embedMap', () => {
         return { embedding: [0, 0] };
       }),
     }));
-    const result = await embedMap(mappingRequest, mockClient, {
-      topN: 2,
-      groupMargin: 0,
-      minSimilarity: 0,
-      contextWeight: 0.3,
-    });
+    const result = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      {
+        topN: 2,
+        groupMargin: 0,
+        minSimilarity: 0,
+        contextWeight: 0.3,
+      }
+    );
     expect(result.apple[0]).toBe('apple');
     expect(result.banana[0]).toBe('banana');
+  });
+
+  test('Uses the specified embedding model for all requests', async () => {
+    const mappingRequest = {
+      ...baseMappingRequest,
+      inputTerms: ['apple'],
+      targetTerms: ['banana'],
+    };
+    await embedMap(mappingRequest, mockClient, mockEmbeddingsModel);
+    expect(mockClient.embeddings.create).toHaveBeenCalledTimes(3);
+    mockClient.embeddings.create.mock.calls.forEach(([request]) => {
+      expect(request.model).toBe(mockEmbeddingsModel);
+    });
   });
 });
