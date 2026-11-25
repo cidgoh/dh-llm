@@ -20,10 +20,16 @@ const toComparable = (result) =>
  * Registers snapshot tests for `DataHarmonizerSlotResolver`.
  * @param {Types.LlmClient} client
  * `LlmClient` input.
+ * @param {Types.ClientModels} clientModels
+ * `ClientModels` input.
  * @param {boolean} [generateGolden]
  * See {@link goldenSnapshot} `generateGolden` parameter.
  */
-const registerDataHarmonizerSlotTests = (client, generateGolden = false) => {
+const registerDataHarmonizerSlotTests = (
+  client,
+  clientModels,
+  generateGolden = false
+) => {
   buildDataHarmonizerSlotTestTbl().forEach(
     ({ dhSchemaName, dhSchema, dhSlotFixtureMap }) => {
       describe(dhSchemaName, () => {
@@ -37,7 +43,8 @@ const registerDataHarmonizerSlotTests = (client, generateGolden = false) => {
                     dhSchema,
                     fixture.slotName,
                     fixture.inputVals,
-                    client
+                    client,
+                    clientModels
                   );
 
                   const options = {};

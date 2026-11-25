@@ -38,6 +38,11 @@ const mockClient = {
   },
 };
 
+const mockClientModels = {
+  chat: 'test-chat-model',
+  embedding: 'test-embedding-model',
+};
+
 const dhSchema = { slots: {} };
 
 const dhSlotFixtureMap = {
@@ -91,7 +96,7 @@ describe('registerDataHarmonizerSlotTests', () => {
   });
 
   test('registers a test for each mapping function', () => {
-    registerDataHarmonizerSlotTests(mockClient);
+    registerDataHarmonizerSlotTests(mockClient, mockClientModels);
     expect(buildDataHarmonizerSlotTestTbl).toHaveBeenCalledTimes(1);
     expect(registeredTests.map(({ name }) => name)).toEqual([
       'llmMap',
@@ -100,7 +105,7 @@ describe('registerDataHarmonizerSlotTests', () => {
   });
 
   test('uses appropriate timeouts', () => {
-    registerDataHarmonizerSlotTests(mockClient);
+    registerDataHarmonizerSlotTests(mockClient, mockClientModels);
     expect(
       registeredTests.map(({ name, timeout }) => ({
         name,
@@ -112,19 +117,20 @@ describe('registerDataHarmonizerSlotTests', () => {
     ]);
   });
 
-  test('constructs resolver with schema/fixture values/client', async () => {
-    registerDataHarmonizerSlotTests(mockClient);
+  test('constructs resolver with schema/fixtures/client/models', async () => {
+    registerDataHarmonizerSlotTests(mockClient, mockClientModels);
     await registeredTests[0].callback();
     expect(DataHarmonizerSlotResolver).toHaveBeenCalledWith(
       dhSchema,
       'someSlot',
       ['apple', 'banana'],
-      mockClient
+      mockClient,
+      mockClientModels
     );
   });
 
   test('calls the selected mapping function', async () => {
-    registerDataHarmonizerSlotTests(mockClient);
+    registerDataHarmonizerSlotTests(mockClient, mockClientModels);
     await registeredTests[1].callback();
     const instance = DataHarmonizerSlotResolver.mock.results[0].value;
     expect(instance.embedLlmMap).toHaveBeenCalledTimes(1);
@@ -132,7 +138,7 @@ describe('registerDataHarmonizerSlotTests', () => {
   });
 
   test('passes output and golden file path to goldenSnapshot', async () => {
-    registerDataHarmonizerSlotTests(mockClient);
+    registerDataHarmonizerSlotTests(mockClient, mockClientModels);
     await registeredTests[0].callback();
     expect(goldenSnapshot).toHaveBeenCalledWith(
       output,
@@ -150,7 +156,7 @@ describe('registerDataHarmonizerSlotTests', () => {
   });
 
   test('skips RBO comparison when no previous golden exists', async () => {
-    registerDataHarmonizerSlotTests(mockClient);
+    registerDataHarmonizerSlotTests(mockClient, mockClientModels);
     await registeredTests[1].callback();
     expect(goldenSnapshot).toHaveBeenCalledTimes(1);
     const assertion = goldenSnapshot.mock.calls[0][2];
@@ -158,7 +164,7 @@ describe('registerDataHarmonizerSlotTests', () => {
   });
 
   test('skips LLM snapshot comparison', async () => {
-    registerDataHarmonizerSlotTests(mockClient);
+    registerDataHarmonizerSlotTests(mockClient, mockClientModels);
     const llmTest = registeredTests.find(({ name }) => name === 'llmMap');
     await llmTest.callback();
     const assertion = goldenSnapshot.mock.calls[0][2];
@@ -176,18 +182,18 @@ describe('registerDataHarmonizerSlotTests', () => {
         },
       },
     ]);
-    registerDataHarmonizerSlotTests(mockClient);
+    registerDataHarmonizerSlotTests(mockClient, mockClientModels);
     expect(registeredTests).toHaveLength(4);
   });
 
   test('registers no tests when table is empty', () => {
     buildDataHarmonizerSlotTestTbl.mockReturnValue([]);
-    registerDataHarmonizerSlotTests(mockClient);
+    registerDataHarmonizerSlotTests(mockClient, mockClientModels);
     expect(registeredTests).toEqual([]);
   });
 
   test('passes consistent options to embedLlmMap', async () => {
-    registerDataHarmonizerSlotTests(mockClient);
+    registerDataHarmonizerSlotTests(mockClient, mockClientModels);
     const embedTest = registeredTests.find(
       ({ name }) => name === 'embedLlmMap'
     );
