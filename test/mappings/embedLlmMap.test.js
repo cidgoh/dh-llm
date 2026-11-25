@@ -21,6 +21,9 @@ const { default: originalSimilarity } = await import(
   'compute-cosine-similarity'
 );
 
+const mockEmbeddingsModel = 'test-embedding-model';
+const mockChatCompletionsModel = 'test-chat-model';
+
 describe('zeroShotCandidateConfidencePrompt', () => {
   test('default prompt construction', () => {
     const termCandidatePairs = [
@@ -71,12 +74,6 @@ describe('zeroShotCandidateConfidenceChatCompletionsAPICall', () => {
     },
   };
   const prompt = 'some prompt';
-  const termCandidatePairs = [
-    { term: 'apple', candidate: 'apple' },
-    { term: 'apple', candidate: 'grape' },
-    { term: 'grapple', candidate: 'grape' },
-    { term: 'grapple', candidate: 'apple' },
-  ];
 
   afterEach(() => {
     jest.clearAllMocks();
@@ -97,7 +94,7 @@ describe('zeroShotCandidateConfidenceChatCompletionsAPICall', () => {
     const result = await zeroShotCandidateConfidenceChatCompletionsAPICall(
       prompt,
       mockClient,
-      termCandidatePairs
+      mockChatCompletionsModel
     );
     expect(result).toBe(outputText);
   });
@@ -108,7 +105,7 @@ describe('zeroShotCandidateConfidenceChatCompletionsAPICall', () => {
       zeroShotCandidateConfidenceChatCompletionsAPICall(
         prompt,
         mockClient,
-        termCandidatePairs
+        mockChatCompletionsModel
       )
     ).rejects.toThrow('LLM down');
   });
@@ -245,6 +242,7 @@ describe('generateScoredTermCandidatePairs', () => {
       prompt,
       termCandidatePairs,
       mockClient,
+      mockChatCompletionsModel,
       3
     );
     expect(result).toStrictEqual(scoredTermCandidatePairs);
@@ -261,6 +259,7 @@ describe('generateScoredTermCandidatePairs', () => {
       prompt,
       termCandidatePairs,
       mockClient,
+      mockChatCompletionsModel,
       3
     );
     expect(result).toStrictEqual(scoredTermCandidatePairs);
@@ -276,6 +275,7 @@ describe('generateScoredTermCandidatePairs', () => {
         prompt,
         termCandidatePairs,
         mockClient,
+        mockChatCompletionsModel,
         3
       )
     ).rejects.toBeInstanceOf(ZodError);
@@ -350,6 +350,7 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
       batches,
       fieldDescription,
       mockClient,
+      mockChatCompletionsModel,
       2,
       15,
       3
@@ -363,6 +364,7 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
       [],
       fieldDescription,
       mockClient,
+      mockChatCompletionsModel,
       2,
       15,
       3
@@ -378,6 +380,7 @@ describe('generateScoredTermCandidatePairCollectionByBatch', () => {
         [[{ term: 'blood sugar check', candidate: 'Glucose monitoring' }]],
         fieldDescription,
         mockClient,
+        mockChatCompletionsModel,
         1,
         15,
         3
@@ -510,16 +513,22 @@ describe('embedLlmMap', () => {
         },
       ],
     ]);
-    const result = await embedLlmMap(mappingRequest, mockClient, {
-      topN: 2,
-      topK: 2,
-      minSimilarity: 0,
-      contextWeight: 0,
-      confidenceGroupMargin: 0,
-      batchSize: 50,
-      samplesPerBatch: 2,
-      concurrency: 15,
-    });
+    const result = await embedLlmMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      mockChatCompletionsModel,
+      {
+        topN: 2,
+        topK: 2,
+        minSimilarity: 0,
+        contextWeight: 0,
+        confidenceGroupMargin: 0,
+        batchSize: 50,
+        samplesPerBatch: 2,
+        concurrency: 15,
+      }
+    );
     expect(result).toStrictEqual({
       'blood sugar check': ['Glucose monitoring', 'Blood test'],
       'cholesterol test': ['Lipid profile', 'Blood test'],
@@ -536,10 +545,16 @@ describe('embedLlmMap', () => {
       if (a[0] === 1 && b[0] === 1) return 0.5;
       return 0;
     });
-    const result = await embedLlmMap(mappingRequest, mockClient, {
-      minSimilarity: 0.8,
-      contextWeight: 0,
-    });
+    const result = await embedLlmMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      mockChatCompletionsModel,
+      {
+        minSimilarity: 0.8,
+        contextWeight: 0,
+      }
+    );
     expect(result).toStrictEqual({
       'blood sugar check': [],
       'cholesterol test': [],
@@ -554,7 +569,9 @@ describe('embedLlmMap', () => {
         ...mappingRequest,
         inputTerms: [],
       },
-      mockClient
+      mockClient,
+      mockEmbeddingsModel,
+      mockChatCompletionsModel
     );
     expect(result).toStrictEqual({});
     expect(mockClient.embeddings.create).not.toHaveBeenCalled();
@@ -615,17 +632,22 @@ describe('embedLlmMap', () => {
         },
       ],
     ]);
-
-    const result = await embedLlmMap(mappingRequest, mockClient, {
-      topN: 1,
-      topK: 3,
-      minSimilarity: 0,
-      contextWeight: 0,
-      confidenceGroupMargin: 0,
-      batchSize: 50,
-      samplesPerBatch: 1,
-      concurrency: 15,
-    });
+    const result = await embedLlmMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel,
+      mockChatCompletionsModel,
+      {
+        topN: 1,
+        topK: 3,
+        minSimilarity: 0,
+        contextWeight: 0,
+        confidenceGroupMargin: 0,
+        batchSize: 50,
+        samplesPerBatch: 1,
+        concurrency: 15,
+      }
+    );
     Object.values(result).forEach((candidates) => {
       expect(candidates).toHaveLength(1);
     });
@@ -635,9 +657,14 @@ describe('embedLlmMap', () => {
     mockClient.embeddings.create.mockRejectedValue(
       new Error('embedding failed')
     );
-    await expect(embedLlmMap(mappingRequest, mockClient)).rejects.toThrow(
-      'embedding failed'
-    );
+    await expect(
+      embedLlmMap(
+        mappingRequest,
+        mockClient,
+        mockEmbeddingsModel,
+        mockChatCompletionsModel
+      )
+    ).rejects.toThrow('embedding failed');
   });
 
   test('throws if LLM client errors', async () => {
@@ -647,10 +674,56 @@ describe('embedLlmMap', () => {
     similarity.mockReturnValue(0.9);
     mockClient.chat.completions.create.mockRejectedValue(new Error('LLM down'));
     await expect(
-      embedLlmMap(mappingRequest, mockClient, {
+      embedLlmMap(
+        mappingRequest,
+        mockClient,
+        mockEmbeddingsModel,
+        mockChatCompletionsModel,
+        {
+          minSimilarity: 0,
+          contextWeight: 0,
+        }
+      )
+    ).rejects.toThrow('LLM down');
+  });
+
+  test('uses the specified models for all requests', async () => {
+    mockClient.embeddings.create.mockImplementation(({ input }) => ({
+      data: input.map(() => ({ embedding: [1] })),
+    }));
+    similarity.mockReturnValue(0.9);
+    const scoredPairs = [
+      {
+        term: 'blood sugar check',
+        candidate: 'Glucose monitoring',
+        score: 0.9,
+      },
+    ];
+    mockLlmResponses([scoredPairs, scoredPairs]);
+    await embedLlmMap(
+      {
+        ...mappingRequest,
+        inputTerms: ['blood sugar check'],
+        targetTerms: ['Glucose monitoring'],
+      },
+      mockClient,
+      mockEmbeddingsModel,
+      mockChatCompletionsModel,
+      {
+        topK: 1,
+        topN: 1,
         minSimilarity: 0,
         contextWeight: 0,
-      })
-    ).rejects.toThrow('LLM down');
+        samplesPerBatch: 2,
+      }
+    );
+    expect(mockClient.embeddings.create).toHaveBeenCalledTimes(3);
+    mockClient.embeddings.create.mock.calls.forEach(([request]) => {
+      expect(request.model).toBe(mockEmbeddingsModel);
+    });
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);
+    mockClient.chat.completions.create.mock.calls.forEach(([request]) => {
+      expect(request.model).toBe(mockChatCompletionsModel);
+    });
   });
 });
