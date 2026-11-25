@@ -213,30 +213,35 @@ const embedMap = async (
     mappingRequest;
 
   const normalizedInputTerms = inputTerms.map(preprocessStr);
+  const embeddableInputTerms = getEmbeddableTerms(normalizedInputTerms);
   // eslint-disable-next-line no-console
   console.log(`[embedMap] Embedding terms from ${fieldName}`);
   const normalizedInputTermEmbeddings = await requestEmbeddingsInBatches(
-    normalizedInputTerms,
+    embeddableInputTerms.map(({ term }) => term),
     client,
     embeddingsModel,
     batchSize
   );
 
-  const [descriptionEmbedding] = await requestEmbeddingsInBatches(
-    [fieldDescription],
-    client,
-    embeddingsModel,
-    batchSize
-  );
-  const contextualizedInputTermEmbeddings = contextualizeEmbeddings(
-    normalizedInputTermEmbeddings,
-    descriptionEmbedding,
-    contextWeight
-  );
+  let contextualizedInputTermEmbeddings = normalizedInputTermEmbeddings;
+  if (fieldDescription.trim().length > 0 || contextWeight === 0) {
+    const [descriptionEmbedding] = await requestEmbeddingsInBatches(
+      [fieldDescription],
+      client,
+      embeddingsModel,
+      batchSize
+    );
+    contextualizedInputTermEmbeddings = contextualizeEmbeddings(
+      normalizedInputTermEmbeddings,
+      descriptionEmbedding,
+      contextWeight
+    );
+  }
 
   const normalizedTargetTerms = targetTerms.map(preprocessStr);
+  const embeddableTargetTerms = getEmbeddableTerms(normalizedTargetTerms);
   const normalizedTargetTermEmbeddings = await requestEmbeddingsInBatches(
-    normalizedTargetTerms,
+    embeddableTargetTerms.map(({ term }) => term),
     client,
     embeddingsModel,
     batchSize
@@ -247,7 +252,7 @@ const embedMap = async (
       (contextualizedInputTermEmbedding, i) => {
         const candidateScores = computeSimilarities(
           contextualizedInputTermEmbedding,
-          targetTerms,
+          embeddableTargetTerms.map(({ index }) => targetTerms[index]),
           normalizedTargetTermEmbeddings
         );
 
@@ -257,7 +262,10 @@ const embedMap = async (
           )
         );
 
-        return [inputTerms[i], filteredCandidateScores];
+        return [
+          inputTerms[embeddableInputTerms[i].index],
+          filteredCandidateScores,
+        ];
       }
     )
   );
