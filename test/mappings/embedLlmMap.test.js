@@ -713,7 +713,7 @@ describe('embedLlmMap', () => {
         topK: 1,
         topN: 1,
         minSimilarity: 0,
-        contextWeight: 0,
+        contextWeight: 0.1,
         samplesPerBatch: 2,
       }
     );
