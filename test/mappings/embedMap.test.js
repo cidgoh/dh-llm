@@ -196,6 +196,38 @@ describe('requestEmbeddingsInBatches', () => {
       requestEmbeddingsInBatches(terms, mockClient, mockEmbeddingsModel, 10)
     ).rejects.toThrow(ZodError);
   });
+
+  test('throws if embeddings w/in batch have diff dims', async () => {
+    mockClient.embeddings.create.mockResolvedValue({
+      data: [{ embedding: [0.1, 0.2] }, { embedding: [0.3, 0.4, 0.5] }],
+    });
+    await expect(
+      requestEmbeddingsInBatches(
+        ['apple', 'banana'],
+        mockClient,
+        mockEmbeddingsModel,
+        10
+      )
+    ).rejects.toThrow(ZodError);
+  });
+
+  test('throws if embeddings across batches have diff dims', async () => {
+    mockClient.embeddings.create
+      .mockResolvedValueOnce({
+        data: [{ embedding: [0.1, 0.2] }],
+      })
+      .mockResolvedValueOnce({
+        data: [{ embedding: [0.3, 0.4, 0.5] }],
+      });
+    await expect(
+      requestEmbeddingsInBatches(
+        ['apple', 'banana'],
+        mockClient,
+        mockEmbeddingsModel,
+        1
+      )
+    ).rejects.toThrow(ZodError);
+  });
 });
 
 describe('contextualizeEmbeddings', () => {
@@ -413,7 +445,7 @@ describe('embedMap', () => {
     expect(result).toStrictEqual({ apple: [] });
   });
 
-  test('propagates embedTerms errors', async () => {
+  test('propagates API errors', async () => {
     mockClient.embeddings.create.mockImplementation(() => {
       throw new Error('embedding failed');
     });
@@ -645,28 +677,55 @@ describe('embedMap', () => {
     ]);
   });
 
-  test('contextWeight does not break empty term handling', async () => {
+  test('returns empty mappings for non-embeddable input terms', async () => {
     const mappingRequest = {
       ...baseMappingRequest,
-      inputTerms: [''],
+      inputTerms: ['', '  '],
       targetTerms: ['apple', 'banana'],
     };
+    const result = await embedMap(
+      mappingRequest,
+      mockClient,
+      mockEmbeddingsModel
+    );
+    expect(result).toStrictEqual({
+      '': [],
+      '  ': [],
+    });
+    expect(mockClient.embeddings.create).not.toHaveBeenCalled();
+  });
+
+  test('partially non-embeddable inputs/targets', async () => {
+    const mappingRequest = {
+      ...baseMappingRequest,
+      fieldDescription: '',
+      inputTerms: ['', ' Apple ', 'banana'],
+      targetTerms: ['', 'APPLE', ' ', 'Banana'],
+    };
     mockClient.embeddings.create.mockImplementation(({ input }) => ({
-      data: input.map(() => ({ embedding: Array(1536).fill(1) })),
+      data: input.map((term) => ({
+        embedding: term === 'apple' ? [1, 0] : [0, 1],
+      })),
     }));
     const result = await embedMap(
       mappingRequest,
       mockClient,
       mockEmbeddingsModel,
-      {
-        topN: 2,
-        groupMargin: 0,
-        minSimilarity: 0,
-        contextWeight: 0.5,
-      }
+      { contextWeight: 0, minSimilarity: 0.5, topN: 1 }
     );
     expect(result).toStrictEqual({
-      '': ['apple', 'banana'],
+      '': [],
+      ' Apple ': ['APPLE'],
+      banana: ['Banana'],
+    });
+    expect(mockClient.embeddings.create).toHaveBeenCalledTimes(2);
+    expect(mockClient.embeddings.create).toHaveBeenNthCalledWith(1, {
+      model: mockEmbeddingsModel,
+      input: ['apple', 'banana'],
+    });
+    expect(mockClient.embeddings.create).toHaveBeenNthCalledWith(2, {
+      model: mockEmbeddingsModel,
+      input: ['apple', 'banana'],
     });
   });
 
@@ -714,4 +773,70 @@ describe('embedMap', () => {
       expect(request.model).toBe(mockEmbeddingsModel);
     });
   });
+
+  test('throws when input/target embeddings have diff dims', async () => {
+    const mappingRequest = {
+      ...baseMappingRequest,
+      inputTerms: ['apple'],
+      targetTerms: ['banana'],
+    };
+    mockClient.embeddings.create
+      .mockResolvedValueOnce({
+        data: [{ embedding: [1, 0] }],
+      })
+      .mockResolvedValueOnce({
+        data: [{ embedding: [1, 0, 0] }],
+      });
+    await expect(
+      embedMap(mappingRequest, mockClient, mockEmbeddingsModel, {
+        contextWeight: 0,
+      })
+    ).rejects.toThrow(ZodError);
+  });
+
+  test('throws when description embedding has diff dims', async () => {
+    const mappingRequest = {
+      ...baseMappingRequest,
+      inputTerms: ['apple'],
+      targetTerms: ['banana'],
+    };
+    mockClient.embeddings.create
+      .mockResolvedValueOnce({
+        data: [{ embedding: [1, 0] }],
+      })
+      .mockResolvedValueOnce({
+        data: [{ embedding: [0, 1] }],
+      })
+      .mockResolvedValueOnce({
+        data: [{ embedding: [1, 0, 0] }],
+      });
+    await expect(
+      embedMap(mappingRequest, mockClient, mockEmbeddingsModel)
+    ).rejects.toThrow(ZodError);
+  });
+
+  test.each([
+    ['', 0.2],
+    ['   ', 0.2],
+    ['A simple description', 0],
+  ])(
+    'skips description embedding when it is supposed to',
+    async (fieldDescription, contextWeight) => {
+      const mappingRequest = {
+        ...baseMappingRequest,
+        fieldDescription,
+        inputTerms: ['apple'],
+        targetTerms: ['banana'],
+      };
+      await embedMap(mappingRequest, mockClient, mockEmbeddingsModel, {
+        contextWeight,
+      });
+      expect(mockClient.embeddings.create).toHaveBeenCalledTimes(2);
+      expect(
+        mockClient.embeddings.create.mock.calls.map(
+          ([request]) => request.input
+        )
+      ).toStrictEqual([['apple'], ['banana']]);
+    }
+  );
 });
