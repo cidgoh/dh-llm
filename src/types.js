@@ -1,6 +1,3 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { OpenAI } from 'openai';
-
 const Types = {};
 
 // -----------------------------------------------------------------------------
@@ -9,7 +6,13 @@ const Types = {};
 
 /**
  * Client supporting the OpenAI-compatible Chat Completions API.
- * @typedef {Pick<OpenAI, 'chat'>} ChatCompletionsClient
+ * @typedef {object} ChatCompletionsClient
+ * @property {object} chat
+ * Chat API interface.
+ * @property {object} chat.completions
+ * Chat Completions API interface.
+ * @property {Function} chat.completions.create
+ * Function for creating chat completions.
  */
 
 /** @type {ChatCompletionsClient} */
@@ -17,7 +20,11 @@ Types.ChatCompletionsClient = null;
 
 /**
  * Client supporting the OpenAI-compatible Embeddings API.
- * @typedef {Pick<OpenAI, 'embeddings'>} EmbeddingsClient
+ * @typedef {object} EmbeddingsClient
+ * @property {object} embeddings
+ * Embeddings API interface.
+ * @property {Function} embeddings.create
+ * Function for generating embeddings.
  */
 
 /** @type {EmbeddingsClient} */
