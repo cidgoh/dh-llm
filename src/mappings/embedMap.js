@@ -233,7 +233,7 @@ const embedMap = async (
   );
 
   let contextualizedInputTermEmbeddings = normalizedInputTermEmbeddings;
-  if (fieldDescription.trim().length > 0 || contextWeight === 0) {
+  if (fieldDescription.trim().length > 0 && contextWeight !== 0) {
     const [descriptionEmbedding] = await requestEmbeddingsInBatches(
       [fieldDescription],
       client,
