@@ -1,8 +1,8 @@
-import { OpenAI } from 'openai';
+import ClientModelsSchema from '../schemas/clientModelsSchema.zod.js';
+import LlmClientSchema from '../schemas/llmClientSchema.zod.js';
 import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import MappingEvaluationSchema from '../schemas/mappingEvaluationSchema.zod.js';
 import Types from '../types.js';
-import createOpenAIClient from '../lib/openaiClient.js';
 import embedMapFn from '../mappings/embedMap.js';
 import embedLlmMapFn from '../mappings/embedLlmMap.js';
 import fuzzyMapFn from '../mappings/fuzzyMap.js';
@@ -11,6 +11,7 @@ import mappingEvaluationResultFromMappingResult from '../adapters/mappingEvaluat
 import normalizedExactMapFn from '../mappings/normalizedExactMap.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
+import requireMappingCapabilities from '../utils/requireMappingCapabilities.js';
 import DHSchemaSchema from '../schemas/dhSchemaSchema.zod.js';
 
 /**
@@ -36,14 +37,18 @@ export default class MappingEvaluationResolver {
    * MappingEvaluation to resolve.
    * @param {Types.DHSchema} dhSchema
    * DH schema used for resolving slots and values.
-   * @param {string} [apiKey] - Optional OpenAI key, falls back to
-   * `process.env.OPENAI_API_KEY`.
+   * @param {Types.LlmClient} client
+   * {@link Types.LlmClient LlmClient} input.
+   * @param {Types.ClientModels} clientModels
+   * {@link Types.ClientModels ClientModels} input.
    */
-  constructor(
-    mappingEvaluation,
-    dhSchema,
-    apiKey = process.env.OPENAI_API_KEY
-  ) {
+  constructor(mappingEvaluation, dhSchema, client, clientModels) {
+    LlmClientSchema.parse(client);
+    // Zod schema strips nested internals
+    this.client = client;
+
+    this.clientModels = ClientModelsSchema.parse(clientModels);
+
     const parsedMappingEvaluation =
       MappingEvaluationSchema.parse(mappingEvaluation);
     const parsedDhSchema = DHSchemaSchema.parse(dhSchema);
@@ -79,13 +84,6 @@ export default class MappingEvaluationResolver {
       inputTerms: Object.values(parsedMappingEvaluation.terms).flat(),
       targetTerms: slotPermissibleVals,
     });
-
-    /**
-     * Configured OpenAI client.
-     * @type {OpenAI}
-     * @public
-     */
-    this.client = createOpenAIClient(apiKey);
   }
 
   /**
@@ -129,12 +127,18 @@ export default class MappingEvaluationResolver {
     minSimilarity = 0.5,
     contextWeight = 0.2,
   } = {}) => {
-    const mappingResult = await embedMapFn(this.mappingRequest, this.client, {
-      topN,
-      groupMargin,
-      minSimilarity,
-      contextWeight,
-    });
+    requireMappingCapabilities(this.client, this.clientModels, ['embeddings']);
+    const mappingResult = await embedMapFn(
+      this.mappingRequest,
+      this.client,
+      this.clientModels.embedding,
+      {
+        topN,
+        groupMargin,
+        minSimilarity,
+        contextWeight,
+      }
+    );
     return mappingEvaluationResultFromMappingResult(
       this.mappingEvaluation,
       mappingResult
@@ -155,12 +159,18 @@ export default class MappingEvaluationResolver {
     samplesPerBatch = 3,
     concurrency = 15,
   } = {}) => {
-    const mappingResult = await llmMapFn(this.mappingRequest, this.client, {
-      topN,
-      batchSize,
-      samplesPerBatch,
-      concurrency,
-    });
+    requireMappingCapabilities(this.client, this.clientModels, ['chat']);
+    const mappingResult = await llmMapFn(
+      this.mappingRequest,
+      this.client,
+      this.clientModels.chat,
+      {
+        topN,
+        batchSize,
+        samplesPerBatch,
+        concurrency,
+      }
+    );
     return mappingEvaluationResultFromMappingResult(
       this.mappingEvaluation,
       mappingResult
@@ -185,9 +195,15 @@ export default class MappingEvaluationResolver {
     samplesPerBatch = 3,
     concurrency = 15,
   } = {}) => {
+    requireMappingCapabilities(this.client, this.clientModels, [
+      'chat',
+      'embeddings',
+    ]);
     const mappingResult = await embedLlmMapFn(
       this.mappingRequest,
       this.client,
+      this.clientModels.embedding,
+      this.clientModels.chat,
       {
         topN,
         topK,

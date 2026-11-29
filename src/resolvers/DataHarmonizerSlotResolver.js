@@ -1,12 +1,13 @@
-import { OpenAI } from 'openai';
 import z from 'zod';
+import ClientModelsSchema from '../schemas/clientModelsSchema.zod.js';
+import LlmClientSchema from '../schemas/llmClientSchema.zod.js';
 import MappingRequestSchema from '../schemas/mappingRequestSchema.zod.js';
 import Types from '../types.js';
-import createOpenAIClient from '../lib/openaiClient.js';
 import embedLlmMapFn from '../mappings/embedLlmMap.js';
 import llmMapFn from '../mappings/llmMap.js';
 import parsePermissibleVals from '../parsers/permissibleValsParser.js';
 import parseSlotDescriptions from '../parsers/slotDescriptionsParser.js';
+import requireMappingCapabilities from '../utils/requireMappingCapabilities.js';
 import DHSchemaSchema from '../schemas/dhSchemaSchema.zod.js';
 import MappingResultSchema from '../schemas/mappingResultSchema.zod.js';
 
@@ -25,15 +26,18 @@ export default class DataHarmonizerSlotResolver {
    * Input values to resolve against the permissible values defined for the
    * {@link Types.DHSlot DHSlot} referenced by `slotName`. Non-string values are
    * ignored.
-   * @param {string} [apiKey]
-   * Optional OpenAI API key. Falls back to `process.env.OPENAI_API_KEY`.
+   * @param {Types.LlmClient} client
+   * {@link Types.LlmClient LlmClient} input.
+   * @param {Types.ClientModels} clientModels
+   * {@link Types.ClientModels ClientModels} input.
    */
-  constructor(
-    dhSchema,
-    slotName,
-    inputVals,
-    apiKey = process.env.OPENAI_API_KEY
-  ) {
+  constructor(dhSchema, slotName, inputVals, client, clientModels) {
+    LlmClientSchema.parse(client);
+    // Zod schema strips nested internals
+    this.client = client;
+
+    this.clientModels = ClientModelsSchema.parse(clientModels);
+
     const parsedDhSchema = DHSchemaSchema.parse(dhSchema);
     const parsedSlotName = z.string().parse(slotName);
 
@@ -68,13 +72,6 @@ export default class DataHarmonizerSlotResolver {
       inputTerms: processedInputVals,
       targetTerms: slotPermissibleVals,
     });
-
-    /**
-     * Configured OpenAI client.
-     * @type {OpenAI}
-     * @public
-     */
-    this.client = createOpenAIClient(apiKey);
   }
 
   /**
@@ -85,10 +82,17 @@ export default class DataHarmonizerSlotResolver {
    * @returns {Promise<Types.MappingResult>}
    * `MappingResult` output.
    */
-  llmMap = async (options = {}) =>
-    MappingResultSchema.parse(
-      await llmMapFn(this.mappingRequest, this.client, options)
+  llmMap = async (options = {}) => {
+    requireMappingCapabilities(this.client, this.clientModels, ['chat']);
+    return MappingResultSchema.parse(
+      await llmMapFn(
+        this.mappingRequest,
+        this.client,
+        this.clientModels.chat,
+        options
+      )
     );
+  };
 
   /**
    * Call inherited [embedLlmMap]{@link embedLlmMapFn}, and produce a
@@ -98,8 +102,19 @@ export default class DataHarmonizerSlotResolver {
    * @returns {Promise<Types.MappingResult>}
    * `MappingResult` output.
    */
-  embedLlmMap = async (options = {}) =>
-    MappingResultSchema.parse(
-      await embedLlmMapFn(this.mappingRequest, this.client, options)
+  embedLlmMap = async (options = {}) => {
+    requireMappingCapabilities(this.client, this.clientModels, [
+      'chat',
+      'embeddings',
+    ]);
+    return MappingResultSchema.parse(
+      await embedLlmMapFn(
+        this.mappingRequest,
+        this.client,
+        this.clientModels.embedding,
+        this.clientModels.chat,
+        options
+      )
     );
+  };
 }

@@ -12,13 +12,17 @@
  * Error from the final attempt if all attempts fail.
  */
 const retryAsync = async (operation, maxAttempts) => {
+  let lastError;
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
     try {
       // eslint-disable-next-line no-await-in-loop
       return await operation();
     } catch (error) {
+      lastError = error;
+      // eslint-disable-next-line no-console
+      console.warn(`Attempt ${attempt}/${maxAttempts} failed:`, error);
       if (attempt === maxAttempts) {
-        throw error;
+        throw lastError;
       }
     }
   }

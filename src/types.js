@@ -1,6 +1,71 @@
 const Types = {};
 
 // -----------------------------------------------------------------------------
+// LLM client types
+// -----------------------------------------------------------------------------
+
+/**
+ * Client supporting the OpenAI-compatible Chat Completions API.
+ * @typedef {object} ChatCompletionsClient
+ * @property {object} chat
+ * Chat API interface.
+ * @property {object} chat.completions
+ * Chat Completions API interface.
+ * @property {Function} chat.completions.create
+ * Function for creating chat completions.
+ */
+
+/** @type {ChatCompletionsClient} */
+Types.ChatCompletionsClient = null;
+
+/**
+ * Client supporting the OpenAI-compatible Embeddings API.
+ * @typedef {object} EmbeddingsClient
+ * @property {object} embeddings
+ * Embeddings API interface.
+ * @property {Function} embeddings.create
+ * Function for generating embeddings.
+ */
+
+/** @type {EmbeddingsClient} */
+Types.EmbeddingsClient = null;
+
+/**
+ * Client supporting one or both of the OpenAI-compatible Chat Completions and
+ * Embeddings APIs.
+ * @typedef {ChatCompletionsClient | EmbeddingsClient} LlmClient
+ */
+
+/** @type {LlmClient} */
+Types.LlmClient = null;
+
+/**
+ * @typedef {string} ChatCompletionsModel
+ * Chat Completions model identifier.
+ */
+
+/** @type {ChatCompletionsModel} */
+Types.ChatCompletionsModel = null;
+
+/**
+ * @typedef {string} EmbeddingsModel
+ * Embeddings model identifier.
+ */
+
+/** @type {EmbeddingsModel} */
+Types.EmbeddingsModel = null;
+
+/**
+ * Model identifiers for Chat Completions and Embeddings APIs.
+ * @typedef {object} ClientModels
+ * @property {ChatCompletionsModel} [chat] See {@link ChatCompletionsModel}.
+ * @property {EmbeddingsModel} [embedding] See {@link EmbeddingsModel}.
+ */
+
+/** @type {ClientModels} */
+Types.ClientModels = null;
+
+// -----------------------------------------------------------------------------
 // Core mapping types
 // -----------------------------------------------------------------------------
 

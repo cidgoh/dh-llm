@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`registerMappingEvaluationTests constructs resolver with schema and mapping evaluation 1`] = `
+exports[`registerMappingEvaluationTests constructs resolver with evaluation/schema/client/models 1`] = `
 [
   {
     "category": "canonical",

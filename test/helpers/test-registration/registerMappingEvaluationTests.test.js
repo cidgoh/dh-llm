@@ -27,6 +27,22 @@ const { default: registerMappingEvaluationTests } = await import(
   './registerMappingEvaluationTests.js'
 );
 
+const mockClient = {
+  chat: {
+    completions: {
+      create: jest.fn(),
+    },
+  },
+  embeddings: {
+    create: jest.fn(),
+  },
+};
+
+const mockClientModels = {
+  chat: 'test-chat-model',
+  embedding: 'test-embedding-model',
+};
+
 const dhSchema = { slots: {} };
 
 const mappingEvaluation = {
@@ -114,7 +130,7 @@ describe('registerMappingEvaluationTests', () => {
   });
 
   test('registers a test for each mapping function', () => {
-    registerMappingEvaluationTests();
+    registerMappingEvaluationTests(mockClient, mockClientModels);
     expect(buildMappingEvaluationTestTbl).toHaveBeenCalledTimes(1);
     expect(registeredTests.map(({ name }) => name)).toEqual([
       'normalizedExactMap',
@@ -125,7 +141,7 @@ describe('registerMappingEvaluationTests', () => {
   });
 
   test('uses appropriate timeouts', () => {
-    registerMappingEvaluationTests();
+    registerMappingEvaluationTests(mockClient, mockClientModels);
     expect(
       registeredTests.map(({ name, timeout }) => ({
         name,
@@ -139,17 +155,19 @@ describe('registerMappingEvaluationTests', () => {
     ]);
   });
 
-  test('constructs resolver with schema and mapping evaluation', async () => {
-    registerMappingEvaluationTests();
+  test('constructs resolver with evaluation/schema/client/models', async () => {
+    registerMappingEvaluationTests(mockClient, mockClientModels);
     await registeredTests[0].callback();
     expect(MappingEvaluationResolver).toHaveBeenCalledWith(
       mappingEvaluation,
-      dhSchema
+      dhSchema,
+      mockClient,
+      mockClientModels
     );
   });
 
   test('calls the selected mapping function', async () => {
-    registerMappingEvaluationTests();
+    registerMappingEvaluationTests(mockClient, mockClientModels);
     const embedTest = registeredTests.find(({ name }) => name === 'embedMap');
     await embedTest.callback();
     const instance = MappingEvaluationResolver.mock.results[0].value;
@@ -160,7 +178,7 @@ describe('registerMappingEvaluationTests', () => {
   });
 
   test('passes output and golden file path to goldenSnapshot', async () => {
-    registerMappingEvaluationTests();
+    registerMappingEvaluationTests(mockClient, mockClientModels);
     const llmTest = registeredTests.find(({ name }) => name === 'llmMap');
     await llmTest.callback();
     expect(goldenSnapshot).toHaveBeenCalledWith(
@@ -179,7 +197,7 @@ describe('registerMappingEvaluationTests', () => {
   });
 
   test('skips RBO comparison when no previous golden exists', async () => {
-    registerMappingEvaluationTests();
+    registerMappingEvaluationTests(mockClient, mockClientModels);
     const embedTest = registeredTests.find(({ name }) => name === 'embedMap');
     await embedTest.callback();
     const assertion = goldenSnapshot.mock.calls[0][2];
@@ -187,7 +205,7 @@ describe('registerMappingEvaluationTests', () => {
   });
 
   test('compares flattened results when previous golden exists', async () => {
-    registerMappingEvaluationTests();
+    registerMappingEvaluationTests(mockClient, mockClientModels);
     const embedTest = registeredTests.find(({ name }) => name === 'embedMap');
     await embedTest.callback();
     const assertion = goldenSnapshot.mock.calls[0][2];
@@ -206,7 +224,7 @@ describe('registerMappingEvaluationTests', () => {
   });
 
   test('skips LLM snapshot comparison', async () => {
-    registerMappingEvaluationTests();
+    registerMappingEvaluationTests(mockClient, mockClientModels);
     const llmTest = registeredTests.find(({ name }) => name === 'llmMap');
     await llmTest.callback();
     const assertion = goldenSnapshot.mock.calls[0][2];
@@ -214,7 +232,7 @@ describe('registerMappingEvaluationTests', () => {
   });
 
   test('uses ordinary Jest snapshots for deterministic methods', async () => {
-    registerMappingEvaluationTests();
+    registerMappingEvaluationTests(mockClient, mockClientModels);
     const exactTest = registeredTests.find(
       ({ name }) => name === 'normalizedExactMap'
     );
@@ -235,7 +253,7 @@ describe('registerMappingEvaluationTests', () => {
   });
 
   test('passes generateGolden=true to goldenSnapshot', async () => {
-    registerMappingEvaluationTests(true);
+    registerMappingEvaluationTests(mockClient, mockClientModels, true);
     await registeredTests[0].callback();
     expect(goldenSnapshot).toHaveBeenCalledWith(
       output,
@@ -256,13 +274,13 @@ describe('registerMappingEvaluationTests', () => {
         },
       },
     ]);
-    registerMappingEvaluationTests();
+    registerMappingEvaluationTests(mockClient, mockClientModels);
     expect(registeredTests).toHaveLength(8);
   });
 
   test('registers no tests when table is empty', () => {
     buildMappingEvaluationTestTbl.mockReturnValue([]);
-    registerMappingEvaluationTests();
+    registerMappingEvaluationTests(mockClient, mockClientModels);
     expect(registeredTests).toEqual([]);
   });
 });

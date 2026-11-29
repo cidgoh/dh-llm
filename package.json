@@ -75,6 +75,7 @@
     "husky": "^9.1.7",
     "jest": "^30.0.5",
     "lint-staged": "^16.1.2",
+    "openai": "^7.65.0",
     "prettier": "^3.6.2",
     "rbo": "^1.0.4"
   },
@@ -82,7 +83,6 @@
     "compute-cosine-similarity": "^1.1.0",
     "fuse.js": "^7.1.0",
     "js-yaml": "^4.1.1",
-    "openai": "^6.1.0",
     "p-limit": "^7.3.0",
     "zod": "^4.0.17"
   }

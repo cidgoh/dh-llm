@@ -20,10 +20,18 @@ const toComparable = (result) =>
 
 /**
  * Registers snapshot tests for `MappingEvaluationResolver`.
+ * @param {Types.LlmClient} client
+ * `LlmClient` input.
+ * @param {Types.ClientModels} clientModels
+ * `ClientModels` input.
  * @param {boolean} [generateGolden]
  * See {@link goldenSnapshot} `generateGolden` parameter.
  */
-const registerMappingEvaluationTests = (generateGolden = false) => {
+const registerMappingEvaluationTests = (
+  client,
+  clientModels,
+  generateGolden = false
+) => {
   buildMappingEvaluationTestTbl().forEach(
     ({ dhSchemaName, dhSchema, mappingEvaluationMap }) => {
       describe(dhSchemaName, () => {
@@ -42,7 +50,9 @@ const registerMappingEvaluationTests = (generateGolden = false) => {
                   async () => {
                     const instance = new MappingEvaluationResolver(
                       mappingEvaluation,
-                      dhSchema
+                      dhSchema,
+                      client,
+                      clientModels
                     );
 
                     const output = await instance[mappingFnName]();

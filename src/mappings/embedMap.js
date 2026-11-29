@@ -1,4 +1,3 @@
-import { OpenAI } from 'openai';
 import similarity from 'compute-cosine-similarity';
 import { z } from 'zod';
 import Types from '../types.js';
@@ -62,20 +61,33 @@ const validateEmbeddings = (embeddings, expectedLength) => {
 };
 
 /**
- * Requests embeddings for a list of non-empty terms using the OpenAI
- * embeddings API, splitting the terms across requests according to `batchSize`.
+ * Requests embeddings for a list of non-empty terms using a specified
+ * {@link Types.EmbeddingsClient EmbeddingsClient} and
+ * {@link Types.EmbeddingsModel EmbeddingsModel}, splitting the terms
+ * across requests according to `batchSize`.
  *
- * Embeddings are returned in the same order as the input terms.
+ * Embeddings are returned in the same order as the input terms and validated
+ * for expected count and consistent dimensionality across batches.
+ * An empty list of terms returns an empty list without making API requests.
  * @param {string[]} terms
- *  Non-empty terms to embed.
- * @param {OpenAI} client
- *  Configured OpenAI client.
+ *  Non-empty terms to embed, as per the criteria in {@link getEmbeddableTerms}.
+ * @param {Types.EmbeddingsClient} client
+ *  `EmbeddingsClient` input.
+ * @param {Types.EmbeddingsModel} embeddingsModel
+ *  `EmbeddingsModel` input.
  * @param {number} batchSize
  *  Positive integer specifying the maximum number of terms per request.
  * @returns {Promise<number[][]>}
  *  Matrix of embeddings corresponding positionally to `terms`.
+ * @throws {z.ZodError}
+ *  If the embeddings have an unexpected count or inconsistent dimensions.
  */
-const requestEmbeddingsInBatches = async (terms, client, batchSize) => {
+const requestEmbeddingsInBatches = async (
+  terms,
+  client,
+  embeddingsModel,
+  batchSize
+) => {
   const batches = batchItems(terms, batchSize);
 
   const batchEmbeddings = await Promise.all(
@@ -87,7 +99,7 @@ const requestEmbeddingsInBatches = async (terms, client, batchSize) => {
       );
 
       const response = await client.embeddings.create({
-        model: 'text-embedding-3-small',
+        model: embeddingsModel,
         input: batch,
       });
 
@@ -96,64 +108,6 @@ const requestEmbeddingsInBatches = async (terms, client, batchSize) => {
   );
 
   return validateEmbeddings(batchEmbeddings.flat(), terms.length);
-};
-
-/**
- * Reconstructs the original term-to-embedding alignment after non-embeddable
- * terms have been excluded by {@link getEmbeddableTerms}.
- *
- * Combines the indexed terms returned by {@link getEmbeddableTerms} with the
- * embeddings returned by {@link requestEmbeddingsInBatches}, inserting zero
- * vectors at the positions of terms that were not embedded.
- * @param {{index: number, term: string}[]} embeddableTerms
- *  `getEmbeddableTerms` return value.
- * @param {number[][]} termEmbeddings
- *  `requestEmbeddingsInBatches` return value.
- * @param {number} numTerms
- *  Positive integer specifying number of terms originally passed to
- *  `getEmbeddableTerms`.
- * @returns {number[][]}
- *  Embeddings corresponding positionally to the original term list.
- */
-const reconstructEmbeddings = (embeddableTerms, termEmbeddings, numTerms) => {
-  const embeddingDim = termEmbeddings[0]?.length ?? 1536;
-
-  const embeddings = Array.from({ length: numTerms }, () =>
-    Array(embeddingDim).fill(0)
-  );
-
-  embeddableTerms.forEach(({ index }, i) => {
-    embeddings[index] = termEmbeddings[i];
-  });
-
-  return embeddings;
-};
-
-/**
- * Generates vector embeddings for terms using the OpenAI embeddings API.
- *
- * Empty and whitespace-only terms are excluded from API requests and
- * represented by zero vectors in the returned embedding matrix. Embeddings
- * retain the positional alignment of the original `terms` array.
- *
- * Terms are embedded in batches according to `batchSize`. Zero-vector
- * dimensionality is inferred from generated embeddings when available, with a
- * fallback of 1536 dimensions for `text-embedding-3-small`.
- * @param {string[]} terms - Terms to embed.
- * @param {OpenAI} client - Configured OpenAI client.
- * @param {number} [batchSize]
- *  Positive integer specifying the maximum number of terms per API request.
- * @returns {Promise<number[][]>}
- *  Embeddings corresponding positionally to the input terms.
- */
-const embedTerms = async (terms, client, batchSize = 100) => {
-  const embeddableTerms = getEmbeddableTerms(terms);
-  const termEmbeddings = await requestEmbeddingsInBatches(
-    embeddableTerms.map(({ term }) => term),
-    client,
-    batchSize
-  );
-  return reconstructEmbeddings(embeddableTerms, termEmbeddings, terms.length);
 };
 
 /**
@@ -209,23 +163,30 @@ const computeSimilarities = (
 
 /**
  * Transforms a {@link Types.MappingRequest MappingRequest} into a
- * {@link Types.MappingResult MappingResult} using OpenAI embeddings and cosine
+ * {@link Types.MappingResult MappingResult} using embeddings and cosine
  * similarity.
  *
- * For each input term in `mappingRequest`, the function:
- * 1. Generates embeddings for the input and target terms using
- *    {@link embedTerms}.
- * 2. Contextualizes input embeddings with `fieldDescription` using
- *    {@link contextualizeEmbeddings}.
- * 3. Computes cosine similarity scores for each target term using
- *    {@link computeSimilarities}.
- * 4. Excludes candidates with similarity scores below `minSimilarity`.
- * 5. Ranks the remaining candidates using
- *    {@link rankTermCandidateScoresByMargin}.
+ * The function:
+ * 1. Normalizes input and target terms, excluding empty or whitespace-only
+ * terms from embedding requests.
+ * 2. Returns empty mappings if no embeddable input or target terms exist.
+ * 3. Generates embeddings using {@link requestEmbeddingsInBatches} and
+ * validates dimensional consistency across all embedding requests.
+ * 4. Optionally contextualizes input embeddings using `fieldDescription`
+ * and {@link contextualizeEmbeddings}.
+ * 5. Computes cosine similarity scores using {@link computeSimilarities},
+ * excluding candidates with scores below `minSimilarity`.
+ * 6. Ranks the remaining candidates using
+ * {@link rankTermCandidateScoresByMargin}.
+ *
+ * Original input and target term values are preserved in the result.
+ * Non-embeddable input terms receive empty mappings.
  * @param {Types.MappingRequest} mappingRequest
  * `MappingRequest` input.
- * @param {OpenAI} client
- * Configured OpenAI client.
+ * @param {Types.EmbeddingsClient} client
+ * `EmbeddingsClient` input.
+ * @param {Types.EmbeddingsModel} embeddingsModel
+ * `EmbeddingsModel` input.
  * @param {object} [options]
  * Mapping options.
  * @param {number} [options.topN]
@@ -239,57 +200,103 @@ const computeSimilarities = (
  * @param {number} [options.contextWeight]
  * Weight applied to the `fieldDescription` embedding by
  * {@link contextualizeEmbeddings}. The input-term embedding receives the
- * complementary weight (1 - contextWeight).
+ * complementary weight (1 - contextWeight). Contextualization is skipped
+ * when the description is empty or the weight is zero.
+ * @param {number} [options.batchSize]
+ * Positive integer specifying the maximum number of terms to embed at a time.
  * @returns {Promise<Types.MappingResult>}
  * `MappingResult` output.
  */
 const embedMap = async (
   mappingRequest,
   client,
-  { topN = 3, groupMargin = 0.1, minSimilarity = 0.5, contextWeight = 0.2 } = {}
+  embeddingsModel,
+  {
+    topN = 3,
+    groupMargin = 0.1,
+    minSimilarity = 0.5,
+    contextWeight = 0.2,
+    batchSize = 100,
+  } = {}
 ) => {
   const { fieldName, fieldDescription, inputTerms, targetTerms } =
     mappingRequest;
 
   const normalizedInputTerms = inputTerms.map(preprocessStr);
-  // eslint-disable-next-line no-console
-  console.log(`[embedMap] Embedding terms from ${fieldName}`);
-  const normalizedInputTermEmbeddings = await embedTerms(
-    normalizedInputTerms,
-    client
-  );
-
-  const [descriptionEmbedding] = await embedTerms([fieldDescription], client);
-  const contextualizedInputTermEmbeddings = contextualizeEmbeddings(
-    normalizedInputTermEmbeddings,
-    descriptionEmbedding,
-    contextWeight
-  );
+  const embeddableInputTerms = getEmbeddableTerms(normalizedInputTerms);
 
   const normalizedTargetTerms = targetTerms.map(preprocessStr);
-  const normalizedTargetTermEmbeddings = await embedTerms(
-    normalizedTargetTerms,
-    client
+  const embeddableTargetTerms = getEmbeddableTerms(normalizedTargetTerms);
+
+  // No mappings possible
+  if (embeddableInputTerms.length === 0 || embeddableTargetTerms.length === 0) {
+    return Object.fromEntries(inputTerms.map((term) => [term, []]));
+  }
+
+  // eslint-disable-next-line no-console
+  console.log(`[embedMap] Embedding terms from ${fieldName}`);
+  const normalizedInputTermEmbeddings = await requestEmbeddingsInBatches(
+    embeddableInputTerms.map(({ term }) => term),
+    client,
+    embeddingsModel,
+    batchSize
   );
 
-  const termCandidateScores = Object.fromEntries(
-    contextualizedInputTermEmbeddings.map(
-      (contextualizedInputTermEmbedding, i) => {
-        const candidateScores = computeSimilarities(
-          contextualizedInputTermEmbedding,
-          targetTerms,
-          normalizedTargetTermEmbeddings
-        );
+  const normalizedTargetTermEmbeddings = await requestEmbeddingsInBatches(
+    embeddableTargetTerms.map(({ term }) => term),
+    client,
+    embeddingsModel,
+    batchSize
+  );
 
-        const filteredCandidateScores = Object.fromEntries(
+  let descriptionEmbedding;
+  if (fieldDescription.trim().length > 0 && contextWeight !== 0) {
+    [descriptionEmbedding] = await requestEmbeddingsInBatches(
+      [fieldDescription],
+      client,
+      embeddingsModel,
+      batchSize
+    );
+  }
+
+  // Validate dimensional consistency across all embedding requests.
+  const allEmbeddings = [
+    ...normalizedInputTermEmbeddings,
+    ...normalizedTargetTermEmbeddings,
+    ...(descriptionEmbedding ? [descriptionEmbedding] : []),
+  ];
+  validateEmbeddings(allEmbeddings, allEmbeddings.length);
+
+  const contextualizedInputTermEmbeddings = descriptionEmbedding
+    ? contextualizeEmbeddings(
+        normalizedInputTermEmbeddings,
+        descriptionEmbedding,
+        contextWeight
+      )
+    : normalizedInputTermEmbeddings;
+
+  const termCandidateScores = Object.fromEntries(
+    inputTerms.map((term) => [term, {}])
+  );
+
+  const embeddableTargetLabels = embeddableTargetTerms.map(
+    ({ index }) => targetTerms[index]
+  );
+  contextualizedInputTermEmbeddings.forEach(
+    (contextualizedInputTermEmbedding, i) => {
+      const candidateScores = computeSimilarities(
+        contextualizedInputTermEmbedding,
+        embeddableTargetLabels,
+        normalizedTargetTermEmbeddings
+      );
+
+      termCandidateScores[inputTerms[embeddableInputTerms[i].index]] =
+        Object.fromEntries(
           Object.entries(candidateScores).filter(
             ([, score]) => score >= minSimilarity
           )
         );
-
-        return [inputTerms[i], filteredCandidateScores];
-      }
-    )
+    }
   );
 
   // `TermCandidates` is currently identical to `MappingResult`
@@ -303,8 +310,6 @@ const embedMap = async (
 export {
   getEmbeddableTerms,
   requestEmbeddingsInBatches,
-  reconstructEmbeddings,
-  embedTerms,
   contextualizeEmbeddings,
   computeSimilarities,
   validateEmbeddings,
