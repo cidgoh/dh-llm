@@ -232,27 +232,38 @@ const embedMap = async (
     batchSize
   );
 
-  let contextualizedInputTermEmbeddings = normalizedInputTermEmbeddings;
-  if (fieldDescription.trim().length > 0 && contextWeight !== 0) {
-    const [descriptionEmbedding] = await requestEmbeddingsInBatches(
-      [fieldDescription],
-      client,
-      embeddingsModel,
-      batchSize
-    );
-    contextualizedInputTermEmbeddings = contextualizeEmbeddings(
-      normalizedInputTermEmbeddings,
-      descriptionEmbedding,
-      contextWeight
-    );
-  }
-
   const normalizedTargetTermEmbeddings = await requestEmbeddingsInBatches(
     embeddableTargetTerms.map(({ term }) => term),
     client,
     embeddingsModel,
     batchSize
   );
+
+  let descriptionEmbedding;
+  if (fieldDescription.trim().length > 0 && contextWeight !== 0) {
+    [descriptionEmbedding] = await requestEmbeddingsInBatches(
+      [fieldDescription],
+      client,
+      embeddingsModel,
+      batchSize
+    );
+  }
+
+  // Validate dimensional consistency across all embedding requests.
+  const allEmbeddings = [
+    ...normalizedInputTermEmbeddings,
+    ...normalizedTargetTermEmbeddings,
+    ...(descriptionEmbedding ? [descriptionEmbedding] : []),
+  ];
+  validateEmbeddings(allEmbeddings, allEmbeddings.length);
+
+  const contextualizedInputTermEmbeddings = descriptionEmbedding
+    ? contextualizeEmbeddings(
+        normalizedInputTermEmbeddings,
+        descriptionEmbedding,
+        contextWeight
+      )
+    : normalizedInputTermEmbeddings;
 
   const termCandidateScores = Object.fromEntries(
     inputTerms.map((term) => [term, {}])
