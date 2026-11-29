@@ -66,7 +66,9 @@ const validateEmbeddings = (embeddings, expectedLength) => {
  * {@link Types.EmbeddingsModel EmbeddingsModel}, splitting the terms
  * across requests according to `batchSize`.
  *
- * Embeddings are returned in the same order as the input terms.
+ * Embeddings are returned in the same order as the input terms and validated
+ * for expected count and consistent dimensionality across batches.
+ * An empty list of terms returns an empty list without making API requests.
  * @param {string[]} terms
  *  Non-empty terms to embed, as per the criteria in {@link getEmbeddableTerms}.
  * @param {Types.EmbeddingsClient} client
@@ -77,6 +79,8 @@ const validateEmbeddings = (embeddings, expectedLength) => {
  *  Positive integer specifying the maximum number of terms per request.
  * @returns {Promise<number[][]>}
  *  Matrix of embeddings corresponding positionally to `terms`.
+ * @throws {z.ZodError}
+ *  If the embeddings have an unexpected count or inconsistent dimensions.
  */
 const requestEmbeddingsInBatches = async (
   terms,
@@ -162,16 +166,21 @@ const computeSimilarities = (
  * {@link Types.MappingResult MappingResult} using embeddings and cosine
  * similarity.
  *
- * For each input term in `mappingRequest`, the function:
- * 1. Generates embeddings for the input and target terms using
- *    {@link requestEmbeddingsInBatches}.
- * 2. Contextualizes input embeddings with `fieldDescription` using
- *    {@link contextualizeEmbeddings}.
- * 3. Computes cosine similarity scores for each target term using
- *    {@link computeSimilarities}.
- * 4. Excludes candidates with similarity scores below `minSimilarity`.
- * 5. Ranks the remaining candidates using
- *    {@link rankTermCandidateScoresByMargin}.
+ * The function:
+ * 1. Normalizes input and target terms, excluding empty or whitespace-only
+ * terms from embedding requests.
+ * 2. Returns empty mappings if no embeddable input or target terms exist.
+ * 3. Generates embeddings using {@link requestEmbeddingsInBatches} and
+ * validates dimensional consistency across all embedding requests.
+ * 4. Optionally contextualizes input embeddings using `fieldDescription`
+ * and {@link contextualizeEmbeddings}.
+ * 5. Computes cosine similarity scores using {@link computeSimilarities},
+ * excluding candidates with scores below `minSimilarity`.
+ * 6. Ranks the remaining candidates using
+ * {@link rankTermCandidateScoresByMargin}.
+ *
+ * Original input and target term values are preserved in the result.
+ * Non-embeddable input terms receive empty mappings.
  * @param {Types.MappingRequest} mappingRequest
  * `MappingRequest` input.
  * @param {Types.EmbeddingsClient} client
@@ -191,8 +200,9 @@ const computeSimilarities = (
  * @param {number} [options.contextWeight]
  * Weight applied to the `fieldDescription` embedding by
  * {@link contextualizeEmbeddings}. The input-term embedding receives the
- * complementary weight (1 - contextWeight).
- * @param {number} options.batchSize
+ * complementary weight (1 - contextWeight). Contextualization is skipped
+ * when the description is empty or the weight is zero.
+ * @param {number} [options.batchSize]
  * Positive integer specifying the maximum number of terms to embed at a time.
  * @returns {Promise<Types.MappingResult>}
  * `MappingResult` output.
