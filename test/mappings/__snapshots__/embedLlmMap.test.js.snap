@@ -76,9 +76,11 @@ Scoring expectations:
 
 Output format:
 
-- Return valid JSON only.
-- The top-level JSON value must be an object.
-- This object must contain exactly one property named "results".
+- Return a single valid JSON object and nothing else.
+- Do not wrap the JSON object in Markdown code fences or code blocks.
+- Do not include explanations, comments, or any surrounding text.
+- The output must be directly parseable as JSON without any preprocessing.
+- The object must contain exactly one property named "results".
 - "results" must be an array of objects.
 - The array must contain exactly the same number of objects as the input.
 - Preserve the original order of the input objects.
@@ -87,7 +89,7 @@ Output format:
   - "candidate": the original candidate, unchanged
   - "score": a JSON number between 0 and 1 (inclusive)
 - Do not omit, add, duplicate, or combine any input objects.
-- Do not include explanations, markdown, or additional properties.
+- Do not include any additional properties.
 
 Example output structure:
 
@@ -197,9 +199,11 @@ Scoring expectations:
 
 Output format:
 
-- Return valid JSON only.
-- The top-level JSON value must be an object.
-- This object must contain exactly one property named "results".
+- Return a single valid JSON object and nothing else.
+- Do not wrap the JSON object in Markdown code fences or code blocks.
+- Do not include explanations, comments, or any surrounding text.
+- The output must be directly parseable as JSON without any preprocessing.
+- The object must contain exactly one property named "results".
 - "results" must be an array of objects.
 - The array must contain exactly the same number of objects as the input.
 - Preserve the original order of the input objects.
@@ -208,7 +212,7 @@ Output format:
   - "candidate": the original candidate, unchanged
   - "score": a JSON number between 0 and 1 (inclusive)
 - Do not omit, add, duplicate, or combine any input objects.
-- Do not include explanations, markdown, or additional properties.
+- Do not include any additional properties.
 
 Example output structure:
 

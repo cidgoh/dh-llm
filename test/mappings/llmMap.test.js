@@ -217,6 +217,21 @@ describe('generateTermCandidates', () => {
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(1);
   });
 
+  test('returns parsed term candidates from Markdown-fenced JSON', async () => {
+    mockClient.chat.completions.create.mockResolvedValueOnce(
+      mockResponse(`\`\`\`json\n${JSON.stringify(termCandidates)}\n\`\`\``)
+    );
+    const result = await generateTermCandidates(
+      prompt,
+      mockClient,
+      mockChatCompletionsModel,
+      3,
+      3
+    );
+    expect(result).toStrictEqual(termCandidates);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(1);
+  });
+
   test('retries after invalid LLM output', async () => {
     mockClient.chat.completions.create
       .mockResolvedValueOnce(mockResponse(JSON.stringify({ canada: 'Canada' })))
@@ -472,6 +487,102 @@ describe('llmMap', () => {
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(2);
     mockClient.chat.completions.create.mock.calls.forEach(([request]) => {
       expect(request.model).toBe(mockChatCompletionsModel);
+    });
+  });
+
+  test('preserves input terms with no candidates', async () => {
+    mockLlmResponses([
+      {
+        'blood sugar check': ['Glucose monitoring'],
+        'cholesterol test': [],
+        'BS check': ['Blood test'],
+      },
+      {
+        'blood sugar check': ['Glucose monitoring'],
+        'cholesterol test': [],
+        'BS check': ['Blood test'],
+      },
+    ]);
+    const result = await llmMap(
+      mappingRequest,
+      mockClient,
+      mockChatCompletionsModel,
+      {
+        samplesPerBatch: 2,
+      }
+    );
+    expect(result).toStrictEqual({
+      'blood sugar check': ['Glucose monitoring'],
+      'cholesterol test': [],
+      'BS check': ['Blood test'],
+    });
+  });
+
+  test('preserves input terms when all have no candidates', async () => {
+    mockLlmResponses([
+      {
+        'blood sugar check': [],
+        'cholesterol test': [],
+        'BS check': [],
+      },
+    ]);
+    const result = await llmMap(
+      mappingRequest,
+      mockClient,
+      mockChatCompletionsModel,
+      {
+        samplesPerBatch: 1,
+      }
+    );
+    expect(result).toStrictEqual({
+      'blood sugar check': [],
+      'cholesterol test': [],
+      'BS check': [],
+    });
+  });
+
+  test('includes input terms omitted by the LLM', async () => {
+    mockLlmResponses([
+      {
+        'blood sugar check': ['Glucose monitoring'],
+      },
+    ]);
+    const result = await llmMap(
+      mappingRequest,
+      mockClient,
+      mockChatCompletionsModel,
+      {
+        samplesPerBatch: 1,
+      }
+    );
+    expect(result).toStrictEqual({
+      'blood sugar check': ['Glucose monitoring'],
+      'cholesterol test': [],
+      'BS check': [],
+    });
+  });
+
+  test('excludes unexpected input terms returned by the LLM', async () => {
+    mockLlmResponses([
+      {
+        'blood sugar check': ['Glucose monitoring'],
+        'cholesterol test': ['Lipid profile'],
+        'BS check': ['Blood test'],
+        'unexpected term': ['Blood test'],
+      },
+    ]);
+    const result = await llmMap(
+      mappingRequest,
+      mockClient,
+      mockChatCompletionsModel,
+      {
+        samplesPerBatch: 1,
+      }
+    );
+    expect(result).toStrictEqual({
+      'blood sugar check': ['Glucose monitoring'],
+      'cholesterol test': ['Lipid profile'],
+      'BS check': ['Blood test'],
     });
   });
 });
