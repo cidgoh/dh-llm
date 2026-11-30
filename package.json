@@ -18,7 +18,7 @@
     "prepare": "husky",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:index": "node --experimental-vm-modules node_modules/jest/bin/jest.js test/index.test.js --coverage=false --testPathIgnorePatterns=[]",
-    "test:llm-compatibility": "node --experimental-vm-modules node_modules/jest/bin/jest.js test/llmCompatibility.test.js --coverage=false --testPathIgnorePatterns=[]"
+    "test:provider-compatibility": "node --experimental-vm-modules node_modules/jest/bin/jest.js test/providerCompatibility.test.js --coverage=false --testPathIgnorePatterns=[]"
   },
   "lint-staged": {
     "*": [
@@ -43,7 +43,7 @@
     ],
     "testPathIgnorePatterns": [
       "<rootDir>/test/index.test.js",
-      "<rootDir>/test/llmCompatibility.test.js"
+      "<rootDir>/test/providerCompatibility.test.js"
     ],
     "transform": {}
   },
