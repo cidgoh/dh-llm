@@ -43,7 +43,7 @@
     ],
     "testPathIgnorePatterns": [
       "<rootDir>/test/index.test.js",
-      "<rootDir>/test/localLlmServer.test.js"
+      "<rootDir>/test/llmCompatibility.test.js"
     ],
     "transform": {}
   },
