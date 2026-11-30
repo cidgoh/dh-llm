@@ -236,6 +236,8 @@ const generateTermCandidateOutputsByBatch = (
  * ranked to produce the final candidates for each input term.
  *
  * A maximum of `topN` candidate target terms is returned for each input term.
+ * Every input term is included in the mapping result, with an empty array
+ * returned for terms without candidates.
  * @param {Types.MappingRequest} mappingRequest
  * `MappingRequest` input.
  * @param {Types.ChatCompletionsClient} client
@@ -299,7 +301,21 @@ const llmMap = async (
     scoredTermCandidatePairCollection
   );
 
-  return rankTermCandidateScores(summedTermCandidateScores, topN);
+  const rankedTermCandidates = rankTermCandidateScores(
+    summedTermCandidateScores,
+    topN
+  );
+
+  // Re-add terms without candidates, which were stripped earlier during
+  // normalization.
+  return Object.fromEntries(
+    inputTerms.map((term) => [
+      term,
+      Object.hasOwn(rankedTermCandidates, term)
+        ? rankedTermCandidates[term]
+        : [],
+    ])
+  );
 };
 
 export {
