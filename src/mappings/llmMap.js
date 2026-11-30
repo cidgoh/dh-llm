@@ -52,7 +52,10 @@ Rank the selected results deterministically:
    produce identical output for identical inputs.
 
 Formatting requirements:
-- Return valid JSON only.
+- Return a single valid JSON object and nothing else.
+- Do not wrap the JSON object in Markdown code fences or code blocks.
+- Do not include explanations, comments, or any surrounding text.
+- The output must be directly parseable as JSON without any preprocessing.
 - Each key must be an input string.
 - Each value must be an array of strings (the selected vocabulary terms).
 - All returned terms must come from the target vocabulary exactly as written.
