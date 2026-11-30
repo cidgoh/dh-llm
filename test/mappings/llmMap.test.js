@@ -217,6 +217,21 @@ describe('generateTermCandidates', () => {
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(1);
   });
 
+  test('returns parsed term candidates from Markdown-fenced JSON', async () => {
+    mockClient.chat.completions.create.mockResolvedValueOnce(
+      mockResponse(`\`\`\`json\n${JSON.stringify(termCandidates)}\n\`\`\``)
+    );
+    const result = await generateTermCandidates(
+      prompt,
+      mockClient,
+      mockChatCompletionsModel,
+      3,
+      3
+    );
+    expect(result).toStrictEqual(termCandidates);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(1);
+  });
+
   test('retries after invalid LLM output', async () => {
     mockClient.chat.completions.create
       .mockResolvedValueOnce(mockResponse(JSON.stringify({ canada: 'Canada' })))

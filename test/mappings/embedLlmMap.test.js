@@ -249,6 +249,22 @@ describe('generateScoredTermCandidatePairs', () => {
     expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(1);
   });
 
+  test('returns parsed scored pairs from Markdown-fenced JSON', async () => {
+    const output = JSON.stringify({ results: scoredTermCandidatePairs });
+    mockClient.chat.completions.create.mockResolvedValueOnce(
+      mockResponse(`\`\`\`json\n${output}\n\`\`\``)
+    );
+    const result = await generateScoredTermCandidatePairs(
+      prompt,
+      termCandidatePairs,
+      mockClient,
+      mockChatCompletionsModel,
+      3
+    );
+    expect(result).toStrictEqual(scoredTermCandidatePairs);
+    expect(mockClient.chat.completions.create).toHaveBeenCalledTimes(1);
+  });
+
   test('retries after invalid LLM output', async () => {
     mockClient.chat.completions.create
       .mockResolvedValueOnce(mockResponse(JSON.stringify({ results: [] })))
