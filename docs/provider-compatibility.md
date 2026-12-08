@@ -304,32 +304,19 @@ configuration.
 
 ### Mapping quality
 
-Different models and providers may produce different mapping results
-for the same input.
+Compatibility with `dh-llm` does not guarantee mapping accuracy or
+suitability for a particular mapping task.
 
-Compatibility with `dh-llm` does not imply that a model is suitable
-for a particular mapping task.
-
-Mapping suggestions should always be reviewed by users before being
-accepted or applied.
-
-See [Limitations and responsible use](../README.md#limitations-and-responsible-use)
-for additional information.
+See [Limitations and Responsible Use](../README.md#limitations-and-responsible-use)
+for guidance on reviewing mapping suggestions.
 
 ### Data privacy and API key security
 
-Mapping requests may transmit user-provided terms, field descriptions,
-and controlled vocabulary terms to the configured API providers.
+When selecting or combining API providers, consider the data handling
+policies of each provider.
 
-Users and integrating applications are responsible for ensuring that
-the selected providers and deployment environments are appropriate
-for the data being processed.
-
-When combining independent API providers, consider the data handling
-policies of both providers.
-
-API keys should not be hardcoded, committed to version control, or
-exposed in client-side application code.
+See [Limitations and Responsible Use](../README.md#limitations-and-responsible-use)
+for guidance on data privacy and API key security.
 
 ## Running provider compatibility tests
 
