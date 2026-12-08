@@ -195,9 +195,9 @@ Each mapping technique returns a `MappingResult` object, where:
 - An empty array indicates that no mapping candidates were returned.
 
 Reference mapping results for these input values can be found in
-[test/golden/dataharmonizer-slot/host-(scientific-name)/][output].
+[test/golden/dataharmonizer-slot/canada-covid19/host-(scientific-name)][output].
 
-[output]: test/golden/dataharmonizer-slot/host-%28scientific-name%29/
+[output]: test/golden/dataharmonizer-slot/canada-covid19/host-(scientific-name)
 
 ## Limitations and Responsible Use
 
