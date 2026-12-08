@@ -56,26 +56,140 @@ instructions.
 
 ## Usage
 
-`dh-llm` is currently a work-in-progress. The main front-facing functionality
-currently used in end-to-end testing is found in [src/index.js](src/index.js).
+`dh-llm` currently provides a public API for mapping user-provided values to
+permissible values defined in DataHarmonizer schemas.
 
-`parseDHSchemaYaml` parses DataHarmonizer schemas. Examples of DataHarmonizer
-schemas are found in [test/fixtures/dh-schemas/](test/fixtures/dh-schemas).
+The following example demonstrates how to map input values against the
+permissible values of a specific slot within a DataHarmonizer schema.
 
-`parseMappingEvaluationYaml` parses `MappingEvaluation` files, which are files containing
-test terms to map against DataHarmonizer schemas. Examples of `MappingEvaluation`
-files are found in [test/fixtures/mappingEvaluationResults/](test/fixtures/mapping-evaluation).
+### Parsing a DataHarmonizer schema
 
-`MappingEvaluationResolver` is a class instantiated from:
+`parseDHSchemaYaml` parses a DataHarmonizer YAML schema file into an object
+that can be used by `DataHarmonizerSlotResolver`.
 
-- a parsed DataHarmonizer schema object
-- a parsed `MappingEvaluation` object
-- an OpenAI key
+```js
+import { parseDHSchemaYaml } from 'dh-llm';
 
-`MappingEvaluationResolver` will map terms from the `MappingEvaluation` object against the
-DataHarmonizer schema object, using a variety of mapping techniques, and then
-output a `MappingEvaluationResult` object. Examples of `MappingEvaluationResult` outputs
-are found in [test/golden/mappingEvaluationResolver/](test/golden/mapping-evaluation).
+const dhSchema = parseDHSchemaYaml(
+  'test/fixtures/dh-schemas/canada-covid19.yaml'
+);
+```
+
+Example DataHarmonizer schemas can be found in
+[test/fixtures/dh-schemas/](test/fixtures/dh-schemas).
+
+### Configuring an API client
+
+`dh-llm` requires callers to provide their own API client and model
+identifiers. The client must support one or both of the following
+OpenAI-compatible API methods, depending on the mapping technique used:
+
+- `client.chat.completions.create`
+- `client.embeddings.create`
+
+`dh-llm` does not require a specific client SDK or API provider.
+
+For this example, we use the OpenAI JavaScript SDK. Install it separately
+in your project:
+
+```sh
+npm install openai
+```
+
+Set your OpenAI API key as an environment variable:
+
+```sh
+export OPENAI_API_KEY="your-api-key"
+```
+
+Create the client and specify the models to use:
+
+```js
+import { OpenAI } from 'openai';
+
+const client = new OpenAI({ timeout: 60000 });
+
+const clientModels = {
+  chat: 'gpt-6-luna',
+  embedding: 'text-embedding-3-small',
+};
+```
+
+See [Provider compatibility](docs/provider-compatibility) for examples using
+alternative API providers.
+
+### Creating a DataHarmonizer slot resolver
+
+`DataHarmonizerSlotResolver` resolves user-provided values against the
+permissible values associated with a specific slot in a DataHarmonizer
+schema.
+
+The resolver is initialized with:
+
+- A parsed DataHarmonizer schema
+- The name of the slot to map against
+- A list of user-provided values
+- An API client
+- Model identifiers
+
+```js
+import { DataHarmonizerSlotResolver } from 'dh-llm';
+
+const slotName = 'host_scientific_name';
+
+const inputVals = [
+  'Homo sapiens',
+  'Bos',
+  'Canis lupus',
+  'Chiropteradae',
+  'Cat catus',
+  'G gallus',
+  'tiger',
+  'Sus scrofa',
+];
+
+const resolver = new DataHarmonizerSlotResolver(
+  dhSchema,
+  slotName,
+  inputVals,
+  client,
+  clientModels
+);
+```
+
+### Mapping input values
+
+The resolver provides multiple mapping techniques.
+
+| Method        | Mapping technique                                 | Required API     |
+| ------------- | ------------------------------------------------- | ---------------- |
+| `embedMap`    | Embedding-based semantic mapping                  | Embeddings       |
+| `llmMap`      | Zero-shot LLM-based mapping                       | Chat Completions |
+| `embedLlmMap` | Embedding-based retrieval and LLM-based reranking | Both             |
+
+For example, to perform zero-shot LLM-based mapping:
+
+```js
+const result = await resolver.llmMap();
+
+console.log(result);
+```
+
+Alternatively, to perform hybrid mapping:
+
+```js
+const result = await resolver.embedLlmMap();
+
+console.log(result);
+```
+
+Each mapping technique returns a `MappingResult` object, where:
+
+- Keys correspond to the original input terms.
+- Values are arrays of candidate mappings drawn from the permissible values
+  associated with the specified slot.
+- Higher-ranked candidates appear earlier in each array.
+- An empty array indicates that no mapping candidates were returned.
 
 ## Limitations and Responsible Use
 
