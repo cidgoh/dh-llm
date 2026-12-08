@@ -1,11 +1,22 @@
 # dh-llm
 
-Testing integration of LLMs into
-[DataHarmonizer](https://github.com/cidgoh/DataHarmonizer) use cases.
+dh-llm is a JavaScript library for mapping user-provided terms to controlled
+vocabularies using embeddings and large language models (LLMs).
 
 ![CI][badge]
 
 [badge]: https://github.com/ivansg44/dh-llm/actions/workflows/ci.yml/badge.svg
+
+**Features**:
+
+- Embedding-based semantic mapping
+- Zero-shot LLM-based mapping
+- Hybrid embedding-based retrieval and LLM-based reranking
+- Configurable clients and models supporting OpenAI-compatible APIs:
+  - Embeddings (`embeddings.create`)
+  - Chat Completions (`chat.completions.create`)
+- Support for combining independent API providers
+- Integration with DataHarmonizer schemas
 
 ## Installation
 
@@ -72,3 +83,15 @@ Run the following before submitting changes:
 This project uses GenAI for drafting implementations, documentation, and tests.
 All architecture, specifications, and final code are designed, reviewed, and
 approved by the project authors.
+
+## Project status
+
+This project is under active development, with the current focus on helping
+users harmonize data manually entered into
+[DataHarmonizer](https://github.com/cidgoh/DataHarmonizer).
+
+Although the underlying mapping algorithms are designed to be
+application-independent, the public API is currently oriented towards
+DataHarmonizer use cases and mapping evaluation.
+
+Functionality and public APIs may change as development progresses.
