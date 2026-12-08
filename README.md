@@ -336,6 +336,10 @@ This project uses GenAI for drafting implementations, documentation, and tests.
 All architecture, specifications, and final code are designed, reviewed, and
 approved by the project authors.
 
+## License
+
+[MIT](https://choosealicense.com/licenses/mit/)
+
 ## Project status
 
 This project is under active development, with the current focus on helping
