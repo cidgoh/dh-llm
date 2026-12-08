@@ -20,9 +20,39 @@ vocabularies using embeddings and large language models (LLMs).
 
 ## Installation
 
-Use the package manager [npm](https://www.npmjs.com/) to install dh-llm.
+`dh-llm` runs in a [Node.js](https://nodejs.org/) environment and requires:
 
-`npm install`
+- Node.js version 22 or later
+- [npm](https://www.npmjs.com/).
+
+### For users: Installing dh-llm in your project
+
+If you want to use `dh-llm` in your own JavaScript project, install it as a
+dependency directly from its GitHub repository:
+
+```sh
+npm install github:cidgoh/dh-llm
+```
+
+To install a specific branch, tag, or commit:
+
+```sh
+npm install github:cidgoh/dh-llm#<ref>
+```
+
+### For contributors: Setting up a development environment
+
+If you want to contribute to the development of `dh-llm`, clone the repository
+and install its dependencies:
+
+```sh
+git clone https://github.com/cidgoh/dh-llm.git
+cd dh-llm
+npm install
+```
+
+See the [Contributing](#contributing) section for development and testing
+instructions.
 
 ## Usage
 
