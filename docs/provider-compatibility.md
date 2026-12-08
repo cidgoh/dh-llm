@@ -22,8 +22,9 @@ The required interfaces depend on the mapping technique being used:
 | `embedMap`        | Not required     | Required     |
 | `embedLlmMap`     | Required         | Required     |
 
-A client may implement either or both interfaces. The interfaces may
-also be provided by independent API providers.
+A client may implement either or both interfaces. The implemented methods must
+accept compatible request parameters and return compatible response structures.
+The interfaces may also be provided by independent API providers.
 
 Model identifiers are specified separately from the client:
 
@@ -59,8 +60,12 @@ been tested:
 | ----------------- | ------------- | ------------------ |
 | `embedLlmMap`     | Anthropic     | Voyage             |
 
-This list is not exhaustive. Other providers and models may be
-compatible if they implement the required API interfaces.
+OpenAI compatibility is tested through the end-to-end test suite.
+Alternative provider compatibility is tested through the dedicated
+provider compatibility test suite.
+
+The list of tested providers and models is not exhaustive. Other providers and
+models may be compatible if they implement the required API interfaces.
 
 Successful compatibility testing does not guarantee mapping accuracy,
 reproducibility, performance, or compatibility with all models offered
@@ -71,8 +76,8 @@ by a provider.
 The following examples use the OpenAI JavaScript SDK to communicate
 with OpenAI-compatible API endpoints.
 
-The SDK is not a runtime dependency of `dh-llm` and must be installed
-separately:
+The SDK is not a runtime dependency of `dh-llm`. To follow these
+examples, install it separately:
 
 ```sh
 npm install openai
@@ -287,8 +292,8 @@ may still fail after the configured number of attempts.
 
 `dh-llm` does not require a specific embedding dimensionality.
 
-However, embeddings being compared must be generated using the same
-embedding model and have compatible dimensions.
+Embeddings being compared must be generated using the same embedding
+model and have the same dimensionality.
 
 Different embedding models may produce different mapping candidates
 and rankings.
@@ -366,7 +371,8 @@ npm run test:provider-compatibility
 ```
 
 Tests for providers without the required environment variables are
-skipped.
+skipped. If none of the providers are configured, all provider compatibility
+tests are skipped.
 
 Testing the hybrid Anthropic and Voyage configuration requires
 environment variables for both providers.
