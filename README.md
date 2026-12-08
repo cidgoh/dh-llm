@@ -115,7 +115,7 @@ const clientModels = {
 };
 ```
 
-See [Provider compatibility](docs/provider-compatibility) for examples using
+See [Provider compatibility](docs/provider-compatibility.md) for examples using
 alternative API providers.
 
 ### Creating a DataHarmonizer slot resolver
