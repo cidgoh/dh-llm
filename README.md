@@ -264,15 +264,15 @@ Run the following before submitting changes:
 The following test suites make requests to external API providers and
 require appropriate credentials:
 
-- `npm run test:index` — Run end-to-end tests
+- `npm run test:index` — Run end-to-end snapshot tests
 - `npm run test:provider-compatibility` — Run provider compatibility tests
 
 Running these test suites may incur API usage charges.
 
-#### Configuring end-to-end tests
+#### Configuring end-to-end snapshot tests
 
-The end-to-end tests currently use OpenAI. Set the following environment
-variable before running the tests:
+The end-to-end snapshot tests currently use OpenAI. Set the following
+environment variable before running the tests:
 
 ```sh
 export OPENAI_API_KEY="your-api-key"
@@ -289,6 +289,27 @@ on securely managing API keys.
 
 [api_key]: https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety
 
+##### _Regenerating golden files_
+
+The snapshot tests compare mapping results against previously generated
+golden files stored in `test/golden/`.
+
+To regenerate these files, set the `GENERATE_GOLDEN` environment variable:
+
+```bash
+GENERATE_GOLDEN=true npm run test:index
+```
+
+Golden files may need to be regenerated when intentional changes are made
+to mapping algorithms, LLM prompts, models, or test fixtures.
+
+Changes to golden files should be reviewed before being committed.
+Differences in mapping results do not necessarily indicate a regression,
+as LLM-generated results may vary between executions.
+
+Golden files should not be regenerated solely to resolve failing
+snapshot tests without first investigating the differences.
+
 #### Configuring provider compatibility tests
 
 The provider compatibility tests verify compatibility with alternative
@@ -300,6 +321,42 @@ skipped.
 See [Running provider compatibility tests](docs/provider-compatibility.md#running-provider-compatibility-tests)
 for instructions on configuring the required environment variables and
 running the tests.
+
+#### GitHub Actions workflows
+
+The following workflows are available through GitHub Actions:
+
+| Workflow               | Purpose                                                                                   | Trigger   |
+| ---------------------- | ----------------------------------------------------------------------------------------- | --------- |
+| CI                     | Code quality, unit and integration tests, Node.js compatibility, and package installation | Automatic |
+| Snapshot tests         | Mapping evaluation and regression testing                                                 | Manual    |
+| README examples        | Verification of documented usage examples                                                 | Manual    |
+| Provider compatibility | Verification of compatibility with alternative API providers                              | Manual    |
+
+#### When to run API-dependent tests
+
+API-dependent workflows do not need to be run for every pull request.
+The appropriate workflows should be selected based on the nature of
+the changes.
+
+| Changes                                                     | Recommended workflows                                   |
+| ----------------------------------------------------------- | ------------------------------------------------------- |
+| Mapping algorithms or LLM prompts                           | Snapshot tests                                          |
+| Mapping result processing                                   | Snapshot tests                                          |
+| Public API or resolver interfaces                           | Snapshot tests, README examples                         |
+| README usage examples                                       | README examples                                         |
+| API client interfaces or model configuration                | Snapshot tests, README examples, provider compatibility |
+| API request handling, response parsing, or retry mechanisms | Snapshot tests, provider compatibility                  |
+| Dependencies affecting API interactions                     | Snapshot tests, README examples, provider compatibility |
+| Preparation for a release                                   | All workflows                                           |
+| Minor documentation or formatting changes                   | No additional workflows                                 |
+
+These guidelines are not exhaustive. Contributors and maintainers should
+consider the potential impact of their changes when determining which
+additional tests to run.
+
+API-dependent workflows may require maintainer approval to access
+API credentials and may incur API usage charges.
 
 ### Evaluating mapping techniques
 

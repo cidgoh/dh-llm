@@ -1,0 +1,28 @@
+name: Provider compatibility
+
+on:
+  workflow_dispatch:
+
+jobs:
+  provider-compatibility:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci --engine-strict
+
+      - name: Run provider compatibility tests
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_CHAT_MODEL: ${{ vars.ANTHROPIC_CHAT_MODEL }}
+          VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
+          VOYAGE_EMBEDDING_MODEL: ${{ vars.VOYAGE_EMBEDDING_MODEL }}
+          CLIMATE_API_KEY: ${{ secrets.CLIMATE_API_KEY }}
+          CLIMATE_BASE_URL: ${{ vars.CLIMATE_BASE_URL }}
+          CLIMATE_CHAT_MODEL: ${{ vars.CLIMATE_CHAT_MODEL }}
+        run: npm run test:provider-compatibility

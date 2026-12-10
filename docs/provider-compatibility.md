@@ -372,7 +372,9 @@ npm run test:provider-compatibility
 
 Tests for providers without the required environment variables are
 skipped. If none of the providers are configured, all provider compatibility
-tests are skipped.
+tests are skipped. When reviewing test results, verify which tests were
+executed, as a successful workflow run does not necessarily indicate that all
+providers were tested.
 
 Testing the hybrid Anthropic and Voyage configuration requires
 environment variables for both providers.
