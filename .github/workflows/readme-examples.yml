@@ -2,6 +2,9 @@ name: README examples
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - issue_110
 
 jobs:
   readme-examples:
