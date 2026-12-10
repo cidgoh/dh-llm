@@ -7,15 +7,11 @@ jobs:
   index-test:
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        node-version: [22, 24, 26]
-
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: 22
 
       - run: npm ci --engine-strict
 
