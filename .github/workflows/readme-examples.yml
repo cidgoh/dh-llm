@@ -1,0 +1,62 @@
+name: README examples
+
+on:
+  workflow_dispatch:
+
+jobs:
+  readme-examples:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci --engine-strict
+
+      - name: Create package tarball
+        run: npm pack
+
+      - name: Set up example project
+        run: |
+          mkdir /tmp/dh-llm-readme
+          cd /tmp/dh-llm-readme
+          npm init -y
+          npm install "$GITHUB_WORKSPACE"/dh-llm-*.tgz
+          npm install openai
+          cp "$GITHUB_WORKSPACE/test/fixtures/dh-schemas/canada-covid19.yaml" .
+
+      - name: Extract README usage examples
+        run: |
+          awk '
+            /^## Usage$/ {
+              usage = 1
+              next
+            }
+            usage && /^## / {
+              exit
+            }
+            usage && /^```js$/ {
+              code = 1
+              next
+            }
+            code && /^```$/ {
+              code = 0
+              print ""
+              next
+            }
+            code {
+              print
+            }
+          ' README.md > /tmp/dh-llm-readme/example.mjs
+          test -s /tmp/dh-llm-readme/example.mjs
+
+      - name: Check example syntax
+        run: node --check /tmp/dh-llm-readme/example.mjs
+
+      - name: Run README examples
+        working-directory: /tmp/dh-llm-readme
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: node example.mjs
