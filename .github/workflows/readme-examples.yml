@@ -6,6 +6,7 @@ on:
 jobs:
   readme-examples:
     runs-on: ubuntu-latest
+    environment: api-testing
 
     steps:
       - uses: actions/checkout@v4

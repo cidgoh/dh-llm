@@ -6,6 +6,7 @@ on:
 jobs:
   provider-compatibility:
     runs-on: ubuntu-latest
+    environment: api-testing
 
     steps:
       - uses: actions/checkout@v4
