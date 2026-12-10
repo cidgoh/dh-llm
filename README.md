@@ -1,74 +1,362 @@
 # dh-llm
 
-Testing integration of LLMs into
-[DataHarmonizer](https://github.com/cidgoh/DataHarmonizer) use cases.
+`dh-llm` is a JavaScript library for mapping user-provided terms to controlled
+vocabularies using embeddings and large language models (LLMs).
 
 ![CI][badge]
 
 [badge]: https://github.com/ivansg44/dh-llm/actions/workflows/ci.yml/badge.svg
 
+**Features**
+
+- Embedding-based semantic mapping
+- Zero-shot LLM-based mapping
+- Hybrid mapping using embedding-based retrieval and LLM-based reranking
+- Configurable clients and models supporting OpenAI-compatible APIs:
+  - Embeddings (`embeddings.create`)
+  - Chat Completions (`chat.completions.create`)
+- Support for combining independent API providers
+- Integration with DataHarmonizer schemas
+
 ## Installation
 
-Use the package manager [npm](https://www.npmjs.com/) to install dh-llm.
+`dh-llm` runs in a [Node.js](https://nodejs.org/) environment and requires:
 
-`npm install`
+- Node.js version 22 or later
+- [npm](https://www.npmjs.com/)
+
+### For users: Installing dh-llm in your project
+
+If you want to use `dh-llm` in your own JavaScript project, install it as a
+dependency directly from its GitHub repository:
+
+```sh
+npm install github:cidgoh/dh-llm
+```
+
+To install a specific branch, tag, or commit, replace `REF` with the
+desired branch name, tag, or commit hash:
+
+```sh
+npm install "github:cidgoh/dh-llm#REF"
+```
+
+### For contributors: Setting up a development environment
+
+If you want to contribute to the development of `dh-llm`, clone the repository
+and install its dependencies:
+
+```sh
+git clone https://github.com/cidgoh/dh-llm.git
+cd dh-llm
+npm install
+```
+
+See the [Contributing](#contributing) section for development and testing
+instructions.
 
 ## Usage
 
-`dh-llm` is currently a work-in-progress. The main front-facing functionality
-currently used in end-to-end testing is found in [src/index.js](src/index.js).
+`dh-llm` currently provides a public API for mapping user-provided values to
+permissible values defined in DataHarmonizer schemas.
 
-`parseDHSchemaYaml` parses DataHarmonizer schemas. Examples of DataHarmonizer
-schemas are found in [test/fixtures/dh-schemas/](test/fixtures/dh-schemas).
+The following example demonstrates how to map input values against the
+permissible values of a specific slot within a DataHarmonizer schema.
 
-`parseMappingEvaluationYaml` parses `MappingEvaluation` files, which are files containing
-test terms to map against DataHarmonizer schemas. Examples of `MappingEvaluation`
-files are found in [test/fixtures/mappingEvaluationResults/](test/fixtures/mapping-evaluation).
+The JavaScript code snippets are intended to be used together in a single
+file (e.g., `example.mjs`).
 
-`MappingEvaluationResolver` is a class instantiated from:
+### Parsing a DataHarmonizer schema
 
-- a parsed DataHarmonizer schema object
-- a parsed `MappingEvaluation` object
-- an OpenAI key
+`parseDHSchemaYaml` parses a DataHarmonizer YAML schema file into an object
+that can be used by `DataHarmonizerSlotResolver`.
 
-`MappingEvaluationResolver` will map terms from the `MappingEvaluation` object against the
-DataHarmonizer schema object, using a variety of mapping techniques, and then
-output a `MappingEvaluationResult` object. Examples of `MappingEvaluationResult` outputs
-are found in [test/golden/mappingEvaluationResolver/](test/golden/mapping-evaluation).
+For this example, download `canada-covid19.yaml` from the
+[example DataHarmonizer schemas](test/fixtures/dh-schemas/) and save it
+in your project directory.
+
+```js
+import { parseDHSchemaYaml } from 'dh-llm';
+
+const dhSchema = parseDHSchemaYaml('./canada-covid19.yaml');
+```
+
+### Configuring an API client
+
+`dh-llm` requires callers to provide their own API client and model
+identifiers. The client must support one or both of the following
+OpenAI-compatible API methods, depending on the mapping technique used:
+
+- `client.chat.completions.create`
+- `client.embeddings.create`
+
+`dh-llm` does not require a specific client SDK or API provider.
+
+For this example, we use the OpenAI JavaScript SDK. Install it separately
+in your project:
+
+```sh
+npm install openai
+```
+
+Set your OpenAI API key as an environment variable:
+
+```sh
+export OPENAI_API_KEY="your-api-key"
+```
+
+Create the client and specify the models to use:
+
+```js
+import { OpenAI } from 'openai';
+
+const client = new OpenAI({ timeout: 60000 });
+
+const clientModels = {
+  chat: 'gpt-6-luna',
+  embedding: 'text-embedding-3-small',
+};
+```
+
+See [Provider compatibility](docs/provider-compatibility.md) for examples using
+alternative API providers.
+
+### Creating a DataHarmonizer slot resolver
+
+`DataHarmonizerSlotResolver` resolves user-provided values against the
+permissible values associated with a specific slot in a DataHarmonizer
+schema.
+
+The resolver is initialized with:
+
+- A parsed DataHarmonizer schema
+- The name of the slot to map against
+- A list of user-provided values
+- An API client
+- Model identifiers
+
+```js
+import { DataHarmonizerSlotResolver } from 'dh-llm';
+
+const slotName = 'host_scientific_name';
+
+const inputVals = [
+  'Homo sapiens',
+  'Bos',
+  'Canis lupus',
+  'Chiropteradae',
+  'Cat catus',
+  'G gallus',
+  'tiger',
+  'Sus scrofa',
+];
+
+const resolver = new DataHarmonizerSlotResolver(
+  dhSchema,
+  slotName,
+  inputVals,
+  client,
+  clientModels
+);
+```
+
+### Mapping input values
+
+The resolver provides multiple mapping techniques.
+
+| Method        | Mapping technique                                 | Required API     |
+| ------------- | ------------------------------------------------- | ---------------- |
+| `embedMap`    | Embedding-based semantic mapping                  | Embeddings       |
+| `llmMap`      | Zero-shot LLM-based mapping                       | Chat Completions |
+| `embedLlmMap` | Embedding-based retrieval and LLM-based reranking | Both             |
+
+For example, to perform zero-shot LLM-based mapping:
+
+```js
+const llmResult = await resolver.llmMap();
+
+console.log(llmResult);
+```
+
+Alternatively, to perform hybrid mapping:
+
+```js
+const embedLlmResult = await resolver.embedLlmMap();
+
+console.log(embedLlmResult);
+```
+
+Each mapping technique returns a `MappingResult` object, where:
+
+- Keys correspond to the original input terms.
+- Values are arrays of candidate mappings drawn from the permissible values
+  associated with the specified slot.
+- Higher-ranked candidates appear earlier in each array.
+- An empty array indicates that no mapping candidates were returned.
+
+Reference mapping results for these input values can be found in
+[test/golden/dataharmonizer-slot/canada-covid19/host-(scientific-name)][output].
+
+[output]: test/golden/dataharmonizer-slot/canada-covid19/host-(scientific-name)
 
 ## Limitations and Responsible Use
 
-LLM-generated mappings may be:
+Mapping suggestions generated by `dh-llm` may be:
 
 - inaccurate
 - misleading
 - inappropriate
 
-In particular, LLMs may suggest mappings that overlook important historical,
+In particular, mapping suggestions may overlook important historical,
 political, cultural, or scientific distinctions.
 
-**Mapping suggestions should be reviewed by users before being accepted or applied.**
+Mapping results may vary depending on the mapping technique, API provider,
+and models used. Results may also vary between repeated executions.
 
-Applications integrating `dh-llm` should communicate this limitation to end users.
+**Mapping suggestions should be reviewed by users before being accepted
+or applied.**
+
+Applications integrating `dh-llm` should communicate these limitations to
+end users.
+
+### Data privacy and security
+
+Mapping requests may transmit user-provided terms, field descriptions,
+and controlled vocabulary terms to the configured API providers.
+
+Users and applications integrating `dh-llm` are responsible for ensuring
+that the selected API providers and deployment environments are appropriate
+for the data being processed.
+
+API credentials should not be hardcoded, committed to version control,
+or exposed in client-side application code.
+
+### Provider compatibility
+
+API providers and models may differ in their compatibility, performance,
+and mapping quality.
+
+Successful compatibility testing does not guarantee mapping accuracy or
+suitability for a particular use case.
+
+See [Provider compatibility](docs/provider-compatibility.md) for further
+information on tested providers and technical limitations.
 
 ## Contributing
 
-This repository is currently private. Contributions are limited to project
-collaborators.
+See [Installation](#installation) for instructions on setting up a
+development environment.
 
 ### Development
+
+The following commands are available for development and testing.
+
+#### Standard development checks
 
 Run the following before submitting changes:
 
 - `npm run lint` — Lint code
 - `npm run format` — Format code
-- `npm run test` — Unit & integration tests
-- `npm run test:index` — End-to-end tests ([requires API key][api_key])
+- `npm run test` — Run unit and integration tests
+
+#### Tests requiring API access
+
+The following test suites make requests to external API providers and
+require appropriate credentials:
+
+- `npm run test:index` — Run end-to-end tests
+- `npm run test:provider-compatibility` — Run provider compatibility tests
+
+Running these test suites may incur API usage charges.
+
+#### Configuring end-to-end tests
+
+The end-to-end tests currently use OpenAI. Set the following environment
+variable before running the tests:
+
+```sh
+export OPENAI_API_KEY="your-api-key"
+```
+
+Run the tests from the root of the repository:
+
+```sh
+npm run test:index
+```
+
+See OpenAI's [API key safety guidelines][api_key] for recommendations
+on securely managing API keys.
 
 [api_key]: https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety
+
+#### Configuring provider compatibility tests
+
+The provider compatibility tests verify compatibility with alternative
+API providers and combinations of independent API providers.
+
+Tests for providers without the required environment variables are
+skipped.
+
+See [Running provider compatibility tests](docs/provider-compatibility.md#running-provider-compatibility-tests)
+for instructions on configuring the required environment variables and
+running the tests.
+
+### Evaluating mapping techniques
+
+`dh-llm` provides functionality for evaluating and comparing mapping
+techniques against DataHarmonizer schemas.
+
+`MappingEvaluation` YAML files define collections of input terms to
+map against specific slots within a DataHarmonizer schema.
+
+Example files can be found in:
+
+- [DataHarmonizer schemas](test/fixtures/dh-schemas/)
+- [Mapping evaluation files](test/fixtures/mapping-evaluation/)
+
+`parseDHSchemaYaml` parses DataHarmonizer schema files, while
+`parseMappingEvaluationYaml` parses mapping evaluation files.
+
+`MappingEvaluationResolver` is initialized with:
+
+- A parsed DataHarmonizer schema
+- A parsed `MappingEvaluation` object
+- An API client
+- Model identifiers
+
+The resolver applies mapping techniques to the input terms defined
+in the `MappingEvaluation` object and returns a
+`MappingEvaluationResult` object.
+
+This functionality is used in end-to-end testing to evaluate mapping
+techniques and compare mapping results across executions.
+
+Reference mapping results can be found in
+[test/golden/mapping-evaluation/](test/golden/mapping-evaluation/).
+
+Mapping results generated by LLMs may vary between executions.
+Changes in mapping results do not necessarily indicate a regression
+in mapping quality and should be reviewed in the context of the
+mapping technique and input terms.
 
 ### GenAI use
 
 This project uses GenAI for drafting implementations, documentation, and tests.
 All architecture, specifications, and final code are designed, reviewed, and
 approved by the project authors.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+## Project status
+
+This project is under active development, with the current focus on helping
+users harmonize data manually entered into
+[DataHarmonizer](https://github.com/cidgoh/DataHarmonizer).
+
+Although the underlying mapping algorithms are designed to be
+application-independent, the public API is currently oriented towards
+DataHarmonizer use cases and mapping evaluation.
+
+Functionality and public APIs may change as development progresses.

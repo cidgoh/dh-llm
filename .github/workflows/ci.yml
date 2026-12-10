@@ -55,7 +55,7 @@ jobs:
           mkdir /tmp/dh-llm-github-smoke
           cd /tmp/dh-llm-github-smoke
           npm init -y
-          npm install "github:ivansg44/dh-llm#$GITHUB_SHA"
+          npm install "github:$GITHUB_REPOSITORY#$GITHUB_SHA"
           node -e "
             import('dh-llm').then(m => {
               if (typeof m.DataHarmonizerSlotResolver !== 'function') process.exit(1);
