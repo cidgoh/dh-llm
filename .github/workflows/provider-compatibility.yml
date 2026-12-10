@@ -2,6 +2,9 @@ name: Provider compatibility
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - issue_107
 
 jobs:
   provider-compatibility:
