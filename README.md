@@ -289,7 +289,7 @@ on securely managing API keys.
 
 [api_key]: https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety
 
-**Regenerating golden files**
+##### _Regenerating golden files_
 
 The snapshot tests compare mapping results against previously generated
 golden files stored in `test/golden/`.
