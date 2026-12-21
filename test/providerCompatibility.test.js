@@ -9,6 +9,12 @@ const anthropic = {
   apiKey: process.env.ANTHROPIC_API_KEY,
   model: process.env.ANTHROPIC_CHAT_MODEL,
 };
+const cidgoh = {
+  name: 'CIDGOH AI',
+  baseURL: process.env.CIDGOH_BASE_URL,
+  apiKey: process.env.CIDGOH_API_KEY,
+  model: process.env.CIDGOH_CHAT_MODEL,
+};
 const climate = {
   name: 'Climate Smart Agrifood',
   baseURL: process.env.CLIMATE_BASE_URL,
@@ -22,7 +28,7 @@ const voyage = {
   model: process.env.VOYAGE_EMBEDDING_MODEL,
 };
 
-const chatProviders = [anthropic, climate];
+const chatProviders = [anthropic, climate, cidgoh];
 const embeddingProviders = [voyage];
 const hybridProviders = [
   {
