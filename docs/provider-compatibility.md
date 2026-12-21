@@ -52,6 +52,7 @@ The following providers and models have been tested with `dh-llm`.
 | Anthropic              | `claude-haiku-5-5`       | Chat Completions |
 | Voyage                 | `voyage-4`               | Embeddings       |
 | Climate Smart Agrifood | `Qwen2.5-Omni-7B-Q4_K_M` | Chat Completions |
+| CIDGOH AI              | `Qwen_Qwen3.5-9B-Q4_K_M` | Chat Completions |
 
 The following combinations of independent API providers have also
 been tested:
@@ -187,10 +188,9 @@ Chat Completions API for accessing hosted LLMs.
 
 Access to the server and an API key are required.
 
-Set the API endpoint and API key as environment variables:
+Set the API key as an environment variable:
 
 ```sh
-export CLIMATE_BASE_URL="https://ai.climatesmartagrifood.ca/api"
 export CLIMATE_API_KEY="your-api-key"
 ```
 
@@ -200,13 +200,46 @@ Configure the client and model:
 import { OpenAI } from 'openai';
 
 const client = new OpenAI({
-  baseURL: process.env.CLIMATE_BASE_URL,
+  baseURL: 'https://ai.climatesmartagrifood.ca/api',
   apiKey: process.env.CLIMATE_API_KEY,
   timeout: 60000,
 });
 
 const clientModels = {
   chat: 'Qwen2.5-Omni-7B-Q4_K_M',
+};
+```
+
+This configuration can be used with `llmMap`.
+
+Model availability may vary depending on the server configuration.
+
+### CIDGOH AI
+
+The CIDGOH AI server provides an OpenAI-compatible Chat Completions API
+for accessing hosted LLMs.
+
+Access to the server and an API key are required.
+
+Set the API key as an environment variable:
+
+```sh
+export CIDGOH_API_KEY="your-api-key"
+```
+
+Configure the client and model:
+
+```js
+import { OpenAI } from 'openai';
+
+const client = new OpenAI({
+  baseURL: 'https://ai.cidgoh.ca/api',
+  apiKey: process.env.CIDGOH_API_KEY,
+  timeout: 60000,
+});
+
+const clientModels = {
+  chat: 'Qwen_Qwen3.5-9B-Q4_K_M',
 };
 ```
 
@@ -357,9 +390,15 @@ export VOYAGE_EMBEDDING_MODEL="voyage-4"
 #### Climate Smart Agrifood
 
 ```sh
-export CLIMATE_BASE_URL="https://ai.climatesmartagrifood.ca/api"
 export CLIMATE_API_KEY="your-api-key"
 export CLIMATE_CHAT_MODEL="Qwen2.5-Omni-7B-Q4_K_M"
+```
+
+#### CIDGOH AI
+
+```sh
+export CIDGOH_API_KEY="your-api-key"
+export CIDGOH_CHAT_MODEL="Qwen_Qwen3.5-9B-Q4_K_M"
 ```
 
 ### Running the tests
