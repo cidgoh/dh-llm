@@ -24,6 +24,7 @@ jobs:
           VOYAGE_API_KEY: ${{ secrets.VOYAGE_API_KEY }}
           VOYAGE_EMBEDDING_MODEL: ${{ vars.VOYAGE_EMBEDDING_MODEL }}
           CLIMATE_API_KEY: ${{ secrets.CLIMATE_API_KEY }}
-          CLIMATE_BASE_URL: ${{ vars.CLIMATE_BASE_URL }}
           CLIMATE_CHAT_MODEL: ${{ vars.CLIMATE_CHAT_MODEL }}
+          CIDGOH_API_KEY: ${{ secrets.CIDGOH_API_KEY }}
+          CIDGOH_CHAT_MODEL: ${{ vars.CIDGOH_CHAT_MODEL }}
         run: npm run test:provider-compatibility
