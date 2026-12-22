@@ -64,3 +64,17 @@ jobs:
               if (typeof m.parseMappingEvaluationYaml !== 'function') process.exit(1);
             })
           "
+
+      - name: Smoke test browser build
+        run: |
+          cd /tmp/dh-llm-smoke
+          npm install --save-dev esbuild
+          cat > browser-test.js <<'EOF'
+          import * as dhLlm from 'dh-llm';
+          console.log(dhLlm);
+          EOF
+          npx esbuild browser-test.js \
+            --bundle \
+            --platform=browser \
+            --format=esm \
+            --outfile=bundle.js
