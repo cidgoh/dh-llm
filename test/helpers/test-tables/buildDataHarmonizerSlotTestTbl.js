@@ -34,7 +34,9 @@ const buildDataHarmonizerSlotTestTbl = () =>
 
       if (!fs.existsSync(fixtureDir)) return null;
 
-      const dhSchema = parseDHSchemaYaml(path.join(DH_SCHEMA_DIR, file));
+      const dhSchema = parseDHSchemaYaml(
+        fs.readFileSync(path.join(DH_SCHEMA_DIR, file), 'utf-8')
+      );
 
       const dhSlotFixtureMap = Object.fromEntries(
         fs

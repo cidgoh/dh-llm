@@ -33,6 +33,7 @@ describe('buildDataHarmonizerSlotTestTbl', () => {
 
   test('Builds test table from corresponding fixtures', () => {
     const dhSchema = { slots: { host: {} } };
+    const dhSchemaYaml = 'slots:\n  host: {}';
     const hostFixture = {
       slotName: 'host',
       inputVals: ['human', 'chicken'],
@@ -53,6 +54,7 @@ describe('buildDataHarmonizerSlotTestTbl', () => {
     jest
       .spyOn(fs, 'existsSync')
       .mockImplementation((dir) => dir === path.join(fixtureDir, 'example'));
+    jest.spyOn(fs, 'readFileSync').mockReturnValue(dhSchemaYaml);
     parseDHSchemaYaml.mockReturnValue(dhSchema);
     parseDataHarmonizerSlotFixtureYaml
       .mockReturnValueOnce(hostFixture)
@@ -68,7 +70,16 @@ describe('buildDataHarmonizerSlotTestTbl', () => {
       },
     ]);
     expect(parseDHSchemaYaml).toHaveBeenCalledTimes(1);
+    expect(parseDHSchemaYaml).toHaveBeenCalledWith(dhSchemaYaml);
     expect(parseDataHarmonizerSlotFixtureYaml).toHaveBeenCalledTimes(2);
+    expect(parseDataHarmonizerSlotFixtureYaml).toHaveBeenNthCalledWith(
+      1,
+      path.join(fixtureDir, 'example', 'host.yaml')
+    );
+    expect(parseDataHarmonizerSlotFixtureYaml).toHaveBeenNthCalledWith(
+      2,
+      path.join(fixtureDir, 'example', 'country.yml')
+    );
   });
 
   test('Returns empty table when no matching fixture directories exist', () => {

@@ -1,51 +1,35 @@
 import fs from 'fs';
-import path from 'path';
 import fc from 'fast-check';
-import { jest } from '@jest/globals';
 import yaml from 'js-yaml';
 import { arbMappingEvaluationFixture } from '../fixtures/sharedFixtures.js';
 import parseMappingEvaluationYaml from '../../src/parsers/mappingEvaluationYamlParser.js';
 
-afterEach(() => {
-  jest.restoreAllMocks();
+test('Invalid YAML syntax', () => {
+  expect(() => parseMappingEvaluationYaml('key: [unclosed')).toThrow(
+    yaml.YAMLException
+  );
 });
 
-test('Invalid path', () => {
+test('Invalid MappingEvaluation YAML', () => {
   expect(() =>
-    parseMappingEvaluationYaml('/this/path/definitely/does/not/exist.yaml')
-  ).toThrow('Invalid path');
-});
-
-test('Invalid MappingEvaluation yaml', () => {
-  jest
-    .spyOn(fs, 'readFileSync')
-    .mockReturnValue(yaml.dump('valid yaml but no mapping evaluation'));
-  jest.spyOn(fs, 'existsSync').mockReturnValue(true);
-  expect(() =>
-    parseMappingEvaluationYaml('path not parsed due to mocking')
+    parseMappingEvaluationYaml(yaml.dump('valid yaml but no mapping eval'))
   ).toThrow();
 });
 
 test('Valid MappingEvaluation yaml', () => {
   fc.assert(
     fc.property(arbMappingEvaluationFixture, (fixture) => {
-      jest
-        .spyOn(fs, 'readFileSync')
-        .mockImplementation(() => yaml.dump(fixture));
-      jest.spyOn(fs, 'existsSync').mockReturnValue(true);
       expect(() =>
-        parseMappingEvaluationYaml('path not parsed due to mocking')
+        parseMappingEvaluationYaml(yaml.dump(fixture))
       ).not.toThrow();
     })
   );
 });
 
 test('Valid MappingEvaluation fixture', () => {
-  expect(() =>
-    parseMappingEvaluationYaml(
-      path.resolve(
-        'test/fixtures/mapping-evaluation/canada-covid19/organism.yaml'
-      )
-    )
-  ).not.toThrow();
+  const yamlContent = fs.readFileSync(
+    'test/fixtures/mapping-evaluation/canada-covid19/organism.yaml',
+    'utf8'
+  );
+  expect(() => parseMappingEvaluationYaml(yamlContent)).not.toThrow();
 });
