@@ -1,21 +1,19 @@
-import fs from 'fs';
 import yaml from 'js-yaml';
 import DHSchemaSchema from '../schemas/dhSchemaSchema.zod.js';
 import Types from '../types.js';
 
 /**
- * Parses a YAML file into a {@link Types.DHSchema} object.
- * @param {string} path - Filesystem path to the YAML file containing a
- *  DHSchema.
- * @returns {Types.DHSchema} The parsed DHSchema object.
- * @throws {Error} If the file path does not exist or the YAML is invalid.
+ * Parses YAML content into a {@link Types.DHSchema DHSchema} object.
+ * @param {string} yamlContent
+ * YAML content representing a {@link Types.DHSchema DHSchema} object.
+ * @returns {Types.DHSchema}
+ * The parsed and validated {@link Types.DHSchema DHSchema} object.
+ * @throws {Error}
+ * If the YAML content is invalid or does not conform to the
+ * {@link Types.DHSchema DHSchema} schema.
  */
-const parseDHSchemaYaml = (path) => {
-  if (!fs.existsSync(path)) {
-    throw new Error('Invalid path');
-  }
-  const fileContentsStr = fs.readFileSync(path, 'utf8');
-  const parsedYamlObj = yaml.load(fileContentsStr);
+const parseDHSchemaYaml = (yamlContent) => {
+  const parsedYamlObj = yaml.load(yamlContent);
   return DHSchemaSchema.parse(parsedYamlObj);
 };
 

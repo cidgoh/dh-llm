@@ -3,6 +3,7 @@
  * These avoid circular imports and keep domain fixtures consistent.
  */
 
+import fs from 'fs';
 import fc from 'fast-check';
 import parseMappingEvaluationYaml from '../../src/parsers/mappingEvaluationYamlParser.js';
 
@@ -53,7 +54,10 @@ export const arbMappingEvaluationFixture = fc.record({
  * Static fixture: parsed mapping-evaluation YAML (real dataset).
  */
 export const actualMappingEvaluationFixture = parseMappingEvaluationYaml(
-  'test/fixtures/mapping-evaluation/canada-covid19/organism.yaml'
+  fs.readFileSync(
+    'test/fixtures/mapping-evaluation/canada-covid19/organism.yaml',
+    'utf-8'
+  )
 );
 
 /**

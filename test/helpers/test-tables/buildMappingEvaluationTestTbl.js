@@ -19,7 +19,7 @@ const MAPPING_EVALUATION_DIR = path.join(
  * Matches DH schemas with their corresponding mapping evaluation fixtures.
  * @returns {[{dhSchemaName: string,
  *             dhSchema: Types.DHSchema,
- *             mappingEvaluationMap: Types.MappingEvaluation}]}
+ *             mappingEvaluationMap: Record<string, Types.MappingEvaluation>}]}
  * Array of test parameters.
  */
 const buildMappingEvaluationTestTbl = () =>
@@ -32,7 +32,9 @@ const buildMappingEvaluationTestTbl = () =>
 
       if (!fs.existsSync(fixtureDir)) return null;
 
-      const dhSchema = parseDHSchemaYaml(path.join(DH_SCHEMA_DIR, file));
+      const dhSchema = parseDHSchemaYaml(
+        fs.readFileSync(path.join(DH_SCHEMA_DIR, file), 'utf-8')
+      );
 
       const mappingEvaluationMap = Object.fromEntries(
         fs
@@ -40,7 +42,9 @@ const buildMappingEvaluationTestTbl = () =>
           .filter((fixture) => /\.ya?ml$/.test(fixture))
           .map((fixture) => [
             path.parse(fixture).name,
-            parseMappingEvaluationYaml(path.join(fixtureDir, fixture)),
+            parseMappingEvaluationYaml(
+              fs.readFileSync(path.join(fixtureDir, fixture), 'utf-8')
+            ),
           ])
       );
 

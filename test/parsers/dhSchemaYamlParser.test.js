@@ -1,46 +1,31 @@
 import fs from 'fs';
-import path from 'path';
 import fc from 'fast-check';
-import { jest } from '@jest/globals';
 import yaml from 'js-yaml';
 import { arbDHSchemaSchemaFixture } from '../fixtures/sharedFixtures.js';
 import parseDHSchemaYaml from '../../src/parsers/dhSchemaYamlParser.js';
 
-afterEach(() => {
-  jest.restoreAllMocks();
+test('Invalid YAML syntax', () => {
+  expect(() => parseDHSchemaYaml('key: [unclosed')).toThrow(yaml.YAMLException);
 });
 
-test('Invalid path', () => {
+test('Invalid DHSchema YAML', () => {
   expect(() =>
-    parseDHSchemaYaml('/this/path/definitely/does/not/exist.yaml')
-  ).toThrow('Invalid path');
+    parseDHSchemaYaml(yaml.dump('valid yaml but no dh-schema'))
+  ).toThrow();
 });
 
-test('Invalid DHSchema yaml', () => {
-  jest
-    .spyOn(fs, 'existsSync')
-    .mockReturnValue(yaml.dump('valid yaml but no dh-schema'));
-  expect(() => parseDHSchemaYaml('path not parsed due to mocking')).toThrow();
-});
-
-test('Valid DHSchema yaml', () => {
+test('Valid DHSchema YAML', () => {
   fc.assert(
     fc.property(arbDHSchemaSchemaFixture, (fixture) => {
-      jest
-        .spyOn(fs, 'readFileSync')
-        .mockImplementation(() => yaml.dump(fixture));
-      jest.spyOn(fs, 'existsSync').mockReturnValue(true);
-      expect(() =>
-        parseDHSchemaYaml('path not parsed due to mocking')
-      ).not.toThrow();
+      expect(() => parseDHSchemaYaml(yaml.dump(fixture))).not.toThrow();
     })
   );
 });
 
 test('Valid DHSchema fixture', () => {
-  expect(() =>
-    parseDHSchemaYaml(
-      path.resolve('test/fixtures/dh-schemas/canada-covid19.yaml')
-    )
-  ).not.toThrow();
+  const yamlContent = fs.readFileSync(
+    'test/fixtures/dh-schemas/canada-covid19.yaml',
+    'utf8'
+  );
+  expect(() => parseDHSchemaYaml(yamlContent)).not.toThrow();
 });

@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals';
 import fc from 'fast-check';
+import fs from 'fs';
 import {
   arbDHSchemaSchemaFixture,
   actualMappingEvaluationFixture,
@@ -71,7 +72,7 @@ const embeddingModels = {
 };
 
 const actualDHSchemaFixture = parseDHSchemaYaml(
-  'test/fixtures/dh-schemas/canada-covid19.yaml'
+  fs.readFileSync('test/fixtures/dh-schemas/canada-covid19.yaml', 'utf8')
 );
 
 const simpleDHSchema = {
