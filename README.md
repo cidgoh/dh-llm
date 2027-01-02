@@ -87,6 +87,8 @@ For this example, download `canada-covid19.yaml` from the
 [example DataHarmonizer schemas](test/fixtures/dh-schemas/) and save it
 in your project directory.
 
+<!-- readme-test -->
+
 ```js
 import fs from 'node:fs';
 import { parseDHSchemaYaml } from 'dh-llm';
@@ -137,6 +139,8 @@ export OPENAI_API_KEY="your-api-key"
 
 Create the client and specify the models to use:
 
+<!-- readme-test -->
+
 ```js
 import { OpenAI } from 'openai';
 
@@ -164,6 +168,8 @@ The resolver is initialized with:
 - A list of user-provided values
 - An API client
 - Model identifiers
+
+<!-- readme-test -->
 
 ```js
 import { DataHarmonizerSlotResolver } from 'dh-llm';
@@ -202,6 +208,8 @@ The resolver provides multiple mapping techniques.
 
 For example, to perform zero-shot LLM-based mapping:
 
+<!-- readme-test -->
+
 ```js
 const llmResult = await resolver.llmMap();
 
@@ -209,6 +217,8 @@ console.log(llmResult);
 ```
 
 Alternatively, to perform hybrid mapping:
+
+<!-- readme-test -->
 
 ```js
 const embedLlmResult = await resolver.embedLlmMap();
@@ -372,6 +382,10 @@ The following workflows are available through GitHub Actions:
 The CI workflow includes a browser build smoke test that bundles the installed
 package for a browser target. This checks bundle compatibility, not execution
 in a browser or browser-based API requests.
+
+The README examples workflow extracts JavaScript code blocks marked with
+`<!-- readme-test -->` from the Usage section and runs them together in
+Node.js. Standalone examples, including browser examples, are left unmarked.
 
 #### When to run API-dependent tests
 
