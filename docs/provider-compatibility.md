@@ -74,8 +74,13 @@ by a provider.
 
 ## Client configuration examples
 
-The following examples use the OpenAI JavaScript SDK to communicate
-with OpenAI-compatible API endpoints.
+The following examples are intended for Node.js environments and use the
+OpenAI JavaScript SDK to communicate with OpenAI-compatible API endpoints.
+
+For browser-based integrations, client implementations must be compatible
+with the browser environment. API providers must permit cross-origin requests
+if accessed directly from the browser. Private API credentials should remain
+on a backend service rather than being exposed to browser applications.
 
 The SDK is not a runtime dependency of `dh-llm`. To follow these
 examples, install it separately:

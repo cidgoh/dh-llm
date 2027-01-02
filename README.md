@@ -17,12 +17,16 @@ vocabularies using embeddings and large language models (LLMs).
   - Chat Completions (`chat.completions.create`)
 - Support for combining independent API providers
 - Integration with DataHarmonizer schemas
+- Support for Node.js and browser-based applications
 
 ## Installation
 
-`dh-llm` runs in a [Node.js](https://nodejs.org/) environment and requires:
+`dh-llm` can be used in [Node.js](https://nodejs.org/) and browser-based
+applications.
 
-- Node.js version 22 or later
+Installing the package and running the development tools requires:
+
+- [Node.js](https://nodejs.org/) version 22 or later
 - [npm](https://www.npmjs.com/)
 
 ### For users: Installing dh-llm in your project
@@ -40,6 +44,10 @@ desired branch name, tag, or commit hash:
 ```sh
 npm install "github:cidgoh/dh-llm#REF"
 ```
+
+For browser-based applications, use a browser-compatible bundler to include
+`dh-llm` in your application. The Node.js version requirement applies to
+Node.js usage and development tooling, not to the browser runtime.
 
 ### For contributors: Setting up a development environment
 
@@ -63,23 +71,47 @@ permissible values defined in DataHarmonizer schemas.
 The following example demonstrates how to map input values against the
 permissible values of a specific slot within a DataHarmonizer schema.
 
-The JavaScript code snippets are intended to be used together in a single
-file (e.g., `example.mjs`).
+The main JavaScript example is intended to run in Node.js, with the code
+snippets used together in a single file (e.g., `example.mjs`). An alternative
+browser-based schema loading example is also provided.
 
 ### Parsing a DataHarmonizer schema
 
-`parseDHSchemaYaml` parses a DataHarmonizer YAML schema file into an object
-that can be used by `DataHarmonizerSlotResolver`.
+`parseDHSchemaYaml` parses and validates DataHarmonizer YAML content into an
+object that can be used by `DataHarmonizerSlotResolver`. It accepts a YAML
+string, not a file path. The caller is responsible for loading the YAML content.
+
+#### Node.js
 
 For this example, download `canada-covid19.yaml` from the
 [example DataHarmonizer schemas](test/fixtures/dh-schemas/) and save it
 in your project directory.
 
+<!-- readme-test -->
+
+```js
+import fs from 'node:fs';
+import { parseDHSchemaYaml } from 'dh-llm';
+
+const yamlContent = fs.readFileSync('./canada-covid19.yaml', 'utf8');
+const dhSchema = parseDHSchemaYaml(yamlContent);
+```
+
+#### Browser
+
+Alternatively, in a browser application, read YAML content from a user-selected
+`File` object:
+
 ```js
 import { parseDHSchemaYaml } from 'dh-llm';
 
-const dhSchema = parseDHSchemaYaml('./canada-covid19.yaml');
+async function parseSchemaFile(file) {
+  return parseDHSchemaYaml(await file.text());
+}
 ```
+
+If the application already has a parsed DataHarmonizer schema, it can pass
+that object directly to `DataHarmonizerSlotResolver` without using the parser.
 
 ### Configuring an API client
 
@@ -106,6 +138,8 @@ export OPENAI_API_KEY="your-api-key"
 ```
 
 Create the client and specify the models to use:
+
+<!-- readme-test -->
 
 ```js
 import { OpenAI } from 'openai';
@@ -134,6 +168,8 @@ The resolver is initialized with:
 - A list of user-provided values
 - An API client
 - Model identifiers
+
+<!-- readme-test -->
 
 ```js
 import { DataHarmonizerSlotResolver } from 'dh-llm';
@@ -172,6 +208,8 @@ The resolver provides multiple mapping techniques.
 
 For example, to perform zero-shot LLM-based mapping:
 
+<!-- readme-test -->
+
 ```js
 const llmResult = await resolver.llmMap();
 
@@ -179,6 +217,8 @@ console.log(llmResult);
 ```
 
 Alternatively, to perform hybrid mapping:
+
+<!-- readme-test -->
 
 ```js
 const embedLlmResult = await resolver.embedLlmMap();
@@ -230,6 +270,12 @@ for the data being processed.
 
 API credentials should not be hardcoded, committed to version control,
 or exposed in client-side application code.
+
+Browser compatibility does not imply that every API client or provider can
+be used directly from a browser. Browser-based integrations must account for
+client compatibility, cross-origin request restrictions, and credential
+security. A backend service can be used to keep private API credentials
+out of the browser.
 
 ### Provider compatibility
 
@@ -333,6 +379,14 @@ The following workflows are available through GitHub Actions:
 | README examples        | Verification of documented usage examples                                                 | Manual    |
 | Provider compatibility | Verification of compatibility with alternative API providers                              | Manual    |
 
+The CI workflow includes a browser build smoke test that bundles the installed
+package for a browser target. This checks bundle compatibility, not execution
+in a browser or browser-based API requests.
+
+The README examples workflow extracts JavaScript code blocks marked with
+`<!-- readme-test -->` from the Usage section and runs them together in
+Node.js. Standalone examples, including browser examples, are left unmarked.
+
 #### When to run API-dependent tests
 
 API-dependent workflows do not need to be run for every pull request.
@@ -371,8 +425,20 @@ Example files can be found in:
 - [DataHarmonizer schemas](test/fixtures/dh-schemas/)
 - [Mapping evaluation files](test/fixtures/mapping-evaluation/)
 
-`parseDHSchemaYaml` parses DataHarmonizer schema files, while
-`parseMappingEvaluationYaml` parses mapping evaluation files.
+`parseDHSchemaYaml` parses DataHarmonizer schema YAML content, while
+`parseMappingEvaluationYaml` parses mapping evaluation YAML content. Both
+functions accept YAML strings rather than file paths.
+
+For example, in Node.js:
+
+```js
+import fs from 'node:fs';
+import { parseMappingEvaluationYaml } from 'dh-llm';
+
+const mappingEvaluation = parseMappingEvaluationYaml(
+  fs.readFileSync('./mapping-evaluation.yaml', 'utf8')
+);
+```
 
 `MappingEvaluationResolver` is initialized with:
 

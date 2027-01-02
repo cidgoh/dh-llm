@@ -38,8 +38,13 @@ jobs:
             usage && /^## / {
               exit
             }
-            usage && /^```js$/ {
+            usage && /^<!-- readme-test -->$/ {
+              marked = 1
+              next
+            }
+            usage && marked && /^```js$/ {
               code = 1
+              marked = 0
               next
             }
             code && /^```$/ {
